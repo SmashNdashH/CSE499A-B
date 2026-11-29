@@ -4,6 +4,8 @@
 
 # Resource-Efficient Neural Architectures for Post-Disaster Damage Assessment and Rescue Guidance
 
+**Learning reference:** [LEARNING_GUIDE.md](Essential_task_delegation/Aryan_Task/LEARNING_GUIDE.md) explains the project's terminology, model families, segmentation, RAG, metrics, and deployment concepts.
+
 > **CSE499B/EEE499B/ETE499B — Senior Design II, Section 13, Project Group 5, North South University**  
 > **Team:** Abdullah Al Noman, Tamanna Akter Mou, Aryan Sami, Ridita Afrin Riya, Abrar Mohammed Tanzim Alam
 
