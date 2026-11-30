@@ -191,6 +191,7 @@ SAMPLE_UPDATE-MinhajCSE499A_Literature Review Solution.pdf
 CONVERSATION_SUMMARY.md
 CONTEXT.md
 *.pth
+*.safetensors
 *.onnx
 *.zip
 *.mp4

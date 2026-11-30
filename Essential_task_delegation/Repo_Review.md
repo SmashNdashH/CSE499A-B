@@ -81,4 +81,17 @@ All are under GitHub's 100 MB limit; the repository's packed history is 2.6 GB. 
 
 ## Fixes applied
 
-None yet. The first batch (B1–B6, T1, P2: Abrar's own files) waits for Abrar's go. Teammates' items (B7, B8, T2, T4, P1) go to them.
+**The first batch, applied on 30 Nov 2026 (Abrar's go: "fix all"):**
+
+| # | Fix |
+|---|---|
+| B1 | `README.md`, line 1: the weekly-updates link now points to `#5-weekly-updates-and-presentations` |
+| B2 | `Task_Ledger.md`, line 35: the link to §9 now uses the heading's current address |
+| B3 | `Paper_Audit_and_Integration_Plan.md`, line 63: the link to the uncommitted notes is now plain text ("kept on Abrar's PC, not on GitHub") |
+| B4 | The same file, line 94: the link to the off-GitHub `BDAChat_repo/` is now plain text; the authors' GitHub link stays |
+| B5 | `Progress_Tracker.md`: update 2's two `.tex` links are now plain text; the PDF links stay |
+| B6 | `Archive/mIoU_vs_Recall_Talking_Points.md`: both links now point one folder up |
+| T1 | `Progress_Tracker.md` (3 lines) and `Task_Ledger.md` (2 lines): reworded without the AI product's name |
+| P2 | `Project_Guide.md`, line 288: the folder path with the Windows user name is now "a helper folder on Abrar's PC" |
+
+Also fixed on 30 Nov, at Abrar's request: the 13 broken links of Aryan's `Aryan_Task/LEARNING_GUIDE.md`. Teammates' remaining items (B7, B8, T2, T4, P1) go to them.

@@ -1,0 +1,127 @@
+[{"stream_name":"stderr","time":6.80606318,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.806099121,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.68994359,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.689983133,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.68998973,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.689994359,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.27951175,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.279541027,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.279545606,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.279549392,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":22.001808188,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'peft': '0.22.0', 'bitsandbytes': '0.50.2'}, python 3.13.16; torchao: not installed\n"}
+,{"stream_name":"stdout","time":22.004282249,"data":"  GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":52.468899256,"data":"✓ L2 step 5b  [SMOKE TEST]: config {'seed': 42, 'group': 8, 'temperature': 1.0, 'max_new_tokens': 8, 'lr': 0.0001, 'warmup_updates': 10, 'questions_per_update': 4, 'max_questions': 8, 'push_every_updates': 1, 'train_hours': 9.0, 'lora': {'r': 16, 'alpha': 32, 'dropout': 0.0}, 'max_count': 20, 'clip': 1.0, 'eval_batch': 8, 'eval_questions': 16, 'smoke_test': True}\n"}
+,{"stream_name":"stdout","time":56.939771233,"data":"✓ 8 training questions used (of 7,103; 0 with a photo missing; truth 1-20, held-out photos left out); 18 fair benchmark questions; 0 with an image missing\n"}
+,{"stream_name":"stdout","time":56.939807707,"data":"saster image:\n"}
+,{"stream_name":"stdout","time":56.939814219,"data":"\u003cimage\u003e\n"}
+,{"stream_name":"stdout","time":56.939819089,"data":"\n"}
+,{"stream_name":"stdout","time":56.9398235,"data":"Question: Count the buildings that were partially damaged in the incident.\n"}
+,{"stream_name":"stdout","time":56.939828173,"data":"\n"}
+,{"stream_name":"stdout","time":56.939832527,"data":"Your task is to respond with ONLY the number (e.g., 7). Do not include any explanation or other text. | truth 13\n"}
+,{"stream_name":"stdout","time":155.206167323,"data":"✓ The starting model (the 3B (c) in 4 bits) is scoring the fair questions on GPU 1\n"}
+,{"stream_name":"stdout","time":160.290581186,"data":"✓ Policy: the 3B (c) in 4 bits + LoRA r16 on 252 projections, 29,933,568 trainable parameters; the vision part frozen, with the fix\n"}
+,{"stream_name":"stderr","time":175.554168767,"data":"[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.\n"}
+,{"stream_name":"stderr","time":175.554208472,"data":"\n"}
+,{"stream_name":"stderr","time":175.554214631,"data":"[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.\n"}
+,{"stream_name":"stderr","time":404.166524411,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":404.16712199,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":404.167150582,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":404.167158251,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":404.167163025,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":404.167168289,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":404.167173158,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":404.16717846,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":404.167183354,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":404.167290018,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":404.167310119,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":404.16731586,"data":"Exception encountered at \"In [5]\":\n"}
+,{"stream_name":"stderr","time":404.16732079,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":404.167325264,"data":"HTTPStatusError                           Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":404.167330067,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_http.py in hf_raise_for_status(response, endpoint_name)\n"}
+,{"stream_name":"stderr","time":404.167334665,"data":"    835     try:\n"}
+,{"stream_name":"stderr","time":404.167339037,"data":"--\u003e 836         response.raise_for_status()\n"}
+,{"stream_name":"stderr","time":404.167343239,"data":"    837     except httpx.HTTPStatusError as e:\n"}
+,{"stream_name":"stderr","time":404.167363079,"data":"\n"}
+,{"stream_name":"stderr","time":404.167367451,"data":"/usr/local/lib/python3.13/dist-packages/httpx/_models.py in raise_for_status(self)\n"}
+,{"stream_name":"stderr","time":404.167372263,"data":"    828         message = message.format(self, error_type=error_type)\n"}
+,{"stream_name":"stderr","time":404.167377352,"data":"--\u003e 829         raise HTTPStatusError(message, request=request, response=self)\n"}
+,{"stream_name":"stderr","time":404.167381984,"data":"    830 \n"}
+,{"stream_name":"stderr","time":404.167386108,"data":"\n"}
+,{"stream_name":"stderr","time":404.167390515,"data":"HTTPStatusError: Client error '400 Bad Request' for url 'https://huggingface.co/api/validate-yaml'\n"}
+,{"stream_name":"stderr","time":404.167395219,"data":"For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400\n"}
+,{"stream_name":"stderr","time":404.167399942,"data":"\n"}
+,{"stream_name":"stderr","time":404.167404396,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":404.167408996,"data":"\n"}
+,{"stream_name":"stderr","time":404.167413201,"data":"BadRequestError                           Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":404.167427416,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/hf_api.py in _validate_yaml(self, content, repo_type, token)\n"}
+,{"stream_name":"stderr","time":404.167456373,"data":"  11782         try:\n"}
+,{"stream_name":"stderr","time":404.167460248,"data":"\u003e 11783             hf_raise_for_status(response)\n"}
+,{"stream_name":"stderr","time":404.167464128,"data":"  11784         except BadRequestError as e:\n"}
+,{"stream_name":"stderr","time":404.167467721,"data":"\n"}
+,{"stream_name":"stderr","time":404.167471211,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_http.py in hf_raise_for_status(response, endpoint_name)\n"}
+,{"stream_name":"stderr","time":404.167475305,"data":"    928             )\n"}
+,{"stream_name":"stderr","time":404.167479001,"data":"--\u003e 929             raise _format(BadRequestError, message, response) from e\n"}
+,{"stream_name":"stderr","time":404.167483055,"data":"    930 \n"}
+,{"stream_name":"stderr","time":404.16748648,"data":"\n"}
+,{"stream_name":"stderr","time":404.167489812,"data":"BadRequestError: (Request ID: Root=1-6b0d8811-7333fbbf4ca3e1a261ae119a;754f2de3-55ef-44c5-a77c-67ce19ef901c)\n"}
+,{"stream_name":"stderr","time":404.167494062,"data":"\n"}
+,{"stream_name":"stderr","time":404.167497553,"data":"Bad request:\n"}
+,{"stream_name":"stderr","time":404.167501001,"data":"\"base_model.0\" with value \"/tmp/l2s5b_merged_fp16\" is not valid. Use a model id from https://hf.co/models.\n"}
+,{"stream_name":"stderr","time":404.167505303,"data":"\n"}
+,{"stream_name":"stderr","time":404.16750901,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":404.167512707,"data":"\n"}
+,{"stream_name":"stderr","time":404.16751655,"data":"ValueError                                Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":404.167520661,"data":"/tmp/ipykernel_24/2188937467.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":404.167526518,"data":"     87             ck = OUT_DIR / f\"update-{updates}\"\n"}
+,{"stream_name":"stderr","time":404.16753056,"data":"     88             policy.save_pretrained(ck)\n"}
+,{"stream_name":"stderr","time":404.16753455,"data":"---\u003e 89             HfApi(token=hf_token()).upload_folder(folder_path=str(ck), repo_id=ADAPTER_REPO, path_in_repo=f\"{HF_DIR}/checkpoints/update-{updates}\",\n"}
+,{"stream_name":"stderr","time":404.167539164,"data":"     90                                                   commit_message=f\"L2 step 5b: update {updates}\")\n"}
+,{"stream_name":"stderr","time":404.167543697,"data":"     91             shutil.rmtree(ck)\n"}
+,{"stream_name":"stderr","time":404.167547339,"data":"\n"}
+,{"stream_name":"stderr","time":404.167551419,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py in _inner_fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":404.167555562,"data":"     87         kwargs = smoothly_deprecate_legacy_arguments(fn_name=fn.__name__, kwargs=kwargs)\n"}
+,{"stream_name":"stderr","time":404.167559733,"data":"     88 \n"}
+,{"stream_name":"stderr","time":404.167563749,"data":"---\u003e 89         return fn(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":404.167567879,"data":"     90 \n"}
+,{"stream_name":"stderr","time":404.167571806,"data":"     91     return _inner_fn  # type: ignore\n"}
+,{"stream_name":"stderr","time":404.167575672,"data":"\n"}
+,{"stream_name":"stderr","time":404.167579438,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/hf_api.py in _inner(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":404.167589363,"data":"   2138 \n"}
+,{"stream_name":"stderr","time":404.167593217,"data":"   2139         # Otherwise, call the function normally\n"}
+,{"stream_name":"stderr","time":404.167597541,"data":"-\u003e 2140         return fn(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":404.167601885,"data":"   2141 \n"}
+,{"stream_name":"stderr","time":404.167605658,"data":"   2142     _inner.is_future_compatible = True  # type: ignore\n"}
+,{"stream_name":"stderr","time":404.16760993,"data":"\n"}
+,{"stream_name":"stderr","time":404.167614941,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/hf_api.py in upload_folder(self, repo_id, folder_path, path_in_repo, commit_message, commit_description, token, repo_type, revision, create_pr, parent_commit, allow_patterns, ignore_patterns, delete_patterns, run_as_future)\n"}
+,{"stream_name":"stderr","time":404.167619689,"data":"   6054             delete_patterns=delete_patterns,\n"}
+,{"stream_name":"stderr","time":404.167623949,"data":"   6055         )\n"}
+,{"stream_name":"stderr","time":404.167627992,"data":"-\u003e 6056         add_operations = self._prepare_upload_folder_additions(\n"}
+,{"stream_name":"stderr","time":404.167632264,"data":"   6057             folder_path,\n"}
+,{"stream_name":"stderr","time":404.167636441,"data":"   6058             path_in_repo,\n"}
+,{"stream_name":"stderr","time":404.167640584,"data":"\n"}
+,{"stream_name":"stderr","time":404.167644426,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/hf_api.py in _prepare_upload_folder_additions(self, folder_path, path_in_repo, allow_patterns, ignore_patterns, repo_type, token)\n"}
+,{"stream_name":"stderr","time":404.16764901,"data":"  11732         # It's better to fail early than to fail after all the files have been hashed.\n"}
+,{"stream_name":"stderr","time":404.167653361,"data":"  11733         if \"README.md\" in filtered_repo_objects:\n"}
+,{"stream_name":"stderr","time":404.167658179,"data":"\u003e 11734             self._validate_yaml(\n"}
+,{"stream_name":"stderr","time":404.167662461,"data":"  11735                 content=relpath_to_abspath[\"README.md\"].read_text(encoding=\"utf8\"),\n"}
+,{"stream_name":"stderr","time":404.16766689,"data":"  11736                 repo_type=repo_type,\n"}
+,{"stream_name":"stderr","time":404.167670741,"data":"\n"}
+,{"stream_name":"stderr","time":404.167675452,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/hf_api.py in _validate_yaml(self, content, repo_type, token)\n"}
+,{"stream_name":"stderr","time":404.167680386,"data":"  11785             errors = response_content.get(\"errors\", [])\n"}
+,{"stream_name":"stderr","time":404.16768525,"data":"  11786             message = \"\\n\".join([f\"- {error.get('message')}\" for error in errors])\n"}
+,{"stream_name":"stderr","time":404.16768957,"data":"\u003e 11787             raise ValueError(f\"Invalid metadata in README.md.\\n{message}\") from e\n"}
+,{"stream_name":"stderr","time":404.167694193,"data":"  11788 \n"}
+,{"stream_name":"stderr","time":404.167698252,"data":"  11789     def get_user_overview(self, username: str, token: bool | str | None = None) -\u003e User:\n"}
+,{"stream_name":"stderr","time":404.167702807,"data":"\n"}
+,{"stream_name":"stderr","time":404.167707318,"data":"ValueError: Invalid metadata in README.md.\n"}
+,{"stream_name":"stderr","time":404.167711371,"data":"- \"base_model.0\" with value \"/tmp/l2s5b_merged_fp16\" is not valid. Use a model id from https://hf.co/models.\n"}
+,{"stream_name":"stderr","time":404.167715759,"data":"\n"}
+,{"stream_name":"stderr","time":406.739028811,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":406.739084432,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":406.909254959,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":406.909287137,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":407.677568806,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":407.782122587,"data":"[NbConvertApp] Writing 285010 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":410.454488701,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":411.199684436,"data":"[NbConvertApp] Writing 646173 bytes to __results__.html\n"}
+]

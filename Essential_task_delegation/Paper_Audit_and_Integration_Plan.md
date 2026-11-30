@@ -60,7 +60,7 @@ The CSE499A final presentation ended with a Future Work list (slide 22 of [CSE49
 | O3 | One offline system | The parts exist separately: VRT super-resolution, the Gradio app and interactive notebook (U-Net + Qwen), and DisasTeller (on Gemini). No container or drone-feed code. | `support/Noman_Super Resolution/`, `support/Abrar/Implementation_DisasterM3/gradio_app.py` |
 | O4 | 7B → 3B distillation | Prepared, never run. The teacher chain-of-thought notebook has no executed cells, and the 3B notebook's saved outputs are left over from the original 7B run. No 3B model exists yet. | `support/Abrar/Implementation_DisasterM3/*3b_distill.ipynb` |
 | O4 | Edge benchmark | Not started (AWQ and Grace are the references; section 4) | — |
-| Not a goal | PINN reverse simulation | Idea only | [pathways to still try (Consolidated_Audit_Report).md](<../pathways to still try (Consolidated_Audit_Report).md>) |
+| Not a goal | PINN reverse simulation | Idea only | Abrar's notes "pathways to still try" (kept on his PC, not on GitHub) |
 
 ### 2.1 Survivability heatmap design (O3)
 
@@ -91,7 +91,7 @@ Across these papers, specialist models are good at finding and counting, VLMs ar
 ## 4. Paper by paper
 
 ### 4.1 BDAChat (code repository), our closest competitor
-- **Source:** Advanced Engineering Informatics 71, 104320 (2026). The paper is paywalled, so this comes from the MIT-licensed repo ([GitHub](https://github.com/WangYong921/BDAChat); README and figures saved in [BDAChat_repo/](<../others/lit review_research papers/BDAChat_repo/>)).
+- **Source:** Advanced Engineering Informatics 71, 104320 (2026). The paper is paywalled, so this comes from the MIT-licensed repo ([GitHub](https://github.com/WangYong921/BDAChat); its README and figures are saved on Abrar's PC, not on GitHub).
 - **How it works:**
   1. A modified SAM finds buildings and roads. It is SAM ViT-B with an adapter, a LinkNet decoder and Multi-LoRA, fine-tuned on building masks, and it needs no prompts.
   2. A script (`sgts.py`) pairs each building's pre- and post-disaster crops.

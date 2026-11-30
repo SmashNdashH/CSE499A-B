@@ -7,15 +7,18 @@ From Abrar. **Owner: Tamanna.** Three tasks:
 ## In short
 
 - **Why:** our system reads satellite photos taken straight down. Rescue teams in the field often fly drones, whose photos also look straight down but are far sharper. Some disasters also have no before-photo at all.
-- **Task A, drone photos (due Sat 5 Dec for the score, Wed 9 Dec if a fine-tune is approved):** score R9, our after-photo-only U-Net, on RescueNet's labelled drone photos. If it does badly, propose a short fine-tune on RescueNet's training split.
-- **Task B, after-photo-only mode on "Try it" (Mon 7 – Wed 9 Dec):** a switch on the website's "Try it" page that runs R9 on one after-photo, for disasters with no before-photo. The site already has R9's 8-bit file and the code path.
-- **Task C, your own website ideas (Mon 7 – Fri 11 Dec), approved by Abrar on 30 Nov:**
+**Dates changed on 30 Nov, night: everything is final on 8 Dec (section 5).**
+
+- **Task A, drone photos (due Sat 5 Dec for the score):** score R9, our after-photo-only U-Net, on RescueNet's labelled drone photos. If it does badly, propose a short fine-tune on RescueNet's training split.
+- **Task B, after-photo-only mode on "Try it" (6–7 Dec):** a switch on the website's "Try it" page that runs R9 on one after-photo, for disasters with no before-photo. The site already has R9's 8-bit file and the code path.
+- **Task C, your own website ideas (now to 7 Dec), approved by Abrar on 30 Nov:**
   - **2:** "where the model was wrong" on the gallery pairs;
   - **4:** a "look here first" paragraph written by code on "Try it";
   - **5:** our system's own 12 reports beside their two test pairs;
   - **1:** your count ranges, after H5 step 3's freeze and its test.
 
   Ideas 3, 7 and 8 are for later, if time allows. Section 3b gives the details.
+- **Task D, a ground-photo path (now a future-work note: three lines by 5 Dec, no run):** can our 7B describe a phone or ground photo of damaged buildings well enough for a report? It would give a description in words, never a map or counts. Section 3c gives the details.
 
 ## 1. Words used here
 
@@ -102,6 +105,17 @@ The ideas are yours (your proposal of 30 Nov). The site's rules from [Aryan's ha
 - Lighthouse stays at 94 or above for performance and 100 for accessibility on the pages you change;
 - each idea gets one screenshot in your README.
 
+## 3c. Task D: a ground-photo path (plan first)
+
+[System_Design_Notes.md §4.8](../../System_Design_Notes.md), option 4: a rescuer's phone photo shows one building from the side, so it can't give a damage map or counts. A description in words could still help a report. Our 7B has never been tested on such photos. DisasTeller's original reports came from six ground photos of Wajima, Japan, written by Gemini.
+
+**Write a one-page plan, and wait for Abrar's go before any run. It should cover:**
+- **The photos:** a public set of ground or street-level disaster photos with damage labels, its licence and its size. Check, for example, whether CrisisMMD's damage-severity labels or another labelled set fit.
+- **The question asked:** a fixed prompt, such as describing the damage and grading it as none, mild or severe.
+- **How it is scored:** against the labels, by a rule fixed before the run; for example, the grading's accuracy against a majority-class baseline, with an exact McNemar test.
+- **The model and its cost:** our 7B in fp16 on Kaggle's two T4s (L0 step 2's setting; in 4 bits it loses accuracy, [L3 step 7](../../Champion_Task/L3-results/step7/full/README.md)), and the GPU hours.
+- **What it would change:** if it passes, the reports could take one ground photo's description, labelled as such. If not, the scope stays satellite and aerial photos only, as decided on 30 Nov.
+
 ## 4. Rules
 
 1. Nothing is tuned on RescueNet's test split. The rule and your expectation are written in the first cell before the run, and not changed afterwards.
@@ -113,11 +127,15 @@ The ideas are yours (your proposal of 30 Nov). The site's rules from [Aryan's ha
 
 ## 5. Dates and how it goes through Abrar
 
+**Changed 30 Nov, night:** every final deliverable (the paper, the presentation, the poster, the website and the app) is final on **Tue 8 Dec**, and the paper takes its numbers on 6 Dec ([Final_Deliverables_Plan.md](../../Final_Deliverables_Plan.md)). So the dates moved in:
+
 | When | What |
 |---|---|
+| By Fri 4 Dec | **H5 step 3, its freeze commit and the test**, for the paper's counting section |
 | After H5 step 3 | Send Abrar your plan for Task A: the source, the licence, the counts, the ground sample distance you'll use, and the notebook's first cell. Wait for his OK. |
-| By Sat 5 Dec | A1 run, README with the rule's result, three lines to Abrar |
-| Mon 7 – Wed 9 Dec | Task B (after Aryan's push), and A2 if Abrar approves it |
-| Mon 7 – Fri 11 Dec | Task C: ideas 2, 4 and 5 (built in new files from now on, wired in after 6 Dec); idea 1 once H5 is frozen and tested |
+| By Sat 5 Dec | A1 run, README with the rule's result, three lines to Abrar. A2 (a fine-tune) is future work now, unless A1 finishes early |
+| Sun 6 – Mon 7 Dec | **Task B** (after Aryan's push of 6 Dec) |
+| Now – Mon 7 Dec | **Task C:** ideas 2, 4 and 5, built in new files from now on and wired in on 6–7 Dec; idea 1 once H5 is frozen and tested |
+| — | **Task D** becomes a future-work note in the paper: send Abrar three lines on a suitable labelled ground-photo set, by 5 Dec. No run |
 
 If a date slips, tell Abrar that day.

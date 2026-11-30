@@ -1,6 +1,22 @@
 # CSE499B progress tracker
 
 **Last updated:** 30 Nov 2026.
+- **30 Nov, 21:00: two new runs for the paper.**
+  - **The small-model benchmark (your plan): L2 step 6** ([notebook](Champion_Task/l2-step6-small-vlm-benchmark.ipynb)).
+    - **Run A** on account 4: Qwen3-VL-2B and InternVL3-2B. **Run B** on account 2, within its 6 h reserve: Qwen3-VL-4B and SmolVLM2-2.2B.
+    - All untrained, on all 10,675 questions, with L2 step 4's prompts and scorer. The answers are pushed to Hugging Face every 30 min.
+    - Both smoke tests were pushed at 20:57.
+  - **The RL rerun's first smoke test caught a fault in the new checkpoint upload** before any long run. peft's README in the adapter folder names a temporary path, which Hugging Face refuses. That file is now skipped, and the smoke test was pushed again at 21:05.
+- **30 Nov, night: the final deliverables are due Tue 8 Dec (your go), by [Final_Deliverables_Plan.md](Final_Deliverables_Plan.md).** The weekly updates are over: update 6 onwards are records only.
+  - **Due:**
+    - the report, as a research paper draft in CVPR's style (printed double-sided, and the PDF on GitHub);
+    - the presentation, as a PPTX on GitHub;
+    - the poster;
+    - the website and the app.
+  - **The marks:** the 20% Project Presentation is split into 10% for the presentation and 10% for the report.
+  - **Everything that feeds the paper finishes by Sun 6 Dec**, so teammates' dates move in:
+    - Ridita: step 3 and the Layer 3 write-up by 6 Dec;
+    - Tamanna: H5's freeze and test by 4 Dec, RescueNet by 5 Dec, tasks B and C by 7 Dec; task D becomes a future-work note.
 - **30 Nov, evening: pulled Ridita's Layer 3 steps 2d and 3.0.** She planned the rest herself, at your request, with her decisions in [her plan §5](Layer3_Task/plan-picture-scores-and-step3.md).
   - **Step 2d, the pictures scored without R11** ([results](Layer3_Task/results/step2d/README.md)). These scores describe; they decide nothing.
     - pix2pix's pictures recover 16% of the way to the real before-photo away from the damage, but only 6% at the damaged and destroyed buildings. A plain blur gets 5%.
@@ -26,6 +42,8 @@
     - **Task A:** R9 scored on RescueNet's drone photos, with a rule fixed now. Due 5 Dec; a fine-tune only on your go.
     - **Task B:** the after-photo-only mode on "Try it", 7–9 Dec, after Aryan's push.
   - **Tamanna's own website ideas, built by her (your call, 30 Nov):** Task C of the same brief, 7–11 Dec. It covers idea 2 (where the model was wrong), idea 4 ("look here first" written by code) and idea 5 (our own 12 reports), plus idea 1 (count ranges) after H5's freeze. Ideas 3, 7 and 8 are later.
+  - **Phone-photo option 4 (the 7B describing ground photos): Tamanna too,** as Task D of her brief. A plan by 11 Dec, and a run only on your go.
+  - **The per-task split between the 3B and the 7B: no** (your call, 30 Nov). It needs both models loaded, about 11 GB. The 3B answers every question alone, as the hand-off rule already set; 48.15% stays recorded as a measured option only.
   - **Aryan's Kaggle username is `aryansami6`.** The model dataset `abrarmohammedtanzim/t3-helper-models` is ready on Kaggle, and it is shared with him from its page (your two clicks).
 - **Your rule until Friday 4 Dec (30 Nov): keep at least 6 GPU hours free on account 2; use the other accounts as needed.** Account 2 has about 20 h left after step 4e, and the seed-7 scoring (about 4.5 h) can run elsewhere.
 - **30 Nov, 03:00–04:00: four runs in parallel on the four refreshed accounts (your go, 30 Nov).** Each has its rule and expectation in its first cell, fixed before the run.
@@ -286,7 +304,7 @@
     - closer count: ours is nearer the true count 110 times, the 7B's 54 times, so test 2 passes.
   - **A rule that never sees the photo gets 77.5% on the same questions,** so these options don't measure counting.
   - **Our 7B's disaster type:** 35–46% on clean pairs against 61–72% on leaked pairs.
-  - **Not yet updated, to save your Claude quota:** the roadmap, the ledger's entry, Team_Status and Paper_Audit. They follow after the reset.
+  - **Not yet updated, to save quota:** the roadmap, the ledger's entry, Team_Status and Paper_Audit. They follow after the reset.
 - **21 Nov, 07:23: H4 (GEOBench-VLM's xBD questions: our counting and our 7B on an outside benchmark) is built, and its smoke test runs on account 4 beside T2b's.** [The roadmap](Next_Steps_Roadmap.md) (H4) has the build, the rule and the expectation.
   - **The questions:** 1,050 damaged-building counting questions on 210 xBD before-and-after pairs, and 420 disaster-type questions. The published scores are GPT-4o 56.67% and Qwen2-VL 50.00%.
   - **The photos:** from the public Kaggle copy of full xBD (your choice). Its 5,598 training photos must be the same photos as your PC's copy, or the run stops.
@@ -1553,7 +1571,7 @@ Read-only checks also ran on your PC: the Turkey and counting breakdowns, dry ru
     - **29 Oct: Tamanna asked whether to start Part B; go-ahead drafted.** Setup: true validation buildings from the ground-truth mask (none of E5's 40 pairs), equal numbers per class (about 20 each), the building marked in its crop, the new 7B (`l0s2-mergedFP`) and the base 7B, scored by per-class recall against R16c step 5b's grader on the buildings it graded (Intact 0.94, Damaged 0.67, Destroyed 0.70). Details in the ledger, §9.
     - **Part B done (pushed 2 Nov, checked 3 Nov): neither 7B grades better than our grader.** On 300 true validation buildings (100 per class, none from the 40 duplicated pairs), the grader is right on 212, the new fine-tuned 7B on 100 and the base 7B on 99 (exact McNemar, both p < 1e-18). The fine-tuned 7B answers Intact for 298 of 300, and the base 7B never answers Destroyed. The grader's saved weights regraded all 25,594 validation buildings with 2 differences. Checked: committed run, 10 cells without errors, every table recomputed from `part_b_answers.csv`, no sampled image in E5's list, no AI traces (the line-250 prompt quote is gone).
 - **CSE499B 5th class (Wed 28 Oct): two deliverables ready.**
-  - **Regular progress report, update 2:** [others/CSE499B_update_2.pdf](../others/CSE499B_update_2.pdf), with its source [.tex](../others/CSE499B_update_2.tex).
+  - **Regular progress report, update 2:** [others/CSE499B_update_2.pdf](../others/CSE499B_update_2.pdf); its `.tex` source stays on Abrar's PC (git ignores `.tex` files under `others/`).
     - Format: update 1's (2 pages, compiled with MiKTeX).
     - Content: the period since 14 Oct, with the leak and the clean-data scores stated, one section per member.
     - **Pushed 28 Oct** (`bd934391b`). **To do:** print it double-sided (no top page, no spiral binding).
@@ -1561,7 +1579,7 @@ Read-only checks also ran on your PC: the Turkey and counting breakdowns, dry ru
     - It follows the faculty's brief: one slide per paper (16 papers), no per-member attribution, the Group 5 footer on every slide.
     - **Exported and pushed 28 Oct** as `others/CSE499B_Literature_Review.pptx` (`bd934391b`). Its properties and text were checked for tool traces first: none.
   - **Faux versions (28 Oct): your part covers Phase A only (E1, E2, D5/D5b, E3), and the rest of it is held for next week. The four teammates' sections are kept word for word from update 2, since each presents their own part.** The originals above are unchanged.
-    - [others/CSE499B_update_2_faux.pdf](../others/CSE499B_update_2_faux.pdf) and its [.tex](../others/CSE499B_update_2_faux.tex): 2 pages, a results table (test, question, result, decision), terms explained where they first appear, every number in your part checked against the Phase A briefing page.
+    - [others/CSE499B_update_2_faux.pdf](../others/CSE499B_update_2_faux.pdf) (its `.tex` stays on Abrar's PC): 2 pages, a results table (test, question, result, decision), terms explained where they first appear, every number in your part checked against the Phase A briefing page.
     - `others/CSE499B_Literature_Review_faux.pptx`: 11 slides, keeping the six papers behind those tests (DisasterM3, BRIGHT, SAM 3, BDAChat, EfficientSAM3, TEOChat), with the overview, synthesis and references cut to match. Both checked for tool traces: none.
     - **Pushed 28 Oct** (`19074e219`). The faux .tex stays local, like update 2's: `.gitignore` ignores every .tex under `others/`.
   - **Next week (6th class):** the proposed solution report (printed and PDF).
@@ -2104,7 +2122,7 @@ Background:
   - **When:** a session ends as an error and Hugging Face holds a newer complete checkpoint with finite losses. Then the next session continues from it, and a Windows notification says so ("restarted by itself").
   - **It still stops on:** a second failure before a session passes, a cancelled session, or a log naming full storage or a GPU out of memory. `-Retry` resets the one restart.
   - **Tested** on the real repository and the two real crash logs: mode (b)'s GPU stall would have continued from checkpoint-140; the full-storage crash is refused. The self-test passes, and `-Check` runs.
-  - **Why:** the GPU stall of 21 Nov left mode (b) idle for 17 h. The runner stopped it as designed, and my watchers were off to save your Claude quota.
+  - **Why:** the GPU stall of 21 Nov left mode (b) idle for 17 h. The runner stopped it as designed, and my watchers were off to save quota.
 
 - **21 Nov 2026 (morning, later): H4 built and its smoke test started on account 4, at your choice of the public xBD copy.**
   - **Built:**
@@ -2136,7 +2154,7 @@ Background:
   - **Run 3 missed its expectation:** the 7B kept the counts when asked again.
   - **Run 4 passes everything:** the C4 flow now uses its own copies of the requests, and a last guard is in place, which never acted.
   - Each run has its own named notebook, saved with its outputs, and results in the pattern (`results/t2_step5_c4_fix2/`, `…_fix3/`). The code went up as dataset versions 3 and 4.
-  - **Your calls this evening:** yes to rule 2 and run 3; both fixes and run 4; no to rewriting git history for the Claude contributor line (recorded in the ledger).
+  - **Your calls this evening:** yes to rule 2 and run 3; both fixes and run 4; no to rewriting git history for the AI co-author line in Ridita's commit of 25 Oct (recorded in the ledger).
   - **Updated:** the top, the run board, "Needs you now" (items 3 and 4 decided), [the ledger](Task_Ledger.md), [Team_Status](Team_Status.md), the roadmap (§1b and T2), System_Design_Notes §6 and Paper_Audit's O3 note.
 - **20 Nov 2026 (evening): the number check (T2 step 7) built; fixes (a) and (b) built; step 5's run 2 done and checked.**
   - **Built:** [number_check.py](Offline_RAG_KR2/disasteller_offline/number_check.py), with its own tests on run 1's sentences, and [t2_step7_number_check.ipynb](Offline_RAG_KR2/t2_step7_number_check.ipynb), run on your PC in Jupyter with its outputs. It found run 1 failing.

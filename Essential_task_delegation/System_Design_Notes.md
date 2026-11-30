@@ -386,7 +386,7 @@ Both can live in one Next.js project, with a story page and a demo page: one des
 - **Decided 30 Nov (Abrar): options 1, 2 and 3.**
   - **Option 1:** the scope is stated plainly on the website (through Aryan's app brief, part 1) and in the final report: the planning level, satellite or straight-down aerial photos, not ground or phone photos.
   - **Options 2 and 3:** the after-photo-only mode on "Try it", and R9 scored on RescueNet's drone photos, both by Tamanna, by [her Plan 4 brief](Tamanna_task_2/Plan_4/Plan_4_Brief.md).
-  - Option 4 stays open.
+  - **Option 4** (the 7B describing ground photos) also goes to Tamanna: a plan first (Task D of her brief), and a run only on Abrar's go.
 
 ## 5. Beyond Layer 1: the day-1 Layers 2–5
 

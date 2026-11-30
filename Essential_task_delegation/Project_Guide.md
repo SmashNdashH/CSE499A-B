@@ -285,7 +285,7 @@ All paths below are inside `D:\CSE499AB_project\`. Links in this file are relati
 | Hugging Face, `AbrarAlam/disasterm3-qwen2.5vl7b-l0s2-mergedFP` | Our current 7B (kept 28 Oct) |
 | Hugging Face, `AbrarAlam/disasterm3-qwen25vl3b-l2` | The two 3B adapters (`b/final`, `c/final`) and their checkpoints. Private storage is capped at 100 GB on the free plan |
 | Kaggle accounts | acc1 `abrarmohammedtanzim` (45 GPU h/week; now the statutes project's), acc2 `abrar2222864642`, acc3 `redwannewaz`, acc4 `tamannamou123` (30 h each). Hours reset Saturday 06:00 Dhaka |
-| `C:\Users\abrar\kaggle-accounts\` | Shared helpers for using the accounts: `kg.ps1` (a Kaggle command as one account), `watch_repush.ps1` (watches a run and pushes it again while it is queued), README |
+| A helper folder on Abrar's PC (not on GitHub) | Shared helpers for using the accounts: `kg.ps1` (a Kaggle command as one account), `watch_repush.ps1` (watches a run and pushes it again while it is queued), README |
 | `%LOCALAPPDATA%\cse499-kaggle-runner\` | The accounts' Kaggle tokens, encrypted for Abrar's Windows user |
 
 ---
