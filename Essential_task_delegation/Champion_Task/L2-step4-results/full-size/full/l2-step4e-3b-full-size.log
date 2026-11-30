@@ -1,0 +1,35 @@
+[{"stream_name":"stderr","time":7.928457993,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.9285104539999995,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.928516242,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.928519792,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.541947088,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.541987063,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.541992909,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.541997155,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":22.499226298,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'peft': '0.22.0', 'bitsandbytes': '0.50.2'}, python 3.13.16; torchao: not installed\n"}
+,{"stream_name":"stdout","time":22.50161026,"data":"  GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":50.909777181,"data":"✓ L2 step 4e: the winner is (c): primary accuracy 35.95% (b) against 45.12% (c), exact McNemar p = 0.0000; photos at full size\n"}
+,{"stream_name":"stdout","time":50.93624845,"data":"✓ The fix: visual.blocks.31.mlp.down_proj in fp32, the vision part under fp16 autocast; answering ['c_fp16', 'c_nf4'], one per GPU, photos up to 12,845,056 pixels\n"}
+,{"stream_name":"stdout","time":52.368626883,"data":"✓ 10,675 optical questions {'BDC': 3583, 'DSR': 2007, 'BBR': 2006, 'DRE': 1868, 'ORR': 858, 'DTR': 353}; 0 with an image missing (counted wrong)\n"}
+,{"stream_name":"stdout","time":53.019892585,"data":"{'c_fp16': '0 already answered', 'c_nf4': '0 already answered'}\n"}
+,{"stream_name":"stdout","time":30002.069489588,"data":"All answered after 8.29 h; seconds per 3B: {'c_fp16': 29856.7, 'c_nf4': 29856.8}\n"}
+,{"stream_name":"stdout","time":30002.27530698,"data":"task  questions  3B_c_fp16_%  3B_c_nf4_%  new_7B_full_%  base_7B_paper_%\n"}
+,{"stream_name":"stdout","time":30002.275346677,"data":" DTR        353        61.76       62.61          76.77             66.6\n"}
+,{"stream_name":"stdout","time":30002.275351064,"data":" BBR       2006        17.45       17.70          19.99              4.7\n"}
+,{"stream_name":"stdout","time":30002.275354233,"data":" BDC       3583        50.27       48.53          30.31             34.2\n"}
+,{"stream_name":"stdout","time":30002.275357341,"data":" DRE       1868        46.25       48.55          33.03             29.3\n"}
+,{"stream_name":"stdout","time":30002.275360351,"data":" DSR       2007        34.73       34.73          40.46             28.3\n"}
+,{"stream_name":"stdout","time":30002.275363477,"data":" ORR        858        54.78       58.86          34.62             23.9\n"}
+,{"stream_name":"stdout","time":30002.275366567,"data":"\n"}
+,{"stream_name":"stdout","time":30002.275369745,"data":"Building counting: {'c_fp16': {'accuracy_%': 50.27, 'median_count_error_%': 0.0, 'answered_with_one_option_%': 99.9, 'no_image_rule_%': 66.98}, 'c_nf4': {'accuracy_%': 48.53, 'median_count_error_%': 7.7, 'answered_with_one_option_%': 99.9, 'no_image_rule_%': 66.98}}\n"}
+,{"stream_name":"stdout","time":30002.275374581,"data":"Overflowed answers (only exclamation marks): {'c_fp16': 0, 'c_nf4': 0}\n"}
+,{"stream_name":"stdout","time":30002.438355287,"data":"✓ Wrote /kaggle/working/L2S4E: results.csv, per_question.csv, answers.jsonl, README.md, config.json\n"}
+,{"stream_name":"stderr","time":30009.19352069,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":30009.193558486,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":30009.424178602,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":30009.424204453,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":30010.480638775,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":30010.587259921,"data":"[NbConvertApp] Writing 281318 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":30013.247589511,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":30014.073573878,"data":"[NbConvertApp] Writing 618941 bytes to __results__.html\n"}
+]

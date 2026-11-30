@@ -1,0 +1,39 @@
+[{"stream_name":"stderr","time":9.119485936,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.119542433,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.119549466,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.119553592,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.754287953,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.75431639,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.754322153,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.754326662,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":24.387924252,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'peft': '0.22.0', 'bitsandbytes': '0.50.2'}, python 3.13.16; torchao: not installed\n"}
+,{"stream_name":"stdout","time":24.390264079,"data":"  GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":50.37453249,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":50.374569397,"data":"\n"}
+,{"stream_name":"stderr","time":50.374574332,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":55.253679553,"data":"✓ L3 step 7  [SMOKE TEST]: our 7B in 4 bits, part A ('BDC', 'BBR'), photos at full size\n"}
+,{"stream_name":"stdout","time":55.279155631,"data":"✓ Our 7B in 4 bits, 2 copies (one per GPU), photos up to 12,845,056 pixels; no overflow fix (the 7B never overflowed)\n"}
+,{"stream_name":"stdout","time":56.391650764,"data":"✓ 10,675 optical questions {'BDC': 3583, 'DSR': 2007, 'BBR': 2006, 'DRE': 1868, 'ORR': 858, 'DTR': 353}; 0 with an image missing (counted wrong)\n"}
+,{"stream_name":"stdout","time":56.391687084,"data":"  part A: 5,589 questions\n"}
+,{"stream_name":"stdout","time":56.926745678,"data":"{'7b_nf4': '0 already answered'}\n"}
+,{"stream_name":"stdout","time":230.95755331,"data":"All answered after 0.01 h; seconds per copy: {0: 28.8, 1: 29.1}; peak GPU memory per copy: {0: 9.46, 1: 9.46} GB\n"}
+,{"stream_name":"stdout","time":231.04168199,"data":"task  questions  3B_7b_nf4_%  new_7B_full_%  base_7B_paper_%\n"}
+,{"stream_name":"stdout","time":231.041708424,"data":" DTR          0          NaN          76.77             66.6\n"}
+,{"stream_name":"stdout","time":231.041713891,"data":" BBR          5          0.0          19.99              4.7\n"}
+,{"stream_name":"stdout","time":231.041718263,"data":" BDC          5         20.0          30.31             34.2\n"}
+,{"stream_name":"stdout","time":231.041722764,"data":" DRE          0          NaN          33.03             29.3\n"}
+,{"stream_name":"stdout","time":231.041726893,"data":" DSR          0          NaN          40.46             28.3\n"}
+,{"stream_name":"stdout","time":231.041730991,"data":" ORR          0          NaN          34.62             23.9\n"}
+,{"stream_name":"stdout","time":231.041735256,"data":"\n"}
+,{"stream_name":"stdout","time":231.041739264,"data":"Building counting: {'7b_nf4': {'accuracy_%': 20.0, 'median_count_error_%': 19.8, 'answered_with_one_option_%': 100.0, 'no_image_rule_%': 80.0}}\n"}
+,{"stream_name":"stdout","time":231.041756767,"data":"Overflowed answers (only exclamation marks): {'7b_nf4': 0}\n"}
+,{"stream_name":"stdout","time":231.04176043,"data":"✓ Wrote /kaggle/working/L3S7: results.csv, per_question.csv, answers.jsonl, README.md, config.json\n"}
+,{"stream_name":"stderr","time":237.029308717,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":237.029340589,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":237.196971076,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":237.196996404,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":237.985968453,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":238.082613118,"data":"[NbConvertApp] Writing 197037 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":240.696896483,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":241.367714985,"data":"[NbConvertApp] Writing 544985 bytes to __results__.html\n"}
+]

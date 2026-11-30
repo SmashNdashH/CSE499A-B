@@ -1,0 +1,14 @@
+{
+ "fp16_mean_of_six": 39.2,
+ "nf4_mean_of_six": 37.56,
+ "change": -1.64,
+ "clean": {
+  "fp16": 38.99,
+  "nf4": 37.43
+ },
+ "mcnemar_all_six_p": 3.495947414005963e-12,
+ "test1_within_1_point": false,
+ "test2_not_beyond_chance": 0.0,
+ "level_with_fp16": false,
+ "overflowed": 0
+}

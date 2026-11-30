@@ -1,0 +1,20 @@
+{"id": "disaster_type_2", "model": "7b_nf4", "answer": "B", "copy": 1}
+{"id": "disaster_type_6", "model": "7b_nf4", "answer": "A", "copy": 1}
+{"id": "road_damage_counting_0", "model": "7b_nf4", "answer": "B", "copy": 1}
+{"id": "road_damage_counting_4", "model": "7b_nf4", "answer": "B", "copy": 1}
+{"id": "road_damage_counting_7", "model": "7b_nf4", "answer": "B", "copy": 1}
+{"id": "landuse_1", "model": "7b_nf4", "answer": "C, D, H", "copy": 1}
+{"id": "landuse_3", "model": "7b_nf4", "answer": "D, G, H", "copy": 1}
+{"id": "relational_reasoning_qa_0", "model": "7b_nf4", "answer": "B", "copy": 1}
+{"id": "disaster_type_0", "model": "7b_nf4", "answer": "A", "copy": 0}
+{"id": "disaster_type_4", "model": "7b_nf4", "answer": "C", "copy": 0}
+{"id": "disaster_type_8", "model": "7b_nf4", "answer": "D", "copy": 0}
+{"id": "road_damage_counting_2", "model": "7b_nf4", "answer": "B", "copy": 0}
+{"id": "road_damage_counting_6", "model": "7b_nf4", "answer": "B", "copy": 0}
+{"id": "landuse_0", "model": "7b_nf4", "answer": "D, H", "copy": 0}
+{"id": "landuse_2", "model": "7b_nf4", "answer": "A, G", "copy": 0}
+{"id": "landuse_4", "model": "7b_nf4", "answer": "D, H", "copy": 0}
+{"id": "relational_reasoning_qa_2", "model": "7b_nf4", "answer": "C", "copy": 1}
+{"id": "relational_reasoning_qa_7", "model": "7b_nf4", "answer": "E", "copy": 1}
+{"id": "relational_reasoning_qa_1", "model": "7b_nf4", "answer": "B", "copy": 0}
+{"id": "relational_reasoning_qa_6", "model": "7b_nf4", "answer": "B", "copy": 0}

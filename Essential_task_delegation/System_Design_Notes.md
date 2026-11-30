@@ -383,6 +383,7 @@ Both can live in one Next.js project, with a story page and a demo page: one des
   3. **Test drone photos:** R9 on RescueNet's labelled straight-down images, for a real score; train on them if it's poor. Needs GPU time.
   4. **A ground-photo path:** our 7B describes phone photos for the reports. A description, never a map, and it needs its own test.
 - **In short:** it isn't only for teams with their own satellites; it suits any coordinator who can get free post-disaster imagery. The rescuer with a phone stays unserved, and option 3 is the realistic way towards field teams.
+- **Decided 30 Nov (Abrar): option 1.** The scope is stated plainly on the website (through Aryan's app brief, part 1) and in the final report: the planning level, satellite or straight-down aerial photos, not ground or phone photos. Options 2–4 stay open.
 
 ## 5. Beyond Layer 1: the day-1 Layers 2–5
 

@@ -415,7 +415,7 @@ Each line: the date, what was done, and the decision it led to. "Decision" lines
 ### 6.1 CSE499A (Senior Design I, before October 2026)
 
 - Fine-tuned Qwen2.5-VL-7B on DisasterM3 with QLoRA on Kaggle's two T4s: our first 7B (`AbrarAlam/disasterm3-qwen2.5vl7b-mergedFP`). The original plan (generated rescue guidance from xBD, FloodNet, AIDER and RescueNet) is in the archived part of the [README](../README.md).
-- A first segmentation baseline: U-Net with a ResNet-34 encoder and cross-entropy + Dice loss, mIoU 0.4619, destroyed IoU 0.152.
+- A first segmentation baseline: U-Net with a ResNet-34 encoder and cross-entropy + Dice loss, mIoU 0.4619, destroyed IoU 0.1658 (0.152 in `UPDATE.md` and in earlier copies of this guide; the notebook's saved output and E0's rescore give 0.1658).
 - Deliverables, including the 1-minute video: `others/CSE499A/`.
 
 ### 6.2 October: the training sprint (7–18 Oct)
@@ -476,11 +476,11 @@ Each line: the date, what was done, and the decision it led to. "Decision" lines
 
 ### 7.1 The first sprint (ResNet-34 baseline, Update 1, 13 Oct)
 
-Single runs on the 645 validation pairs. Source: [UPDATE.md](../UPDATE.md).
+Single runs on the 645 validation pairs. Source: [UPDATE.md](../UPDATE.md), except the baseline's destroyed IoU: 0.1658, from the notebook's saved output and E0's rescore ([Ablation_Study_Reference_and_QA_Prep.md §8](Ablation_Study_Reference_and_QA_Prep.md)), where `UPDATE.md` gives 0.152.
 
 | Track | Change from the baseline | mIoU | Destroyed IoU |
 |---|---|---|---|
-| — | Baseline: U-Net, ResNet-34, cross-entropy + Dice, resize 512, batch 16, 40 epochs | 0.4619 | 0.152 |
+| — | Baseline: U-Net, ResNet-34, cross-entropy + Dice, resize 512, batch 16, 40 epochs | 0.4619 | 0.1658 |
 | Data | Weighted sampler (10-epoch run, against 0.3978 uniform) | 0.4051 | 0.102 |
 | Architecture | U-Net++ | 0.4405 | 0.131 |
 | Architecture | U-Net++ with scSE attention | 0.4367 | 0.125 |
@@ -640,7 +640,7 @@ One question at a time on one T4 GPU (L3 with the overflow fix, 60 questions):
 | Model | GPU memory, weights | GPU memory, peak | Seconds per question |
 |---|---|---|---|
 | 3B (c), 4 bits | 2.42 GB | **3.03 GB** | 1.72 |
-| 3B (c), fp16 | 7.52 GB | 8.10 GB | 1.62 |
+| 3B (c), fp16 | 7.53 GB | 8.13 GB | 1.62 |
 | Our 7B, 4 bits, full-size photos | 5.91 GB | 8.64 GB | 4.83 |
 
 On a laptop with no GPU (L3 step 6, 25 Nov; llama.cpp on the CPU, 360 questions): the 3B (c) in 4 bits uses 3.27 GB of files and **4.67 GB** of memory at peak, and takes **84 s** per question, about 47 s per photo. Its accuracy matches the T4's on the same questions (39.72% against 40.83%, no difference beyond chance). [Results](Champion_Task/L3-results/laptop/README.md).

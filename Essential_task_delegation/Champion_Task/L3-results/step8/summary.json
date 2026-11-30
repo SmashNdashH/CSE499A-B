@@ -1,0 +1,17 @@
+{
+ "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+ "threads": 10,
+ "sam3_load_s": 20.8,
+ "sam3_s_mean": 162.9,
+ "sam3_s_max": 205.6,
+ "grader_s_mean": 0.54,
+ "total_s_mean": 163.5,
+ "peak_memory_gb": 6.85,
+ "outlines_within_10pct_of_gpu": "7 of 8",
+ "usable_on_a_laptop": true,
+ "r11_on_xbd_photos_s": "1.75 (L1c: 8-bit, 4 threads of Kaggle's Xeon; not re-timed here)",
+ "versions": {
+  "torch": "2.12.1+cpu",
+  "torchvision": "0.27.1+cpu"
+ }
+}

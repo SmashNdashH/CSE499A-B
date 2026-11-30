@@ -1,0 +1,44 @@
+{
+ "task": "L3 step 7: our 7B in 4 bits on the benchmark",
+ "smoke_test": true,
+ "part": "B",
+ "tasks": [
+  "DRE",
+  "DSR",
+  "DTR",
+  "ORR"
+ ],
+ "model": "AbrarAlam/disasterm3-qwen2.5vl7b-l0s2-mergedFP",
+ "precision": "NF4 (bitsandbytes, double quant, fp16 compute), quantised as it loads",
+ "copies": 2,
+ "max_pixels": 12845056,
+ "decoding": "greedy",
+ "fix": "none (the 7B never overflowed)",
+ "overflowed_answers": {
+  "7b_nf4": 0
+ },
+ "complete": true,
+ "hours_this_session": 0.01,
+ "seconds_per_copy": {
+  "1": 40.2,
+  "0": 40.7
+ },
+ "peak_gpu_gb_per_copy": {
+  "0": 11.39,
+  "1": 11.39
+ },
+ "building_counting": {
+  "7b_nf4": {
+   "accuracy_%": NaN,
+   "median_count_error_%": null,
+   "answered_with_one_option_%": NaN,
+   "no_image_rule_%": NaN
+  }
+ },
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.22.0",
+  "bitsandbytes": "0.50.2"
+ }
+}

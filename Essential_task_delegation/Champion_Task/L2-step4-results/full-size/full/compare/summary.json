@@ -1,0 +1,34 @@
+{
+ "means_of_six": {
+  "fp16": {
+   "756px": 43.74,
+   "full": 44.2,
+   "clean_756px": 43.43,
+   "clean_full": 43.92
+  },
+  "4 bits": {
+   "756px": 44.49,
+   "full": 45.16,
+   "clean_756px": 44.17,
+   "clean_full": 44.88
+  }
+ },
+ "within_1_point": {
+  "fp16": true,
+  "4 bits": true
+ },
+ "caveat_dropped": true,
+ "fair_counting": {
+  "blind rule": 40.91,
+  "full fp16": 58.49,
+  "full 4 bits": 54.75,
+  "756 px fp16": 57.39,
+  "756 px 4 bits": 53.85
+ },
+ "fair_questions": 2002,
+ "hours": 8.29,
+ "overflowed": {
+  "c_fp16": 0,
+  "c_nf4": 0
+ }
+}

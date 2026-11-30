@@ -4,7 +4,7 @@ This guide explains the main ideas used in this repository in plain language and
 
 **Project:** Resource-Efficient Neural Architectures for Post-Disaster Damage Assessment and Rescue Guidance (NSU CSE499A/B, Group 5).
 
-**Start here:** [README.md](README.md) is the project overview; [Essential_task_delegation/Project_Guide.md](Essential_task_delegation/Project_Guide.md) is the detailed beginner guide and tracks the latest integrated status. This file focuses on concepts and vocabulary.
+**Start here:** [README.md](../../README.md) is the project overview; [Essential_task_delegation/Project_Guide.md](../Project_Guide.md) is the detailed beginner guide and tracks the latest integrated status. This file focuses on concepts and vocabulary.
 
 ## 1. The problem and the system
 
@@ -59,7 +59,7 @@ The code and reports do not all use one identical dataset or split. Always read 
 1. **Before-and-after U-Net:** stacks the two RGB images into six channels and predicts a four-class map. It can learn visual changes directly. In project reports this approach is also called the R11 family.
 2. **Find-then-grade:** SAM 3 proposes building outlines from the pre-disaster image; a trained Siamese ResNet-18 grader compares paired crops and assigns a damage class. This can help with unusual oblique imagery where an image-wide U-Net may struggle.
 
-**C4 / combined mix** selects between these methods by imagery source: before-and-after U-Net for xBD imagery and find-then-grade for other imagery. The README reports this as the strongest combined map on the held-out test set; details and protocol are in [E7 step 2c](Essential_task_delegation/Champion_Task/E7-results/step2c/README.md).
+**C4 / combined mix** selects between these methods by imagery source: before-and-after U-Net for xBD imagery and find-then-grade for other imagery. The README reports this as the strongest combined map on the held-out test set; details and protocol are in [E7 step 2c](../Champion_Task/E7-results/step2c/README.md).
 
 **SAM 3** is a pretrained segmentation model used to propose object masks from a text concept such as “building.” It is a proposal/finding stage here, not the damage classifier and not a model trained by the team.
 
@@ -112,7 +112,7 @@ IoU ranges from 0 (no overlap) to 1 (perfect overlap). **Destroyed IoU** is cruc
 
 ### Efficient fine-tuning terms
 
-**LoRA (Low-Rank Adaptation)** freezes most base weights and trains small adapter matrices inserted into selected layers. **QLoRA** trains LoRA adapters while storing the frozen base weights in a 4-bit representation to save GPU memory. In this repository, the Qwen2.5-VL-7B reproduction uses QLoRA due to limited GPU hardware; details and departures from the paper are logged in [DISASTERM3_DEVIATIONS.md](support/Abrar/Implementation_DisasterM3/DISASTERM3_DEVIATIONS.md).
+**LoRA (Low-Rank Adaptation)** freezes most base weights and trains small adapter matrices inserted into selected layers. **QLoRA** trains LoRA adapters while storing the frozen base weights in a 4-bit representation to save GPU memory. In this repository, the Qwen2.5-VL-7B reproduction uses QLoRA due to limited GPU hardware; details and departures from the paper are logged in [DISASTERM3_DEVIATIONS.md](../../support/Abrar/Implementation_DisasterM3/DISASTERM3_DEVIATIONS.md).
 
 **Quantization** stores weights with fewer bits. It reduces memory and can improve speed, with possible numerical/quality trade-offs. **NF4** is a 4-bit format used for QLoRA base weights. **INT8** is used for the compact segmentation model. **FP16 / BF16 / FP32** are 16-/16-/32-bit floating point formats; lower precision uses less memory but can affect numerical stability.
 
@@ -126,7 +126,7 @@ IoU ranges from 0 (no overlap) to 1 (perfect overlap). **Destroyed IoU** is cruc
 
 ### This project's offline guideline RAG
 
-The offline index covers 405 sections/chunks from response and damage references including EMS-98, xBD, IWG-SEM, INSARAG, and Sphere. The main implementation is [guideline_index.py](Essential_task_delegation/Offline_RAG_KR2/guideline_index.py); the local search tool is [pdf_search_tool.py](Essential_task_delegation/Offline_RAG_KR2/disasteller_offline/pdf_search_tool.py). The project guide describes an evaluated retrieval result of 27/30 test queries at top 3.
+The offline index covers 405 sections/chunks from response and damage references including EMS-98, xBD, IWG-SEM, INSARAG, and Sphere. The main implementation is [guideline_index.py](../Offline_RAG_KR2/guideline_index.py); the local search tool is [pdf_search_tool.py](../Offline_RAG_KR2/disasteller_offline/pdf_search_tool.py). The project guide describes an evaluated retrieval result of 27/30 test queries at top 3.
 
 ```text
 Reference PDFs / text
@@ -156,7 +156,7 @@ Question
 | **Hallucination** | A plausible-sounding but unsupported or invented statement. The report flow also checks some numbers and citations in code. |
 | **Offline inference** | Retrieval and generation run from local files and models without external network calls. Offline capability requires model weights, tokenizer/runtime, index, and dependencies to be present locally. |
 
-The repository's current report system uses a **fixed flow**: code calls image, map, count, and guideline tools in a known order; the local model writes report sections. This is more constrained than a fully **agentic** system where an AI agent chooses tools and their order. The earlier agentic vision-RAG experiment that grades cropped buildings is documented separately in [Plan 2](Essential_task_delegation/Tamanna_task_2/Plan_2/README.md); that experiment found neither tested 7B graded better than the trained grader on its 300-building sample.
+The repository's current report system uses a **fixed flow**: code calls image, map, count, and guideline tools in a known order; the local model writes report sections. This is more constrained than a fully **agentic** system where an AI agent chooses tools and their order. The earlier agentic vision-RAG experiment that grades cropped buildings is documented separately in [Plan 2](../Tamanna_task_2/Plan_2/README.md); that experiment found neither tested 7B graded better than the trained grader on its 300-building sample.
 
 ## 6. Structured counting, maps, and reporting
 
@@ -164,7 +164,7 @@ The repository's current report system uses a **fixed flow**: code calls image, 
 
 The building table changes a picture into structured records that can be queried. **SQL** is a language for selecting and aggregating rows from a database. A fixed query such as `COUNT(*) WHERE damage_class = 'destroyed'` gives a reproducible count of table rows. This makes the query exact relative to the table; it does **not** make the underlying map or detected buildings ground truth.
 
-The H2 counting work tests SQL generation against a per-building SQLite table. Its report is [H2 README](Essential_task_delegation/Champion_Task/H2-results/H2/README.md). An **oracle count** means a hand-written correct query over the existing table, not a perfect count of real-world buildings.
+The H2 counting work tests SQL generation against a per-building SQLite table. Its report is [H2 README](../Champion_Task/H2-results/H2/README.md). An **oracle count** means a hand-written correct query over the existing table, not a perfect count of real-world buildings.
 
 **Heatmap / density map** summarizes where predicted damage is spatially concentrated. A **hot spot** is a selected high-density area for prioritizing inspection. A **safe staging zone** is a candidate open area farther from predicted damage, not a certified safe location. Heatmaps do not detect survivors.
 
@@ -185,7 +185,7 @@ The H2 counting work tests SQL generation against a per-building SQLite table. I
 | **Hugging Face Hub** | A repository service used to store and retrieve model weights and datasets. A private model may require authentication to download. |
 | **Kaggle** | Hosted notebook environment used for some training and evaluation runs. Results should be tied to the saved notebook/run artifact. |
 
-The website's `Try it` page runs the compact segmentation model on the visitor's device. Model file, input channels, normalization, and worker code are described in [T3_Website/README.md](Essential_task_delegation/T3_Website/README.md).
+The website's `Try it` page runs the compact segmentation model on the visitor's device. Model file, input channels, normalization, and worker code are described in [T3_Website/README.md](../T3_Website/README.md).
 
 ## 8. Research and experiment vocabulary
 
@@ -201,7 +201,7 @@ The website's `Try it` page runs the compact segmentation model on the visitor's
 | **Reproducibility** | Enough code, configuration, data identification, seeds, and run records are available to repeat an experiment. |
 | **Confidence interval** | Range generated by a stated statistical procedure to show uncertainty in an estimate. It is not a guarantee that the true value lies there. |
 
-Project results are not all directly comparable. Check whether models used the same examples, class definitions, preprocessing, resolution, postprocessing, and evaluation metric. The detailed chronology and caveats are in [Project_Guide.md](Essential_task_delegation/Project_Guide.md), [Task_Ledger.md](Essential_task_delegation/Task_Ledger.md), and the experiment-specific README files.
+Project results are not all directly comparable. Check whether models used the same examples, class definitions, preprocessing, resolution, postprocessing, and evaluation metric. The detailed chronology and caveats are in [Project_Guide.md](../Project_Guide.md), [Task_Ledger.md](../Task_Ledger.md), and the experiment-specific README files.
 
 ## 9. Acronyms at a glance
 
@@ -227,12 +227,12 @@ Project results are not all directly comparable. Check whether models used the s
 
 ## 10. Suggested learning order
 
-1. Read [Essential_task_delegation/Project_Guide.md](Essential_task_delegation/Project_Guide.md) Parts 1–2 for the system and data vocabulary.
-2. Read [Segmentation_Model_Explained.md](Essential_task_delegation/Segmentation_Model_Explained.md) to study U-Net, masks, loss, training, and inference.
-3. Read [Offline_RAG_KR2/README.md](Essential_task_delegation/Offline_RAG_KR2/README.md), then inspect `guideline_index.py` and `disasteller_offline/pdf_search_tool.py` to see chunking and hybrid retrieval.
-4. Read [H2 README](Essential_task_delegation/Champion_Task/H2-results/H2/README.md) to understand the difference between estimating a map, making a table, and querying the table.
-5. Read [T3_Website/README.md](Essential_task_delegation/T3_Website/README.md) for the browser deployment path.
-6. For QLoRA details, study [GLOSSARY.md](support/Abrar/Implementation_DisasterM3/GLOSSARY.md) and [DISASTERM3_DEVIATIONS.md](support/Abrar/Implementation_DisasterM3/DISASTERM3_DEVIATIONS.md).
+1. Read [Essential_task_delegation/Project_Guide.md](../Project_Guide.md) Parts 1–2 for the system and data vocabulary.
+2. Read [Segmentation_Model_Explained.md](../Segmentation_Model_Explained.md) to study U-Net, masks, loss, training, and inference.
+3. Read [Offline_RAG_KR2/README.md](../Offline_RAG_KR2/README.md), then inspect `guideline_index.py` and `disasteller_offline/pdf_search_tool.py` to see chunking and hybrid retrieval.
+4. Read [H2 README](../Champion_Task/H2-results/H2/README.md) to understand the difference between estimating a map, making a table, and querying the table.
+5. Read [T3_Website/README.md](../T3_Website/README.md) for the browser deployment path.
+6. For QLoRA details, study [GLOSSARY.md](../../support/Abrar/Implementation_DisasterM3/GLOSSARY.md) and [DISASTERM3_DEVIATIONS.md](../../support/Abrar/Implementation_DisasterM3/DISASTERM3_DEVIATIONS.md).
 
 ### One-sentence summary
 

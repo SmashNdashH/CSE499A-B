@@ -1,0 +1,70 @@
+{
+ "mode": "c",
+ "smoke_test": true,
+ "examples": 16,
+ "full_examples": 53838,
+ "by_kind": {
+  "train": 53032,
+  "options": 806
+ },
+ "by_task": {
+  "Disaster Bearing Bodies Recognition": 7381,
+  "Building Damage Counting": 14332,
+  "Road Damage Counting": 7227,
+  "disaster caption": 7381,
+  "Disaster Type Recognition": 1543,
+  "disaster restoration advice": 7380,
+  "Disaster Scene Recognition": 6742,
+  "relational reasoning": 1852
+ },
+ "soft_labels": 0,
+ "teacher_answers": 1079,
+ "teacher_answers_worded_unlike_label": 772,
+ "soft_tokens_this_session": 0,
+ "misaligned_tokens_this_session": 0,
+ "global_step": 2,
+ "max_steps": 2,
+ "complete": true,
+ "resumed_from": null,
+ "longest_tokens": 1852,
+ "peak_gpu_memory_gb_process0": 5.72,
+ "step_seconds": [
+  36.4,
+  29.0
+ ],
+ "seconds_per_example": 3.62,
+ "projected_full_hours": 54.2,
+ "log_history": [
+  {
+   "loss": 1.4567348957061768,
+   "grad_norm": 0.3285299837589264,
+   "learning_rate": 0.0,
+   "label_loss": 1.839,
+   "epoch": 0.5,
+   "step": 1
+  },
+  {
+   "loss": 1.0648555755615234,
+   "grad_norm": 0.3438999652862549,
+   "learning_rate": 0.0002,
+   "label_loss": 1.4158,
+   "epoch": 1.0,
+   "step": 2
+  },
+  {
+   "train_runtime": 65.8338,
+   "train_samples_per_second": 0.243,
+   "train_steps_per_second": 0.03,
+   "total_flos": 549315982393344.0,
+   "train_loss": 1.26079523563385,
+   "epoch": 1.0,
+   "step": 2
+  }
+ ],
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.22.0",
+  "accelerate": "1.15.0"
+ }
+}

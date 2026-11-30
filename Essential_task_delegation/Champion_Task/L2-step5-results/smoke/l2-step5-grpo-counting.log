@@ -1,0 +1,101 @@
+[{"stream_name":"stderr","time":6.6990979,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.699163935,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.613310829,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.613339651,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.613345678,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.613349302,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.208228612,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.208274205,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.208279412,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.208283885,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":21.954495449,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'peft': '0.22.0', 'bitsandbytes': '0.50.2'}, python 3.13.16; torchao: not installed\n"}
+,{"stream_name":"stdout","time":21.956810295,"data":"  GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":52.085692099,"data":"✓ L2 step 5  [SMOKE TEST]: config {'seed': 42, 'group': 4, 'temperature': 1.0, 'max_new_tokens': 8, 'lr': 2e-05, 'warmup_updates': 10, 'questions_per_update': 3, 'max_questions': 6, 'train_hours': 9.0, 'lora': {'r': 16, 'alpha': 32, 'dropout': 0.0}, 'max_count': 30, 'clip': 1.0, 'eval_batch': 8, 'eval_questions': 16, 'smoke_test': True}\n"}
+,{"stream_name":"stdout","time":56.387794861,"data":"✓ 6 training questions used (of 7,826; 0 with a photo missing; truth 1-30, held-out photos left out); 16 fair benchmark questions; 0 with an image missing\n"}
+,{"stream_name":"stdout","time":56.387837838,"data":"\n"}
+,{"stream_name":"stdout","time":56.387843029,"data":"post-disaster image:\n"}
+,{"stream_name":"stdout","time":56.387846416,"data":"\u003cimage\u003e\n"}
+,{"stream_name":"stdout","time":56.387849899,"data":"\n"}
+,{"stream_name":"stdout","time":56.387852903,"data":"Question: How many buildings were partially harmed or compromised?\n"}
+,{"stream_name":"stdout","time":56.387856177,"data":"\n"}
+,{"stream_name":"stdout","time":56.387859135,"data":"Your task is to respond with ONLY the number (e.g., 7). Do not include any explanation or other text. | truth 6\n"}
+,{"stream_name":"stdout","time":149.568978554,"data":"✓ The starting model (the 3B (c) in 4 bits) is scoring the fair questions on GPU 1\n"}
+,{"stream_name":"stdout","time":154.554407168,"data":"✓ Policy: the 3B (c) in 4 bits + LoRA r16 on 252 projections, 29,933,568 trainable parameters; the vision part frozen, with the fix\n"}
+,{"stream_name":"stderr","time":164.849521579,"data":"[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.\n"}
+,{"stream_name":"stderr","time":164.84958997,"data":"\n"}
+,{"stream_name":"stderr","time":164.849596835,"data":"[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.\n"}
+,{"stream_name":"stdout","time":252.681760794,"data":"update 1: questions 3, mean reward (last 10 updates) 0.471, grad norm 1.497, skipped groups 0, 32.8 s per question\n"}
+,{"stream_name":"stdout","time":294.831815423,"data":"update 2: questions 6, mean reward (last 10 updates) 0.284, grad norm 0.683, skipped groups 2, 23.4 s per question\n"}
+,{"stream_name":"stdout","time":294.836846416,"data":"✓ Trained on 6 questions in 0.04 h (2 updates, 2 groups skipped, 0 non-finite losses); peak GPU 0 memory 8.47 GB\n"}
+,{"stream_name":"stdout","time":328.241594527,"data":"{\n"}
+,{"stream_name":"stdout","time":328.241636271,"data":" \"smoke_test\": true,\n"}
+,{"stream_name":"stdout","time":328.241642527,"data":" \"config\": {\n"}
+,{"stream_name":"stdout","time":328.241647277,"data":"  \"seed\": 42,\n"}
+,{"stream_name":"stdout","time":328.241651982,"data":"  \"group\": 4,\n"}
+,{"stream_name":"stdout","time":328.241656658,"data":"  \"temperature\": 1.0,\n"}
+,{"stream_name":"stdout","time":328.241661352,"data":"  \"max_new_tokens\": 8,\n"}
+,{"stream_name":"stdout","time":328.241665893,"data":"  \"lr\": 2e-05,\n"}
+,{"stream_name":"stdout","time":328.24168408,"data":"  \"warmup_updates\": 10,\n"}
+,{"stream_name":"stdout","time":328.241687725,"data":"  \"questions_per_update\": 3,\n"}
+,{"stream_name":"stdout","time":328.241691035,"data":"  \"max_questions\": 6,\n"}
+,{"stream_name":"stdout","time":328.241695067,"data":"  \"train_hours\": 9.0,\n"}
+,{"stream_name":"stdout","time":328.241713146,"data":"  \"lora\": {\n"}
+,{"stream_name":"stdout","time":328.241719395,"data":"   \"r\": 16,\n"}
+,{"stream_name":"stdout","time":328.241724681,"data":"   \"alpha\": 32,\n"}
+,{"stream_name":"stdout","time":328.241730215,"data":"   \"dropout\": 0.0\n"}
+,{"stream_name":"stdout","time":328.241735059,"data":"  },\n"}
+,{"stream_name":"stdout","time":328.241740019,"data":"  \"max_count\": 30,\n"}
+,{"stream_name":"stdout","time":328.241744831,"data":"  \"clip\": 1.0,\n"}
+,{"stream_name":"stdout","time":328.241749351,"data":"  \"eval_batch\": 8,\n"}
+,{"stream_name":"stdout","time":328.241753828,"data":"  \"eval_questions\": 16,\n"}
+,{"stream_name":"stdout","time":328.241758452,"data":"  \"smoke_test\": true\n"}
+,{"stream_name":"stdout","time":328.241762989,"data":" },\n"}
+,{"stream_name":"stdout","time":328.241767462,"data":" \"questions_trained\": 6,\n"}
+,{"stream_name":"stdout","time":328.241772067,"data":" \"updates\": 2,\n"}
+,{"stream_name":"stdout","time":328.241776599,"data":" \"groups_skipped\": 2,\n"}
+,{"stream_name":"stdout","time":328.241781111,"data":" \"non_finite_losses\": 0,\n"}
+,{"stream_name":"stdout","time":328.241785699,"data":" \"train_hours\": 0.04,\n"}
+,{"stream_name":"stdout","time":328.241796091,"data":" \"peak_gpu0_gb\": 8.47,\n"}
+,{"stream_name":"stdout","time":328.24181307,"data":" \"mean_reward_first_100\": 0.2841,\n"}
+,{"stream_name":"stdout","time":328.241818834,"data":" \"mean_reward_last_100\": 0.2841,\n"}
+,{"stream_name":"stdout","time":328.241823844,"data":" \"before\": {\n"}
+,{"stream_name":"stdout","time":328.241829925,"data":"  \"exact_pct\": 12.5,\n"}
+,{"stream_name":"stdout","time":328.2418347,"data":"  \"nearest_option_right_pct\": 31.25,\n"}
+,{"stream_name":"stdout","time":328.241839271,"data":"  \"mean_abs_error\": 3.19,\n"}
+,{"stream_name":"stdout","time":328.241843812,"data":"  \"with_a_number_pct\": 100.0\n"}
+,{"stream_name":"stdout","time":328.241848325,"data":" },\n"}
+,{"stream_name":"stdout","time":328.241852685,"data":" \"after\": {\n"}
+,{"stream_name":"stdout","time":328.241866983,"data":"  \"exact_pct\": 12.5,\n"}
+,{"stream_name":"stdout","time":328.241870824,"data":"  \"nearest_option_right_pct\": 31.25,\n"}
+,{"stream_name":"stdout","time":328.241874512,"data":"  \"mean_abs_error\": 3.19,\n"}
+,{"stream_name":"stdout","time":328.241878092,"data":"  \"with_a_number_pct\": 100.0\n"}
+,{"stream_name":"stdout","time":328.241881742,"data":" },\n"}
+,{"stream_name":"stdout","time":328.241885352,"data":" \"blind_rule_pct\": 25.0,\n"}
+,{"stream_name":"stdout","time":328.241895111,"data":" \"test1_after_vs_blind\": {\n"}
+,{"stream_name":"stdout","time":328.24191119,"data":"  \"only_after_right\": 5,\n"}
+,{"stream_name":"stdout","time":328.241915579,"data":"  \"only_blind_right\": 4,\n"}
+,{"stream_name":"stdout","time":328.241919921,"data":"  \"p\": 1.0,\n"}
+,{"stream_name":"stdout","time":328.241923665,"data":"  \"passes\": false\n"}
+,{"stream_name":"stdout","time":328.241927965,"data":" },\n"}
+,{"stream_name":"stdout","time":328.241932203,"data":" \"test2_mean_error_below_3.78\": true,\n"}
+,{"stream_name":"stdout","time":328.241954543,"data":" \"passes\": false,\n"}
+,{"stream_name":"stdout","time":328.241958619,"data":" \"after_vs_before_snapped\": {\n"}
+,{"stream_name":"stdout","time":328.241962287,"data":"  \"only_after_right\": 0,\n"}
+,{"stream_name":"stdout","time":328.241966534,"data":"  \"only_before_right\": 0,\n"}
+,{"stream_name":"stdout","time":328.241970757,"data":"  \"p\": 1.0\n"}
+,{"stream_name":"stdout","time":328.241975012,"data":" },\n"}
+,{"stream_name":"stdout","time":328.241978561,"data":" \"mean_error_change\": {\n"}
+,{"stream_name":"stdout","time":328.241982112,"data":"  \"observed\": 0.0,\n"}
+,{"stream_name":"stdout","time":328.241985919,"data":"  \"low_2.5%\": 0.0,\n"}
+,{"stream_name":"stdout","time":328.241989611,"data":"  \"high_97.5%\": 0.0\n"}
+,{"stream_name":"stdout","time":328.241993223,"data":" }\n"}
+,{"stream_name":"stdout","time":328.241997277,"data":"}\n"}
+,{"stream_name":"stderr","time":334.380239577,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":334.380272229,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":334.539825638,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":334.539852662,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":335.281831797,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":335.382974371,"data":"[NbConvertApp] Writing 274225 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":337.89023529,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":338.588890867,"data":"[NbConvertApp] Writing 628724 bytes to __results__.html\n"}
+]

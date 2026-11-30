@@ -1,0 +1,63 @@
+{
+ "smoke_test": true,
+ "config": {
+  "seed": 42,
+  "group": 4,
+  "temperature": 1.0,
+  "max_new_tokens": 8,
+  "lr": 2e-05,
+  "warmup_updates": 10,
+  "questions_per_update": 3,
+  "max_questions": 6,
+  "train_hours": 9.0,
+  "lora": {
+   "r": 16,
+   "alpha": 32,
+   "dropout": 0.0
+  },
+  "max_count": 30,
+  "clip": 1.0,
+  "eval_batch": 8,
+  "eval_questions": 16,
+  "smoke_test": true
+ },
+ "questions_trained": 6,
+ "updates": 2,
+ "groups_skipped": 2,
+ "non_finite_losses": 0,
+ "train_hours": 0.04,
+ "peak_gpu0_gb": 8.47,
+ "mean_reward_first_100": 0.2841,
+ "mean_reward_last_100": 0.2841,
+ "before": {
+  "exact_pct": 12.5,
+  "nearest_option_right_pct": 31.25,
+  "mean_abs_error": 3.19,
+  "with_a_number_pct": 100.0
+ },
+ "after": {
+  "exact_pct": 12.5,
+  "nearest_option_right_pct": 31.25,
+  "mean_abs_error": 3.19,
+  "with_a_number_pct": 100.0
+ },
+ "blind_rule_pct": 25.0,
+ "test1_after_vs_blind": {
+  "only_after_right": 5,
+  "only_blind_right": 4,
+  "p": 1.0,
+  "passes": false
+ },
+ "test2_mean_error_below_3.78": true,
+ "passes": false,
+ "after_vs_before_snapped": {
+  "only_after_right": 0,
+  "only_before_right": 0,
+  "p": 1.0
+ },
+ "mean_error_change": {
+  "observed": 0.0,
+  "low_2.5%": 0.0,
+  "high_97.5%": 0.0
+ }
+}

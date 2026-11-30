@@ -1,0 +1,17 @@
+id,values,truth_letter,truth_value,image_missing,answer,number,abs_error,exact,nearest_right
+building_damage_counting_8,"[4.0, 2.0, 9.0, 10.0, 19.0]",B,2.0,False,The total number of intact buildings that survived the disaster event is 1.,1.0,1.0,False,True
+building_damage_counting_9,"[3.0, 6.0, 2.0, 13.0, 19.0]",C,2.0,False,1,1.0,1.0,False,True
+building_damage_counting_13,"[4.0, 5.0, 13.0, 15.0, 3.0]",E,3.0,False,1,1.0,2.0,False,True
+building_damage_counting_15,"[2.0, 8.0, 1.0, 12.0, 16.0]",C,1.0,False,1,1.0,0.0,True,True
+building_damage_counting_17,"[1.0, 8.0, 13.0, 17.0, 3.0]",E,3.0,False,The number of buildings that remained intact after the disaster is 10.,10.0,7.0,False,False
+building_damage_counting_21,"[2.0, 6.0, 13.0, 8.0, 18.0]",D,8.0,False,11,11.0,3.0,False,False
+building_damage_counting_25,"[2.0, 6.0, 11.0, 1.0, 19.0]",D,1.0,False,1,1.0,0.0,True,True
+building_damage_counting_121,"[9.0, 1.0, 7.0, 13.0, 17.0]",A,9.0,False,1,1.0,8.0,False,False
+building_damage_counting_122,"[4.0, 9.0, 2.0, 10.0, 19.0]",C,2.0,False,11,11.0,9.0,False,False
+building_damage_counting_124,"[4.0, 6.0, 8.0, 12.0, 16.0]",C,8.0,False,The total number of intact buildings that survived the disaster event is 7.,7.0,1.0,False,False
+building_damage_counting_125,"[2.0, 5.0, 3.0, 10.0, 18.0]",C,3.0,False,2,2.0,1.0,False,False
+building_damage_counting_127,"[2.0, 9.0, 14.0, 12.0, 16.0]",D,12.0,False,The number of buildings that remained intact after the disaster is 10.,10.0,2.0,False,False
+building_damage_counting_129,"[4.0, 5.0, 8.0, 14.0, 16.0]",B,5.0,False,The number of buildings that remained intact after the disaster is 1.,1.0,4.0,False,False
+building_damage_counting_131,"[0.0, 9.0, 6.0, 12.0, 18.0]",B,9.0,False,1,1.0,8.0,False,False
+building_damage_counting_132,"[1.0, 5.0, 13.0, 14.0, 15.0]",D,14.0,False,12,12.0,2.0,False,False
+building_damage_counting_135,"[1.0, 6.0, 10.0, 3.0, 16.0]",D,3.0,False,1,1.0,2.0,False,False

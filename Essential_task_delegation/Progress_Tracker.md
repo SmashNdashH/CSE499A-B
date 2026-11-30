@@ -1,6 +1,120 @@
 # CSE499B progress tracker
 
-**Last updated:** 25 Nov 2026.
+**Last updated:** 30 Nov 2026.
+- **30 Nov, evening: pulled Ridita's Layer 3 steps 2d and 3.0.** She planned the rest herself, at your request, with her decisions in [her plan §5](Layer3_Task/plan-picture-scores-and-step3.md).
+  - **Step 2d, the pictures scored without R11** ([results](Layer3_Task/results/step2d/README.md)). These scores describe; they decide nothing.
+    - pix2pix's pictures recover 16% of the way to the real before-photo away from the damage, but only 6% at the damaged and destroyed buildings. A plain blur gets 5%.
+    - As a set they look less like real photos than the after-photos do (KID 0.026 against 0.003).
+  - **Step 3.0, the compressor check: it passes, so the diffusion fine-tune (step 3a, about 16 GPU h) may start** ([results](Layer3_Task/results/step3-vae/README.md)).
+    - Real before-photos sent once through InstructPix2Pix's compressor (its VAE) still give R11 an mIoU of 0.5755, only 0.0050 below the real photos and above the bar of 0.5604.
+    - So the compressor keeps what R11 needs.
+  - **Open:** the broader step 3 suggested on 30 Nov (one current open image-editing model on a rented 48 GB GPU) isn't in her plan yet. It reaches her only if you send that message.
+- **30 Nov, 20:00–21:00: your answers, carried out.**
+  - **The reinforcement-learning rerun (yes):** L2 step 5b ([notebook](Champion_Task/l2-step5b-grpo-counting.ipynb)). Its smoke test was pushed to account 3 at 20:21.
+    - It pushes the adapter every 25 updates and before any scoring, and uses L2 step 4's `answer_safe`.
+    - The recipe: learning rate 1e-4, 8 answers per question, true counts up to 20.
+  - **Project_Guide.md (yes):** the baseline's destroyed IoU is now 0.1658, in §5 and §7.1, with the reason; the 3B's fp16 memory in §7.11 is now 7.53 / 8.13 GB.
+  - **Phone-photo scope (yes): option 1.** The scope is stated plainly on the website and in the final report ([System_Design_Notes §4.8](System_Design_Notes.md)); it was added to part 1 of Aryan's brief. Options 2–4 stay open.
+  - **Aryan:**
+    - his learning guide's links are fixed: all 18 work on GitHub;
+    - the private Kaggle dataset `abrarmohammedtanzim/t3-helper-models` (3.3 GB: the grader, R11's 8-bit file, the 3B's two GGUF files, llama.cpp b12237) is uploading. It is shared once his Kaggle username is known;
+    - you send him the brief on Wednesday night.
+  - **Tamanna:** option (ii), with the 88% safeguard (the message drafted 30 Nov).
+  - **Ridita:** your earlier message was sent. A plan for testing CraftX's rented GPUs, with costs, was drafted for her.
+  - **Weekly update 7:** to be drafted on Wednesday night (local, as update 6).
+- **Your rule until Friday 4 Dec (30 Nov): keep at least 6 GPU hours free on account 2; use the other accounts as needed.** Account 2 has about 20 h left after step 4e, and the seed-7 scoring (about 4.5 h) can run elsewhere.
+- **30 Nov, 03:00–04:00: four runs in parallel on the four refreshed accounts (your go, 30 Nov).** Each has its rule and expectation in its first cell, fixed before the run.
+  - **The 3B (c) trained again with seed 7** ([notebook](Champion_Task/l2-step2-train-3b-cs7.ipynb), account 1). Is 43.74% a property of the recipe or of one lucky run?
+    - The smoke test passed: it started fresh in its own folder `c-s7/`, the fix ran, the gradients were finite, the learning rate left 0, and the loss went 1.46 → 1.07 ([saved](Champion_Task/L2-step2-results/train-cs7-smoke/L2S2-c-s7/README.md)).
+    - Full session 1 started 03:55 (about 15.7 h in two sessions).
+    - Checkpoints are saved every 30 steps instead of 10 to stay under Hugging Face's 100 GB: 81.2 GB is used, and about 7 GB will be added.
+    - One finding: in the first run, the adapter's starting weights weren't set by the seed. This run seeds them too.
+  - **The 3B (c) at full photo size, fp16 and 4 bits on the two GPUs** ([notebook](Champion_Task/l2-step4e-3b-full-size.ipynb), account 2).
+  - **Our 7B in 4 bits on all six tasks** ([notebook](Champion_Task/l3-step7-7b-4bit-benchmark.ipynb)): part A on account 3, part B on account 4.
+  - **04:43:** all three smoke tests stopped at the same point, loading a 4-bit model. Their install cell, copied from run 5 (fp16 only), didn't install bitsandbytes. The fp16 copy had already loaded and saved fine.
+    - Fixed as in L3's install cell, then all three smoke tests were pushed again at 04:50 (version 2).
+  - **05:33: all three smoke tests passed.** Every ✓ line came out, 0 answers overflowed, and the scored files were written ([4e](Champion_Task/L2-step4-results/full-size/smoke/L2S4E/README.md), [7 A](Champion_Task/L3-results/step7/smoke-A/L3S7/README.md), [7 B](Champion_Task/L3-results/step7/smoke-B/L3S7/README.md)).
+    - **The 3B at full size:** on the same 42 questions, the fp16 and 4-bit copies got 14 and 13 right, and run 5 at 756 px got 14.
+    - **Peak memory per copy of the 4-bit 7B:** 9.5 GB for part A and 11.4 GB for part B. Both fit a T4.
+    - **The 4-bit 7B against the fp16 7B on the same questions:** 1 against 4 right on part A's 10, and 6 against 6 on part B's 20. That's too few questions to read anything into.
+  - **20:09: the reinforcement-learning pilot stopped at its last cell, and its trained adapter is lost** (my error; [log and training record](Champion_Task/L2-step5-results/full/)).
+    - **What happened:** the 9 h of training finished (1,216 questions, 152 updates, 0 non-finite losses, 8.5 GB peak). Then the scoring of the starting model, on the second GPU, had stopped early on one of the benchmark's 8 unreadable photos (`tuscaloosa_tornado_00000278_pre_disaster.png`).
+      - My scoring code didn't skip unreadable photos, as L2 step 4's `answer_safe` does.
+      - The adapter was to be saved only after the final scoring, so nothing was pushed.
+    - **Even so, the training reward hardly rose:** the mean over 200 questions went 0.45 → 0.46 → 0.46. So this recipe probably wouldn't have passed anyway.
+    - **Proposed rerun, waiting for your yes:** skip unreadable photos; push the adapter as soon as training ends, and every 25 updates; and a stronger recipe fixed before the run (learning rate 1e-4, 8 answers per question, true counts up to 20). On account 3, about 10.5 h.
+  - **10:15: the reinforcement-learning pilot started (your go)** ([notebook](Champion_Task/l2-step5-grpo-counting.ipynb), account 4, about 10.3 h).
+    - **What it does:** GRPO teaches the 3B (c) to count buildings with no options shown. It writes 4 answers per training question, and a program scores each one against the true count.
+    - **How it's judged:** the 2,002 fair questions, scored before and after. The pass rule is fixed in the notebook's first cell.
+    - **The smoke test passed** ([saved](Champion_Task/L2-step5-results/smoke/L2S5/README.md)): 2 updates, finite gradients, 8.5 GB peak. It took about 23 s per question, not the 10–12 s expected, so about 1,500 questions fit in 9 h.
+    - Account 4 got its own copy of the token dataset, as accounts 1–3 have.
+  - **C4 on the laptop's processor (L3 step 8, [notebook](Champion_Task/l3-step8-c4-cpu-timing.ipynb)):** SAM 3 was installed into cse499 (your choice; only additions, torch unchanged).
+    - SAM 3's code names the GPU in four places, which the notebook redirects at run time without editing SAM 3's files: a video-only kernel module, two set-up caches, and one memory-pinning call.
+    - **Result: usable on a laptop, by the rule fixed before the run** (at most 5 min per pair and 12 GB of memory; [results](Champion_Task/L3-results/step8/README.md)).
+      - SAM 3 took 163 s per photo on average (134–206 s), the grader 0.5 s, and SAM 3 loads in 21 s. Peak memory was 6.85 GB.
+      - The outlines match the GPU run on 7 of the 8 photos; Libya found 27 against 20.
+      - So C4 runs with no GPU in about 3 min per non-xBD pair. xBD pairs use R11 (L1c: 1.75 s, 8-bit).
+      - Every expectation was met.
+  - **15:01: the 3B at full photo size is done, and by its rule the photo-size caveat is dropped** ([results](Champion_Task/L2-step4-results/full-size/full/compare/README.md); [comparison notebook](Champion_Task/l2-step4e-compare.ipynb) on the PC; account 2, 8.29 h, 0 overflowed).
+    - **Mean of six at full size against 756 px:** fp16 44.20 against 43.74, 4 bits 45.16 against 44.49. Both are within 1 point, so the comparison with the paper's models stands.
+    - **Relational reasoning rises at full size:** +2.80 points in fp16 and +3.15 in 4 bits.
+    - **Fair counting questions:** 58.49% in fp16 and 54.75% in 4 bits, against the blind rule's 40.91%.
+  - **15:01: the seed-7 training's session 1 reached only step 41 of 211** ([saved](Champion_Task/L2-step2-results/train-cs7-session1/L2S2-c-s7/README.md)). The loss fell from 1.71 to 0.69, as in the first run.
+    - **My time estimate was wrong:** I took the first run's last-step speed. The first run in fact took 6 sessions, and this one runs at 3.66 s per example, about 54 h in all.
+    - **The plan:** session 2 started at 15:06 on account 1, and two more fit in account 1's hours this week. The rest continue after its reset (5 Dec) or on another account. Scoring follows, so the result comes about 6–7 Dec.
+    - Checkpoints 30 and 41 are on Hugging Face, and the local copies are deleted.
+  - **10:53: the 4-bit 7B is scored, and it is not level with fp16 by the rule** ([results](Champion_Task/L3-results/step7/full/README.md); part A on account 3 took 4.59 h; [comparison notebook](Champion_Task/l3-step7-compare.ipynb) run on the PC).
+    - **Mean of six:** 37.56% in 4 bits against 39.20% in fp16 (−1.64), past the 1-point limit.
+    - **Question by question:** only the 4-bit version right on 358, only fp16 on 570 (p < 0.0001). Clean: 37.43 against 38.99.
+    - **Most of the loss is bearing bodies:** 12.86 against 19.99 (−7.13). Its answers list several letters, and only 52.4% of them stay the same. Road damage −2.25 and disaster type −1.70; relational reasoning +2.91.
+    - 0 overflowed. The same answer on 78.8% of questions, against 80–90% expected.
+    - **So the 7B loses accuracy in 4 bits** where the 3B didn't (+0.75). The writer keeps running in fp16, as it does.
+  - **08:47: part B of the 4-bit 7B is done** (account 4, 3.02 h; [saved](Champion_Task/L3-results/step7/full-B/L3S7/README.md) with its executed notebook).
+    - It answered all 5,086 questions; 0 overflowed; peak memory 11.6 GB per copy.
+    - Its scores in 4 bits, against fp16 (L0 step 2): DTR 75.07 against 76.77, DRE 30.78 against 33.03, DSR 39.61 against 40.46, ORR 37.53 against 34.62.
+    - The rule is scored once part A is in. Parts A and 4e are still running, and so is the seed-7 training.
+  - **05:35: the three full runs started** (version 3).
+    - Estimated from the smoke tests: part B about 3 h, part A about 4.5 h, step 4e about 8.5 h.
+    - The seed-7 training's session 1 ends about 14:45, and session 2 then starts at once.
+  - **C4 on a CPU:** waits for your choice of how to reach SAM 3. Its weights are gated, and runs pushed from the PC can't read Kaggle's secrets.
+  - **Also decided 30 Nov: an installable app, then delegated to Aryan (6 days, due Sun 6 Dec)** by [his brief](Aryan_Task/T3_App_Brief.md).
+    - **Part 1:** the website as an installable, offline web app.
+    - **Part 2:** a local helper that runs C4's find-then-grade (SAM 3 + the grader) and the 3B through llama-server when their files are on the laptop.
+    - Reports for visitors' photos wait for a laptop version of the 7B writer (your call later).
+    - His first step is a plan of the files he'll change, for your OK.
+    - He needs a private Kaggle dataset from you with the grader, the 3B's two GGUF files and llama.cpp. I can make it on your go.
+- **30 Nov: pulled Ridita's Layer 3 steps 2a–2c, Tamanna's H5 step 2 and Aryan's learning guide** (pushed 27–29 Nov).
+  - **Aryan, [LEARNING_GUIDE.md](Aryan_Task/LEARNING_GUIDE.md) (29 Nov), linked from the top of the README:** a glossary of the project's terms (data, U-Net, metrics, VLMs, LoRA, RAG, deployment), with a suggested reading order. The facts checked agree with the sources (405 guideline sections, all-MiniLM-L6-v2, 27 of 30). But all 13 of its links are broken on GitHub: they are written from the repository root, while the file sits two folders down, so each needs `../../` in front. Not fixed yet.
+  - **Layer 3, generated before-photos: pix2pix fails the rule.**
+    - Step 2a trained pix2pix for 125 epochs over two sessions; all six checks passed ([2a](Layer3_Task/results/step2a/README.md)).
+    - Step 2b: with its pictures in the before-photo slot, R11 scores mIoU 0.4216 on the 605 clean pairs. That is below the bar of 0.5604 and below R9's 0.5402, and only just above `copy`'s 0.4046 ([2b](Layer3_Task/results/step2b/README.md)).
+    - Step 2c, the ceiling test: a before-photo that is real except at the damaged and destroyed buildings gives 0.5334, still below the bar and level with R9. So no generator can pass unless it draws what the damaged buildings looked like before ([2c](Layer3_Task/results/step2c/README.md)).
+    - **Gate A waits for you:** the write-up, or her plan for step 2d (scoring the pictures without R11, about 1 GPU h) and step 3 (diffusion, about 16–22 GPU h, low chance of passing) ([plan](Layer3_Task/plan-picture-scores-and-step3.md)).
+  - **H5, honest count ranges: destroyed is frozen as variant G; damaged needs your call** ([README](Tamanna_task_2/Plan_3/README.md); validation only, no test file opened).
+    - G's coverage: 0.920 overall and 0.776 on photos with destroyed buildings. With each event left out of calibration: 0.917 and 0.765.
+    - For damaged, no variant meets the width limit of 3. Her options: (i) destroyed only, or (ii) a limit of 5 for damaged, labelled as decided after seeing the numbers, which picks G2.
+    - She deleted `Plan_3_Offline_Interactive_Demo.md`, which the roadmap's T3 source line (line 817) links to.
+- **26 Nov: Ridita's Layer 3 step 2a smoke test passed all six checks** (her report; Kaggle `layer3-step2a-pix2pix-train`, T4, 7.9 min). Her notebook and its five output files aren't on the PC yet, so this was checked against the brief from her message, not from her files.
+  - **Her report:**
+    - the pairs: 6,443 (5,798 training / 645 validation), 605 clean;
+    - training saw only training photos, checked by name, path and pixel hash;
+    - the networks match the reference pix2pix code's sizes: 54,413,955 and 2,768,705 parameters;
+    - 600 steps ran with no non-finite loss;
+    - the checkpoint reloads exactly;
+    - 12 sample pictures were made, each labelled "generated, not a photo".
+  - **Her plan for the full run:**
+    - 125 epochs, from her first cell's rule (as many as fit in 20 h, at most 200): about 20–21 GPU hours over two Kaggle sessions;
+    - then the 645 generated pictures, stored uncompressed in one zip (about 1.1 GB) for step 2b;
+    - two choices for you to check: training in mixed precision (the reference code trains in fp32), and generating with dropout on, as the paper does.
+  - **Waits for your go.** The recommendation: go, at 120 epochs for a 10% timing margin, once she confirms three points:
+    - what the checkpoint holds;
+    - where checkpoints go between sessions (about 0.7 GB each, so pushing every epoch to Hugging Face would fill its storage);
+    - whether the timing was measured on photos already cached in memory.
+- **25 Nov: the model comparison report is written** ([Model_Comparison_Report.md](Model_Comparison_Report.md); from saved results only, nothing re-run).
+  - **What it covers:** every damage-map model (the sprint, D4, R11, R12, find-then-grade, C4) and every language model (ours and the DisasterM3 paper's) in every number format we made: FP32, ONNX INT8, fp16, NF4 and Q4_K_M. Each table links to its results file.
+  - **Two mismatches found in [Project_Guide.md](Project_Guide.md), not fixed (waiting for your go):**
+    - §7.1 gives the CSE499A baseline's destroyed IoU as 0.152 (copied from `UPDATE.md`). The notebook's saved output and E0's rescore give 0.1658.
+    - §7.11 gives the 3B (c) at fp16 as 7.52 GB after loading and 8.10 GB at peak. Those are the first run's figures, from before the overflow fix; the current [L3](Champion_Task/L3-results/full/L3/README.md) figures are 7.53 GB and 8.13 GB.
 - **25 Nov, 06:30: L2 step 4d is done (your go). Asked for a number with no options, the 3B doesn't count better than a blind rule** ([results](Champion_Task/L2-step4-results/full/no-options/README.md); [Kaggle notebook](Champion_Task/l2-step4d-counts-without-options.ipynb), account 2, 60 min after a 16-question smoke test; [PC comparison](Champion_Task/l2-step4d-compare.ipynb)).
   - **The rule, fixed before the run, fails on both tests.** On the 2,000 fair building-counting questions, its number snapped to the nearest option is right on 35.6%, below the blind rule's 40.9% (p = 0.002, the rule ahead). Its number is closer to the true count than C4's raw count 824 times, farther 801 times (p = 0.59). The same on the clean questions.
   - **Its numbers:** exact on 21.9%, within one building on 40.2%, mean error 4.12 (C4's raw count: 13.2%, 42.8%, 3.78). 99.9% of its answers contain a number.
