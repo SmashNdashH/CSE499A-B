@@ -204,3 +204,13 @@ Nothing goes public from a push to GitHub. The project is not connected to the r
 | `public/guidelines/searches.json` | The proof run's guideline searches, citations and offline evidence, built by `scripts/make-guidelines.ts` |
 | `public/model/` | The field model (git-ignored; copied in before a deploy) |
 | `fixtures/`, `dist/`, `dist-fixtures/`, `checks/` | Generated; git-ignored |
+
+## Installable app (PWA) and offline use
+
+- **Manifest and icons:** [public/manifest.webmanifest](public/manifest.webmanifest) sets `display: standalone`, `start_url: /`, and icons at 192 px, 512 px, and 512 px maskable in `public/icons/`. It uses the placeholder name **"Aftermap"** (from [src/site/shared.tsx](src/site/shared.tsx)) until the project name is finalised.
+- **Service worker:** [public/sw.js](public/sw.js) (registered in [src/main.tsx](src/main.tsx)) precaches the build's files (`index.html`, `/assets/*`, `/ort/*`, `/data/*`, `/reports/*`, `/guidelines/*`, `/icons/*`, and `/model/r11_int8_static_keep1_3.onnx` when present) using a build-versioned list injected by [vite.config.ts](vite.config.ts). It serves cached responses offline with `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`, enforces `FIELD_MODEL.bytes` (`33,163,619` bytes in [src/core/modelConfig.ts](src/core/modelConfig.ts)) on the ONNX model, and prompts `"Reload to update"` in [src/site/Layout.tsx](src/site/Layout.tsx) when a new build activates.
+- **Scope:** [src/pages/TryIt.tsx](src/pages/TryIt.tsx) and [src/components/AboutSections.tsx](src/components/AboutSections.tsx) state plainly that the app reads satellite or straight-down aerial before-and-after photo pairs for area-level rescue planning, not ground or phone photos of a single building.
+- **Part 1 checks (30 Nov 2026):**
+  - `npm run typecheck`, `npm run palette`, `npm run selfcheck`, `npx vite build`, and `npm run build:fixtures` pass.
+  - `npm run browser-check` (offline pass): manifest valid, service worker activated, `crossOriginIsolated` is `true` online and offline across all 7 pages, `34` distinct requests with `0` outside `127.0.0.1` (note: a pre-existing 3D-view Enter-key selection check on `/explore` reported building 39 vs 31).
+  - Pre-existing repo issues outside Part 1: `npm run guidelines` reports `public/guidelines/searches.json` out of sync with its sources, `npm run lint` fails on `scripts/demo-video/record_demo.mjs` (0 errors in `src/`, `public/sw.js`, `vite.config.ts`, or `scripts/browser-check.ts`), and `public/model/r11_int8_static_keep1_3.onnx` is not present on this PC yet (so offline "Try it" model inference and `npm run check:model-file` remain to be timed once the model file is copied into `public/model/`).

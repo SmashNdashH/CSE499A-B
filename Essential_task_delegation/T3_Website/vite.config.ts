@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
@@ -83,8 +84,43 @@ function modelRuntime(): Plugin {
   };
 }
 
+/**
+ * Populates BUILD_VERSION and PRECACHE_FILES in the built sw.js from the exact output files
+ * (including /assets/*, /ort/*, /model/*, /data/*, /reports/*, /guidelines/*, /icons/*).
+ */
+function serviceWorkerPrecache(): Plugin {
+  let outDir = '';
+  return {
+    name: 'sw-precache',
+    configResolved(c) { outDir = path.resolve(c.root, c.build.outDir); },
+    closeBundle() {
+      const swPath = path.join(outDir, 'sw.js');
+      if (!fs.existsSync(swPath)) return;
+      const files: string[] = [];
+      const hash = crypto.createHash('sha256');
+      const walk = (dir: string) => {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+          const full = path.join(dir, entry.name);
+          if (entry.isDirectory()) { walk(full); continue; }
+          const rel = '/' + path.relative(outDir, full).replace(/\\/g, '/');
+          if (rel === '/sw.js' || rel.endsWith('.map')) continue;
+          files.push(rel);
+          const stat = fs.statSync(full);
+          hash.update(`${rel}:${stat.size}:${Math.trunc(stat.mtimeMs)}\n`);
+        }
+      };
+      walk(outDir);
+      const version = hash.digest('hex').slice(0, 12);
+      const src = fs.readFileSync(swPath, 'utf8')
+        .replace("const BUILD_VERSION = 'dev';", `const BUILD_VERSION = ${JSON.stringify(version)};`)
+        .replace('const PRECACHE_FILES = [];', `const PRECACHE_FILES = ${JSON.stringify(files)};`);
+      fs.writeFileSync(swPath, src);
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss(), facts(), fixtures(mode), modelRuntime()],
+  plugins: [react(), tailwindcss(), facts(), fixtures(mode), modelRuntime(), serviceWorkerPrecache()],
   worker: { format: 'es' },
   server: { host: '127.0.0.1', port: 3000, headers: ISOLATION },
   preview: { host: '127.0.0.1', port: 4173, headers: ISOLATION },

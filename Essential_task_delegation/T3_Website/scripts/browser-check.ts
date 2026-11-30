@@ -346,6 +346,51 @@ for (const route of PAGES) {
     await page.close();
   }
 }
+
+// Offline pass: visit once online so the service worker installs and caches the build,
+// then go offline and verify all 7 pages load with crossOriginIsolated === true.
+{
+  const offlinePage = await browser.newPage();
+  const swErrors: string[] = [];
+  offlinePage.on('console', (m) => { if (m.type() === 'error') swErrors.push(m.text()); });
+  offlinePage.on('pageerror', (e) => swErrors.push((e as Error).message));
+
+  await offlinePage.goto(BASE + '/', { waitUntil: 'networkidle0' });
+  const onlineCheck = await offlinePage.evaluate(async () => {
+    const isolated = window.crossOriginIsolated === true;
+    const hasSw = 'serviceWorker' in navigator;
+    let swActive = false;
+    if (hasSw) {
+      const reg = await navigator.serviceWorker.ready;
+      swActive = Boolean(reg.active);
+    }
+    const manifestRes = await fetch('/manifest.webmanifest');
+    const manifest = manifestRes.ok ? await manifestRes.json() : null;
+    return { isolated, swActive, hasManifest: Boolean(manifest && manifest.name && manifest.display === 'standalone') };
+  });
+  if (!onlineCheck.isolated) problems.push('online: crossOriginIsolated is false');
+  if (!onlineCheck.swActive) problems.push('online: service worker did not activate');
+  if (!onlineCheck.hasManifest) problems.push('online: manifest.webmanifest missing or invalid');
+
+  // Reload once so the activated service worker controls the client, then go offline.
+  await offlinePage.goto(BASE + '/', { waitUntil: 'networkidle0' });
+  await offlinePage.setOfflineMode(true);
+
+  for (const route of PAGES) {
+    await offlinePage.goto(BASE + route, { waitUntil: 'domcontentloaded' });
+    await wait(400);
+    const state = await offlinePage.evaluate(() => ({
+      isolated: window.crossOriginIsolated === true,
+      textLen: document.body.innerText.trim().length,
+    }));
+    if (!state.isolated) problems.push(`offline ${route}: crossOriginIsolated is false`);
+    if (state.textLen < 40) problems.push(`offline ${route}: page rendered empty (${state.textLen} chars)`);
+  }
+
+  if (swErrors.length) problems.push(`offline pass: ${swErrors.length} console/page error(s): ${swErrors[0]}`);
+  await offlinePage.close();
+}
+
 await browser.close();
 
 const outside = [...requests].filter((u) => new URL(u).hostname !== '127.0.0.1');

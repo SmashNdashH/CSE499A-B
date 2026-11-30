@@ -129,3 +129,6 @@ html[data-model-running] .hero-bg { display: none; }
 .dir-a .team-footer { max-width: 1400px; margin: 72px auto 0; padding: 28px 20px 48px; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--muted); }
 .dir-a .team-footer p { margin: 0 0 6px; }
 .dir-a .team-footer .decision { margin-bottom: 14px; font-size: 1rem; }
+
+.a-pwa-bar { max-width: 1400px; margin: 12px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+.a-pwa-item { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 16px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font-size: 0.875rem; color: var(--ink); }
