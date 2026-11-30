@@ -22,6 +22,11 @@
   - **Tamanna:** option (ii), with the 88% safeguard (the message drafted 30 Nov).
   - **Ridita:** your earlier message was sent. A plan for testing CraftX's rented GPUs, with costs, was drafted for her.
   - **Weekly update 7:** to be drafted on Wednesday night (local, as update 6).
+  - **Phone-photo scope, options 2 and 3 (your go): Tamanna**, by [her Plan 4 brief](Tamanna_task_2/Plan_4/Plan_4_Brief.md).
+    - **Task A:** R9 scored on RescueNet's drone photos, with a rule fixed now. Due 5 Dec; a fine-tune only on your go.
+    - **Task B:** the after-photo-only mode on "Try it", 7–9 Dec, after Aryan's push.
+  - **Tamanna's own website ideas, built by her (your call, 30 Nov):** Task C of the same brief, 7–11 Dec. It covers idea 2 (where the model was wrong), idea 4 ("look here first" written by code) and idea 5 (our own 12 reports), plus idea 1 (count ranges) after H5's freeze. Ideas 3, 7 and 8 are later.
+  - **Aryan's Kaggle username is `aryansami6`.** The model dataset `abrarmohammedtanzim/t3-helper-models` is ready on Kaggle, and it is shared with him from its page (your two clicks).
 - **Your rule until Friday 4 Dec (30 Nov): keep at least 6 GPU hours free on account 2; use the other accounts as needed.** Account 2 has about 20 h left after step 4e, and the seed-7 scoring (about 4.5 h) can run elsewhere.
 - **30 Nov, 03:00–04:00: four runs in parallel on the four refreshed accounts (your go, 30 Nov).** Each has its rule and expectation in its first cell, fixed before the run.
   - **The 3B (c) trained again with seed 7** ([notebook](Champion_Task/l2-step2-train-3b-cs7.ipynb), account 1). Is 43.74% a property of the recipe or of one lucky run?
