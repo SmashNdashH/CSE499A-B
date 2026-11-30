@@ -1,6 +1,6 @@
 # Layer 3: scoring the generated pictures without R11, and other generators
 
-*Plan of 29 Nov 2026, for Abrar's decision. Nothing in it has run yet.*
+*Plan of 29 Nov 2026. Abrar asked Ridita to plan the rest of Layer 3 herself; he gets the final report. Her decisions, taken the same day, are in section 5.*
 
 Abrar asked two things on 29 Nov:
 1. Can the generated before-photos be scored in some other way, not by our own model (R11)?
@@ -20,7 +20,7 @@ Abrar asked two things on 29 Nov:
   - Palette trains from scratch, which needs far more GPU time than we have.
   - ChangeDiff makes new synthetic pairs from text; it can't take our after-photo.
   - DiffusionSat (a satellite diffusion model, not in the brief) needs about 4 A100 GPUs for 20 hours for its ControlNet.
-- **If step 3 goes ahead:** first a check of about 0.7 GPU hours (§3), with a stop rule; then about 16–22 GPU hours, with the report by 8 Dec. Its chance of passing is low (step 2c).
+- **If step 3 goes ahead:** first a check of about 1.5 GPU hours (§3), with a stop rule; then about 22–25 GPU hours in all, with the report by 8 Dec (updated 30 Nov, when step 3a was built). Its chance of passing is low (step 2c).
 
 ## 1. What we already know
 
@@ -96,12 +96,12 @@ Every score is given for the 605 clean pairs, for Turkey and the rest separately
 
 | Part | What | GPU hours |
 |---|---|---|
-| 3.0 check | R11 with the real before-photo after one round trip through the model's VAE. The VAE is the compressor every Stable Diffusion model uses: it shrinks each picture 8× per side before diffusion and decodes it at the end. **Stop rule, fixed now: if R11 scores below 0.5604 even with these real-but-compressed photos, no generator built on that VAE is expected to pass, and step 3 stops.** | about 0.7 |
-| 3a | Fine-tune from `timbrooks/instruct-pix2pix` on the 5,798 training pairs only, after-photo in and before-photo out, with one fixed prompt. 512-px crops (256 px if 512 doesn't fit), with the same flip, rotation and crop on both photos as step 2a. Seed 42. The number of steps comes from the smoke test's time per step, to fit two sessions of at most 12 hours, with checkpoints. | 10–12 |
+| 3.0 check | R11 with the real before-photo after one round trip through the model's VAE. The VAE is the compressor every Stable Diffusion model uses: it shrinks each picture 8× per side before diffusion and decodes it at the end. **Stop rule, fixed now: if R11 scores below 0.5604 even with these real-but-compressed photos, no generator built on that VAE is expected to pass, and step 3 stops.** Like step 2c, it also runs R11 real, R11 copy and R9, so that it can prove it reproduces them. | about 1.5 (smoke test and full run) |
+| 3a | Fine-tune from `timbrooks/instruct-pix2pix` on the 5,798 training pairs only, after-photo in and before-photo out, with one fixed prompt. 512-px crops (256 px if 512 doesn't fit), with the same flip, rotation and crop on both photos as step 2a. Seed 42. The number of steps comes from the smoke test's time per step, to fit two sessions of at most 12 hours, with checkpoints. Built 30 Nov with a 16-hour budget (two sessions), from the smoke test's measured time per pair. | about 16 |
 | 3b | Generate the 645 at full size, or in 512-px tiles with overlap (the smoke test decides), with a fixed seed and number of sampler steps | 3–7 |
 | 3c | Step 1's notebook with `folder:<pictures>` (the rule, unchanged), plus step 2d's scores | about 2 |
 
-That is about 16–22 GPU hours in all. With about 17 hours already used (the run times in each step's [results README](results/)), the total stays inside the brief's estimate of 30–50.
+That is about 22–25 GPU hours in all (first estimated at 17–23; on 30 Nov the VAE check took 2.5 h, not 0.7, and step 3a got 16 h of training). With about 17 hours already used (the run times in each step's [results README](results/)), the total stays inside the brief's estimate of 30–50.
 
 **The chance of passing is low:**
 - A generator plus R11 is just another after-only model, so it must beat R9, which was trained directly for the job, by at least 0.0202.
@@ -122,12 +122,13 @@ That is about 16–22 GPU hours in all. With about 17 hours already used (the ru
 
 Without step 3, step 2d is done by about 2 Dec and the write-up gets the extra time.
 
-## 5. For you to decide
+## 5. Decided on 29 Nov
 
-1. **Step 2d:** yes or no. A1–A4 are included by default; A5 (SAM 3) and A6 (the blind test) only if you say so.
-2. **If A6:** the rule-5 exception described in §2.
-3. **Step 3:** yes or no. If yes, InstructPix2Pix-style fine-tuning, with 3.0's stop rule.
-4. **Whether any new score should count for a new generator.** If so, it must be fixed in that notebook's first cell before its run. For pix2pix, the new scores can only describe.
+1. **Step 2d:** yes, with A1–A4.
+2. **A5 (SAM 3):** yes, if access to `facebook/sam3` on Ridita's Hugging Face account is approved by about 5 Dec. Otherwise it is skipped.
+3. **A6 (the blind test):** no, because it would need an exception to rule 5.
+4. **Step 3:** the 3.0 check runs now. 3a–3c run only if it reaches 0.5604 (its stop rule).
+5. **The new scores only describe.** None of them counts for passing: the rule (brief §4) alone decides.
 
 **What doesn't change:**
 - the rule (brief §4) and the bar of 0.5604;
