@@ -1,0 +1,39 @@
+H5 step 4, code check: validation only, no test file read
+  [PASS] code_destroyed_ranges_as_step3: photo_ranges() equals step3_results/ranges_val_per_photo.csv
+  [PASS] code_destroyed_summary_as_step3: in-sample: cover 0.931 / 0.787; widths 2.0 / 7.0 / 12.0; none found 116 (11 hiding)
+
+  destroyed, validation in-sample, first slices (information only)
+  slice                        photos    all    >=1   (n)    >=5  med w  w >=1  none found (hiding)
+  all                             605  0.931  0.787   183  0.778    2.0    7.0          116 (11)
+  fire                            212  0.934  0.824    68  0.950    1.0    6.0           87 (9)
+  other                            16  1.000  1.000     2  1.000    8.0   18.0            5 (0)
+  quake                            67  0.940  0.850    20  1.000    4.0   12.0           24 (2)
+  water                           103  0.932  0.720    25  0.500    2.0    5.0            0 (0)
+  wind                            207  0.918  0.750    68  0.706    1.0    7.5            0 (0)
+  other                            85  0.953  0.864    22  1.000    4.0   15.0           25 (2)
+  xBD                             520  0.927  0.776   161  0.750    2.0    6.0           91 (9)
+  five unseen events                0      -      -     0      -      -      -            0 (0)
+  [PASS] code_damaged_ranges_as_step3: photo_ranges() equals step3_results/ranges_val_per_photo.csv
+  [PASS] code_damaged_summary_as_step3: in-sample: cover 0.937 / 0.878; widths 4.0 / 10.0 / 7.0; none found 0 (0 hiding)
+
+  damaged, validation in-sample, first slices (information only)
+  slice                        photos    all    >=1   (n)    >=5  med w  w >=1  none found (hiding)
+  all                             605  0.937  0.878   270  0.868    4.0   10.0            0 (0)
+  fire                            212  0.967  0.841    44      -    1.0    1.0            0 (0)
+  other                            16  0.938  0.833     6  0.750    6.5   16.0            0 (0)
+  quake                            67  0.955  0.893    28  0.857    2.0    7.0            0 (0)
+  water                           103  0.893  0.847    59  0.862    9.0   10.0            0 (0)
+  wind                            207  0.923  0.902   133  0.875   12.0   16.0            0 (0)
+  other                            85  0.953  0.912    34  0.917    2.0    7.0            0 (0)
+  xBD                             520  0.935  0.873   236  0.864    4.0   11.0            0 (0)
+  five unseen events                0      -      -     0      -      -      -            0 (0)
+  [PASS] code_c0_as_pilot: C0 q 1.9200 from all 605; its ranges equal pilot_count_ranges_c4.ranges()
+  validation questions, in-sample (information only):
+  questions      n blind cover blind width our cover our width blind/ours
+  all          974       0.921        58.0     0.911      19.0      3.05x
+  intact       521       0.912        93.0     0.906      22.0      4.23x
+  damaged      270       0.933        56.0     0.911      14.0      4.00x
+  destroyed    183       0.929        27.0     0.923      13.0      2.08x
+  truth>=20    330       0.782        93.0     0.839      48.0      1.94x
+
+code check passed

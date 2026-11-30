@@ -1,6 +1,6 @@
 # Plan 3 · Honest count ranges: every count says how sure it is
 
-**Owner:** Tamanna. **Task ID:** H5. **Status:** **approved by Abrar on 24 Nov**, with three changes before the test run, all made in this version (see "Abrar's go-ahead" below). Proposed 17 Nov 2026, revised 24 Nov for C4.
+**Owner:** Tamanna. **Task ID:** H5. **Status:** **approved by Abrar on 24 Nov**, with three changes before the test run, all made in this version (see "Abrar's go-ahead" below). Proposed 17 Nov 2026, revised 24 Nov for C4. **Frozen 30 Nov (`676fc00db`), tested once 1 Dec: both classes ship** ([README](README.md), "Step 4 results").
 **Goals:** O2 (counting you can trust) and O3 (reports and demo). **GPU:** none; laptop CPU only.
 **Starter code, already working:** [pilot_count_ranges_c4.py](pilot_count_ranges_c4.py) reproduces section 5 in about a minute. It imports [pilot_count_ranges.py](pilot_count_ranges.py) (the 17 Nov pilot), so keep both.
 
@@ -212,7 +212,9 @@ All of this goes in one script that extends `pilot_count_ranges_c4.py`. It runs 
 
 With section 5's numbers this picks **G** (0.777; G3's 0.781 is within 0.02 and has more groups).
 
-### Step 4: one test run, write-up and handover
+### Step 4: one test run, write-up and handover (test run done 1 Dec)
+
+**Done:** the freeze commit `676fc00db` went to GitHub on 30 Nov, before any test file was opened. [step4_test.py](step4_test.py) reproduced every number below, then ran once; results in [README.md](README.md), "Step 4 results", and [step4_results/](step4_results/). Destroyed (G) covers **0.891 overall with 0.811** on photos with destroyed buildings, and its median width is **4, with 22** on quake photos with destroyed buildings. Damaged (G2) covers 0.888 with 0.839, but its median width is 8, against an expectation of at most 5. Both pass the keep rule. Question level: **2.23× narrower than the blind rule, with 1.29×** on destroyed counts. Noto, an unseen earthquake, fails (0.441 on its photos with destroyed buildings). **Left:** send the handover notes (README, "Handover"), then delete the Kaggle dataset.
 
 | Do | Check before moving on |
 |---|---|

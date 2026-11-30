@@ -1,7 +1,7 @@
 # H5 · Honest count ranges: results
 
 **Owner:** Tamanna. **Plan:** [Plan_3_Honest_Count_Ranges.md](Plan_3_Honest_Count_Ranges.md) (approved by Abrar as H5, 24 Nov). **CPU only.**
-**Where it stands:** step 3 done (30 Nov, validation only). **No test file has been opened.** The freeze commit comes next, and the test files stay closed until it is on GitHub.
+**Where it stands:** done. The ranges were frozen on validation (commit `676fc00db`, 30 Nov) before any test file was opened, then tested once on 1 Dec. Destroyed covers 0.891 overall, with 0.811 on photos with destroyed buildings. Both classes pass the keep rule ("Step 4 results").
 
 Abrar's rules for H5 (24 Nov), kept throughout:
 - **Quote numbers in pairs:** overall coverage with coverage on photos that have destroyed buildings; the overall median width with the width on earthquake photos that have destroyed buildings; 3.15× with 1.56× on destroyed counts. Never quote the 5-photo column on its own.
@@ -217,3 +217,155 @@ Until Abrar decides, step 3 builds the function and `ranges.json` for destroyed 
 ### For the handover
 
 `count_range(r11_count, grader_count, source, hazard, cls)` takes `cls="destroyed"` or `cls="damaged"`. Both counts are needed: the ranges were calibrated with R11 and the grader together.
+
+## Step 4: the one test run (written 30 Nov, before the run)
+
+**The freeze:** `count_ranges.py`, `ranges.json` and `question_ranges.json` were pushed in commit `676fc00db` before any test file was opened. [step4_test.py](step4_test.py) stops if any of the three differs from that commit.
+
+**What runs:** [step4_test.py](step4_test.py), CPU only. It reads:
+- the test files, downloaded from the private Kaggle dataset `tamannamou123/h5-inputs` into a folder outside the repository: `r11_tta_maps/` (R11's maps) and `test_masks_4class/` (the true masks);
+- `Champion_Task/E6-results/E6/test_clean_pairs.csv`: the 2,007 clean test pairs, the only ones used;
+- `Champion_Task/E7-results/step2/instances_test.csv`: the SAM 3 outlines on the test photos and the grader's log-probabilities (seed 42, the one C4 uses);
+- `Champion_Task/E7-results/step3b/counting_per_question.csv`: the 3,514 clean test counting questions.
+
+**Counting, the same as on validation:** 8-connected blobs of at least 20 pixels in R11's map and in the true mask; SAM 3 outlines that the seed-42 grader gives the class, at least 20 pixels. The source (xBD or other) comes from `test_clean_pairs.csv`. The hazard comes from the event name, as in calibration.
+
+**Reproduce first. The script stops if any check fails:**
+
+| Check | Expected |
+|---|---|
+| The frozen files | The same as commit `676fc00db` |
+| Test files | All 2,007 clean pairs present in both folders, with the same size |
+| R11's destroyed IoU, one confusion matrix over the 2,007 clean pairs | **0.3984** ([E7 step 2](../../Champion_Task/E7-results/step2/README.md)) |
+| Nearest-option accuracy on the 3,514 clean questions | C4 blobs 34.89%, R11 32.53%, chain_s42 32.70% ([E7 step 3b](../../Champion_Task/E7-results/step3b/README.md), Check A) |
+| Class codes in the question file (1 intact, 2 damaged, 3 destroyed) | `R11 \| count` equals the script's R11 blob count of that class on every clean question whose photo is a clean pair, as it does on validation |
+
+**Then one run with the frozen ranges, unchanged.** Coverage and median width overall, on photos with at least 1 of the class, by hazard, by event and by source, and separately for the five events the segmenter never trained on: Mexico (191 pairs) and Noto (44), both earthquakes; Joplin (148, tornado); Ian (104, hurricane); Guatemala (26, volcano). Then Part 2's blind comparison on the 3,514 questions. C0, the plainest range (one group, no second opinion), is calibrated on the 605 validation photos for the comparison only.
+
+**Expectations, copied from the plan's section 7 (fixed before the run):**
+
+Destroyed (G), 2,007 clean test pairs:
+1. Overall coverage 0.85 to 0.95.
+2. Quake photos with at least 1 destroyed building: G beats C0 by at least 0.15.
+3. Photos with 5 or more destroyed: G beats C0.
+4. Median width at most 4 buildings.
+5. The five unseen events: no number predicted.
+6. The zero case: no number predicted; the share of "none found" photos that have destroyed buildings, and their share of all destroyed buildings, are reported (validation: 12% and 3.7%).
+7. Coverage on photos with at least 1 destroyed building is reported beside the overall coverage.
+
+Damaged (G2):
+1. Overall coverage 0.85 to 0.95, with coverage on photos with at least 1 damaged building beside it.
+2. Median width at most 5.
+3. "None found" should not appear.
+
+Question level, 3,514 clean test questions:
+1. Our coverage 0.85 to 0.95.
+2. Our median width at least 2× narrower than the blind rule's overall, and narrower on each class.
+
+**Keep rule:** each class's ranges go into reports and the website only if its overall photo-level test coverage is at least 0.85. If not, that is the result, and nothing is re-tuned on the test pairs. The O2 score (question level) is reported either way.
+
+## Step 4 results (1 Dec, the one test run)
+
+**In short:**
+- **Destroyed ranges (G) pass the keep rule and ship.** They cover 0.891 of the 2,007 clean test photos, and 0.811 of the 684 photos with destroyed buildings. The median width is 4 overall, and 22 on quake photos with destroyed buildings.
+- **Damaged ranges (G2) pass the keep rule too**, at 0.888 overall and 0.839 on the 950 photos with damaged buildings. But they are wider than expected: a median of 8, against an expectation of at most 5.
+- **The O2 score:** on the 3,514 clean test questions, our 90% ranges cover 0.887 and are 2.23× narrower than the blind rule's, which covers only 0.833. On destroyed counts the ranges are 1.29× narrower.
+- **The second opinion earns its place where it was meant to.** On quake photos with destroyed buildings, G covers 0.732 against 0.475 for the plain range (C0). On photos with 5 or more destroyed, it covers 0.793 against 0.571.
+- **The five unseen events:** destroyed 0.869 overall and 0.756 on photos with destroyed buildings. **Noto fails** (0.441 on its 34 photos with destroyed buildings). Joplin holds (0.877 on 81).
+- **"None found"** appears on 219 photos, and 16 of them hide destroyed buildings (7.3%). That is 41 of 10,306 destroyed buildings (0.4%).
+
+Every reproduction check passed before the run ([repro_log.txt](step4_results/repro_log.txt)):
+- the frozen files are the same as commit `676fc00db` (30 Nov, 23:05);
+- R11's destroyed IoU is 0.3984;
+- the question accuracies are 34.89%, 32.53% and 32.70%;
+- the class codes match on all 3,470 clean questions whose photo is a clean pair.
+
+The run took about 10 minutes on the laptop CPU. The full printout is in [run_log.txt](step4_results/run_log.txt).
+
+### Photo level, 2,007 clean test pairs
+
+| | Destroyed (G) | Damaged (G2) | Destroyed, C0 (comparison) |
+|---|---|---|---|
+| Coverage, all photos | **0.891** | **0.888** | 0.823 |
+| Photos with ≥1 of the class | **0.811** (684) | **0.839** (950) | 0.648 |
+| Quake photos with ≥1 | 0.732 (179) | 0.817 (268) | 0.475 |
+| Photos with ≥5 | 0.793 (347) | 0.783 (508) | 0.571 |
+| "Other" source photos with ≥1 | 0.742 (233) | 0.763 (333) | 0.489 |
+| Median width: all / ≥1 / quake ≥1 | **4 / 14 / 22** | **8 / 14 / 20.5** | 4 / 12 / 16 |
+| "None found": photos (hiding some) | 219 (16) | 0 | – |
+
+Source: [summary.json](step4_results/summary.json); by hazard, source and event in [coverage_destroyed.csv](step4_results/coverage_destroyed.csv) and [coverage_damaged.csv](step4_results/coverage_damaged.csv). C0 is calibrated on the 605 validation photos for this comparison only. Every photo's ranges are in [photo_ranges_test.csv](step4_results/photo_ranges_test.csv).
+
+**The five unseen events** (coverage on all photos / on photos with ≥1 of the class, with the number of those photos; median width on photos with ≥1 destroyed):
+
+| Event | Pairs | Destroyed (G) | Width, ≥1 | Damaged (G2) |
+|---|---|---|---|---|
+| mexico_earthquake | 191 | 0.859 / 1.000 (3) | 7 | 0.707 / 0.702 (47) |
+| noto_earthquake | 44 | **0.477 / 0.441 (34)** | 47 | 0.750 / 0.690 (29) |
+| joplin_tornado | 148 | 0.932 / 0.877 (81) | 24 | 0.966 / 0.956 (114) |
+| ian_hurricane | 104 | 0.971 / 1.000 (9) | 23 | 0.798 / 0.632 (57) |
+| guatemala_volcano | 26 | 0.846 / 0.500 (8) | 2 | 0.962 / 0.909 (11) |
+| **All five** | 513 | **0.869 / 0.756 (135)** | 24 | 0.817 / 0.806 (258) |
+| The other 19 events | 1,494 | 0.898 / 0.825 (549) | 12 | 0.913 / 0.851 (692) |
+
+- **Do the earthquake ranges transfer?** Mostly not. Mexico has only 3 photos with destroyed buildings, so the answer rests on Noto, where G covers 0.441 even with a median width of 47. Calibrating on Turkey and Morocco did not carry over to Noto.
+- **Turkey itself,** 414 test pairs, covers 0.821 / 0.796 (142). That is below the overall figure, but close to validation's 0.776 on photos with destroyed buildings.
+
+### Question level (Part 2, the O2 score), 3,514 clean test questions
+
+| Questions | n | Blind cover | Blind width | Our cover | Our width | Blind / ours |
+|---|---|---|---|---|---|---|
+| All | 3,514 | 0.833 | 67 | **0.887** | 30 | **2.23×** |
+| Intact | 1,848 | 0.772 | 93 | 0.860 | 41 | 2.27× |
+| Damaged | 961 | 0.940 | 54 | 0.900 | 19 | 2.84× |
+| Destroyed | 705 | 0.845 | 27 | 0.940 | 21 | **1.29×** |
+| Truth ≥ 20 | 1,569 | 0.634 | 93 | 0.842 | 68 | 1.37× |
+
+Source: [questions_test.csv](step4_results/questions_test.csv). For the O2 score only, never for reports. Validation gave 3.15× and 1.56×.
+
+### The expectations, marked
+
+| Part | Expectation (plan section 7) | Result | |
+|---|---|---|---|
+| Destroyed | 1. Overall coverage 0.85 to 0.95 | 0.891 | met |
+| Destroyed | 2. Quake ≥1: G beats C0 by at least 0.15 | 0.732 against 0.475 (+0.257) | met |
+| Destroyed | 3. ≥5 destroyed: G beats C0 | 0.793 against 0.571 | met |
+| Destroyed | 4. Median width at most 4 | 4 | met |
+| Destroyed | 5. The five unseen events | 0.869 / 0.756; Noto 0.441 | reported |
+| Destroyed | 6. The zero case | 16 of 219 hide some (7.3%); 0.4% of destroyed buildings | reported |
+| Destroyed | 7. Coverage on photos with ≥1 | 0.811 (684 photos) | reported |
+| Damaged | 1. Overall coverage 0.85 to 0.95 | 0.888 (≥1: 0.839) | met |
+| Damaged | 2. Median width at most 5 | 8 | **not met** |
+| Damaged | 3. "None found" does not appear | 0 photos | met |
+| Questions | 1. Our coverage 0.85 to 0.95 | 0.887 | met |
+| Questions | 2. At least 2× narrower overall, narrower on each class | 2.23×; intact 2.27×, damaged 2.84×, destroyed 1.29× | met |
+| Keep rule | Each class's overall coverage at least 0.85 | destroyed 0.891, damaged 0.888 | **both ship** |
+
+Source: [expectations.csv](step4_results/expectations.csv).
+
+### What went against the expectations
+
+1. **Damaged ranges are wider on test:** a median of 8 against 3.9 on validation. They are widest on the unseen events (18) and on quake photos (13). The limit of 5 was set on validation, and the ranges were not re-tuned.
+2. **Noto, an unseen earthquake, fails:** 0.477 overall and 0.441 on its 34 photos with destroyed buildings. That is the clearest limit of the ranges.
+3. **The question-level gain on destroyed counts is smaller:** 1.29× against 1.56× on validation. It still holds on every class.
+4. **Better than expected:** coverage on photos with destroyed buildings rose from 0.776 on validation to 0.811 on test. "None found" hides fewer buildings: 7.3% of those photos, against 11.6% on validation.
+
+### Honest limits (quote numbers in pairs)
+
+- Overall coverage always goes with coverage on photos that have the class: destroyed **0.891 with 0.811**; damaged 0.888 with 0.839.
+- The overall width goes with the width on quake photos that have destroyed buildings: **4 with 22**.
+- The O2 gain goes with the destroyed gain: **2.23× with 1.29×**.
+- The 90% holds on average over photos, not for every kind of photo: quake photos with destroyed buildings get 0.732, and Noto 0.441.
+- On the sharper photos the unit is the benchmark's joined blobs (touching buildings merge into one), not single buildings.
+
+## Handover (three lines each)
+
+The call, for every user:
+```python
+from count_ranges import count_range, sentence
+centre, low, high, note = count_range(r11_count, grader_count, source, hazard, cls="destroyed")   # or "damaged"
+text = sentence(centre, low, high, note, source, cls="destroyed")  # "about 52 destroyed buildings (likely 9 to 95). ..."
+```
+- **Abrar (`fixed_flow_c4.py`):** put `low` and `high` in the facts beside C4's count, so the number guard accepts the two range numbers. Both models' counts are needed. Where the grader didn't run, show the bare count, since a range for one model alone is not frozen.
+- **Ridita (T2):** use `text` in place of the bare count in the reports. A 0 to 0 range reads "No destroyed buildings found." Wide ranges carry "check this area by eye".
+- **Aryan (website):** ranges only on gallery pairs that have both an R11 and a grader count. "Try it" runs one model in the browser, so it shows no range. Tamanna adds the ranges to the site as her Task C idea 1.

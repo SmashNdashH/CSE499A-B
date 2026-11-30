@@ -1,0 +1,38 @@
+{
+  "frozen_count_ranges.py": {
+    "passed": true,
+    "detail": "the same as commit 676fc00db"
+  },
+  "frozen_ranges.json": {
+    "passed": true,
+    "detail": "the same as commit 676fc00db"
+  },
+  "frozen_question_ranges.json": {
+    "passed": true,
+    "detail": "the same as commit 676fc00db"
+  },
+  "test_files_present": {
+    "passed": true,
+    "detail": "2007 clean pairs, 0 missing a map or a mask"
+  },
+  "test_files_shape": {
+    "passed": true,
+    "detail": "map and mask the same size, 2-D, classes 0-3 (0 bad)"
+  },
+  "repro_r11_destroyed_iou": {
+    "passed": true,
+    "detail": "0.3984 over 2007 clean pairs, expected 0.3984"
+  },
+  "repro_unseen_pairs": {
+    "passed": true,
+    "detail": "{'mexico': 191, 'noto': 44, 'joplin': 148, 'ian': 104, 'guatemala': 26}"
+  },
+  "repro_question_accuracy": {
+    "passed": true,
+    "detail": "3514 questions: {'C4 blobs': np.float64(34.89), 'R11': np.float64(32.53), 'chain_s42': np.float64(32.7)}"
+  },
+  "repro_class_codes": {
+    "passed": true,
+    "detail": "R11 | count equals the R11 blob count of the class on 1.000 of the 3470 clean questions whose photo is a clean pair (1 intact, 2 damaged, 3 destroyed)"
+  }
+}

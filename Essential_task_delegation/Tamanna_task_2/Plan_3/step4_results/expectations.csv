@@ -1,0 +1,15 @@
+part,expectation,result,met
+destroyed,1. overall coverage 0.85 to 0.95,0.891,met
+destroyed,2. quake >=1: G beats C0 by at least 0.15,"G 0.732, C0 0.475",met
+destroyed,3. >=5 destroyed: G beats C0,"G 0.793, C0 0.571",met
+destroyed,4. median width at most 4,4.0,met
+destroyed,5. five unseen events,reported,reported
+destroyed,6. zero case,16 of 219 hide some,reported
+destroyed,7. coverage on photos with >=1,0.811 (684 photos),reported
+destroyed,keep rule: overall coverage at least 0.85,0.891,met
+damaged,1. overall coverage 0.85 to 0.95,0.888 (>=1: 0.839),met
+damaged,2. median width at most 5,8.0,not met
+damaged,3. 'none found' does not appear,0 photos,met
+damaged,keep rule: overall coverage at least 0.85,0.888,met
+questions,1. our coverage 0.85 to 0.95,0.887,met
+questions,"2. at least 2x narrower than blind overall, narrower on each class","all 2.23x, intact 2.27x, damaged 2.84x, destroyed 1.29x",met

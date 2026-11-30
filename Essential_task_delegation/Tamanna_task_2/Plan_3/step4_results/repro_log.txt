@@ -1,0 +1,14 @@
+H5 step 4: the one test run with the frozen ranges
+
+REPRODUCE FIRST
+  [PASS] frozen_count_ranges.py: the same as commit 676fc00db
+  [PASS] frozen_ranges.json: the same as commit 676fc00db
+  [PASS] frozen_question_ranges.json: the same as commit 676fc00db
+  freeze commit: 676fc00dbb42f6e529d0f9c297d70cb934d52e36 2026-11-30T23:05:42+06:00
+  [PASS] test_files_present: 2007 clean pairs, 0 missing a map or a mask
+  [PASS] test_files_shape: map and mask the same size, 2-D, classes 0-3 (0 bad)
+  [PASS] repro_r11_destroyed_iou: 0.3984 over 2007 clean pairs, expected 0.3984
+  source from test_clean_pairs.csv agrees with the file-name rule on 2007 of 2007
+  [PASS] repro_unseen_pairs: {'mexico': 191, 'noto': 44, 'joplin': 148, 'ian': 104, 'guatemala': 26}
+  [PASS] repro_question_accuracy: 3514 questions: {'C4 blobs': np.float64(34.89), 'R11': np.float64(32.53), 'chain_s42': np.float64(32.7)}
+  [PASS] repro_class_codes: R11 | count equals the R11 blob count of the class on 1.000 of the 3470 clean questions whose photo is a clean pair (1 intact, 2 damaged, 3 destroyed)
