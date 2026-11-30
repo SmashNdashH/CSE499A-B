@@ -1,0 +1,66 @@
+{
+  "counts_as_step2": {
+    "passed": true,
+    "detail": "605 photos, the same counts as step2_results/counts_val.csv"
+  },
+  "choice_destroyed": {
+    "passed": true,
+    "detail": "expected G, got G"
+  },
+  "choice_damaged": {
+    "passed": true,
+    "detail": "expected G2, got G2"
+  },
+  "A_destroyed_same_as_pilot": {
+    "passed": true,
+    "detail": "605 photos, count_range() against pilot_count_ranges_c4.ranges()"
+  },
+  "A_destroyed_centre_inside": {
+    "passed": true,
+    "detail": "the range contains C4's count"
+  },
+  "B_destroyed_reproduces_step2": {
+    "passed": true,
+    "detail": "G: 0.920 / 0.776 / 0.836 / 0.997 / 0.777 / 0.851 / 2.060; largest difference 1.1e-16"
+  },
+  "C_destroyed_zero_case": {
+    "passed": true,
+    "detail": "check halves: 70 '0 to 0' per half, 0.116 hide some, 0.037 of all destroyed buildings; calibrated on all 605: 11 of 116 hide some, true counts 3 2 1 1 1 1 1 1 1 1 1"
+  },
+  "C_destroyed_zero_case_as_step2": {
+    "passed": true,
+    "detail": "the same as step2_results/zero_case.csv"
+  },
+  "A_damaged_same_as_pilot": {
+    "passed": true,
+    "detail": "605 photos, count_range() against pilot_count_ranges_c4.ranges()"
+  },
+  "A_damaged_centre_inside": {
+    "passed": true,
+    "detail": "the range contains C4's count"
+  },
+  "B_damaged_reproduces_step2": {
+    "passed": true,
+    "detail": "G2: 0.931 / 0.865 / 0.873 / 0.789 / 0.854 / 0.880 / 3.943; largest difference 4.4e-16"
+  },
+  "C_damaged_zero_case": {
+    "passed": true,
+    "detail": "check halves: 5 '0 to 0' per half, 0.231 hide some, 0.001 of all damaged buildings; calibrated on all 605: 0 of 0 hide some, true counts "
+  },
+  "D_ours_same_as_pilot": {
+    "passed": true,
+    "detail": "974 questions"
+  },
+  "D_blind_same_as_pilot": {
+    "passed": true,
+    "detail": "974 questions"
+  },
+  "E_part2_reproduces_plan": {
+    "passed": true,
+    "detail": "the plan's section 5, Part 2, at its printed rounding"
+  },
+  "F_selftest": {
+    "passed": true,
+    "detail": ""
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "destroyed": {
+    "variant": "G",
+    "by_seed": {
+      "42": "G",
+      "43": "G",
+      "44": "G"
+    },
+    "zero_case": {
+      "cls": "destroyed",
+      "variant": "G",
+      "seed": 42,
+      "check_half_zero_ranges": 70.24333333333334,
+      "check_half_share_hiding": 0.11626195903500156,
+      "check_half_share_of_all_buildings": 0.0371842795464303,
+      "all605_zero_ranges": 116,
+      "all605_zero_hiding": 11,
+      "all605_true_counts_hidden": "3 2 1 1 1 1 1 1 1 1 1",
+      "all605_buildings_hidden": 14,
+      "all605_buildings_total": 1374
+    },
+    "width_in_sample": {
+      "all": 2.0,
+      "ge1": 7.0,
+      "quake_ge1": 12.0
+    }
+  },
+  "damaged": {
+    "variant": "G2",
+    "by_seed": {
+      "42": "G2",
+      "43": "G2",
+      "44": "G2"
+    },
+    "zero_case": {
+      "cls": "damaged",
+      "variant": "G2",
+      "seed": 42,
+      "check_half_zero_ranges": 5.423333333333333,
+      "check_half_share_hiding": 0.23054115171760473,
+      "check_half_share_of_all_buildings": 0.0010906075300497861,
+      "all605_zero_ranges": 0,
+      "all605_zero_hiding": 0,
+      "all605_true_counts_hidden": "",
+      "all605_buildings_hidden": 0,
+      "all605_buildings_total": 4348
+    },
+    "width_in_sample": {
+      "all": 4.0,
+      "ge1": 10.0,
+      "quake_ge1": 7.0
+    }
+  }
+}

@@ -1,0 +1,39 @@
+H5 step 3, 2026-11-30: validation only, no test file read
+  [PASS] counts_as_step2: 605 photos, the same counts as step2_results/counts_val.csv
+PER PHOTO: ranges.json
+  destroyed: width limit 3, coverage floor 0.88: the rule picks G (seed 42); by seed {42: 'G', 43: 'G', 44: 'G'}
+  [PASS] choice_destroyed: expected G, got G
+  damaged: width limit 5, coverage floor 0.88: the rule picks G2 (seed 42); by seed {42: 'G2', 43: 'G2', 44: 'G2'}
+  [PASS] choice_damaged: expected G2, got G2
+  destroyed (G): 10 groups, pooled q 0.845; fire|busy 0.804 (n 66), fire|calm 0.500 (n 146), other|busy 0.843 (n 9), quake|busy 0.729 (n 34), quake|calm 0.453 (n 33), water|busy 0.853 (n 14), water|calm 2.000 (n 89), wind|busy 1.286 (n 51), wind|calm 1.000 (n 156); too small, pooled q: other|calm (n 7)
+  damaged (G2): 4 groups, pooled q 1.000; other|busy 0.967 (n 21), other|calm 2.000 (n 64), xBD|busy 1.062 (n 226), xBD|calm 1.000 (n 294)
+
+PER PHOTO: checks
+  [PASS] A_destroyed_same_as_pilot: 605 photos, count_range() against pilot_count_ranges_c4.ranges()
+  [PASS] A_destroyed_centre_inside: the range contains C4's count
+  [PASS] B_destroyed_reproduces_step2: G: 0.920 / 0.776 / 0.836 / 0.997 / 0.777 / 0.851 / 2.060; largest difference 1.1e-16
+  [PASS] C_destroyed_zero_case: check halves: 70 '0 to 0' per half, 0.116 hide some, 0.037 of all destroyed buildings; calibrated on all 605: 11 of 116 hide some, true counts 3 2 1 1 1 1 1 1 1 1 1
+  [PASS] C_destroyed_zero_case_as_step2: the same as step2_results/zero_case.csv
+  destroyed: in-sample median width: all 2.0, photos with >=1 7.0, quake photos with >=1 12.0 (20 photos)
+  [PASS] A_damaged_same_as_pilot: 605 photos, count_range() against pilot_count_ranges_c4.ranges()
+  [PASS] A_damaged_centre_inside: the range contains C4's count
+  [PASS] B_damaged_reproduces_step2: G2: 0.931 / 0.865 / 0.873 / 0.789 / 0.854 / 0.880 / 3.943; largest difference 4.4e-16
+  [PASS] C_damaged_zero_case: check halves: 5 '0 to 0' per half, 0.231 hide some, 0.001 of all damaged buildings; calibrated on all 605: 0 of 0 hide some, true counts 
+  damaged: in-sample median width: all 4.0, photos with >=1 10.0, quake photos with >=1 7.0 (28 photos)
+
+PER QUESTION: question_ranges.json (the O2 score only, never for reports)
+  974 clean validation questions; ours: damaged|other 7.000, damaged|xBD 1.553, destroyed|other 3.286, destroyed|xBD 4.000, intact|other 2.305, intact|xBD 1.307
+  [PASS] D_ours_same_as_pilot: 974 questions
+  [PASS] D_blind_same_as_pilot: 974 questions
+  questions  blind cover blind width our cover our width blind/ours
+  all              0.913        60.7     0.908      19.3      3.15x
+  intact           0.907        95.9     0.906      22.6      4.24x
+  damaged          0.919        60.6     0.907      14.9      4.05x
+  destroyed        0.921        24.2     0.914      15.5      1.56x
+  truth>=20        0.767        95.9     0.837      48.6      1.97x
+  [PASS] E_part2_reproduces_plan: the plan's section 5, Part 2, at its printed rounding
+
+SELF-TEST (count_ranges.py, the plan's five worked examples)
+  [PASS] F_selftest
+
+all checks passed; wrote ranges.json, question_ranges.json and step3_results/

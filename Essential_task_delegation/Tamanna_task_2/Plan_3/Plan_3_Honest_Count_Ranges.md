@@ -4,7 +4,7 @@
 **Goals:** O2 (counting you can trust) and O3 (reports and demo). **GPU:** none; laptop CPU only.
 **Starter code, already working:** [pilot_count_ranges_c4.py](pilot_count_ranges_c4.py) reproduces section 5 in about a minute. It imports [pilot_count_ranges.py](pilot_count_ranges.py) (the 17 Nov pilot), so keep both.
 
-> This replaces the old Plan 3 (offline interactive demo). That idea became T3, the showcase website. Keep the old file, `Plan_3_Offline_Interactive_Demo.md`: the roadmap links to it as where T3 came from.
+> This replaces the old Plan 3 (offline interactive demo), which became T3, the showcase website. Plan 4 is now Abrar's brief of 1 Dec: [Plan_4_Brief.md](../Plan_4/Plan_4_Brief.md).
 
 ### Abrar's go-ahead (24 Nov): three changes, all made here
 
@@ -193,7 +193,9 @@ All of this goes in one script that extends `pilot_count_ranges_c4.py`. It runs 
 | **Choose the variant by the rule**, for destroyed and for damaged, then freeze it. | The choice follows from the rule alone, with no new variant. |
 | **Zero case**, for the chosen variant: on the check halves, the share of "0 to 0" ranges whose photo has destroyed buildings, and those photos' share of all destroyed buildings. Do it for damaged too. | Destroyed is close to Abrar's 12% and 3.7%. Both rates go in the README. |
 
-### Step 3: build the function
+### Step 3: build the function (built 30 Nov; the freeze commit is next)
+
+**Done:** [count_ranges.py](count_ranges.py), [ranges.json](ranges.json), [question_ranges.json](question_ranges.json), built and checked by [step3_build.py](step3_build.py); results in [README.md](README.md), "Step 3 results". All 16 checks passed. **Damaged: Abrar chose option (ii) on 30 Nov,** a median-width limit of 5 for damaged, decided after seeing step 2's numbers and labelled that way in `ranges.json`. The rule then picks **G2** under all three seeds. So destroyed ships with G and damaged with G2. No test file has been opened.
 
 | Do | Check before moving on |
 |---|---|
@@ -231,11 +233,16 @@ With section 5's numbers this picks **G** (0.777; G3's 0.781 is within 0.02 and 
 - **The zero case:** no number predicted. Report the share of "none found" photos that have destroyed buildings, and their share of all destroyed buildings (validation: 12% and 3.7%).
 - **Coverage on photos with at least 1 destroyed building** is reported beside the overall coverage, never left out.
 
+**Damaged buildings, G2** (added 30 Nov after Abrar's answer, before the freeze commit; validation in brackets):
+- Overall coverage: 0.85 to 0.95 (0.931). Coverage on photos with at least 1 damaged building is reported beside it (0.865).
+- Median width: at most 5, the limit it was chosen under (3.9).
+- The zero case: no number predicted. With the frozen ranges, a damaged count of 0 always gets at least "0 to 1", so "none found" should not appear.
+
 **Question level** (3,514 clean test questions):
 - Our coverage 0.85 to 0.95.
 - Our median width at least **2×** narrower than the blind rule's overall (validation: 3.15×), and narrower on each class.
 
-**Keep rule:** the ranges go into reports and the website only if photo-level overall test coverage is at least 0.85. If not, that is reported as the result, and nothing is re-tuned on the test pairs. The O2 score (question level) is reported either way.
+**Keep rule:** the ranges go into reports and the website only if photo-level overall test coverage is at least 0.85. If not, that is reported as the result, and nothing is re-tuned on the test pairs. The O2 score (question level) is reported either way. Destroyed and damaged are kept or dropped separately, each by its own overall test coverage (added 30 Nov, before the freeze commit).
 
 ## 8. Who gives what
 

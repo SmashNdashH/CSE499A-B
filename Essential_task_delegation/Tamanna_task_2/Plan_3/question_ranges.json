@@ -1,0 +1,178 @@
+{
+  "what": "H5 Part 2, the option-free counting score: q per group for count_ranges.question_range() and the blind rule for count_ranges.blind_question_range(). For the O2 score only, never for reports: the benchmark's true answers are always at least 1",
+  "task": "H5 step 3",
+  "date": "2026-11-30",
+  "frozen": "committed before any test file is opened (Abrar's rule of 24 Nov)",
+  "alpha": 0.1,
+  "scale": "sqrt(max(r11, grader)) + 1 + |r11 - grader|",
+  "calibration": {
+    "questions": 974,
+    "by_class": {
+      "intact": 521,
+      "damaged": 270,
+      "destroyed": 183
+    },
+    "set": "the clean validation counting questions of E7 step 1",
+    "inputs": [
+      "Champion_Task/E7-results/step1/e7_step1_per_question.csv"
+    ]
+  },
+  "ours": {
+    "centre": "C4's count: R11's on xBD photos, the grader's (seed 42) on the others",
+    "groups": [
+      "class",
+      "source"
+    ],
+    "q_pooled": 2.0,
+    "q": {
+      "damaged|other": {
+        "n": 34,
+        "q": 7.0
+      },
+      "damaged|xBD": {
+        "n": 236,
+        "q": 1.5529785454877543
+      },
+      "destroyed|other": {
+        "n": 22,
+        "q": 3.2857142857142856
+      },
+      "destroyed|xBD": {
+        "n": 161,
+        "q": 4.0
+      },
+      "intact|other": {
+        "n": 85,
+        "q": 2.3050865276332093
+      },
+      "intact|xBD": {
+        "n": 436,
+        "q": 1.3069075870889444
+      }
+    }
+  },
+  "blind": {
+    "what": "never sees the photo; knows the class, the source and the hazard; centre = the group's median true answer, or the class x source median below 9 questions",
+    "groups": {
+      "damaged|other|other": {
+        "n": 4,
+        "centre": null,
+        "q": null
+      },
+      "damaged|other|quake": {
+        "n": 28,
+        "centre": 2.0,
+        "q": 31.0
+      },
+      "damaged|other|water": {
+        "n": 2,
+        "centre": null,
+        "q": null
+      },
+      "damaged|xBD|fire": {
+        "n": 44,
+        "centre": 1.0,
+        "q": 2.0
+      },
+      "damaged|xBD|other": {
+        "n": 2,
+        "centre": null,
+        "q": null
+      },
+      "damaged|xBD|water": {
+        "n": 57,
+        "centre": 4.0,
+        "q": 34.0
+      },
+      "damaged|xBD|wind": {
+        "n": 133,
+        "centre": 10.0,
+        "q": 61.0
+      },
+      "destroyed|other|fire": {
+        "n": 1,
+        "centre": null,
+        "q": null
+      },
+      "destroyed|other|quake": {
+        "n": 20,
+        "centre": 2.0,
+        "q": 28.0
+      },
+      "destroyed|other|water": {
+        "n": 1,
+        "centre": null,
+        "q": null
+      },
+      "destroyed|xBD|fire": {
+        "n": 67,
+        "centre": 2.0,
+        "q": 11.0
+      },
+      "destroyed|xBD|other": {
+        "n": 2,
+        "centre": null,
+        "q": null
+      },
+      "destroyed|xBD|water": {
+        "n": 24,
+        "centre": 4.0,
+        "q": 20.0
+      },
+      "destroyed|xBD|wind": {
+        "n": 68,
+        "centre": 4.5,
+        "q": 22.5
+      },
+      "intact|other|fire": {
+        "n": 1,
+        "centre": null,
+        "q": null
+      },
+      "intact|other|other": {
+        "n": 8,
+        "centre": null,
+        "q": null
+      },
+      "intact|other|quake": {
+        "n": 67,
+        "centre": 50.0,
+        "q": 75.0
+      },
+      "intact|other|water": {
+        "n": 9,
+        "centre": 22.0,
+        "q": 23.0
+      },
+      "intact|xBD|fire": {
+        "n": 196,
+        "centre": 10.0,
+        "q": 48.0
+      },
+      "intact|xBD|other": {
+        "n": 8,
+        "centre": null,
+        "q": null
+      },
+      "intact|xBD|water": {
+        "n": 76,
+        "centre": 32.5,
+        "q": 107.5
+      },
+      "intact|xBD|wind": {
+        "n": 156,
+        "centre": 23.0,
+        "q": 70.0
+      }
+    },
+    "q_pooled": 52.0,
+    "fallback_centre": {
+      "intact|other": 43.0,
+      "intact|xBD": 15.5,
+      "damaged|other": 2.5,
+      "damaged|xBD": 6.0,
+      "destroyed|other": 2.5,
+      "destroyed|xBD": 4.0
+    }
+  }
+}

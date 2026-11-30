@@ -1,7 +1,7 @@
 # H5 · Honest count ranges: results
 
 **Owner:** Tamanna. **Plan:** [Plan_3_Honest_Count_Ranges.md](Plan_3_Honest_Count_Ranges.md) (approved by Abrar as H5, 24 Nov). **CPU only.**
-**Where it stands:** step 2 (validation only). **No test file has been opened.** The test files stay closed until the freeze commit at the end of step 3.
+**Where it stands:** step 3 done (30 Nov, validation only). **No test file has been opened.** The freeze commit comes next, and the test files stay closed until it is on GitHub.
 
 Abrar's rules for H5 (24 Nov), kept throughout:
 - **Quote numbers in pairs:** overall coverage with coverage on photos that have destroyed buildings; the overall median width with the width on earthquake photos that have destroyed buildings; 3.15× with 1.56× on destroyed counts. Never quote the 5-photo column on its own.
@@ -156,9 +156,64 @@ The rule as written gives damaged counts no range. The options:
 
 Until Abrar decides, step 3 builds the function and `ranges.json` for destroyed buildings only.
 
-### What this means for step 3
+**Answered 30 Nov: option (ii), G2 with a width limit of 5.** See "Step 3 results" below.
+
+### What this means for step 3 (written 27 Nov, before Abrar's answer)
 
 - `ranges.json` is built for destroyed buildings with G: seed 42 grader, hazard × busy groups, `q` from all 605 photos.
 - Damaged waits for Abrar's answer.
 - The function's note says "none found" for a 0 to 0 range. On wildfire photos, that is where most of the misses are.
 - Still no test file is opened before the freeze commit.
+
+## Step 3 results (30 Nov, validation only)
+
+**In short:**
+- **Abrar's answer on damaged (30 Nov): option (ii).** Damaged buildings use step 2's rule with a median-width limit of 5 instead of 3. The 0.88 coverage floor and rules 3 and 4 are unchanged. The limit was set after seeing step 2's numbers, so `ranges.json` marks it `"decided_after_seeing_the_numbers": true`, and the paper must say so. The rule then picks **G2** under all three grader seeds.
+- **Frozen:** destroyed with **G** (hazard × busy), damaged with **G2** (source × busy), both calibrated on all 605 clean validation photos.
+- **All 16 checks passed.** The function gives exactly the pilot's ranges, reproduces step 2's coverage, and passes the plan's five worked examples.
+- **Still no test file opened.** Next: the freeze commit, then step 4's one test run.
+
+### What runs
+
+[step3_build.py](step3_build.py) takes about a minute on the laptop CPU. It reads the same validation files as step 2, plus `Champion_Task/E7-results/step1/e7_step1_per_question.csv` (the clean validation counting questions) and `step2_results/` to check against. Running it twice gives the same JSON files.
+
+| File | What it is |
+|---|---|
+| [count_ranges.py](count_ranges.py) | The frozen function: `count_range()`, `sentence()`, `question_range()`, `blind_question_range()` and the self-test (`python count_ranges.py`). It fits nothing; every `q` comes from the two JSON files. |
+| [ranges.json](ranges.json) | Per photo, the ranges that ship: the `q` of each calibration group, for destroyed (G) and damaged (G2). |
+| [question_ranges.json](question_ranges.json) | Per benchmark question, for the O2 score only, never for reports (the benchmark's true answers are always at least 1). |
+| [step3_results/](step3_results/) | `run_log.txt` (the full printout), `checks.json`, `summary.json` (zero case and widths), `ranges_val_per_photo.csv` (every validation photo's frozen ranges, in-sample). |
+
+### The frozen ranges
+
+| Class | Variant | Groups | Coverage: all 605 / photos with ≥1 of the class | Median width: all / quake photos with ≥1 of the class | Rule picks under seeds 42, 43, 44 |
+|---|---|---|---|---|---|
+| Destroyed | **G** | hazard × busy: 10 | 0.920 / 0.776 | 2.1 / 12 (20 photos) | G, G, G |
+| Damaged | **G2** | source × busy: 4 | 0.931 / 0.865 | 3.9 / 7 (28 photos) | G2, G2, G2 |
+
+- Coverage and the overall width are the mean over step 2's 300 random 50/50 splits ([part1.csv](step2_results/part1.csv)). The quake width is in-sample, from the frozen ranges ([summary.json](step3_results/summary.json)).
+- Destroyed's `other|calm` group has 7 photos, below the 9 a 90% range needs, so it uses the pooled `q` of 0.845 ([ranges.json](ranges.json)).
+- **Damaged under the other seeds:** G2 covers 0.929 / 0.859 (seed 43) and 0.933 / 0.869 (seed 44), with median widths 4.1 and 4.3 ([part1.csv](step2_results/part1.csv)).
+- **Damaged with each event left out:** G2 covers 0.934 / 0.870, with a median width of 4.0 overall and 10.0 on photos with damaged buildings. It is weakest on hurricane_matthew (0.727 on 22 photos) ([leave_one_event_out.csv](step2_results/leave_one_event_out.csv)).
+
+### Checks (all passed, [checks.json](step3_results/checks.json))
+
+| Check | What it shows |
+|---|---|
+| Counts as step 2 | The 605 photos' counts equal `step2_results/counts_val.csv`. |
+| Choice | Step 2's rule, rerun on `part1.csv`, picks G for destroyed (limit 3) and G2 for damaged (limit 5). The script stops otherwise. |
+| A. Same as the pilot | For both classes, `count_range()` gives exactly the pilot's ranges on all 605 photos, and every range contains C4's count. |
+| B. Reproduces step 2 | The function's own calibration over step 2's 300 splits gives step 2's coverage (largest difference 4.4e-16). |
+| C. Zero case | Destroyed: the same as `step2_results/zero_case.csv`. |
+| D. Question ranges | `question_range()` and `blind_question_range()` equal the pilot's on the 974 validation questions. |
+| E. Part 2 | The plan's section 5, Part 2, at its printed rounding: 3.15× narrower than the blind rule overall, 1.56× on destroyed counts. |
+| F. Self-test | The plan's five worked examples, "none found", the "check by eye" note, and four bad inputs refused. |
+
+### Zero case for damaged
+
+- On the check halves, G2 gives about 5 "0 to 0" ranges per half. 23% of them hide damaged buildings, but those are 0.1% of all damaged buildings ([summary.json](step3_results/summary.json)).
+- **With the frozen ranges, damaged never says "none found":** every damaged group's `q` is at least 0.97, so a count of 0 always gets at least "0 to 1". Destroyed is unchanged from step 2: 11 of 116 "0 to 0" photos hide some (3.7% of all destroyed buildings).
+
+### For the handover
+
+`count_range(r11_count, grader_count, source, hazard, cls)` takes `cls="destroyed"` or `cls="damaged"`. Both counts are needed: the ranges were calibrated with R11 and the grader together.

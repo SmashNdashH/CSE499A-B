@@ -1,0 +1,136 @@
+{
+  "what": "H5 honest count ranges, per photo: the q of each calibration group, read by count_ranges.count_range()",
+  "task": "H5 step 3",
+  "date": "2026-11-30",
+  "frozen": "committed before any test file is opened (Abrar's rule of 24 Nov)",
+  "alpha": 0.1,
+  "scale": "sqrt(max(r11, grader)) + 1 + |r11 - grader|",
+  "busy_at": 3,
+  "check_by_eye_above": 10,
+  "centre": "C4's count: R11's on xBD photos, the grader's (seed 42) on all others",
+  "count_rule": "8-connected blobs of the class in R11's map (and in the true mask), at least 20 pixels; SAM 3 outlines the grader gives the class, at least 20 pixels",
+  "small_groups": "a group with fewer than 9 calibration photos, or one never seen, uses q_pooled",
+  "calibration": {
+    "photos": 605,
+    "set": "the 605 clean validation photos (E5's 40 leaked pairs left out)",
+    "inputs": [
+      "Champion_Task/E1-results/E1/gt/",
+      "Champion_Task/R16-results/R16/R11_tta/",
+      "Champion_Task/R16c-results/step5/instances_val.csv",
+      "Champion_Task/E5-results/E5/leaked_pairs_40.csv",
+      "Champion_Task/R16c-results/step5b/instances_val.csv (seed check only)"
+    ]
+  },
+  "classes": {
+    "destroyed": {
+      "variant": "G",
+      "groups": [
+        "hazard",
+        "busy"
+      ],
+      "chosen_by": "step 2's rule (README, 'The choosing rule'), fixed before step 2 ran; the same pick under grader seeds 42, 43 and 44",
+      "decided_after_seeing_the_numbers": false,
+      "rule_pick_by_grader_seed": {
+        "42": "G",
+        "43": "G",
+        "44": "G"
+      },
+      "validation_300_splits": {
+        "all": 0.9203190319031904,
+        "ge1": 0.7759401252149263,
+        "quake_ge1": 0.8363199148346205,
+        "quake_ge10": 0.9971264367816092,
+        "ge5": 0.7772396377599752,
+        "other_ge1": 0.850614423974717,
+        "med_w": 2.06
+      },
+      "validation_columns": "all 605 / >=1 / quake >=1 / quake >=10 / >=5 / other source >=1 / median width; mean over 300 random 50/50 splits (step2_results/part1.csv)",
+      "q_pooled": 0.8454076877266437,
+      "q": {
+        "fire|busy": {
+          "n": 66,
+          "q": 0.8038475772933681
+        },
+        "fire|calm": {
+          "n": 146,
+          "q": 0.5
+        },
+        "other|busy": {
+          "n": 9,
+          "q": 0.8433344510329677
+        },
+        "other|calm": {
+          "n": 7,
+          "q": null
+        },
+        "quake|busy": {
+          "n": 34,
+          "q": 0.7292722206336941
+        },
+        "quake|calm": {
+          "n": 33,
+          "q": 0.4530818393219729
+        },
+        "water|busy": {
+          "n": 14,
+          "q": 0.8529773562955117
+        },
+        "water|calm": {
+          "n": 89,
+          "q": 2.0
+        },
+        "wind|busy": {
+          "n": 51,
+          "q": 1.2857142857142858
+        },
+        "wind|calm": {
+          "n": 156,
+          "q": 1.0
+        }
+      }
+    },
+    "damaged": {
+      "variant": "G2",
+      "groups": [
+        "source",
+        "busy"
+      ],
+      "chosen_by": "Abrar's answer of 30 Nov, option (ii): step 2's rule with a median-width limit of 5 instead of 3 for damaged, decided after seeing step 2's numbers; the 0.88 coverage floor and rules 3 and 4 unchanged",
+      "decided_after_seeing_the_numbers": true,
+      "rule_pick_by_grader_seed": {
+        "42": "G2",
+        "43": "G2",
+        "44": "G2"
+      },
+      "validation_300_splits": {
+        "all": 0.9306710671067115,
+        "ge1": 0.8647475181223149,
+        "quake_ge1": 0.872696598794508,
+        "quake_ge10": 0.7892090395480226,
+        "ge5": 0.8540396101138451,
+        "other_ge1": 0.8803056822126984,
+        "med_w": 3.943333333333333
+      },
+      "validation_columns": "all 605 / >=1 / quake >=1 / quake >=10 / >=5 / other source >=1 / median width; mean over 300 random 50/50 splits (step2_results/part1.csv)",
+      "q_pooled": 1.0,
+      "q": {
+        "other|busy": {
+          "n": 21,
+          "q": 0.9669064808597895
+        },
+        "other|calm": {
+          "n": 64,
+          "q": 2.0
+        },
+        "xBD|busy": {
+          "n": 226,
+          "q": 1.061976680051874
+        },
+        "xBD|calm": {
+          "n": 294,
+          "q": 1.0
+        }
+      }
+    }
+  }
+}

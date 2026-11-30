@@ -1,0 +1,606 @@
+image,event,hazard,source,destroyed_truth,destroyed_r11,destroyed_grader_s42,destroyed_centre,destroyed_low,destroyed_high,destroyed_note,destroyed_inside,damaged_truth,damaged_r11,damaged_grader_s42,damaged_centre,damaged_low,damaged_high,damaged_note,damaged_inside
+bata_explosion_post_14.png,bata_explosion,other,other,0,0,1,1,0,3,,True,4,0,6,6,0,15,our two models disagree here; check this area by eye,True
+bata_explosion_post_17.png,bata_explosion,other,other,0,0,4,4,0,9,,True,12,0,7,7,0,17,our two models disagree here; check this area by eye,True
+bata_explosion_post_23.png,bata_explosion,other,other,0,0,4,4,0,9,,True,8,0,7,7,0,17,our two models disagree here; check this area by eye,True
+beriut_explosion_post_32.png,beriut_explosion,other,other,0,1,6,6,0,13,our two models disagree here; check this area by eye,True,7,10,16,16,6,26,our two models disagree here; check this area by eye,True
+beriut_explosion_post_38.png,beriut_explosion,other,other,0,0,39,39,0,78,our two models disagree here; check this area by eye,True,0,0,25,25,0,54,our two models disagree here; check this area by eye,True
+beriut_explosion_post_46.png,beriut_explosion,other,other,0,1,12,12,0,25,our two models disagree here; check this area by eye,True,0,0,1,1,0,7,,True
+beriut_explosion_post_51.png,beriut_explosion,other,other,0,0,4,4,0,9,,True,0,0,11,11,0,25,our two models disagree here; check this area by eye,True
+hawaii_wildfire_post_995.png,hawaii_wildfire,fire,other,121,15,166,166,34,298,our two models disagree here; check this area by eye,True,0,0,0,0,0,2,,True
+hurricane_florence_00000014_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,0,7,2,7,0,16,our two models disagree here; check this area by eye,True
+hurricane_florence_00000015_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,0,1,0,1,0,4,,True
+hurricane_florence_00000021_post_disaster.png,hurricane_florence,wind,xBD,2,0,0,0,0,1,,False,3,4,1,4,0,10,,True
+hurricane_florence_00000028_post_disaster.png,hurricane_florence,wind,xBD,0,0,3,0,0,7,,True,0,2,30,2,0,38,our two models disagree here; check this area by eye,True
+hurricane_florence_00000032_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,0,1,0,1,0,4,,True
+hurricane_florence_00000036_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,0,0,1,0,0,3,,True
+hurricane_florence_00000039_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+hurricane_florence_00000049_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,3,2,0,2,0,6,,True
+hurricane_florence_00000097_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,16,16,13,16,8,24,our two models disagree here; check this area by eye,True
+hurricane_florence_00000103_post_disaster.png,hurricane_florence,wind,xBD,0,0,3,0,0,7,,True,0,3,2,3,0,6,,True
+hurricane_florence_00000109_post_disaster.png,hurricane_florence,wind,xBD,0,0,1,0,0,3,,True,9,8,4,8,0,16,our two models disagree here; check this area by eye,True
+hurricane_florence_00000114_post_disaster.png,hurricane_florence,wind,xBD,0,1,1,1,0,3,,True,11,12,10,12,6,18,our two models disagree here; check this area by eye,True
+hurricane_florence_00000128_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,1,0,0,0,0,1,,True
+hurricane_florence_00000139_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,7,5,3,5,0,10,,True
+hurricane_florence_00000167_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,4,4,5,4,0,8,,True
+hurricane_florence_00000191_post_disaster.png,hurricane_florence,wind,xBD,0,0,1,0,0,3,,True,0,1,14,1,0,19,our two models disagree here; check this area by eye,True
+hurricane_florence_00000193_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,5,7,7,7,4,10,,True
+hurricane_florence_00000215_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,5,2,0,2,0,6,,True
+hurricane_florence_00000217_post_disaster.png,hurricane_florence,wind,xBD,0,0,1,0,0,3,,True,0,2,15,2,0,20,our two models disagree here; check this area by eye,True
+hurricane_florence_00000232_post_disaster.png,hurricane_florence,wind,xBD,0,0,1,0,0,3,,True,0,2,0,2,0,6,,True
+hurricane_florence_00000244_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,0,1,1,1,0,3,,True
+hurricane_florence_00000252_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,1,1,0,1,0,4,,True
+hurricane_florence_00000260_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,1,2,0,2,0,6,,True
+hurricane_florence_00000261_post_disaster.png,hurricane_florence,wind,xBD,0,0,1,0,0,3,,True,2,1,1,1,0,3,,True
+hurricane_florence_00000264_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,1,1,1,1,0,3,,True
+hurricane_florence_00000266_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,2,3,2,3,0,6,,True
+hurricane_florence_00000284_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+hurricane_florence_00000294_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,0,3,0,3,0,9,,True
+hurricane_florence_00000297_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,0,3,1,3,0,8,,True
+hurricane_florence_00000301_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+hurricane_florence_00000309_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+hurricane_florence_00000311_post_disaster.png,hurricane_florence,wind,xBD,0,0,1,0,0,3,,True,10,9,8,9,4,14,,True
+hurricane_florence_00000312_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+hurricane_florence_00000315_post_disaster.png,hurricane_florence,wind,xBD,0,0,1,0,0,3,,True,0,0,0,0,0,1,,True
+hurricane_florence_00000324_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,1,1,1,1,0,3,,True
+hurricane_florence_00000335_post_disaster.png,hurricane_florence,wind,xBD,0,0,1,0,0,3,,True,0,0,0,0,0,1,,True
+hurricane_florence_00000336_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,0,1,0,1,0,4,,True
+hurricane_florence_00000344_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,5,1,1,1,0,3,,False
+hurricane_florence_00000350_post_disaster.png,hurricane_florence,wind,xBD,0,0,1,0,0,3,,True,0,0,0,0,0,1,,True
+hurricane_florence_00000354_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,2,2,0,2,0,6,,True
+hurricane_florence_00000356_post_disaster.png,hurricane_florence,wind,xBD,0,0,1,0,0,3,,True,0,0,0,0,0,1,,True
+hurricane_florence_00000388_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,4,4,3,4,0,8,,True
+hurricane_florence_00000409_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,23,22,27,22,11,33,our two models disagree here; check this area by eye,True
+hurricane_florence_00000427_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,1,1,0,1,0,4,,True
+hurricane_florence_00000440_post_disaster.png,hurricane_florence,wind,xBD,3,0,0,0,0,1,,False,0,3,2,3,0,6,,True
+hurricane_florence_00000443_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,10,8,6,8,2,14,our two models disagree here; check this area by eye,True
+hurricane_florence_00000448_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,14,12,12,12,8,16,,True
+hurricane_florence_00000463_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+hurricane_florence_00000467_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,0,1,2,1,0,4,,True
+hurricane_florence_00000470_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,18,21,19,21,13,29,our two models disagree here; check this area by eye,True
+hurricane_florence_00000475_post_disaster.png,hurricane_florence,wind,xBD,28,0,0,0,0,1,,False,0,23,24,23,16,30,our two models disagree here; check this area by eye,False
+hurricane_florence_00000477_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,1,1,1,1,0,3,,True
+hurricane_florence_00000506_post_disaster.png,hurricane_florence,wind,xBD,0,0,1,0,0,3,,True,7,13,14,13,7,19,our two models disagree here; check this area by eye,True
+hurricane_florence_00000514_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,3,3,3,3,1,5,,True
+hurricane_florence_00000515_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+hurricane_florence_00000537_post_disaster.png,hurricane_florence,wind,xBD,1,0,3,0,0,7,,True,0,12,0,12,0,29,our two models disagree here; check this area by eye,True
+hurricane_florence_00000544_post_disaster.png,hurricane_florence,wind,xBD,0,0,0,0,0,1,,True,1,1,0,1,0,4,,True
+hurricane_harvey_00000026_post_disaster.png,hurricane_harvey,wind,xBD,0,2,1,2,0,5,,True,24,20,15,20,9,31,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000032_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,0,1,3,1,0,6,,True
+hurricane_harvey_00000040_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,14,15,18,15,7,23,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000044_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+hurricane_harvey_00000059_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,0,0,19,0,0,25,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000086_post_disaster.png,hurricane_harvey,wind,xBD,0,0,1,0,0,3,,True,8,0,8,0,0,12,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000117_post_disaster.png,hurricane_harvey,wind,xBD,2,0,0,0,0,1,,False,185,109,184,109,14,204,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000127_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,49,47,71,47,12,82,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000176_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,0,1,82,1,0,97,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000187_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,0,2,10,2,0,14,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000194_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+hurricane_harvey_00000215_post_disaster.png,hurricane_harvey,wind,xBD,0,0,1,0,0,3,,True,0,0,66,0,0,79,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000252_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,8,35,55,35,5,65,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000255_post_disaster.png,hurricane_harvey,wind,xBD,0,0,1,0,0,3,,True,10,11,5,11,1,21,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000267_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,0,2,78,2,0,93,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000271_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,6,5,7,5,0,10,,True
+hurricane_harvey_00000275_post_disaster.png,hurricane_harvey,wind,xBD,3,0,0,0,0,1,,False,5,5,6,5,1,9,,True
+hurricane_harvey_00000278_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,0,4,3,4,0,8,,True
+hurricane_harvey_00000285_post_disaster.png,hurricane_harvey,wind,xBD,1,1,0,1,0,4,,True,2,4,3,4,0,8,,True
+hurricane_harvey_00000298_post_disaster.png,hurricane_harvey,wind,xBD,1,0,0,0,0,1,,True,0,1,0,1,0,4,,True
+hurricane_harvey_00000300_post_disaster.png,hurricane_harvey,wind,xBD,1,0,1,0,0,3,,True,5,4,1,4,0,10,,True
+hurricane_harvey_00000302_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,0,4,24,4,0,31,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000310_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,7,3,0,3,0,9,,True
+hurricane_harvey_00000312_post_disaster.png,hurricane_harvey,wind,xBD,0,0,1,0,0,3,,True,31,33,28,33,21,45,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000348_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,0,4,4,4,1,7,,False
+hurricane_harvey_00000357_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,116,107,98,107,86,128,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000367_post_disaster.png,hurricane_harvey,wind,xBD,0,0,1,0,0,3,,True,0,17,67,17,0,79,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000375_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,2,7,36,7,0,45,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000380_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,0,7,29,7,0,37,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000384_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,0,4,134,4,0,155,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000394_post_disaster.png,hurricane_harvey,wind,xBD,27,0,16,0,0,27,our two models disagree here; check this area by eye,True,113,111,107,111,95,127,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000397_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,0,49,73,49,14,84,our two models disagree here; check this area by eye,False
+hurricane_harvey_00000406_post_disaster.png,hurricane_harvey,wind,xBD,36,0,14,0,0,24,our two models disagree here; check this area by eye,False,34,83,44,83,31,135,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000419_post_disaster.png,hurricane_harvey,wind,xBD,0,0,3,0,0,7,,True,202,137,222,137,30,244,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000427_post_disaster.png,hurricane_harvey,wind,xBD,9,0,7,0,0,13,our two models disagree here; check this area by eye,True,30,41,24,41,16,66,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000440_post_disaster.png,hurricane_harvey,wind,xBD,0,0,3,0,0,7,,True,53,85,91,85,68,102,our two models disagree here; check this area by eye,False
+hurricane_harvey_00000441_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,12,14,78,14,0,92,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000444_post_disaster.png,hurricane_harvey,wind,xBD,0,0,0,0,0,1,,True,2,10,18,10,0,24,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000450_post_disaster.png,hurricane_harvey,wind,xBD,3,0,6,0,0,12,our two models disagree here; check this area by eye,True,72,91,62,91,50,132,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000451_post_disaster.png,hurricane_harvey,wind,xBD,0,0,3,0,0,7,,True,162,95,239,95,0,265,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000472_post_disaster.png,hurricane_harvey,wind,xBD,14,0,3,0,0,7,,False,84,52,99,52,0,113,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000484_post_disaster.png,hurricane_harvey,wind,xBD,4,0,6,0,0,12,our two models disagree here; check this area by eye,True,87,71,87,71,44,98,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000516_post_disaster.png,hurricane_harvey,wind,xBD,0,0,1,0,0,3,,True,11,14,18,14,5,23,our two models disagree here; check this area by eye,True
+hurricane_harvey_00000517_post_disaster.png,hurricane_harvey,wind,xBD,0,0,1,0,0,3,,True,6,6,5,6,2,10,,True
+hurricane_matthew_00000012_post_disaster.png,hurricane_matthew,wind,xBD,0,0,0,0,0,1,,True,65,75,69,75,59,91,our two models disagree here; check this area by eye,True
+hurricane_matthew_00000031_post_disaster.png,hurricane_matthew,wind,xBD,0,0,0,0,0,1,,True,13,11,7,11,3,19,our two models disagree here; check this area by eye,True
+hurricane_matthew_00000038_post_disaster.png,hurricane_matthew,wind,xBD,0,0,0,0,0,1,,True,41,50,48,50,40,60,our two models disagree here; check this area by eye,True
+hurricane_matthew_00000047_post_disaster.png,hurricane_matthew,wind,xBD,2,0,2,0,0,4,,True,57,61,60,61,51,71,our two models disagree here; check this area by eye,True
+hurricane_matthew_00000061_post_disaster.png,hurricane_matthew,wind,xBD,0,0,0,0,0,1,,True,50,76,80,76,62,90,our two models disagree here; check this area by eye,False
+hurricane_matthew_00000067_post_disaster.png,hurricane_matthew,wind,xBD,1,0,0,0,0,1,,True,30,53,32,53,22,84,our two models disagree here; check this area by eye,True
+hurricane_matthew_00000097_post_disaster.png,hurricane_matthew,wind,xBD,6,6,13,6,0,20,our two models disagree here; check this area by eye,True,71,46,36,46,28,64,our two models disagree here; check this area by eye,False
+hurricane_matthew_00000146_post_disaster.png,hurricane_matthew,wind,xBD,3,0,0,0,0,1,,False,0,1,0,1,0,4,,True
+hurricane_matthew_00000164_post_disaster.png,hurricane_matthew,wind,xBD,7,17,13,17,6,28,our two models disagree here; check this area by eye,True,10,4,2,4,0,9,,False
+hurricane_matthew_00000190_post_disaster.png,hurricane_matthew,wind,xBD,5,3,0,3,0,10,,True,4,3,1,3,0,8,,True
+hurricane_matthew_00000213_post_disaster.png,hurricane_matthew,wind,xBD,4,2,0,2,0,6,,True,1,0,0,0,0,1,,True
+hurricane_matthew_00000217_post_disaster.png,hurricane_matthew,wind,xBD,4,18,7,18,0,38,our two models disagree here; check this area by eye,True,8,1,0,1,0,4,,False
+hurricane_matthew_00000245_post_disaster.png,hurricane_matthew,wind,xBD,16,21,11,21,1,41,our two models disagree here; check this area by eye,True,9,5,2,5,0,11,our two models disagree here; check this area by eye,True
+hurricane_matthew_00000263_post_disaster.png,hurricane_matthew,wind,xBD,24,20,13,20,4,36,our two models disagree here; check this area by eye,True,5,3,0,3,0,9,,True
+hurricane_matthew_00000264_post_disaster.png,hurricane_matthew,wind,xBD,1,2,0,2,0,6,,True,0,0,0,0,0,1,,True
+hurricane_matthew_00000283_post_disaster.png,hurricane_matthew,wind,xBD,9,5,0,5,0,15,our two models disagree here; check this area by eye,True,5,4,0,4,0,11,our two models disagree here; check this area by eye,True
+hurricane_matthew_00000296_post_disaster.png,hurricane_matthew,wind,xBD,20,0,1,0,0,3,,False,245,171,54,171,32,310,our two models disagree here; check this area by eye,True
+hurricane_matthew_00000305_post_disaster.png,hurricane_matthew,wind,xBD,7,28,31,28,16,40,our two models disagree here; check this area by eye,False,21,12,5,12,0,24,our two models disagree here; check this area by eye,True
+hurricane_matthew_00000309_post_disaster.png,hurricane_matthew,wind,xBD,12,10,0,10,0,28,our two models disagree here; check this area by eye,True,6,4,0,4,0,11,our two models disagree here; check this area by eye,True
+hurricane_matthew_00000310_post_disaster.png,hurricane_matthew,wind,xBD,5,0,0,0,0,1,,False,0,2,0,2,0,6,,True
+hurricane_matthew_00000313_post_disaster.png,hurricane_matthew,wind,xBD,8,12,39,12,0,56,our two models disagree here; check this area by eye,True,8,46,18,46,8,84,our two models disagree here; check this area by eye,True
+hurricane_matthew_00000315_post_disaster.png,hurricane_matthew,wind,xBD,5,11,9,11,3,19,our two models disagree here; check this area by eye,True,10,5,3,5,0,10,,True
+hurricane_matthew_00000316_post_disaster.png,hurricane_matthew,wind,xBD,13,35,25,35,14,56,our two models disagree here; check this area by eye,False,26,5,5,5,2,8,,False
+hurricane_matthew_00000342_post_disaster.png,hurricane_matthew,wind,xBD,4,0,0,0,0,1,,False,5,6,0,6,0,16,our two models disagree here; check this area by eye,True
+hurricane_matthew_00000344_post_disaster.png,hurricane_matthew,wind,xBD,17,15,11,15,4,26,our two models disagree here; check this area by eye,True,3,1,0,1,0,4,,True
+hurricane_michael_00000007_post_disaster.png,hurricane_michael,wind,xBD,0,0,0,0,0,1,,True,0,1,0,1,0,4,,True
+hurricane_michael_00000027_post_disaster.png,hurricane_michael,wind,xBD,2,1,2,1,0,4,,True,6,7,12,7,0,17,our two models disagree here; check this area by eye,True
+hurricane_michael_00000032_post_disaster.png,hurricane_michael,wind,xBD,4,2,5,2,0,10,,True,8,14,5,14,0,28,our two models disagree here; check this area by eye,True
+hurricane_michael_00000033_post_disaster.png,hurricane_michael,wind,xBD,5,0,0,0,0,1,,False,12,10,13,10,2,18,our two models disagree here; check this area by eye,True
+hurricane_michael_00000040_post_disaster.png,hurricane_michael,wind,xBD,1,0,2,0,0,4,,True,10,21,23,21,13,29,our two models disagree here; check this area by eye,False
+hurricane_michael_00000043_post_disaster.png,hurricane_michael,wind,xBD,1,1,2,1,0,4,,True,53,50,83,50,5,95,our two models disagree here; check this area by eye,True
+hurricane_michael_00000044_post_disaster.png,hurricane_michael,wind,xBD,2,2,3,2,0,6,,True,12,13,12,13,8,18,,True
+hurricane_michael_00000055_post_disaster.png,hurricane_michael,wind,xBD,7,16,25,16,0,35,our two models disagree here; check this area by eye,True,44,67,75,67,49,85,our two models disagree here; check this area by eye,False
+hurricane_michael_00000100_post_disaster.png,hurricane_michael,wind,xBD,0,1,1,1,0,3,,True,9,9,11,9,3,15,our two models disagree here; check this area by eye,True
+hurricane_michael_00000107_post_disaster.png,hurricane_michael,wind,xBD,10,10,18,10,0,27,our two models disagree here; check this area by eye,True,23,16,19,16,8,24,our two models disagree here; check this area by eye,True
+hurricane_michael_00000114_post_disaster.png,hurricane_michael,wind,xBD,6,7,12,7,0,19,our two models disagree here; check this area by eye,True,15,19,16,19,11,27,our two models disagree here; check this area by eye,True
+hurricane_michael_00000133_post_disaster.png,hurricane_michael,wind,xBD,11,6,26,6,0,39,our two models disagree here; check this area by eye,True,117,77,144,77,0,161,our two models disagree here; check this area by eye,True
+hurricane_michael_00000175_post_disaster.png,hurricane_michael,wind,xBD,1,6,5,6,1,11,,True,11,19,17,19,12,26,our two models disagree here; check this area by eye,False
+hurricane_michael_00000224_post_disaster.png,hurricane_michael,wind,xBD,3,0,3,0,0,7,,True,12,17,16,17,11,23,our two models disagree here; check this area by eye,True
+hurricane_michael_00000247_post_disaster.png,hurricane_michael,wind,xBD,20,6,16,6,0,25,our two models disagree here; check this area by eye,True,102,65,72,65,48,82,our two models disagree here; check this area by eye,False
+hurricane_michael_00000254_post_disaster.png,hurricane_michael,wind,xBD,0,0,0,0,0,1,,True,52,51,82,51,8,94,our two models disagree here; check this area by eye,True
+hurricane_michael_00000287_post_disaster.png,hurricane_michael,wind,xBD,0,1,6,1,0,11,our two models disagree here; check this area by eye,True,56,55,67,55,33,77,our two models disagree here; check this area by eye,True
+hurricane_michael_00000291_post_disaster.png,hurricane_michael,wind,xBD,0,1,2,1,0,4,,True,10,9,14,9,0,19,our two models disagree here; check this area by eye,True
+hurricane_michael_00000311_post_disaster.png,hurricane_michael,wind,xBD,0,1,7,1,0,13,our two models disagree here; check this area by eye,True,27,34,36,34,25,43,our two models disagree here; check this area by eye,True
+hurricane_michael_00000337_post_disaster.png,hurricane_michael,wind,xBD,2,1,0,1,0,4,,True,3,6,12,6,0,17,our two models disagree here; check this area by eye,True
+hurricane_michael_00000343_post_disaster.png,hurricane_michael,wind,xBD,4,1,2,1,0,4,,True,15,17,15,17,10,24,our two models disagree here; check this area by eye,True
+hurricane_michael_00000358_post_disaster.png,hurricane_michael,wind,xBD,0,0,0,0,0,1,,True,8,18,29,18,0,36,our two models disagree here; check this area by eye,True
+hurricane_michael_00000382_post_disaster.png,hurricane_michael,wind,xBD,1,0,2,0,0,4,,True,11,16,23,16,3,29,our two models disagree here; check this area by eye,True
+hurricane_michael_00000388_post_disaster.png,hurricane_michael,wind,xBD,0,0,0,0,0,1,,True,26,27,45,27,0,54,our two models disagree here; check this area by eye,True
+hurricane_michael_00000397_post_disaster.png,hurricane_michael,wind,xBD,0,0,0,0,0,1,,True,9,19,20,19,13,25,our two models disagree here; check this area by eye,False
+hurricane_michael_00000399_post_disaster.png,hurricane_michael,wind,xBD,6,0,1,0,0,3,,False,62,50,129,50,0,147,our two models disagree here; check this area by eye,True
+hurricane_michael_00000407_post_disaster.png,hurricane_michael,wind,xBD,0,0,1,0,0,3,,True,7,10,19,10,0,25,our two models disagree here; check this area by eye,True
+hurricane_michael_00000408_post_disaster.png,hurricane_michael,wind,xBD,7,9,10,9,3,15,our two models disagree here; check this area by eye,True,11,22,16,22,10,34,our two models disagree here; check this area by eye,True
+hurricane_michael_00000428_post_disaster.png,hurricane_michael,wind,xBD,0,0,3,0,0,7,,True,10,44,60,44,18,70,our two models disagree here; check this area by eye,False
+hurricane_michael_00000438_post_disaster.png,hurricane_michael,wind,xBD,0,0,1,0,0,3,,True,16,33,61,33,0,72,our two models disagree here; check this area by eye,True
+hurricane_michael_00000445_post_disaster.png,hurricane_michael,wind,xBD,1,1,2,1,0,4,,True,7,8,12,8,0,16,our two models disagree here; check this area by eye,True
+hurricane_michael_00000453_post_disaster.png,hurricane_michael,wind,xBD,2,0,1,0,0,3,,True,14,25,30,25,13,37,our two models disagree here; check this area by eye,True
+hurricane_michael_00000457_post_disaster.png,hurricane_michael,wind,xBD,1,0,2,0,0,4,,True,34,39,82,39,0,95,our two models disagree here; check this area by eye,True
+hurricane_michael_00000465_post_disaster.png,hurricane_michael,wind,xBD,0,2,3,2,0,6,,True,39,23,66,23,0,78,our two models disagree here; check this area by eye,True
+hurricane_michael_00000478_post_disaster.png,hurricane_michael,wind,xBD,0,1,1,1,0,3,,True,30,20,55,20,0,66,our two models disagree here; check this area by eye,True
+hurricane_michael_00000506_post_disaster.png,hurricane_michael,wind,xBD,2,0,0,0,0,1,,False,7,4,4,4,1,7,,True
+hurricane_michael_00000511_post_disaster.png,hurricane_michael,wind,xBD,0,0,2,0,0,4,,True,24,37,91,37,0,105,our two models disagree here; check this area by eye,True
+hurricane_michael_00000516_post_disaster.png,hurricane_michael,wind,xBD,3,1,4,1,0,8,,True,14,14,46,14,0,56,our two models disagree here; check this area by eye,True
+hurricane_michael_00000530_post_disaster.png,hurricane_michael,wind,xBD,0,0,1,0,0,3,,True,1,1,0,1,0,4,,True
+hurricane_michael_00000542_post_disaster.png,hurricane_michael,wind,xBD,0,2,5,2,0,10,,True,0,4,16,4,0,22,our two models disagree here; check this area by eye,True
+hurricane_michael_00000543_post_disaster.png,hurricane_michael,wind,xBD,0,0,0,0,0,1,,True,2,1,23,1,0,30,our two models disagree here; check this area by eye,True
+hurricane_michael_00000548_post_disaster.png,hurricane_michael,wind,xBD,0,2,2,2,0,4,,True,4,10,13,10,2,18,our two models disagree here; check this area by eye,True
+kalehe_flooding_post_1003.png,kalehe_flooding,water,other,0,0,0,0,0,2,,True,0,0,0,0,0,2,,True
+kalehe_flooding_post_1008.png,kalehe_flooding,water,other,19,5,35,35,4,66,our two models disagree here; check this area by eye,True,7,0,1,1,0,7,,True
+kalehe_flooding_post_1010.png,kalehe_flooding,water,other,0,0,0,0,0,2,,True,0,0,0,0,0,2,,True
+kalehe_flooding_post_1012.png,kalehe_flooding,water,other,0,0,0,0,0,2,,True,0,0,0,0,0,2,,True
+kalehe_flooding_post_998.png,kalehe_flooding,water,other,0,0,0,0,0,2,,True,0,0,0,0,0,2,,True
+libya_flood_post_105.png,libya_flood,water,other,0,0,3,3,0,7,,True,0,1,4,4,0,9,,True
+libya_flood_post_86.png,libya_flood,water,other,0,0,0,0,0,2,,True,22,29,47,47,22,72,our two models disagree here; check this area by eye,True
+libya_flood_post_88.png,libya_flood,water,other,0,0,0,0,0,2,,True,0,21,14,14,2,26,our two models disagree here; check this area by eye,False
+libya_flood_post_93.png,libya_flood,water,other,0,0,0,0,0,2,,True,0,17,4,4,0,21,our two models disagree here; check this area by eye,True
+lower_puna_volcano_00000021_post_disaster.png,lower_puna_volcano,other,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+lower_puna_volcano_00000072_post_disaster.png,lower_puna_volcano,other,xBD,0,0,0,0,0,0,none found,True,0,3,0,3,0,9,,True
+lower_puna_volcano_00000078_post_disaster.png,lower_puna_volcano,other,xBD,0,1,5,1,0,7,,True,0,1,1,1,0,3,,True
+lower_puna_volcano_00000091_post_disaster.png,lower_puna_volcano,other,xBD,37,30,39,30,17,43,our two models disagree here; check this area by eye,True,7,1,2,1,0,4,,False
+lower_puna_volcano_00000100_post_disaster.png,lower_puna_volcano,other,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+lower_puna_volcano_00000153_post_disaster.png,lower_puna_volcano,other,xBD,10,7,9,7,2,12,,True,3,2,0,2,0,6,,True
+lower_puna_volcano_00000174_post_disaster.png,lower_puna_volcano,other,xBD,0,0,1,0,0,2,,True,0,0,0,0,0,1,,True
+lower_puna_volcano_00000216_post_disaster.png,lower_puna_volcano,other,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+midwest_flooding_00000004_post_disaster.png,midwest_flooding,water,xBD,0,0,2,0,0,8,,True,0,0,20,0,0,27,our two models disagree here; check this area by eye,True
+midwest_flooding_00000009_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,0,5,0,0,8,,True
+midwest_flooding_00000016_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,1,0,15,0,0,21,our two models disagree here; check this area by eye,True
+midwest_flooding_00000026_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,0,4,0,0,7,,True
+midwest_flooding_00000031_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,0,10,0,0,15,our two models disagree here; check this area by eye,True
+midwest_flooding_00000049_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,0,16,0,0,22,our two models disagree here; check this area by eye,True
+midwest_flooding_00000067_post_disaster.png,midwest_flooding,water,xBD,0,0,3,0,0,4,,True,0,2,31,2,0,39,our two models disagree here; check this area by eye,True
+midwest_flooding_00000077_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,2,0,2,0,6,,True
+midwest_flooding_00000088_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,0,0,0,0,1,,True
+midwest_flooding_00000108_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,0,0,0,0,1,,True
+midwest_flooding_00000131_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,0,0,0,0,1,,True
+midwest_flooding_00000139_post_disaster.png,midwest_flooding,water,xBD,1,0,0,0,0,2,,True,0,0,0,0,0,1,,True
+midwest_flooding_00000150_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,1,0,0,0,0,1,,True
+midwest_flooding_00000193_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,0,0,0,0,1,,True
+midwest_flooding_00000208_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,0,0,0,0,1,,True
+midwest_flooding_00000220_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,0,1,0,0,3,,True
+midwest_flooding_00000222_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,1,0,1,0,4,,True
+midwest_flooding_00000224_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,0,0,0,0,1,,True
+midwest_flooding_00000226_post_disaster.png,midwest_flooding,water,xBD,1,0,0,0,0,2,,True,0,0,0,0,0,1,,True
+midwest_flooding_00000238_post_disaster.png,midwest_flooding,water,xBD,0,1,0,1,0,7,,True,7,7,4,7,0,14,our two models disagree here; check this area by eye,True
+midwest_flooding_00000258_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,3,0,3,0,9,,True
+midwest_flooding_00000285_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,1,0,1,0,4,,True
+midwest_flooding_00000287_post_disaster.png,midwest_flooding,water,xBD,9,0,2,0,0,8,,False,0,8,0,8,0,20,our two models disagree here; check this area by eye,True
+midwest_flooding_00000301_post_disaster.png,midwest_flooding,water,xBD,4,0,0,0,0,2,,False,0,3,0,3,0,9,,True
+midwest_flooding_00000323_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,1,0,2,0,0,4,,True
+midwest_flooding_00000336_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,3,2,2,2,0,4,,True
+midwest_flooding_00000351_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,3,0,1,0,0,3,,True
+midwest_flooding_00000370_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,6,0,0,0,0,1,,False
+midwest_flooding_00000381_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,1,0,0,0,0,1,,True
+midwest_flooding_00000388_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,0,0,0,0,1,,True
+midwest_flooding_00000391_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,2,0,0,0,0,1,,False
+midwest_flooding_00000408_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,0,11,0,0,16,our two models disagree here; check this area by eye,True
+midwest_flooding_00000421_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,0,0,0,0,1,,True
+midwest_flooding_00000423_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,0,0,0,0,0,1,,True
+midwest_flooding_00000439_post_disaster.png,midwest_flooding,water,xBD,0,0,0,0,0,2,,True,2,0,7,0,0,11,our two models disagree here; check this area by eye,True
+moore_tornado_00000006_post_disaster.png,moore_tornado,wind,xBD,11,11,13,11,3,19,our two models disagree here; check this area by eye,True,25,30,77,30,0,90,our two models disagree here; check this area by eye,True
+moore_tornado_00000020_post_disaster.png,moore_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+moore_tornado_00000025_post_disaster.png,moore_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,5,0,0,8,,True
+moore_tornado_00000029_post_disaster.png,moore_tornado,wind,xBD,33,33,29,33,20,46,our two models disagree here; check this area by eye,True,9,10,9,10,5,15,,True
+moore_tornado_00000033_post_disaster.png,moore_tornado,wind,xBD,33,28,39,28,5,51,our two models disagree here; check this area by eye,True,20,18,19,18,12,24,our two models disagree here; check this area by eye,True
+moore_tornado_00000072_post_disaster.png,moore_tornado,wind,xBD,0,1,0,1,0,4,,True,0,0,0,0,0,1,,True
+moore_tornado_00000076_post_disaster.png,moore_tornado,wind,xBD,0,0,1,0,0,3,,True,0,1,7,1,0,11,our two models disagree here; check this area by eye,True
+moore_tornado_00000106_post_disaster.png,moore_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+moore_tornado_00000120_post_disaster.png,moore_tornado,wind,xBD,16,14,18,14,3,25,our two models disagree here; check this area by eye,True,4,7,3,7,0,15,our two models disagree here; check this area by eye,True
+moore_tornado_00000129_post_disaster.png,moore_tornado,wind,xBD,11,0,0,0,0,1,,False,15,15,93,15,0,109,our two models disagree here; check this area by eye,True
+moore_tornado_00000135_post_disaster.png,moore_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+moore_tornado_00000140_post_disaster.png,moore_tornado,wind,xBD,30,23,32,23,3,43,our two models disagree here; check this area by eye,True,78,55,81,55,17,93,our two models disagree here; check this area by eye,True
+moore_tornado_00000157_post_disaster.png,moore_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+moore_tornado_00000177_post_disaster.png,moore_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+moore_tornado_00000199_post_disaster.png,moore_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,4,0,0,7,,True
+moore_tornado_00000222_post_disaster.png,moore_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+morroco_earthquake1_post_170.png,morroco_earthquake,quake,other,0,3,0,0,0,4,,True,0,0,0,0,0,2,,True
+morroco_earthquake1_post_180.png,morroco_earthquake,quake,other,0,2,1,1,0,2,,True,0,9,0,0,0,12,our two models disagree here; check this area by eye,True
+morroco_earthquake1_post_189.png,morroco_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+nepal_flooding_00000008_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,3,9,8,9,4,14,,False
+nepal_flooding_00000019_post_disaster.png,nepal_flooding,water,xBD,6,2,0,2,0,10,,True,5,5,2,5,0,11,our two models disagree here; check this area by eye,True
+nepal_flooding_00000028_post_disaster.png,nepal_flooding,water,xBD,9,0,0,0,0,2,,False,53,51,30,51,21,81,our two models disagree here; check this area by eye,True
+nepal_flooding_00000030_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,0,0,0,0,0,1,,True
+nepal_flooding_00000044_post_disaster.png,nepal_flooding,water,xBD,1,0,0,0,0,2,,True,22,18,12,18,7,29,our two models disagree here; check this area by eye,True
+nepal_flooding_00000046_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,1,0,0,0,0,1,,True
+nepal_flooding_00000050_post_disaster.png,nepal_flooding,water,xBD,0,1,0,1,0,7,,True,1,1,1,1,0,3,,True
+nepal_flooding_00000060_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,1,1,2,1,0,4,,True
+nepal_flooding_00000069_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,10,5,9,5,0,13,our two models disagree here; check this area by eye,True
+nepal_flooding_00000070_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,1,1,0,1,0,4,,True
+nepal_flooding_00000089_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,7,3,0,3,0,9,,True
+nepal_flooding_00000104_post_disaster.png,nepal_flooding,water,xBD,2,0,0,0,0,2,,True,16,21,15,21,9,33,our two models disagree here; check this area by eye,True
+nepal_flooding_00000144_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,4,3,0,3,0,9,,True
+nepal_flooding_00000163_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,0,1,3,1,0,6,,True
+nepal_flooding_00000168_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,13,8,19,8,0,25,our two models disagree here; check this area by eye,True
+nepal_flooding_00000169_post_disaster.png,nepal_flooding,water,xBD,1,0,0,0,0,2,,True,4,5,1,5,0,12,our two models disagree here; check this area by eye,True
+nepal_flooding_00000204_post_disaster.png,nepal_flooding,water,xBD,4,2,0,2,0,10,,True,38,32,35,32,22,42,our two models disagree here; check this area by eye,True
+nepal_flooding_00000213_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,10,0,0,0,0,1,,False
+nepal_flooding_00000225_post_disaster.png,nepal_flooding,water,xBD,7,0,0,0,0,2,,False,66,68,70,68,56,80,our two models disagree here; check this area by eye,True
+nepal_flooding_00000231_post_disaster.png,nepal_flooding,water,xBD,8,1,0,1,0,7,,False,67,38,48,38,19,57,our two models disagree here; check this area by eye,False
+nepal_flooding_00000270_post_disaster.png,nepal_flooding,water,xBD,7,1,1,1,0,5,,False,18,13,10,13,5,21,our two models disagree here; check this area by eye,True
+nepal_flooding_00000278_post_disaster.png,nepal_flooding,water,xBD,4,0,0,0,0,2,,False,2,3,0,3,0,9,,True
+nepal_flooding_00000325_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,41,34,17,34,9,59,our two models disagree here; check this area by eye,True
+nepal_flooding_00000339_post_disaster.png,nepal_flooding,water,xBD,2,0,0,0,0,2,,True,18,11,18,11,0,24,our two models disagree here; check this area by eye,True
+nepal_flooding_00000346_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,1,1,0,1,0,4,,True
+nepal_flooding_00000348_post_disaster.png,nepal_flooding,water,xBD,1,0,0,0,0,2,,True,3,3,0,3,0,9,,True
+nepal_flooding_00000366_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,0,17,23,17,5,29,our two models disagree here; check this area by eye,False
+nepal_flooding_00000378_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,4,17,17,17,12,22,,False
+nepal_flooding_00000396_post_disaster.png,nepal_flooding,water,xBD,0,1,0,1,0,7,,True,2,1,3,1,0,6,,True
+nepal_flooding_00000400_post_disaster.png,nepal_flooding,water,xBD,0,0,1,0,0,6,,True,12,12,15,12,4,20,our two models disagree here; check this area by eye,True
+nepal_flooding_00000407_post_disaster.png,nepal_flooding,water,xBD,0,4,1,4,0,9,,True,4,43,21,43,12,74,our two models disagree here; check this area by eye,False
+nepal_flooding_00000418_post_disaster.png,nepal_flooding,water,xBD,0,0,1,0,0,6,,True,14,25,43,25,0,52,our two models disagree here; check this area by eye,True
+nepal_flooding_00000452_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,1,1,0,1,0,4,,True
+nepal_flooding_00000454_post_disaster.png,nepal_flooding,water,xBD,0,1,0,1,0,7,,True,2,1,0,1,0,4,,True
+nepal_flooding_00000456_post_disaster.png,nepal_flooding,water,xBD,2,1,0,1,0,7,,True,17,18,19,18,12,24,our two models disagree here; check this area by eye,True
+nepal_flooding_00000465_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,35,13,24,13,0,30,our two models disagree here; check this area by eye,False
+nepal_flooding_00000486_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,0,1,2,1,0,4,,True
+nepal_flooding_00000501_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,1,2,2,2,0,4,,True
+nepal_flooding_00000514_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,10,10,17,10,0,22,our two models disagree here; check this area by eye,True
+nepal_flooding_00000533_post_disaster.png,nepal_flooding,water,xBD,0,1,0,1,0,7,,True,8,4,1,4,0,10,,True
+nepal_flooding_00000535_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,15,21,25,21,11,31,our two models disagree here; check this area by eye,True
+nepal_flooding_00000545_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,3,3,0,3,0,9,,True
+nepal_flooding_00000559_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,0,2,0,2,0,6,,True
+nepal_flooding_00000574_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,4,3,4,3,0,7,,True
+nepal_flooding_00000585_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,8,8,11,8,1,15,our two models disagree here; check this area by eye,True
+nepal_flooding_00000591_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,1,3,0,3,0,9,,True
+nepal_flooding_00000596_post_disaster.png,nepal_flooding,water,xBD,0,0,0,0,0,2,,True,3,1,0,1,0,4,,True
+nepal_flooding_00000603_post_disaster.png,nepal_flooding,water,xBD,1,0,0,0,0,2,,True,10,6,3,6,0,12,our two models disagree here; check this area by eye,True
+palu_tsunami_00000006_post_disaster.png,palu_tsunami,water,xBD,2,0,28,0,0,29,our two models disagree here; check this area by eye,True,0,2,16,2,0,22,our two models disagree here; check this area by eye,True
+palu_tsunami_00000045_post_disaster.png,palu_tsunami,water,xBD,12,8,14,8,0,17,our two models disagree here; check this area by eye,True,5,3,17,3,0,23,our two models disagree here; check this area by eye,True
+palu_tsunami_00000059_post_disaster.png,palu_tsunami,water,xBD,4,2,12,2,0,14,our two models disagree here; check this area by eye,True,4,3,5,3,0,8,,True
+palu_tsunami_00000097_post_disaster.png,palu_tsunami,water,xBD,1,1,11,1,0,13,our two models disagree here; check this area by eye,True,0,0,7,0,0,11,our two models disagree here; check this area by eye,True
+palu_tsunami_00000122_post_disaster.png,palu_tsunami,water,xBD,24,10,31,10,0,33,our two models disagree here; check this area by eye,True,1,13,13,13,9,17,,False
+palu_tsunami_00000125_post_disaster.png,palu_tsunami,water,xBD,59,21,57,21,0,59,our two models disagree here; check this area by eye,True,23,14,3,14,0,30,our two models disagree here; check this area by eye,True
+palu_tsunami_00000179_post_disaster.png,palu_tsunami,water,xBD,0,0,17,0,0,18,our two models disagree here; check this area by eye,True,0,2,13,2,0,18,our two models disagree here; check this area by eye,True
+pinery_bushfire_00000013_post_disaster.png,pinery_bushfire,fire,xBD,0,1,1,1,0,2,,True,0,0,0,0,0,1,,True
+pinery_bushfire_00000022_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,2,0,0,4,,True
+pinery_bushfire_00000032_post_disaster.png,pinery_bushfire,fire,xBD,9,2,7,2,0,8,,False,1,1,0,1,0,4,,True
+pinery_bushfire_00000155_post_disaster.png,pinery_bushfire,fire,xBD,0,1,1,1,0,2,,True,1,0,0,0,0,1,,True
+pinery_bushfire_00000265_post_disaster.png,pinery_bushfire,fire,xBD,1,0,0,0,0,0,none found,False,0,0,0,0,0,1,,True
+pinery_bushfire_00000296_post_disaster.png,pinery_bushfire,fire,xBD,1,0,0,0,0,0,none found,False,0,0,0,0,0,1,,True
+pinery_bushfire_00000303_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00000434_post_disaster.png,pinery_bushfire,fire,xBD,1,1,0,1,0,2,,True,0,0,3,0,0,6,,True
+pinery_bushfire_00000448_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00000488_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,1,0,0,0,0,1,,True
+pinery_bushfire_00000494_post_disaster.png,pinery_bushfire,fire,xBD,1,0,0,0,0,0,none found,False,1,1,0,1,0,4,,True
+pinery_bushfire_00000580_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00000585_post_disaster.png,pinery_bushfire,fire,xBD,3,0,0,0,0,0,none found,False,0,0,0,0,0,1,,True
+pinery_bushfire_00000592_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00000640_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,2,0,0,0,0,1,,False
+pinery_bushfire_00000707_post_disaster.png,pinery_bushfire,fire,xBD,1,1,3,1,0,4,,True,3,2,0,2,0,6,,True
+pinery_bushfire_00000797_post_disaster.png,pinery_bushfire,fire,xBD,0,2,0,2,0,4,,True,0,0,0,0,0,1,,True
+pinery_bushfire_00000837_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00000848_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00000914_post_disaster.png,pinery_bushfire,fire,xBD,0,1,1,1,0,2,,True,0,0,0,0,0,1,,True
+pinery_bushfire_00000947_post_disaster.png,pinery_bushfire,fire,xBD,0,1,0,1,0,2,,True,0,0,0,0,0,1,,True
+pinery_bushfire_00001053_post_disaster.png,pinery_bushfire,fire,xBD,0,0,1,0,0,1,,True,1,0,0,0,0,1,,True
+pinery_bushfire_00001098_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,2,0,0,4,,True
+pinery_bushfire_00001248_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00001327_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,1,0,0,3,,True
+pinery_bushfire_00001334_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00001347_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00001367_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00001386_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00001414_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00001435_post_disaster.png,pinery_bushfire,fire,xBD,1,0,1,0,0,1,,True,1,1,0,1,0,4,,True
+pinery_bushfire_00001457_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00001507_post_disaster.png,pinery_bushfire,fire,xBD,0,6,1,6,0,12,our two models disagree here; check this area by eye,True,2,0,0,0,0,1,,False
+pinery_bushfire_00001611_post_disaster.png,pinery_bushfire,fire,xBD,1,0,0,0,0,0,none found,False,0,0,0,0,0,1,,True
+pinery_bushfire_00001667_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00001681_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00001698_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00001705_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+pinery_bushfire_00001745_post_disaster.png,pinery_bushfire,fire,xBD,0,1,0,1,0,2,,True,1,0,0,0,0,1,,True
+pinery_bushfire_00001821_post_disaster.png,pinery_bushfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000020_post_disaster.png,portugal_wildfire,fire,xBD,0,1,4,1,0,5,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000051_post_disaster.png,portugal_wildfire,fire,xBD,0,1,0,1,0,2,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000061_post_disaster.png,portugal_wildfire,fire,xBD,0,0,1,0,0,1,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000110_post_disaster.png,portugal_wildfire,fire,xBD,2,0,2,0,0,2,,True,0,0,1,0,0,3,,True
+portugal_wildfire_00000142_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000171_post_disaster.png,portugal_wildfire,fire,xBD,0,0,3,0,0,4,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000172_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000192_post_disaster.png,portugal_wildfire,fire,xBD,1,1,5,1,0,6,,True,0,1,0,1,0,4,,True
+portugal_wildfire_00000200_post_disaster.png,portugal_wildfire,fire,xBD,0,1,0,1,0,2,,True,1,0,0,0,0,1,,True
+portugal_wildfire_00000209_post_disaster.png,portugal_wildfire,fire,xBD,5,8,6,8,4,12,,True,2,4,0,4,0,11,our two models disagree here; check this area by eye,True
+portugal_wildfire_00000215_post_disaster.png,portugal_wildfire,fire,xBD,2,2,6,2,0,7,,True,0,1,0,1,0,4,,True
+portugal_wildfire_00000238_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000243_post_disaster.png,portugal_wildfire,fire,xBD,0,1,2,1,0,2,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000278_post_disaster.png,portugal_wildfire,fire,xBD,0,0,1,0,0,1,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000328_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000332_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000340_post_disaster.png,portugal_wildfire,fire,xBD,0,3,4,3,0,6,,True,1,2,0,2,0,6,,True
+portugal_wildfire_00000349_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000366_post_disaster.png,portugal_wildfire,fire,xBD,1,3,6,3,0,8,,True,0,0,1,0,0,3,,True
+portugal_wildfire_00000371_post_disaster.png,portugal_wildfire,fire,xBD,0,0,1,0,0,1,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000373_post_disaster.png,portugal_wildfire,fire,xBD,0,0,1,0,0,1,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000410_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000419_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000422_post_disaster.png,portugal_wildfire,fire,xBD,0,0,1,0,0,1,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000428_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,1,0,0,3,,True
+portugal_wildfire_00000448_post_disaster.png,portugal_wildfire,fire,xBD,0,1,1,1,0,2,,True,1,0,0,0,0,1,,True
+portugal_wildfire_00000451_post_disaster.png,portugal_wildfire,fire,xBD,0,0,6,0,0,7,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000486_post_disaster.png,portugal_wildfire,fire,xBD,1,4,2,4,0,8,,True,1,0,0,0,0,1,,True
+portugal_wildfire_00000492_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,1,0,0,3,,True
+portugal_wildfire_00000496_post_disaster.png,portugal_wildfire,fire,xBD,2,3,2,3,0,6,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000513_post_disaster.png,portugal_wildfire,fire,xBD,0,0,1,0,0,1,,True,0,0,2,0,0,4,,True
+portugal_wildfire_00000526_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000557_post_disaster.png,portugal_wildfire,fire,xBD,0,0,3,0,0,4,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000561_post_disaster.png,portugal_wildfire,fire,xBD,0,1,3,1,0,4,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000585_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000628_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000666_post_disaster.png,portugal_wildfire,fire,xBD,9,12,8,12,6,18,our two models disagree here; check this area by eye,True,2,0,1,0,0,3,,True
+portugal_wildfire_00000684_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000691_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,1,0,1,0,4,,True
+portugal_wildfire_00000707_post_disaster.png,portugal_wildfire,fire,xBD,2,3,4,3,0,6,,True,1,1,0,1,0,4,,True
+portugal_wildfire_00000725_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000729_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000740_post_disaster.png,portugal_wildfire,fire,xBD,0,0,4,0,0,5,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000743_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000754_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000757_post_disaster.png,portugal_wildfire,fire,xBD,0,0,1,0,0,1,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000758_post_disaster.png,portugal_wildfire,fire,xBD,0,0,2,0,0,2,,True,0,0,1,0,0,3,,True
+portugal_wildfire_00000805_post_disaster.png,portugal_wildfire,fire,xBD,4,6,8,6,2,10,,True,0,2,1,2,0,5,,True
+portugal_wildfire_00000831_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000849_post_disaster.png,portugal_wildfire,fire,xBD,0,0,6,0,0,7,,True,0,0,3,0,0,6,,True
+portugal_wildfire_00000858_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000887_post_disaster.png,portugal_wildfire,fire,xBD,0,0,1,0,0,1,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000898_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000902_post_disaster.png,portugal_wildfire,fire,xBD,0,1,0,1,0,2,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000914_post_disaster.png,portugal_wildfire,fire,xBD,0,0,1,0,0,1,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00000923_post_disaster.png,portugal_wildfire,fire,xBD,1,0,0,0,0,0,none found,False,0,0,0,0,0,1,,True
+portugal_wildfire_00001050_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001053_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001081_post_disaster.png,portugal_wildfire,fire,xBD,0,3,2,3,0,6,,True,0,1,0,1,0,4,,True
+portugal_wildfire_00001098_post_disaster.png,portugal_wildfire,fire,xBD,0,0,1,0,0,1,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001151_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,1,0,0,0,0,1,,True
+portugal_wildfire_00001225_post_disaster.png,portugal_wildfire,fire,xBD,1,1,2,1,0,2,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001227_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001231_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001258_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001262_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001263_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001264_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001275_post_disaster.png,portugal_wildfire,fire,xBD,0,0,2,0,0,2,,True,0,0,1,0,0,3,,True
+portugal_wildfire_00001287_post_disaster.png,portugal_wildfire,fire,xBD,0,1,0,1,0,2,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001308_post_disaster.png,portugal_wildfire,fire,xBD,1,0,0,0,0,0,none found,False,1,0,0,0,0,1,,True
+portugal_wildfire_00001344_post_disaster.png,portugal_wildfire,fire,xBD,0,0,1,0,0,1,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001390_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,1,0,0,0,0,1,,True
+portugal_wildfire_00001392_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001414_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,1,0,0,0,0,1,,True
+portugal_wildfire_00001420_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001422_post_disaster.png,portugal_wildfire,fire,xBD,7,4,3,4,1,7,,True,0,1,1,1,0,3,,True
+portugal_wildfire_00001444_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001450_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001466_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001470_post_disaster.png,portugal_wildfire,fire,xBD,0,1,1,1,0,2,,True,1,0,0,0,0,1,,True
+portugal_wildfire_00001484_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001500_post_disaster.png,portugal_wildfire,fire,xBD,7,9,7,9,5,13,,True,0,1,0,1,0,4,,True
+portugal_wildfire_00001522_post_disaster.png,portugal_wildfire,fire,xBD,0,4,0,4,0,9,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001542_post_disaster.png,portugal_wildfire,fire,xBD,2,3,4,3,0,6,,True,0,0,1,0,0,3,,True
+portugal_wildfire_00001570_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001575_post_disaster.png,portugal_wildfire,fire,xBD,0,5,5,5,3,7,,False,2,0,0,0,0,1,,False
+portugal_wildfire_00001581_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001586_post_disaster.png,portugal_wildfire,fire,xBD,4,6,9,6,1,11,,True,1,4,1,4,0,10,,True
+portugal_wildfire_00001590_post_disaster.png,portugal_wildfire,fire,xBD,0,1,1,1,0,2,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001603_post_disaster.png,portugal_wildfire,fire,xBD,0,1,1,1,0,2,,True,0,0,1,0,0,3,,True
+portugal_wildfire_00001626_post_disaster.png,portugal_wildfire,fire,xBD,0,0,1,0,0,1,,True,1,0,0,0,0,1,,True
+portugal_wildfire_00001678_post_disaster.png,portugal_wildfire,fire,xBD,0,0,0,0,0,0,none found,True,1,0,0,0,0,1,,True
+portugal_wildfire_00001693_post_disaster.png,portugal_wildfire,fire,xBD,0,4,5,4,1,7,,False,2,0,0,0,0,1,,False
+portugal_wildfire_00001700_post_disaster.png,portugal_wildfire,fire,xBD,5,3,1,3,0,6,,True,2,0,0,0,0,1,,False
+portugal_wildfire_00001702_post_disaster.png,portugal_wildfire,fire,xBD,3,5,14,5,0,16,our two models disagree here; check this area by eye,True,1,1,2,1,0,4,,True
+portugal_wildfire_00001707_post_disaster.png,portugal_wildfire,fire,xBD,4,11,10,11,7,15,,False,3,2,2,2,0,4,,True
+portugal_wildfire_00001709_post_disaster.png,portugal_wildfire,fire,xBD,0,0,1,0,0,1,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001733_post_disaster.png,portugal_wildfire,fire,xBD,1,0,0,0,0,0,none found,False,1,0,0,0,0,1,,True
+portugal_wildfire_00001741_post_disaster.png,portugal_wildfire,fire,xBD,0,1,2,1,0,2,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001764_post_disaster.png,portugal_wildfire,fire,xBD,0,0,2,0,0,2,,True,0,0,0,0,0,1,,True
+portugal_wildfire_00001782_post_disaster.png,portugal_wildfire,fire,xBD,2,5,0,5,0,11,our two models disagree here; check this area by eye,True,1,2,0,2,0,6,,True
+portugal_wildfire_00001801_post_disaster.png,portugal_wildfire,fire,xBD,14,13,16,13,7,19,our two models disagree here; check this area by eye,True,3,3,2,3,0,6,,True
+portugal_wildfire_00001845_post_disaster.png,portugal_wildfire,fire,xBD,2,1,2,1,0,2,,True,1,1,0,1,0,4,,True
+portugal_wildfire_00001861_post_disaster.png,portugal_wildfire,fire,xBD,2,6,12,6,0,14,our two models disagree here; check this area by eye,True,1,1,5,1,0,8,,True
+santa_rosa_wildfire_00000013_post_disaster.png,santa_rosa_wildfire,fire,xBD,0,1,0,1,0,2,,True,0,0,0,0,0,1,,True
+santa_rosa_wildfire_00000017_post_disaster.png,santa_rosa_wildfire,fire,xBD,1,1,1,1,0,2,,True,0,0,0,0,0,1,,True
+santa_rosa_wildfire_00000058_post_disaster.png,santa_rosa_wildfire,fire,xBD,65,39,69,39,8,70,our two models disagree here; check this area by eye,True,0,5,12,5,0,17,our two models disagree here; check this area by eye,True
+santa_rosa_wildfire_00000069_post_disaster.png,santa_rosa_wildfire,fire,xBD,1,2,0,2,0,4,,True,1,0,0,0,0,1,,True
+santa_rosa_wildfire_00000082_post_disaster.png,santa_rosa_wildfire,fire,xBD,4,4,6,4,0,8,,True,0,0,0,0,0,1,,True
+santa_rosa_wildfire_00000091_post_disaster.png,santa_rosa_wildfire,fire,xBD,4,3,4,3,0,6,,True,0,0,0,0,0,1,,True
+santa_rosa_wildfire_00000097_post_disaster.png,santa_rosa_wildfire,fire,xBD,6,4,13,4,0,14,our two models disagree here; check this area by eye,True,0,0,4,0,0,7,,True
+santa_rosa_wildfire_00000140_post_disaster.png,santa_rosa_wildfire,fire,xBD,14,16,24,16,5,27,our two models disagree here; check this area by eye,True,0,0,1,0,0,3,,True
+santa_rosa_wildfire_00000145_post_disaster.png,santa_rosa_wildfire,fire,xBD,0,0,4,0,0,5,,True,0,1,6,1,0,9,,True
+santa_rosa_wildfire_00000151_post_disaster.png,santa_rosa_wildfire,fire,xBD,3,4,3,4,1,7,,True,0,0,0,0,0,1,,True
+santa_rosa_wildfire_00000165_post_disaster.png,santa_rosa_wildfire,fire,xBD,0,1,5,1,0,6,,True,0,6,12,6,0,17,our two models disagree here; check this area by eye,True
+santa_rosa_wildfire_00000201_post_disaster.png,santa_rosa_wildfire,fire,xBD,4,2,5,2,0,7,,True,1,0,0,0,0,1,,True
+santa_rosa_wildfire_00000227_post_disaster.png,santa_rosa_wildfire,fire,xBD,5,7,3,7,1,13,our two models disagree here; check this area by eye,True,2,0,0,0,0,1,,False
+santa_rosa_wildfire_00000238_post_disaster.png,santa_rosa_wildfire,fire,xBD,0,0,2,0,0,2,,True,0,1,20,1,0,26,our two models disagree here; check this area by eye,True
+santa_rosa_wildfire_00000241_post_disaster.png,santa_rosa_wildfire,fire,xBD,5,5,5,5,3,7,,True,0,0,0,0,0,1,,True
+santa_rosa_wildfire_00000298_post_disaster.png,santa_rosa_wildfire,fire,xBD,1,4,5,4,1,7,,True,0,7,0,7,0,18,our two models disagree here; check this area by eye,True
+santa_rosa_wildfire_00000316_post_disaster.png,santa_rosa_wildfire,fire,xBD,0,0,9,0,0,10,,True,0,0,8,0,0,12,our two models disagree here; check this area by eye,True
+santa_rosa_wildfire_00000357_post_disaster.png,santa_rosa_wildfire,fire,xBD,14,18,30,18,4,32,our two models disagree here; check this area by eye,True,1,1,2,1,0,4,,True
+santa_rosa_wildfire_00000361_post_disaster.png,santa_rosa_wildfire,fire,xBD,2,2,6,2,0,7,,True,0,0,2,0,0,4,,True
+santa_rosa_wildfire_00000371_post_disaster.png,santa_rosa_wildfire,fire,xBD,0,0,4,0,0,5,,True,0,0,39,0,0,49,our two models disagree here; check this area by eye,True
+shovi_landslide_post_1025.png,shovi_landslide,other,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+socal_fire_00000002_post_disaster.png,socal_fire,fire,xBD,0,0,4,0,0,5,,True,0,0,0,0,0,1,,True
+socal_fire_00000036_post_disaster.png,socal_fire,fire,xBD,0,1,0,1,0,2,,True,0,0,0,0,0,1,,True
+socal_fire_00000038_post_disaster.png,socal_fire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,2,0,0,4,,True
+socal_fire_00000041_post_disaster.png,socal_fire,fire,xBD,0,1,0,1,0,2,,True,0,0,0,0,0,1,,True
+socal_fire_00000054_post_disaster.png,socal_fire,fire,xBD,0,5,1,5,0,10,,True,0,0,0,0,0,1,,True
+socal_fire_00000202_post_disaster.png,socal_fire,fire,xBD,13,14,16,14,9,19,,True,0,0,0,0,0,1,,True
+socal_fire_00000345_post_disaster.png,socal_fire,fire,xBD,0,0,1,0,0,1,,True,0,0,0,0,0,1,,True
+socal_fire_00000526_post_disaster.png,socal_fire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+socal_fire_00000553_post_disaster.png,socal_fire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+socal_fire_00000557_post_disaster.png,socal_fire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+socal_fire_00000620_post_disaster.png,socal_fire,fire,xBD,4,6,5,6,3,9,,True,1,0,1,0,0,3,,True
+socal_fire_00000641_post_disaster.png,socal_fire,fire,xBD,0,0,1,0,0,1,,True,0,0,0,0,0,1,,True
+socal_fire_00000643_post_disaster.png,socal_fire,fire,xBD,0,0,1,0,0,1,,True,0,0,3,0,0,6,,True
+socal_fire_00000648_post_disaster.png,socal_fire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,1,0,0,3,,True
+socal_fire_00000653_post_disaster.png,socal_fire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+socal_fire_00000753_post_disaster.png,socal_fire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+socal_fire_00000782_post_disaster.png,socal_fire,fire,xBD,0,0,1,0,0,1,,True,0,0,1,0,0,3,,True
+socal_fire_00000803_post_disaster.png,socal_fire,fire,xBD,5,5,20,5,0,21,our two models disagree here; check this area by eye,True,1,0,1,0,0,3,,True
+socal_fire_00000817_post_disaster.png,socal_fire,fire,xBD,18,24,45,24,1,47,our two models disagree here; check this area by eye,True,0,0,1,0,0,3,,True
+socal_fire_00000824_post_disaster.png,socal_fire,fire,xBD,1,1,1,1,0,2,,True,0,0,0,0,0,1,,True
+socal_fire_00000866_post_disaster.png,socal_fire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+socal_fire_00000912_post_disaster.png,socal_fire,fire,xBD,1,0,1,0,0,1,,True,4,0,0,0,0,1,,False
+socal_fire_00000970_post_disaster.png,socal_fire,fire,xBD,1,8,8,8,5,11,,False,1,0,0,0,0,1,,True
+socal_fire_00001000_post_disaster.png,socal_fire,fire,xBD,9,12,19,12,3,21,our two models disagree here; check this area by eye,True,0,0,4,0,0,7,,True
+socal_fire_00001013_post_disaster.png,socal_fire,fire,xBD,2,4,4,4,2,6,,True,0,0,0,0,0,1,,True
+socal_fire_00001017_post_disaster.png,socal_fire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,1,0,0,3,,True
+socal_fire_00001027_post_disaster.png,socal_fire,fire,xBD,0,0,3,0,0,4,,True,0,0,0,0,0,1,,True
+socal_fire_00001066_post_disaster.png,socal_fire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,1,0,0,3,,True
+socal_fire_00001081_post_disaster.png,socal_fire,fire,xBD,0,1,0,1,0,2,,True,0,0,0,0,0,1,,True
+socal_fire_00001125_post_disaster.png,socal_fire,fire,xBD,0,0,2,0,0,2,,True,0,0,0,0,0,1,,True
+socal_fire_00001148_post_disaster.png,socal_fire,fire,xBD,0,0,3,0,0,4,,True,1,0,1,0,0,3,,True
+socal_fire_00001159_post_disaster.png,socal_fire,fire,xBD,1,1,2,1,0,2,,True,0,0,1,0,0,3,,True
+socal_fire_00001189_post_disaster.png,socal_fire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+socal_fire_00001233_post_disaster.png,socal_fire,fire,xBD,0,0,0,0,0,0,none found,True,0,3,1,3,0,8,,True
+socal_fire_00001313_post_disaster.png,socal_fire,fire,xBD,0,0,0,0,0,0,none found,True,0,0,0,0,0,1,,True
+socal_fire_00001354_post_disaster.png,socal_fire,fire,xBD,0,0,1,0,0,1,,True,0,0,0,0,0,1,,True
+socal_fire_00001360_post_disaster.png,socal_fire,fire,xBD,0,0,1,0,0,1,,True,0,0,1,0,0,3,,True
+socal_fire_00001385_post_disaster.png,socal_fire,fire,xBD,5,2,6,2,0,7,,True,0,0,2,0,0,4,,True
+sunda_tsunami_00000004_post_disaster.png,sunda_tsunami,water,xBD,0,2,16,2,0,18,our two models disagree here; check this area by eye,True,0,11,3,11,0,24,our two models disagree here; check this area by eye,True
+sunda_tsunami_00000014_post_disaster.png,sunda_tsunami,water,xBD,0,0,1,0,0,6,,True,0,1,2,1,0,4,,True
+sunda_tsunami_00000049_post_disaster.png,sunda_tsunami,water,xBD,0,2,3,2,0,5,,True,0,2,0,2,0,6,,True
+sunda_tsunami_00000053_post_disaster.png,sunda_tsunami,water,xBD,0,0,4,0,0,5,,True,0,4,9,4,0,13,our two models disagree here; check this area by eye,True
+turkey_earthquake0_post_353.png,turkey_earthquake,quake,other,0,0,2,2,0,4,,True,0,0,0,0,0,2,,True
+turkey_earthquake0_post_370.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+turkey_earthquake0_post_380.png,turkey_earthquake,quake,other,4,0,6,6,0,12,our two models disagree here; check this area by eye,True,0,0,0,0,0,2,,True
+turkey_earthquake0_post_383.png,turkey_earthquake,quake,other,0,0,2,2,0,4,,True,0,0,0,0,0,2,,True
+turkey_earthquake0_post_388.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,1,0,0,0,6,,True
+turkey_earthquake0_post_394.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+turkey_earthquake0_post_400.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+turkey_earthquake0_post_410.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+turkey_earthquake0_post_438.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+turkey_earthquake0_post_443.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+turkey_earthquake0_post_446.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+turkey_earthquake0_post_453.png,turkey_earthquake,quake,other,0,0,1,1,0,2,,True,0,0,0,0,0,2,,True
+turkey_earthquake0_post_456.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+turkey_earthquake0_post_475.png,turkey_earthquake,quake,other,0,0,1,1,0,2,,True,0,0,0,0,0,2,,True
+turkey_earthquake1_post_480.png,turkey_earthquake,quake,other,2,0,0,0,0,0,none found,False,2,0,0,0,0,2,,True
+turkey_earthquake1_post_481.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,2,0,0,0,0,2,,True
+turkey_earthquake1_post_490.png,turkey_earthquake,quake,other,1,0,0,0,0,0,none found,False,1,0,0,0,0,2,,True
+turkey_earthquake1_post_497.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+turkey_earthquake1_post_534.png,turkey_earthquake,quake,other,0,0,13,13,1,25,our two models disagree here; check this area by eye,False,4,0,1,1,0,7,,True
+turkey_earthquake1_post_547.png,turkey_earthquake,quake,other,0,0,4,4,0,9,,True,3,0,0,0,0,2,,False
+turkey_earthquake1_post_552.png,turkey_earthquake,quake,other,0,0,10,10,0,20,our two models disagree here; check this area by eye,True,1,0,0,0,0,2,,True
+turkey_earthquake1_post_568.png,turkey_earthquake,quake,other,2,0,5,5,0,11,our two models disagree here; check this area by eye,True,2,0,1,1,0,7,,True
+turkey_earthquake1_post_573.png,turkey_earthquake,quake,other,30,0,52,52,9,95,our two models disagree here; check this area by eye,True,17,0,1,1,0,7,,False
+turkey_earthquake1_post_577.png,turkey_earthquake,quake,other,3,0,9,9,0,18,our two models disagree here; check this area by eye,True,2,0,1,1,0,7,,True
+turkey_earthquake1_post_588.png,turkey_earthquake,quake,other,0,0,3,3,0,7,,True,3,0,0,0,0,2,,False
+turkey_earthquake1_post_596.png,turkey_earthquake,quake,other,5,0,32,32,4,60,our two models disagree here; check this area by eye,True,2,0,0,0,0,2,,True
+turkey_earthquake3_post_628.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+turkey_earthquake3_post_631.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+turkey_earthquake3_post_640.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+turkey_earthquake3_post_647.png,turkey_earthquake,quake,other,0,0,1,1,0,2,,True,0,0,2,2,0,10,,True
+turkey_earthquake3_post_654.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,4,0,1,1,0,7,,True
+turkey_earthquake3_post_658.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,2,0,0,0,0,2,,True
+turkey_earthquake3_post_665.png,turkey_earthquake,quake,other,0,0,3,3,0,7,,True,1,0,1,1,0,7,,True
+turkey_earthquake3_post_685.png,turkey_earthquake,quake,other,0,0,3,3,0,7,,True,0,0,0,0,0,2,,True
+turkey_earthquake3_post_687.png,turkey_earthquake,quake,other,0,0,3,3,0,7,,True,0,6,1,1,0,9,,True
+turkey_earthquake3_post_688.png,turkey_earthquake,quake,other,1,0,4,4,0,9,,True,1,0,2,2,0,10,,True
+turkey_earthquake3_post_692.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+turkey_earthquake3_post_703.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,1,1,0,7,,True
+turkey_earthquake3_post_704.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+turkey_earthquake4_post_727.png,turkey_earthquake,quake,other,10,0,31,31,4,58,our two models disagree here; check this area by eye,True,10,0,47,47,0,100,our two models disagree here; check this area by eye,True
+turkey_earthquake4_post_750.png,turkey_earthquake,quake,other,0,0,4,4,0,9,,True,0,0,0,0,0,2,,True
+turkey_earthquake4_post_759.png,turkey_earthquake,quake,other,2,0,3,3,0,7,,True,12,0,5,5,0,12,our two models disagree here; check this area by eye,True
+turkey_earthquake4_post_764.png,turkey_earthquake,quake,other,14,0,61,61,11,111,our two models disagree here; check this area by eye,True,38,0,46,46,0,98,our two models disagree here; check this area by eye,True
+turkey_earthquake4_post_776.png,turkey_earthquake,quake,other,32,0,75,75,14,136,our two models disagree here; check this area by eye,True,33,0,34,34,0,73,our two models disagree here; check this area by eye,True
+turkey_earthquake4_post_778.png,turkey_earthquake,quake,other,2,0,23,23,2,44,our two models disagree here; check this area by eye,True,2,0,52,52,0,110,our two models disagree here; check this area by eye,True
+turkey_earthquake4_post_779.png,turkey_earthquake,quake,other,3,0,53,53,9,97,our two models disagree here; check this area by eye,False,5,0,62,62,0,130,our two models disagree here; check this area by eye,True
+turkey_earthquake4_post_785.png,turkey_earthquake,quake,other,27,0,28,28,3,53,our two models disagree here; check this area by eye,True,31,0,17,17,0,38,our two models disagree here; check this area by eye,True
+turkey_earthquake5_post_792.png,turkey_earthquake,quake,other,1,0,4,4,0,9,,True,2,0,1,1,0,7,,True
+turkey_earthquake5_post_808.png,turkey_earthquake,quake,other,0,0,4,4,0,9,,True,0,0,1,1,0,7,,True
+turkey_earthquake5_post_826.png,turkey_earthquake,quake,other,1,0,6,6,0,12,our two models disagree here; check this area by eye,True,0,0,21,21,0,46,our two models disagree here; check this area by eye,True
+turkey_earthquake5_post_832.png,turkey_earthquake,quake,other,0,0,3,3,0,7,,True,0,0,0,0,0,2,,True
+turkey_earthquake5_post_844.png,turkey_earthquake,quake,other,0,0,7,7,0,14,our two models disagree here; check this area by eye,True,0,0,0,0,0,2,,True
+turkey_earthquake5_post_859.png,turkey_earthquake,quake,other,0,0,1,1,0,2,,True,1,0,0,0,0,2,,True
+turkey_earthquake5_post_864.png,turkey_earthquake,quake,other,1,0,3,3,0,7,,True,2,0,0,0,0,2,,True
+turkey_earthquake5_post_884.png,turkey_earthquake,quake,other,0,0,3,3,0,7,,True,1,0,0,0,0,2,,True
+turkey_earthquake5_post_912.png,turkey_earthquake,quake,other,0,0,4,4,0,9,,True,0,0,2,2,0,10,,True
+turkey_earthquake5_post_920.png,turkey_earthquake,quake,other,0,0,1,1,0,2,,True,2,0,3,3,0,8,,True
+turkey_earthquake5_post_921.png,turkey_earthquake,quake,other,1,0,1,1,0,2,,True,0,0,1,1,0,7,,True
+turkey_earthquake5_post_922.png,turkey_earthquake,quake,other,0,0,4,4,0,9,,True,0,0,2,2,0,10,,True
+turkey_earthquake7_post_935.png,turkey_earthquake,quake,other,0,0,8,8,0,16,our two models disagree here; check this area by eye,True,0,0,0,0,0,2,,True
+turkey_earthquake7_post_937.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+turkey_earthquake7_post_959.png,turkey_earthquake,quake,other,2,0,5,5,0,11,our two models disagree here; check this area by eye,True,1,1,2,2,0,8,,True
+turkey_earthquake7_post_961.png,turkey_earthquake,quake,other,0,0,9,9,0,18,our two models disagree here; check this area by eye,True,0,0,0,0,0,2,,True
+turkey_earthquake7_post_981.png,turkey_earthquake,quake,other,0,0,0,0,0,0,none found,True,0,0,0,0,0,2,,True
+tuscaloosa_tornado_00000026_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+tuscaloosa_tornado_00000036_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,0,0,0,1,,True,0,1,0,1,0,4,,True
+tuscaloosa_tornado_00000055_post_disaster.png,tuscaloosa_tornado,wind,xBD,4,2,7,2,0,13,our two models disagree here; check this area by eye,True,32,24,28,24,14,34,our two models disagree here; check this area by eye,True
+tuscaloosa_tornado_00000066_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,0,0,0,1,,True,0,2,3,2,0,5,,True
+tuscaloosa_tornado_00000073_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,11,0,0,16,our two models disagree here; check this area by eye,True
+tuscaloosa_tornado_00000086_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+tuscaloosa_tornado_00000108_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,1,5,1,0,10,,True,40,44,67,44,10,78,our two models disagree here; check this area by eye,True
+tuscaloosa_tornado_00000129_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,0,0,0,1,,True,10,9,4,9,0,18,our two models disagree here; check this area by eye,True
+tuscaloosa_tornado_00000142_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,2,1,2,0,5,,True,0,0,3,0,0,6,,True
+tuscaloosa_tornado_00000176_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+tuscaloosa_tornado_00000185_post_disaster.png,tuscaloosa_tornado,wind,xBD,1,0,2,0,0,4,,True,22,24,23,24,17,31,our two models disagree here; check this area by eye,True
+tuscaloosa_tornado_00000200_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,0,0,0,1,,True,6,7,10,7,0,14,our two models disagree here; check this area by eye,True
+tuscaloosa_tornado_00000204_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,0,0,0,1,,True,0,2,7,2,0,11,our two models disagree here; check this area by eye,True
+tuscaloosa_tornado_00000209_post_disaster.png,tuscaloosa_tornado,wind,xBD,14,8,9,8,2,14,our two models disagree here; check this area by eye,True,3,4,1,4,0,10,,True
+tuscaloosa_tornado_00000244_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,3,0,0,7,,True,7,9,7,9,3,15,our two models disagree here; check this area by eye,True
+tuscaloosa_tornado_00000255_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,4,0,0,9,,True,0,0,10,0,0,15,our two models disagree here; check this area by eye,True
+tuscaloosa_tornado_00000257_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+tuscaloosa_tornado_00000286_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,3,0,0,6,,True
+tuscaloosa_tornado_00000303_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,9,0,0,13,our two models disagree here; check this area by eye,True
+tuscaloosa_tornado_00000304_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,1,0,0,3,,True,0,0,2,0,0,4,,True
+tuscaloosa_tornado_00000309_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,0,0,0,1,,True
+tuscaloosa_tornado_00000334_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,0,0,0,1,,True,0,0,3,0,0,6,,True
+tuscaloosa_tornado_00000341_post_disaster.png,tuscaloosa_tornado,wind,xBD,0,0,0,0,0,1,,True,3,8,12,8,0,16,our two models disagree here; check this area by eye,True
+woolsey_fire_00000123_post_disaster.png,woolsey_fire,fire,xBD,1,4,2,4,0,8,,True,0,0,1,0,0,3,,True
+woolsey_fire_00000193_post_disaster.png,woolsey_fire,fire,xBD,5,2,3,2,0,5,,True,0,0,1,0,0,3,,True
+woolsey_fire_00000265_post_disaster.png,woolsey_fire,fire,xBD,1,1,1,1,0,2,,True,0,0,0,0,0,1,,True
+woolsey_fire_00000391_post_disaster.png,woolsey_fire,fire,xBD,1,1,2,1,0,2,,True,0,0,0,0,0,1,,True
+woolsey_fire_00000419_post_disaster.png,woolsey_fire,fire,xBD,1,0,2,0,0,2,,True,0,0,0,0,0,1,,True
+woolsey_fire_00000485_post_disaster.png,woolsey_fire,fire,xBD,1,0,0,0,0,0,none found,False,0,0,0,0,0,1,,True
+woolsey_fire_00000669_post_disaster.png,woolsey_fire,fire,xBD,1,1,0,1,0,2,,True,0,0,0,0,0,1,,True
+woolsey_fire_00000754_post_disaster.png,woolsey_fire,fire,xBD,4,6,5,6,3,9,,True,0,1,0,1,0,4,,True
