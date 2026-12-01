@@ -9,6 +9,10 @@
   - Lighthouse scores: performance 91, accessibility 100, best practices 100, SEO 91.
 
   **One blocker remains, older than his work:** `npm run build` runs the guidelines check first (`prebuild`). That check fails, because `public/guidelines/searches.json` no longer matches its sources (since the 24 Nov commit). So the site can't be rebuilt, on the PC or on Vercel. Fixing it is Abrar's call.
+  - **Fixed the same day (Abrar's go):**
+    - **The cause** was line endings, not out-of-date content. Git on Windows checks `searches.json` out with Windows line endings (CRLF), and the check compared it byte for byte with its own Linux-style (LF) output. On this PC the file had been written after checkout, so it passed here; a fresh Windows clone such as Aryan's failed.
+    - **The fix:** `scripts/make-guidelines.ts` now ignores the difference in line endings, in its sources and in the comparison. The file's content is unchanged (rebuilt byte-identical).
+    - **Tested:** the check passes on both a Windows-style and a Linux-style copy of the file.
 - **1 Dec, 16:05: Tamanna's Task A (step A1) is done: the after-only U-Net (R9) doesn't transfer to drone photos** ([README](Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md), commit `c249639dd`). Checked against her files.
   - **The run:** RescueNet's 450 test photos, shrunk to 0.5 m per pixel, with TTA, on a CPU (17.5 min, no GPU hours). All 7 checks passed.
   - **Results:** building IoU **0.318** (bar 0.47) and destroyed IoU **0.099** (bar 0.23). mIoU 0.365, against 0.540 on clean validation. Both fall inside her expectation, written before the run.

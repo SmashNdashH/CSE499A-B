@@ -77,7 +77,7 @@ const evidence = {
 
 const out = JSON.stringify({ run: RUN, index: INDEX, searches, citations, evidence }, null, 1) + '\n';
 if (process.argv.includes('--check')) {
-  if (!fs.existsSync(OUT) || fs.readFileSync(OUT, 'utf8') !== out) {
+  if (!fs.existsSync(OUT) || fs.readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n') !== out) {   // a Windows checkout's CRLF copy still counts as in sync
     console.error(`${path.relative(SITE, OUT)} doesn't match its sources. Run: node scripts/make-guidelines.ts`);
     process.exit(1);
   }
