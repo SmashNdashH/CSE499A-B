@@ -1,6 +1,14 @@
 # CSE499B progress tracker
 
 **Last updated:** 1 Dec 2026.
+- **1 Dec, 16:42: Aryan's part 1 follow-up is pushed** (`477a3854a`). All five open items are done:
+  - the model file is in place (33,163,619 bytes, git-ignored);
+  - lint passes, with the demo-video script ignored;
+  - installability: 0 manifest errors and 0 installability errors;
+  - "Try it" on the sample pair takes 1.91 s online and 1.53 s offline from the stored copy, with `crossOriginIsolated` true;
+  - Lighthouse scores: performance 91, accessibility 100, best practices 100, SEO 91.
+
+  **One blocker remains, older than his work:** `npm run build` runs the guidelines check first (`prebuild`). That check fails, because `public/guidelines/searches.json` no longer matches its sources (since the 24 Nov commit). So the site can't be rebuilt, on the PC or on Vercel. Fixing it is Abrar's call.
 - **1 Dec, 16:05: Tamanna's Task A (step A1) is done: the after-only U-Net (R9) doesn't transfer to drone photos** ([README](Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md), commit `c249639dd`). Checked against her files.
   - **The run:** RescueNet's 450 test photos, shrunk to 0.5 m per pixel, with TTA, on a CPU (17.5 min, no GPU hours). All 7 checks passed.
   - **Results:** building IoU **0.318** (bar 0.47) and destroyed IoU **0.099** (bar 0.23). mIoU 0.365, against 0.540 on clean validation. Both fall inside her expectation, written before the run.

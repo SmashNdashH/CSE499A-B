@@ -25,7 +25,9 @@ const RUN = RUN_DIR + 'llm_calls.jsonl';
 const INDEX = KR2 + 'guideline_chunks.jsonl';
 const OUT = path.join(SITE, 'public', 'guidelines', 'searches.json');
 
-const read = (p: string) => fs.readFileSync(path.join(REPO, p), 'utf8');
+// Line endings normalised to LF: git on Windows checks text files out with CRLF, on Linux (Vercel) with LF, and the
+// output must be the same on both, or the build's --check fails on one of them (1 Dec 2026).
+const read = (p: string) => fs.readFileSync(path.join(REPO, p), 'utf8').replace(/\r\n/g, '\n');
 const lines = (p: string) => read(p).split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l));
 const chunks = new Map(lines(INDEX).map((c: any) => [c.id, c]));
 const passage = (id: string) => {

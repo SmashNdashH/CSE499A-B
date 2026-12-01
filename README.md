@@ -1,4 +1,4 @@
-> **Latest:** [Every result, comparison and decision (1 Dec 2026)](#4-results-comparisons-and-decisions-as-of-1-dec-2026) | [Model comparison report](Essential_task_delegation/Model_Comparison_Report.md) | [Final deliverables plan (due 8 Dec)](Essential_task_delegation/Final_Deliverables_Plan.md) | [1-minute video demonstration (24 Nov 2026)](others/CSE499B_1-min_video_demonstration.mp4) | [Update 5 (18 Nov 2026)](others/CSE499B_update_5.pdf) | [Visual walkthrough & screenshots](Essential_task_delegation/Wireframes/README.md) | [All weekly updates and presentations](#5-weekly-updates-and-presentations) | [Progress tracker](Essential_task_delegation/Progress_Tracker.md) | [CSE499A archive](#cse499a-senior-design-i-archived-readme)
+> **Latest:** [Every result, comparison and decision (1 Dec 2026)](#4-results-comparisons-and-decisions-as-of-1-dec-2026) | [Model comparison report](Essential_task_delegation/Model_Comparison_Report.md) | [Final deliverables plan (due 8 Dec)](Essential_task_delegation/Final_Deliverables_Plan.md) | [1-minute video demonstration (24 Nov 2026)](others/CSE499B_1-min_video_demonstration.mp4) | [Update 5 (18 Nov 2026)](others/CSE499B_update_5.pdf) | [Visual walkthrough & screenshots](Essential_task_delegation/Wireframes/README.md) | [All weekly updates and presentations](#5-weekly-updates-and-presentations) | [Progress tracker](Essential_task_delegation/Progress_Tracker.md) | [CSE499A archive](others/CSE499A/README.md)
 
 ---
 
@@ -113,7 +113,7 @@ The gallery includes six validation pairs—one per disaster type—selected by 
 
 ## 4. Results, Comparisons and Decisions (as of 1 Dec 2026)
 
-This section is the consolidated record: every step we took, what it scored, what it was compared with, and what we decided. Each overview table is followed by collapsible blocks (click a title) with the full comparison behind each decision; the benchmark ranking is shown in full. The CSE499A experiments are in the [archived CSE499A README](#cse499a-senior-design-i-archived-readme) at the bottom. The full tables are in [`Model_Comparison_Report.md`](Essential_task_delegation/Model_Comparison_Report.md), every decision with its reason is in [`Task_Ledger.md`](Essential_task_delegation/Task_Ledger.md), and the day-by-day log is in [`Progress_Tracker.md`](Essential_task_delegation/Progress_Tracker.md). The final paper, slides, poster, website and app are due on 8 Dec ([`Final_Deliverables_Plan.md`](Essential_task_delegation/Final_Deliverables_Plan.md)).
+This section is the consolidated record: every step we took, what it scored, what it was compared with, and what we decided. Each overview table is followed by collapsible blocks (click a title) with the full comparison behind each decision; the benchmark ranking is shown in full. The CSE499A experiments are in the [archived CSE499A README](others/CSE499A/README.md). The full tables are in [`Model_Comparison_Report.md`](Essential_task_delegation/Model_Comparison_Report.md), every decision with its reason is in [`Task_Ledger.md`](Essential_task_delegation/Task_Ledger.md), and the day-by-day log is in [`Progress_Tracker.md`](Essential_task_delegation/Progress_Tracker.md). The final paper, slides, poster, website and app are due on 8 Dec ([`Final_Deliverables_Plan.md`](Essential_task_delegation/Final_Deliverables_Plan.md)).
 
 ### 4.1 How to read the numbers
 
@@ -170,8 +170,8 @@ This section is the consolidated record: every step we took, what it scored, wha
 | 11 | Mixing the two maps (E7, 19 Nov) | Five ways to combine the U-Net and find-then-grade, chosen on validation before the test | **C4 (U-Net on xBD-style photos, find-then-grade on the others): 0.3501** validation, **0.4296** on the 2,007 unseen test pairs | U-Net alone 0.3984, find-then-grade alone 0.3898 (test) | **C4 is the system's damage map** (table below) |
 | 12 | Field formats (L1, L1b, L1c) | ONNX, 8-bit with the first and last layers kept full precision | 33 MB, 1.6–1.8 s per photo on a CPU, loss ≤ 0.0014 destroyed IoU; 100% pixel match in a browser | Full precision | **The 8-bit U-Net is the field and browser model** |
 | 13 | A laptop with no GPU (L3 step 8, 30 Nov) | C4's full map (SAM 3 + grader) on a laptop CPU | 163.7 s per photo, 6.85 GB at peak; 7 of 8 outline sets match the GPU's | — | C4 can run with no GPU, slowly; the 8-bit U-Net stays the fast map |
-| 14 | Drone photos (Task A, Tamanna, 1 Dec) | The after-only U-Net (R9) on RescueNet's 450 drone test photos, shrunk to 0.5 m per pixel | Building IoU **0.318**, destroyed **0.099** | Bars fixed before the run: 0.47 and 0.23 | **Doesn't transfer to drone photos**; a fine-tune is the next question ([results](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md)) |
-| 15 | Generated before-photos (Layer 3, Ridita) | When no before-photo exists, generate one | Compressor check passed: 0.5755 mIoU with rebuilt before-photos, above the bar of 0.5604 | — | The fine-tune (step 3) is running; due 6 Dec ([Layer 3](Essential_task_delegation/Layer3_Task/Layer3_Task_Brief.md)) |
+| 14 | Drone photos (Task A, 1 Dec) | The after-only U-Net (R9) on RescueNet's 450 drone test photos, shrunk to 0.5 m per pixel | Building IoU **0.318**, destroyed **0.099** | Bars fixed before the run: 0.47 and 0.23 | **Doesn't transfer to drone photos**; a fine-tune is the next question ([results](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md)) |
+| 15 | Generated before-photos (Layer 3) | When no before-photo exists, generate one | Compressor check passed: 0.5755 mIoU with rebuilt before-photos, above the bar of 0.5604 | — | The fine-tune (step 3) is running; due 6 Dec ([Layer 3](Essential_task_delegation/Layer3_Task/Layer3_Task_Brief.md)) |
 
 **Why C4 works** ([E7](Essential_task_delegation/Champion_Task/E7-results/step2/README.md)): on the 2,007 unseen test pairs, the two methods score almost the same overall, but they fail in different places:
 
@@ -195,23 +195,23 @@ Click a step to see its full comparison. Numbers are on the 645 validation pairs
 
 Not directly comparable across groups: the A runs trained for 10 epochs only, the B and C runs were scored on photos shrunk to 512 px, and the D runs on random crops.
 
-| Run | Who | Change from the baseline | mIoU | Damaged IoU | Destroyed IoU | Note |
-|---|---|---|---|---|---|---|
-| **B1** | — | The CSE499A baseline | 0.4619 | 0.2636 | 0.1658 | Destroyed recall 0.661, precision 0.18 |
-| A1 | Aryan | 10-epoch reference | 0.3978 | 0.1831 | 0.0898 | 10 epochs |
-| A2 | Aryan | Sampler: destroyed photos 10×, damaged 5× | 0.4051 | 0.1783 | 0.1017 | 10 epochs |
-| A3 | Aryan | Copy-paste of damaged and destroyed buildings | 0.4017 | 0.1783 | 0.0949 | 10 epochs |
-| B2 | Tamanna | U-Net++ | 0.4405 | 0.2458 | 0.1307 | |
-| B3 | Tamanna | U-Net++ with scSE attention | 0.4367 | 0.2311 | 0.1252 | |
-| B4 | Tamanna | DeepLabV3+ | 0.4052 | 0.1935 | 0.0923 | Highest destroyed recall (0.761), precision 0.095 |
-| B5 | Tamanna | MA-Net | 0.2314 | 0 | 0 | Predicted background everywhere |
-| C2 | Noman | Focal Tversky 0.3 / 0.7 / 2.0 | 0.5181 | 0.3306 | 0.2568 | The biggest single gain |
-| C3 | Noman | Focal Tversky 0.25 / 0.75 / 1.33 | 0.5203 | 0.3333 | 0.2727 | |
-| C4 (sprint run) | Noman | Focal Tversky, then + Lovász for the last 8 epochs | 0.5233 | 0.3326 | 0.2722 | Not the C4 damage map |
-| **C5** | Noman | The same with a ResNet-50 encoder | **0.5296** | **0.3372** | **0.2790** | The sprint's best |
-| C6 | Noman | The same with EfficientNet-B4 | 0.5257 | 0.3355 | 0.2725 | 36% slower |
-| D1c + TTA | Ridita | Random 768 px crops, with TTA | 0.4902 | 0.3192 | 0.1953 | Scored on crops |
-| D3 + TTA | Ridita | Another 768 px model, with TTA | 0.4864 | 0.3044 | 0.1946 | |
+| Run | Change from the baseline | mIoU | Damaged IoU | Destroyed IoU | Note |
+|---|---|---|---|---|---|
+| **B1** | The CSE499A baseline | 0.4619 | 0.2636 | 0.1658 | Destroyed recall 0.661, precision 0.18 |
+| A1 | 10-epoch reference | 0.3978 | 0.1831 | 0.0898 | 10 epochs |
+| A2 | Sampler: destroyed photos 10×, damaged 5× | 0.4051 | 0.1783 | 0.1017 | 10 epochs |
+| A3 | Copy-paste of damaged and destroyed buildings | 0.4017 | 0.1783 | 0.0949 | 10 epochs |
+| B2 | U-Net++ | 0.4405 | 0.2458 | 0.1307 | |
+| B3 | U-Net++ with scSE attention | 0.4367 | 0.2311 | 0.1252 | |
+| B4 | DeepLabV3+ | 0.4052 | 0.1935 | 0.0923 | Highest destroyed recall (0.761), precision 0.095 |
+| B5 | MA-Net | 0.2314 | 0 | 0 | Predicted background everywhere |
+| C2 | Focal Tversky 0.3 / 0.7 / 2.0 | 0.5181 | 0.3306 | 0.2568 | The biggest single gain |
+| C3 | Focal Tversky 0.25 / 0.75 / 1.33 | 0.5203 | 0.3333 | 0.2727 | |
+| C4 (sprint run) | Focal Tversky, then + Lovász for the last 8 epochs | 0.5233 | 0.3326 | 0.2722 | Not the C4 damage map |
+| **C5** | The same with a ResNet-50 encoder | **0.5296** | **0.3372** | **0.2790** | The sprint's best |
+| C6 | The same with EfficientNet-B4 | 0.5257 | 0.3355 | 0.2725 | 36% slower |
+| D1c + TTA | Random 768 px crops, with TTA | 0.4902 | 0.3192 | 0.1953 | Scored on crops |
+| D3 + TTA | Another 768 px model, with TTA | 0.4864 | 0.3044 | 0.1946 | |
 
 Source: [Ablation_Study_Reference_and_QA_Prep.md §4](Essential_task_delegation/Ablation_Study_Reference_and_QA_Prep.md).
 </details>
@@ -251,7 +251,7 @@ Averaged over seeds, with TTA: **R1's recipe** mIoU 0.5445, destroyed 0.2831; **
 | E3 · SAM 3 as a finder | SAM 3, prompt "building", no training | Before-photo as a 2×2 grid: **building IoU 0.630** against R9's 0.591 (0.6302 against 0.5905 on clean pairs), 2.1 s per photo | **SAM 3 does the finding** (Gate G3) |
 | E5 · leak audit | Image hashes across train, validation and benchmark | 40 of 645 validation pairs share a before-photo with training; 186 benchmark questions use a training after-photo | Clean validation (605) and clean scores reported beside every number |
 | E6 · the test split | The official test split's ground truth, built once | 2,007 clean test pairs (414 from Turkey), nothing tuned on them | Used only to confirm choices made on validation |
-| BRIGHT audit (Ridita) | DisasterM3's copies of BRIGHT tiles checked for scale and alignment | 0.30 m per pixel (xBD: 1.25–2.82 m); before- and after-photos shifted by more than 2 px in 52% of pairs, more than 5 px in 10%, worst 56 px | Aligned crops tested for the grader (no help, step 8 below) |
+| BRIGHT audit | DisasterM3's copies of BRIGHT tiles checked for scale and alignment | 0.30 m per pixel (xBD: 1.25–2.82 m); before- and after-photos shifted by more than 2 px in 52% of pairs, more than 5 px in 10%, worst 56 px | Aligned crops tested for the grader (no help, step 8 below) |
 
 Sources: [Task_Ledger.md §4](Essential_task_delegation/Task_Ledger.md), [E1](Essential_task_delegation/Champion_Task/d4-champion-model-E1.ipynb), [D5](Essential_task_delegation/Champion_Task/d5-xbd-converter.ipynb), [E3](Essential_task_delegation/Champion_Task/e3-sam3-building-finding.ipynb), [E5](Essential_task_delegation/Champion_Task/E5-results/E5/README.md), [E6](Essential_task_delegation/Champion_Task/E6-results/E6/README.md).
 </details>
@@ -372,7 +372,7 @@ On a 4-thread CPU with no GPU, 645 validation pairs without TTA; time is the med
 </details>
 
 <details>
-<summary><b>Step 14 · Drone photos: R9 on RescueNet's 450 test photos (Tamanna, 1 Dec)</b></summary>
+<summary><b>Step 14 · Drone photos: R9 on RescueNet's 450 test photos (1 Dec)</b></summary>
 
 | Scale | Building IoU | Destroyed IoU | mIoU | Destroyed recall |
 |---|---|---|---|---|
@@ -386,7 +386,7 @@ The main error is background called destroyed, on 4.5 times the truly destroyed 
 </details>
 
 <details>
-<summary><b>Step 15 · Generated before-photos (Layer 3, Ridita): what R11 scores with each kind of before-photo</b></summary>
+<summary><b>Step 15 · Generated before-photos (Layer 3): what R11 scores with each kind of before-photo</b></summary>
 
 R11 on the 605 clean pairs with 8-view TTA. The bar is halfway between R9 (no before-photo) and R11 with the real before-photo.
 
@@ -420,7 +420,7 @@ All our language models are Qwen2.5-VL models (Alibaba's Qwen team), trained wit
 | 9 | Small open models, untrained (L2 step 6, 1 Dec) | Qwen3-VL-4B, InternVL3-2B, Qwen3-VL-2B and the untrained Qwen2.5-VL-3B, with our prompts and scorer | 33.37, 26.97, 26.50 and 25.82 (the paper: 26.25 for the last, so our scorer matches) | Our 3B: 43.74, ahead of all four beyond chance | **Our training, not model size, makes the difference** ([comparison](Essential_task_delegation/Champion_Task/L2-step6-results/compare/README.md)) |
 | 10 | Is the counting real? (L2 step 4d) | The 3B asked for a plain number, with no options | Right on 35.6% once snapped to the nearest option | Blind rule: 40.9% | **Its counting lead comes from reading the options**; reported counts come from the map |
 | 11 | Full photo size (L2 step 4e, 30 Nov) | The 3B at full size instead of 756 px | 44.20 fp16, 45.16 4 bits | 43.74 and 44.49 | **Within 1 point: the photo-size caveat is dropped** |
-| 12 | Hand-off to the 7B (L3) | The 3B passes a question to the 7B when unsure | The rule set the threshold to zero: the 3B alone (45.04) beats the 7B alone (39.31) | A per-task split: 48.15, but both models loaded (about 11 GB) | **The 3B answers everything**; no split (Abrar, 30 Nov) ([hand-off](Essential_task_delegation/Champion_Task/L3-results/full/L3/handoff/README.md)) |
+| 12 | Hand-off to the 7B (L3) | The 3B passes a question to the 7B when unsure | The rule set the threshold to zero: the 3B alone (45.04) beats the 7B alone (39.31) | A per-task split: 48.15, but both models loaded (about 11 GB) | **The 3B answers everything**; no split (decided 30 Nov) ([hand-off](Essential_task_delegation/Champion_Task/L3-results/full/L3/handoff/README.md)) |
 | 13 | Formats for the field (L3) | The 3B in 4 bits on a T4, and in Q4_K_M on a laptop CPU | 3.03 GB on a T4; 4.67 GB and 84 s per question on the laptop, 39.72% against the T4's 40.83% on the same 360 questions (p = 0.597) | — | **The laptop format answers like the GPU, slowly** |
 | 14 | Our 7B in 4 bits (L3 step 7, 29 Nov) | The 7B in NF4 on all 10,675 questions | 37.56 | 39.20 in fp16 (p < 10⁻⁴) | **Not level: the 7B stays in fp16** ([step 7](Essential_task_delegation/Champion_Task/L3-results/step7/full/README.md)) |
 | 15 | Reinforcement learning for counting (L2 step 5 and 5b, 30 Nov – 1 Dec) | GRPO training on counting questions with no options | Mean error 4.20 → 3.54 buildings, but exact counts 22.6% → 13.7%; snapped 34.2% | Blind rule: 40.9% | **Failed twice: the 3B stays as trained** ([5b](Essential_task_delegation/Champion_Task/L2-step5-results/b-full/L2S5B/README.md)) |
@@ -525,7 +525,7 @@ C4 against the blind rule: 585 against 559 (p = 0.46, level). 3B against C4: 616
 
 Snapped to the nearest option, the 3B's own number is right on 35.6%, below the blind rule (p = 0.002), so its lead comes from reading the options.
 
-**Counts passed through a language model** (Aryan's study, our fine-tuned 7B, Oct):
+**Counts passed through a language model** (a counting study with our fine-tuned 7B, Oct):
 
 | What the 7B was given | Right |
 |---|---|
@@ -742,7 +742,7 @@ Source: [T2b](Essential_task_delegation/Offline_RAG_KR2/results/t2b/README.md).
 | Part | What it does | Result | Source |
 |---|---|---|---|
 | Building table and counts | One row per building from C4's map; fixed queries answer counts and distances | Fair counting from C4's map: 42.2% (blind rule 40.9%: level, p = 0.46) | [E7 step 3c](Essential_task_delegation/Champion_Task/E7-results/step3c/README.md) |
-| Count ranges (H5, Tamanna) | Every count gets a likely range, frozen on validation, tested once | Destroyed: 0.891 of photos covered (0.811 on photos with destroyed buildings); damaged: 0.888 (0.839), median width 8. 2.23× narrower than the blind rule. The unseen Noto earthquake fails (0.441) | [H5](Essential_task_delegation/Tamanna_task_2/Plan_3/README.md) |
+| Count ranges (H5) | Every count gets a likely range, frozen on validation, tested once | Destroyed: 0.891 of photos covered (0.811 on photos with destroyed buildings); damaged: 0.888 (0.839), median width 8. 2.23× narrower than the blind rule. The unseen Noto earthquake fails (0.441) | [H5](Essential_task_delegation/Tamanna_task_2/Plan_3/README.md) |
 | Rescue-priority heatmap | Damage density, 3 hot spots and 3 safe areas per photo | 73.6% of hot spots within 20 px of real damage | [T1 v3](Essential_task_delegation/Champion_Task/T1-results/T1-v3/README.md) |
 | Offline guideline search | Hybrid search over 405 passages (EMS-98, INSARAG, Sphere) | 27 of 30 test queries find the right section (bar: 24) | [Offline_RAG_KR2](Essential_task_delegation/Offline_RAG_KR2/README.md) |
 | Offline reports | A fixed flow: facts from the map, guideline passages, our 7B writes, every number checked | 0 wrong, unsourced or misused numbers in 12 reports, internet off | [T2 step 5](Essential_task_delegation/Offline_RAG_KR2/results/t2_step5_c4/README.md) |
@@ -781,8 +781,8 @@ On unseen photos with no real damage, C4 marks about twice as many false hot spo
 | Run | Where the reports came from | What was measured |
 |---|---|---|
 | July (before our work) | DisasTeller on Google's Gemini, in the cloud | 0 citations, 33 invented plan numbers |
-| First offline proof (11 Nov, Ridita) | Our 7B, internet off | Passed; 4 false "no danger" claims, 1 invented contact number, 6 contradictions, 11 verifiable citations |
-| Quality-fix run (17 Nov, Ridita) | The same, with fixes | 0 false "no danger", 0 invented contacts, 3 contradictions, 24 verifiable citations |
+| First offline proof (11 Nov) | Our 7B, internet off | Passed; 4 false "no danger" claims, 1 invented contact number, 6 contradictions, 11 verifiable citations |
+| Quality-fix run (17 Nov) | The same, with fixes | 0 false "no danger", 0 invented contacts, 3 contradictions, 24 verifiable citations |
 | T2 step 5, run 1 (20 Nov) | C4's facts on two test pairs | 129 numbers: **13 wrong** ("96%" repeated from one sentence), 5 unsourced staff numbers |
 | **T2 step 7, run 2 (20 Nov)** | **The same, with every number checked and re-asked** | **191 numbers: 0 wrong, 0 unsourced**; the 7B then reused counts as staff numbers, caught by eye |
 | Run 4 (20 Nov) | A stricter rule against reused counts | **0 wrong, unsourced or misused numbers in the 12 reports** |
@@ -791,7 +791,7 @@ The guideline search behind them finds the right section for 27 of 30 test queri
 </details>
 
 <details>
-<summary><b>Count ranges (H5, Tamanna): the frozen variant against the plain one, and against the blind rule, on the unseen test pairs</b></summary>
+<summary><b>Count ranges (H5): the frozen variant against the plain one, and against the blind rule, on the unseen test pairs</b></summary>
 
 Ranges were frozen on validation (commit `676fc00db`) before the test files were opened, then tested once.
 
@@ -837,9 +837,9 @@ The five events the segmenter never saw: 0.869 overall, 0.756 on photos with des
 
 - **The 3B's seed-7 repeat** (step 124 of 211), to measure seed noise; scored about 3 Dec.
 - **The untrained Qwen2.5-VL-3B's 443 overflowed answers,** asked again with the overflow fix, so its row is clean.
-- **Generated before-photos** (Layer 3 step 3, Ridita), by 6 Dec.
-- **A RescueNet fine-tune** for drone photos (Task A2, Tamanna), if approved.
-- **The app's local helper** (Aryan), by 6 Dec.
+- **Generated before-photos** (Layer 3 step 3), by 6 Dec.
+- **A RescueNet fine-tune** for drone photos (Task A2), if approved.
+- **The app's local helper**, by 6 Dec.
 - **The CVPR-style paper, slides, A0 poster, website and app:** due 8 Dec.
 
 ---
@@ -859,7 +859,7 @@ The five events the segmenter never saw: 0.869 overall, 0.756 on photos with des
 
 ### CSE499A (Senior Design I)
 
-All Senior Design I deliverables—proposal, updates 1 to 5, [final report (PDF)](others/CSE499A/CSE499A_Final_report.pdf), presentations, and the [1-minute demo video (MP4)](others/CSE499A/CSE499A_1-min_video_demonstration.mp4)—are in [`others/CSE499A/`](others/CSE499A/). The original CSE499A README is [archived at the bottom of this page](#cse499a-senior-design-i-archived-readme).
+All Senior Design I deliverables—proposal, updates 1 to 5, [final report (PDF)](others/CSE499A/CSE499A_Final_report.pdf), presentations, and the [1-minute demo video (MP4)](others/CSE499A/CSE499A_1-min_video_demonstration.mp4)—are in [`others/CSE499A/`](others/CSE499A/). The original CSE499A README is archived in [`others/CSE499A/README.md`](others/CSE499A/README.md).
 
 ---
 
@@ -929,10 +929,10 @@ All Senior Design I deliverables—proposal, updates 1 to 5, [final report (PDF)
 
 | Folder | What it holds |
 |---|---|
-| [`Aryan_Task/`](Essential_task_delegation/Aryan_Task/) | Aryan's sampling runs, counting-prompt study, website prototype and handover |
-| [`Noman_task/`](Essential_task_delegation/Noman_task/) | Noman's loss-function runs and website prototype |
-| [`Ridita_Task/`](Essential_task_delegation/Ridita_Task/) | Ridita's resolution and inference runs, and the leak-audit prompt |
-| [`Tamanna_task/`](Essential_task_delegation/Tamanna_task/), [`Tamanna_task_2/`](Essential_task_delegation/Tamanna_task_2/) | Tamanna's architecture runs, and her three plans (edge benchmark, crop inspection, offline demo) |
+| [`Aryan_Task/`](Essential_task_delegation/Aryan_Task/) | Sampling runs, a counting-prompt study, a website prototype and its handover, the app brief |
+| [`Noman_task/`](Essential_task_delegation/Noman_task/) | Loss-function runs and a website prototype |
+| [`Ridita_Task/`](Essential_task_delegation/Ridita_Task/) | Resolution and inference runs, and the leak-audit prompt |
+| [`Tamanna_task/`](Essential_task_delegation/Tamanna_task/), [`Tamanna_task_2/`](Essential_task_delegation/Tamanna_task_2/) | Architecture runs; the edge benchmark, crop inspection, count ranges (H5) and drone-photo plans |
 
 **7. The October sprint's files and housekeeping**
 
@@ -942,101 +942,3 @@ All Senior Design I deliverables—proposal, updates 1 to 5, [final report (PDF)
 | [`segmentation-model (1).ipynb`](<Essential_task_delegation/segmentation-model (1).ipynb>) | The first segmentation notebook: a ResNet-34 U-Net trained on DisasterM3's masks |
 | [`Manual_Notebook_Renames.md`](Essential_task_delegation/Manual_Notebook_Renames.md) | Renames to make by hand inside notebooks that already ran |
 | [`Archive/`](Essential_task_delegation/Archive/) | Older planning notes, kept for reference |
-
----
-
-## CSE499A (Senior Design I): Archived README
-
-The section below is the CSE499A README as it stood at the end of Senior Design I. All CSE499A deliverables (proposal, updates 1 to 5, final report, presentations and videos) are in [others/CSE499A/](others/CSE499A/); the final report is [CSE499A_Final_report.pdf](others/CSE499A/CSE499A_Final_report.pdf).
-
-### Post-Disaster Rescue Guidance via VLM Fine-Tuning
-
-[![Kaggle: Live Demo](https://img.shields.io/badge/Kaggle-Live%20Demo-blue)](https://www.kaggle.com/code/abrarmohammedtanzim/test-qwen-disasterm3-interactive)
-[![Model: Finetuned Qwen2.5-VL-7B](https://img.shields.io/badge/Model-DisasterM3_Qwen2.5--VL--7B-orange)](https://huggingface.co/AbrarAlam/disasterm3-qwen2.5vl7b-mergedFP)
-<!-- [![Framework: Unsloth](https://img.shields.io/badge/Framework-Unsloth-green)](https://github.com/unslothai/unsloth) -->
-
-> **CSE499A/EEE499A/ETE499A - Senior Design 1, Section 15 Project Group 5**
-> **Team:** Abdullah Al Noman, Tamanna Akter Mou, Aryan Sami, Ridita Afrin Riya, Abrar Mohammed Tanzim Alam
-
-### 1-Minute Live Demonstration
-
-[Watch the 1-minute demonstration (MP4)](others/CSE499A/CSE499A_1-min_video_demonstration.mp4)
-
-### Project Overview
-
-During the first 72 hours of a natural disaster—the "golden rescue window"—coordinators must make high-stakes deployment decisions. While thermal imaging is often assumed to locate trapped survivors, dense structural rubble acts as a massive thermal insulator, completely blocking infrared radiation. Rescue teams must rely on visual aerial/satellite imagery, which currently requires time-consuming manual interpretation.
-
-This project proposes a Vision Language Model (VLM) fine-tuning pipeline that partially automates this critical task. By processing post-disaster imagery, our fine-tuned model acts as a macro-level triage tool, generating structured, rescue-actionable textual guidance to direct ground responders on exactly where to deploy micro-level penetrative sensors (e.g., sonar, radar).
-
-#### The Core Transformation
-Instead of traditional computer vision tasks (like generating segmentation masks or bounding boxes), our model is trained to "speak in rescue guidance":
-
-**Input:** Aerial/Satellite Image + `"Analyze this aerial image and identify priority zones for search and rescue operations."`
-**Output:** > *"Zone A (NE quadrant): pancake collapse, 3-4 floors. Extract at column intersections. Zone B (centre): lean-over, void likely on south face. Avoid SW full collapse, secondary risk high."* ---
-
-### Technical Architecture & Pipeline
-
-#### 1. Dataset Curation (The Data Gap)
-Existing disaster datasets are built for classification, not conversation. We curate a multi-source instruction-following dataset from established repositories:
-* **xBD (xView2):** Satellite imagery, multi-disaster 
-* **FloodNet:** UAV imagery, flood assessment 
-* **AIDER & RescueNet:** Aerial drone imagery, multi-disaster & rescue-oriented 
-
-![Dataset Distribution and Exploratory Data Analysis](output.png)
-*Figure 1: Exploratory Data Analysis (EDA) of the curated disaster imagery datasets.*
-
-We formulate each training sample as an `image-instruction-response` triplet aligned to a standardized rescue guidance schema. High-quality synthetic ground truth responses are generated via a multimodal Gemini 1.5 Flash API conditioned on metadata annotations, followed by strict human QA verification.
-
-#### 2. Model & Fine-Tuning Strategy
-* **Base Model:** `Qwen2-VL-7B` (chosen for strong visual reasoning and dynamic resolution processing) 
-* **Ablation Target:** `Qwen2-VL-2B` for extreme resource-constrained environments.
-* **Compact Baseline:** `PaliGemma-3B` for prefix-based (non-chat) VLM benchmarking.
-* **Optimization:** QLoRA (4-bit NF4 quantization) via **Unsloth** for memory-efficient gradient checkpointing.
-* **Hardware:** Fine-tuned on Kaggle dual-T4 GPUs (2x16GB VRAM).
-
-#### 3. Benchmarking & Evaluation
-We benchmark our fine-tuned Qwen2-VL against closed SOTA models (GPT-4o Vision, Gemini 1.5 Flash) and open-source baselines (LLaVA-1.5-7B, InternVL2-8B, PaliGemma-3B, untuned Qwen2-VL).
-* **Standard Metrics:** ROUGE-L, BERTScore (F1) 
-* **Novel Metric:** **Rescue Actionability Rubric (RAR)** — A human evaluation schema assessing zone specificity, collapse characterization, and absence of hazardous misguidance.
-
----
-
-### Repository Structure (CSE499A)
-
-```text
-disaster-vlm-project/
-+--- data
-|   +--- AIDER                                     # Raw AIDER imagery
-|   +--- aider_processed_images
-|   +--- aider_processed_labels
-|   +--- processed_images                          # Standardized xBD JPEGs (Max edge 1280px)
-|   +--- processed_labels                          # Paired xBD JSON metadata
-|   +--- xView2 Challenge Dataset - train and test # Raw xBD satellite imagery
-|   +--- aider_processed_tracker.txt
-|   \--- processed_tracker.txt
-+--- dataset
-|   +--- aider_eda_outputs/                        # AIDER EDA plots
-|   +--- eda_source_outputs/                       # xBD EDA plots
-|   +--- stats/                                    # Dataset verification and balance plots
-|   +--- final_training_dataset.jsonl              # Scrubbed, finetune-ready master file
-|   +--- train_dataset.jsonl                       # Raw generated pairs
-|   \--- verified_dataset.jsonl                    # Human QA approved pairs
-+--- support                                       # Core data engineering & generation scripts
-|   +--- aider_generate_ground_truth.py            
-|   +--- aider_image_standardizer.py
-|   +--- aider_synthesize_metadata.py              # Gemini synth script for AIDER
-|   +--- balance_dataset.py
-|   +--- dataset_split.py
-|   +--- dataset_stats.py
-|   +--- dataset_validator.py                      # Tkinter GUI for human-in-the-loop QA
-|   +--- generate_ground_truth.py                  # Gemini multimodal text generator (xBD)
-|   +--- image_standardizer.py
-|   \--- sanitize_dataset.py                       # Cleans AI-isms and enforces boundaries
-+--- Proposal Presentation.pptx
-+--- Proposal Report.pdf
-+--- README.md
-+--- aider_eda.ipynb                               # AIDER exploratory analysis
-+--- xview_eda.ipynb                               # xBD exploratory analysis
-+--- Instructions.md                               # Setup and pipeline execution steps
-\--- requirements.txt                              # Python dependencies
-```
