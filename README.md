@@ -7,7 +7,7 @@
 **Learning reference:** [LEARNING_GUIDE.md](Essential_task_delegation/Aryan_Task/LEARNING_GUIDE.md) explains the project's terminology, model families, segmentation, RAG, metrics, and deployment concepts.
 
 > **CSE499B/EEE499B/ETE499B — Senior Design II, Section 13, Project Group 5, North South University**  
-> **Team:** Abdullah Al Noman, Tamanna Akter Mou, Aryan Sami, Ridita Afrin Riya, Abrar Mohammed Tanzim Alam
+> **Team:** Abrar Mohammed Tanzim Alam, Ridita Afrin Riya, Aryan Sami, Tamanna Akter Mou, Abdullah Al Noman
 
 ![Home page of our offline disaster damage mapping website](Essential_task_delegation/Wireframes/01_home.jpg)
 *Our showcase web application running offline on a real satellite image pair from the Santa Rosa wildfire. Dragging the handle compares the area before and after the disaster, with every building outlined by damage level: green = intact, yellow = damaged, red (hatched for colour-blind accessibility) = destroyed.*
