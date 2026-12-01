@@ -113,8 +113,8 @@ The matrices at full size ([confusion_0.5m_at_full_size.csv][cmfull]) and at 1.2
 
 ## Next
 
-- A1 failed and finished early. The brief says the next step is a one-page plan for **A2**: a short fine-tune of R9 on RescueNet's training split, scored once on the test split.
-- A2 waits for Abrar's go, and would run after the Saturday reset. Without it, A2 is future work in the paper.
+- A1 failed and finished early. On 1 Dec Abrar said yes to **A2**: a short fine-tune of R9 on RescueNet's training split, scored once on the test split.
+- The one-page plan is [TaskA2_FineTune_Plan.md](TaskA2_FineTune_Plan.md). It goes to Abrar first, and runs on my account before the GPU reset on Sat 5 Dec, 06:00.
 - Nothing was tuned on the test split: the rule, the scale and the expectation were all fixed in the first cell before the run.
 
 ## Files
