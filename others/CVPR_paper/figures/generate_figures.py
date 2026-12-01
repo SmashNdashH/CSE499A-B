@@ -266,7 +266,7 @@ def plot_fig3_counting_audit() -> None:
     ax1.legend(loc="upper right", fontsize=7.8)
     ax1.set_axisbelow(True)
 
-    # Panel B: Fair 2,000 — Option-free reality check (Snapped Accuracy vs MAE)
+    # Panel B: Fair 2,000, the option-free reality check (Snapped Accuracy vs MAE)
     b_labels = [
         "3B (c)\nwith options",
         "C4 nearest\noption",

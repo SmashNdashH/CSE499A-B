@@ -6,7 +6,8 @@
   - **Session 5 started at once, at 00:31,** on account 3 (`redwannewaz/l2-step2-train-3b-cs7`), with the same notebook. Account 3 can read every input. At about 15 minutes per step it reaches about step 208 around 11:00, leaving account 3 about 4.5 GPU h.
   - **Next:**
     - session 6: the last 3 steps and the finished adapter, about 1 hour on account 3;
-    - the scoring, about 4.5 GPU h: account 5 (30 h, unused) once the scoring's inputs are shared with it. Account 2 can't take it before Friday, because 6 h stay free there.
+    - the scoring, about 4.5 GPU h, on account 5 (30 h, unused). It's ready since 2 Dec: you shared both inputs (`redwannewaz/disasterm3-bench-mirror-v2` and `abrar2222864642/l2-step3-heldout-select`), and its token dataset `torshaalam/l2-hf-write-token` is made. Account 2 can't take it before Friday, because 6 h stay free there.
+- **2 Dec: Tamanna's A2 fine-tune (`taska-a2-1-finetune-r9`) runs on the CPU, not a T4.** It takes 19 min per epoch, so the 2.5 h time guard stops it after about 7 of its 40 epochs, with the learning rate barely lowered. Her plan expects a T4 (about 1.2 GPU h for all 40), and says to stop and ask if 40 epochs don't fit in 2.5 h. Validation so far: by epoch 3, building IoU 0.6388 and destroyed IoU 0.3450, both above the bars (0.47 and 0.23). Waiting on your call: rerun on a T4, and don't score the test split with this run.
 - **2 Dec: Try it's gallery photos are now labelled with the pair's name** ([TryItRunner.tsx](T3_Website/src/components/TryItRunner.tsx)), for example "santa_rosa_wildfire_00000058 (the gallery's before photo)".
   - **Before:** both photos showed the after-photo's file name, because `pair.json` names only the after-photo. The photos themselves were always right.
   - **Checks:** typecheck and lint pass.

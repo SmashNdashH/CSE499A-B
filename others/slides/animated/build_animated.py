@@ -41,6 +41,7 @@ img.pic { width: 100%; object-fit: cover; display: block; border: 1px solid var(
 
 head = head.replace("<title>CSE499B Review · Group 5</title>", "<title>CSE499B Final Presentation · Group 5</title>")
 head = head.replace("</style>", EXTRA_CSS, 1)
+head = head.replace('content: "%s"' % chr(0x2014), 'content: "%s"' % chr(0x2022))    # no em dashes in the deck (Abrar, 2 Dec): list markers are dots
 tail = tail.replace("download: '4_frontend-slides.html'", "download: 'CSE499B_Final_Presentation_Animated.html'")
 body = (HERE / "slides_body.html").read_text(encoding="utf-8")
 OUT.write_text(head + open_tag + "\n\n" + body + "\n" + tail, encoding="utf-8")

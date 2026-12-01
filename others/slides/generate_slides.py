@@ -312,7 +312,7 @@ def main() -> None:
     set_slide_bg(sl, C_BG)
     add_header(sl, "1. Introduction", "Why Offline Post-Disaster Assessment Matters")
     add_bullets(sl, 0.6, 1.35, 12.1, 5.2, [
-        ("[Placeholder — Motivation]:", "Rescue coordinators need building-level damage maps, counts, and cited field guidance immediately after earthquakes, floods, and fires using free satellite before-and-after imagery."),
+        ("[Placeholder: Motivation]", "Rescue coordinators need building-level damage maps, counts, and cited field guidance immediately after earthquakes, floods, and fires using free satellite before-and-after imagery."),
         ("Operational Constraint:", "Cloud VLM APIs (GPT-4o / GPT-4.1) fail when telecom infrastructure is down, and multi-GPU servers are unavailable at field command posts."),
         ("Hardware Target:", "End-to-end execution offline on a CPU-only laptop (no GPU) or a single entry-level T4 GPU."),
         ("Core Contributions:", "C4 hybrid damage map (0.4296 test Destroyed IoU), distilled 3B (c) VLM (44.49% NF4 mean-of-six), rigorous counting audit, 8-bit/4-bit laptop formats, and a deterministic offline RAG report chain."),
@@ -328,7 +328,7 @@ def main() -> None:
         ("Promptable Concept Segmentation:", "SAM 3 (Carion et al., 2025) enables text-prompted ('building') instance outlining on pre-disaster imagery without task-specific mask training."),
         ("Open VLMs & Quantized Adaptation:", "Qwen2.5-VL, InternVL3, and Qwen3-VL provide strong multimodal backbones; QLoRA (Dettmers et al., NeurIPS 2023) enables 4-bit adapter training on constrained GPUs."),
         ("RL, Diffusion & Edge Gap:", "GRPO (DeepSeekMath, Shao et al., 2024) optimizes verifiable rewards; InstructPix2Pix (Brooks et al., CVPR 2023) motivates synthetic before-photo generation; we evaluate INT8 ONNX + NF4/Q4_K_M on field hardware."),
-        ("[Placeholder — Literature Synthesis]:", "Insert 2-line gap statement linking these four threads to our modular architecture."),
+        ("[Placeholder: Literature Synthesis]", "Insert 2-line gap statement linking these four threads to our modular architecture."),
     ], font_size=14.5)
     add_footer(sl, 3, TOTAL)
 
@@ -341,7 +341,7 @@ def main() -> None:
         ("2. Distilled 3B VLM (Mode c):", "Qwen2.5-VL-3B-Instruct trained via QLoRA (r=64, alpha=16, 211 steps) on 53,838 examples incorporating our 7B teacher's verified answers and 806 checked option examples, plus an fp32 overflow fix on visual.blocks.31.mlp.down_proj."),
         ("3. Laptop & Browser Formats:", "Static INT8 ONNX U-Net keeping 1+3 sensitive layers in FP32 (33.2 MB); NF4 4-bit 3B on GPU (2.40 GB on disk) and Q4_K_M + f16 vision GGUF on llama.cpp laptop CPU (3.27 GB)."),
         ("4. Deterministic Offline Reporting:", "Fixed code-orchestrated flow querying local Chroma/BM25 guideline index (EMS-98, INSARAG, Sphere) with automated number and citation-ID guards on our 7B writer."),
-        ("[Placeholder — Diagram]:", "Add clean end-to-end system block diagram before final rehearsal."),
+        ("[Placeholder: Diagram]", "Add clean end-to-end system block diagram before final rehearsal."),
     ], font_size=14.5)
     add_footer(sl, 4, TOTAL)
 
@@ -377,7 +377,7 @@ def main() -> None:
     add_styled_table(sl, 0.6, 1.4, 12.13, 3.6, t1_headers, t1_rows, highlight_rows={3}, font_size=13.5)
     add_bullets(sl, 0.6, 5.25, 12.1, 1.4, [
         ("Trade-off:", f"R11 retains highest mIoU ({fmt_dec(r11['miou'], 4)}) and Building IoU ({fmt_dec(r11['building_iou'], 4)}); C4 trades some mIoU ({fmt_dec(c4['miou'], 4)}) to gain +0.0312 Destroyed IoU across all events."),
-        ("Headroom:", f"SAM 3 perfect-grader ceiling ({fmt_dec(s2[('clean pairs', 'ceiling_sam3')]['destroyed_iou'], 4)}) shows grading—not building detection—is the primary remaining bottleneck."),
+        ("Headroom:", f"SAM 3 perfect-grader ceiling ({fmt_dec(s2[('clean pairs', 'ceiling_sam3')]['destroyed_iou'], 4)}) shows grading, not building detection, is the primary remaining bottleneck."),
     ], font_size=13.5)
     add_footer(sl, 6, TOTAL)
 
@@ -420,7 +420,7 @@ def main() -> None:
         ("Offline Report Writer (T2b, 60 reports across 10 scenes):", "Our 7B stays the writer over Qwen2.5-3B-Instruct: 3 vs. 15 number contradictions left after re-asking, 0 fake guideline IDs with the ID guard, and 6.2 vs. 18.0 min/scene (all 60 reports finished offline)."),
         ("Fixed Queries Over Building Table (H2b):", "No VLM or Coder model met the 90% accuracy & RS(10) > 0 bar (best Coder-3B fp16: 73.9%, RS(10) -151.5), so counting and spatial lookups use deterministic SQL templates."),
         ("Calibrated Count Ranges (H5 step 3, done 1 Dec):", f"Frozen prediction intervals cover {h5['destroyed']['cover_all']*100:.1f}% of all 2,007 test photos ({h5['destroyed']['cover_ge1']*100:.1f}% where destroyed >= 1) and {h5['damaged']['cover_all']*100:.1f}% / {h5['damaged']['cover_ge1']*100:.1f}% for damaged, at {h5['questions'][0]['blind_over_ours']:.2f}x narrower width than blind intervals."),
-        ("[Placeholder — Seed-7 3B Stability (due 3 Dec)]:", "Insert seed-7 3B (c) mean-of-six variance once sessions 5–6 and scoring complete on 3 Dec."),
+        ("[Placeholder: Seed-7 3B Stability (due 3 Dec)]", "Insert seed-7 3B (c) mean-of-six variance once sessions 5–6 and scoring complete on 3 Dec."),
     ], font_size=14.2)
     add_footer(sl, 10, TOTAL)
 
@@ -454,7 +454,7 @@ def main() -> None:
         ("Imaging Scope:", f"Validated on nadir (straight-down) bi-temporal optical satellite imagery only. On RescueNet's 450 UAV test photos (0.5 m, TTA; no RescueNet imagery reproduced), zero-shot R9 drops to Building IoU {fmt_dec(rn[('0.5m', 'tta')]['building_iou'], 4)} and Destroyed IoU {fmt_dec(rn[('0.5m', 'tta')]['destroyed_iou'], 4)} (bars 0.47 / 0.23)."),
         ("Counting Scope:", "No evaluated VLM or map counter beats the blind rule without options; calibrated count ranges (H5) provide honest uncertainty bounds instead of overconfident point counts."),
         ("System Takeaway:", "Separating pixel-level damage mapping (C4 / INT8 R11), distilled scene reasoning (3B NF4 / Q4_K_M), deterministic queries, and guarded offline reporting delivers state-of-the-art benchmark accuracy on laptop-class hardware."),
-        ("[Placeholder — Final Demo & Q&A]:", "Add live offline showcase URL / QR code and booth demo cue once deployment is frozen on 7 Dec."),
+        ("[Placeholder: Final Demo & Q&A]", "Add live offline showcase URL / QR code and booth demo cue once deployment is frozen on 7 Dec."),
     ], font_size=14.8)
     add_footer(sl, 12, TOTAL)
 

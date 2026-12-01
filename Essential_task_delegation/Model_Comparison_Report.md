@@ -122,7 +122,7 @@ It is built with the `segmentation_models_pytorch` library and trained on one Ka
 | Optimiser | AdamW, learning rate 1e-4, weight decay 1e-5, cosine schedule | Same | Same |
 | Seed | 42 | 42 | 42 |
 | Scored on | The 645 validation photos shrunk to 512 px | The 645 validation photos at full size, last epoch | Same as R1 |
-| GPU time | — | 7.2 h | 6.6 h |
+| GPU time | n/a | 7.2 h | 6.6 h |
 
 - **The losses, in plain words:**
   - Cross-entropy grades every pixel's class.
@@ -144,7 +144,7 @@ Each team member changed one thing at a time. Scored on the 645 validation pairs
 
 | Run | Who | Change from the baseline | mIoU | Damaged IoU | Destroyed IoU | Note |
 |---|---|---|---|---|---|---|
-| **B1** | — | **The CSE499A baseline** (§3.1) | **0.4619** | 0.2636 | **0.1658** | Destroyed recall 0.661, destroyed precision 0.18 |
+| **B1** | n/a | **The CSE499A baseline** (§3.1) | **0.4619** | 0.2636 | **0.1658** | Destroyed recall 0.661, destroyed precision 0.18 |
 | A1 | Aryan | 10-epoch reference, every photo equally often | 0.3978 | 0.1831 | 0.0898 | 10 epochs |
 | A2 | Aryan | Sampler: photos with destroyed pixels drawn 10×, damaged 5× | 0.4051 | 0.1783 | 0.1017 | 10 epochs |
 | A3 | Aryan | Copy-paste of damaged and destroyed buildings (bank from training photos only) | 0.4017 | 0.1783 | 0.0949 | 10 epochs |
@@ -286,7 +286,7 @@ How it got there (validation):
 | Find-then-grade, seed 43 | 0.5121 | 0.4778 | 0.2460 | 0.3983 | 0.5405 | 0.6416 | 0.5123 | 0.3299 | 0.4189 |
 | Find-then-grade, seed 44 | 0.5087 | 0.4908 | 0.2516 | 0.3657 | 0.5447 | 0.5091 | 0.5650 | 0.2954 | 0.3896 |
 | Find-then-grade, mean of three | 0.5129 | 0.4858 | 0.2496 | 0.3898 | 0.5416 | 0.5965 | 0.5345 | 0.3231 | 0.4105 |
-| **C4** | 0.5555 | — | — | **0.4296** | 0.6221 | — | — | 0.3231 | 0.4610 |
+| **C4** | 0.5555 | n/a | n/a | **0.4296** | 0.6221 | n/a | n/a | 0.3231 | 0.4610 |
 | A perfect grader on SAM 3's outlines (the ceiling) | 0.6648 | 0.5341 | 0.6092 | 0.5898 | 0.5457 | 0.8556 | 0.6550 | 0.6965 | 0.5626 |
 
 - **C4 against R11:** +0.0312 destroyed IoU. In 10,000 redraws of the test pairs, the middle 95% of the gain runs from +0.0075 to +0.0569, and 99.4% of redraws show a gain.
@@ -307,7 +307,7 @@ The small models were tested to see whether the finding step could run without a
 | EfficientSAM3 EV-M | 97 M | 468 MB | 0.14 s / 0.59 s | 1.15 GB | 0.0103 |
 | EfficientSAM3 RV-M | 101 M | 482 MB | 0.16 s / 0.63 s | 1.17 GB | 0.0173 |
 | EfficientSAM3 TV-M | 104 M | 493 MB | 0.18 s / 0.71 s | 1.19 GB | 0.0541 |
-| For scale: R9, a U-Net with TTA | 33 M | 130 MB | — | — | 0.5905 |
+| For scale: R9, a U-Net with TTA | 33 M | 130 MB | n/a | n/a | 0.5905 |
 
 As we ran them, the small models are not usable. That may be our fault rather than the models'.
 - **The follow-up check** ([L4b](Champion_Task/L4b-results/L4b/README.md)) ran them on the repository's own example photo. Not every model found the dog and the person in it.
@@ -341,7 +341,7 @@ On the 605 clean pairs, R11's 8-bit file scores 0.5733 / 0.2630, against 0.5742 
 | INT8 (33 MB), WebAssembly | 3.3–4.0 s, then 2.1–4.8 s | 4.8–6.4 s, then 3.3–5.5 s | 100% of pixels |
 | FP32 (130 MB), WebAssembly | 3.5–5.0 s, then 3.9–6.5 s | 4.6–5.9 s, then 3.7–4.3 s | 100% |
 | FP32, WebGPU | 4.8–5.6 s, then 1.2–1.7 s | 3.4–3.8 s, then 1.0–1.3 s | 100% |
-| INT8, WebGPU | failed | failed | — |
+| INT8, WebGPU | failed | failed | n/a |
 
 INT8 on WebGPU fails because ONNX Runtime Web 1.20.1 can't run one 8-bit operation. R11's 8-bit file hasn't been timed in a browser yet (§6).
 
@@ -374,9 +374,9 @@ All of ours are Qwen2.5-VL models, a VLM family released by Alibaba's Qwen team.
 
 | Model | Made by | Starting model | Training | Training data | Photo size when answering | Where it's stored |
 |---|---|---|---|---|---|---|
-| Qwen2.5-VL-3B, untrained | Qwen team; the paper's scores | — | None for disasters | General images and text | Qwen's default (full size) | — |
-| Qwen2.5-VL-7B, untrained | Qwen team; the paper's scores | — | None for disasters | General images and text | Full size | — |
-| DisasterM3's fine-tuned 7B | The paper's authors; the paper's scores | Qwen2.5-VL-7B | Fine-tuned by the authors on their training set | DisasterM3's Instruct set: 92,968 question-answer pairs, colour and radar | Full size | — |
+| Qwen2.5-VL-3B, untrained | Qwen team; the paper's scores | n/a | None for disasters | General images and text | Qwen's default (full size) | n/a |
+| Qwen2.5-VL-7B, untrained | Qwen team; the paper's scores | n/a | None for disasters | General images and text | Full size | n/a |
+| DisasterM3's fine-tuned 7B | The paper's authors; the paper's scores | Qwen2.5-VL-7B | Fine-tuned by the authors on their training set | DisasterM3's Instruct set: 92,968 question-answer pairs, colour and radar | Full size | n/a |
 | **Our first 7B** (CSE499A) | Abrar | Qwen2.5-VL-7B-Instruct | QLoRA: LoRA rank 64, alpha 16, dropout 0.05; learning rate 2e-4, cosine; 1 epoch; 256 examples per update (two T4s × 128) | DisasterM3's Instruct set | Trained at 256–512 × 28 × 28 pixels (about 616 px); scored at full size (1036 px) | `AbrarAlam/disasterm3-qwen2.5vl7b-mergedFP` (fp16) |
 | **Our 7B** (L0 step 2, kept 28 Oct) | Abrar | Our first 7B | A new LoRA adapter on top (rank 64, alpha 16), same recipe, 28 updates | 7,018 examples: disaster type (1,627) and relational reasoning (1,882), plus an equal replay of the other tasks | Trained and scored at full size (up to 1036 px) | `AbrarAlam/disasterm3-qwen2.5vl7b-l0s2-mergedFP` (fp16) |
 | **Our 3B (b), soft labels** | Abrar | Qwen2.5-VL-3B-Instruct | QLoRA, the 7B's recipe (rank 64, alpha 16, learning rate 2e-4, cosine, 256 per update, 1 epoch, 208 updates). Loss: half the usual loss on the right answer, half matching our 7B's top-20 next-word probabilities | 53,032 training examples (the 501 held-out after-photos left out); the 7B's probabilities on the 38,271 checkable ones | At most 602,112 pixels (756 px for a 1024 px photo) | Adapter `AbrarAlam/disasterm3-qwen25vl3b-l2`, folder `b/final` |
@@ -392,14 +392,14 @@ Accuracy in %. Our rows are greedy, and our 3B rows use the overflow fix (24 Nov
 
 | Model | Format when scored | DTR | BBR | BDC | DRE | DSR | ORR | **Mean of six** |
 |---|---|---|---|---|---|---|---|---|
-| Qwen2.5-VL-3B, untrained (paper) | — | 56.10 | 5.70 | 29.90 | 21.20 | 30.80 | 13.80 | 26.25 |
+| Qwen2.5-VL-3B, untrained (paper) | n/a | 56.10 | 5.70 | 29.90 | 21.20 | 30.80 | 13.80 | 26.25 |
 | Our 3B (b), soft labels | fp16, one T4 | 63.74 | **21.98** | 19.93 | 27.57 | 36.92 | 24.71 | 32.47 |
 | **Our 3B (c), the 7B's answers** | fp16, one T4 | 62.04 | 16.65 | **49.79** | 46.63 | 35.38 | 51.98 | **43.74** |
 | **Our 3B (c), 4 bits** | NF4, one T4 | 63.17 | 16.55 | 48.17 | **48.72** | 34.63 | **55.71** | **44.49** |
-| Qwen2.5-VL-7B, untrained (paper) | — | 66.60 | 4.70 | 34.20 | 29.30 | 28.30 | 23.90 | 31.17 |
+| Qwen2.5-VL-7B, untrained (paper) | n/a | 66.60 | 4.70 | 34.20 | 29.30 | 28.30 | 23.90 | 31.17 |
 | Our first 7B (CSE499A) | fp16, two T4s | 75.64 | 20.94 | 30.09 | 32.39 | 40.06 | 31.12 | 38.37 |
 | Our 7B (L0 step 2) | fp16, two T4s | 76.77 | 19.99 | 30.31 | 33.03 | **40.46** | 34.62 | 39.20 |
-| DisasterM3's fine-tuned 7B (paper) | — | **83.60** | 21.50 | 34.30 | 29.40 | 37.70 | 36.20 | 40.45 |
+| DisasterM3's fine-tuned 7B (paper) | n/a | **83.60** | 21.50 | 34.30 | 29.40 | 37.70 | 36.20 | 40.45 |
 
 **The gaps that matter, in points** (mean of six):
 
@@ -454,7 +454,7 @@ The paper's own numbers (accuracy in %, colour-photo questions), one decimal as 
 | LLaVA-OV-7B | untrained | 53.5 | 3.7 | 26.4 | 24.2 | 16.3 | 22.7 | 24.47 |
 | TeoChat-7B | remote-sensing VLM | 64.9 | 2.0 | 22.5 | 23.3 | 6.9 | 18.2 | 22.97 |
 | EarthDial-4B | remote-sensing VLM | 58.1 | 3.2 | 30.2 | 20.8 | 10.6 | 14.5 | 22.90 |
-| Random guess | — | 20 | — | 20 | 20 | — | 20 | — |
+| Random guess | n/a | 20 | n/a | 20 | 20 | n/a | 20 | n/a |
 
 LLaVA-1.5-7B and GeoChat-7B are left out because the paper gives them only two tasks.
 
@@ -473,13 +473,13 @@ Source: the DisasterM3 paper, Table 2 ([arXiv:2505.21089](https://arxiv.org/abs/
 
 | Model and format | Where it runs | Files on disk | Memory after loading | Peak memory while answering | Seconds per question (mean / median) | Scored accuracy |
 |---|---|---|---|---|---|---|
-| Our 7B, fp16 | Two T4 GPUs (the model split across both) | — | 7.6 + 9.0 GB* | — | not timed one at a time | 39.20% mean of six, all questions |
-| Our 7B, NF4 4-bit | One T4 GPU | — | 5.91 GB | 8.64 GB | 4.825 / 5.715 | not scored on the benchmark (speed and memory only) |
+| Our 7B, fp16 | Two T4 GPUs (the model split across both) | n/a | 7.6 + 9.0 GB* | n/a | not timed one at a time | 39.20% mean of six, all questions |
+| Our 7B, NF4 4-bit | One T4 GPU | n/a | 5.91 GB | 8.64 GB | 4.825 / 5.715 | not scored on the benchmark (speed and memory only) |
 | Our 3B (c), fp16 | One T4 GPU | 7.51 GB | 7.53 GB | 8.13 GB | 1.620 / 1.859 | 43.74% mean of six, all questions |
 | **Our 3B (c), NF4 4-bit** | One T4 GPU | 2.40 GB | **2.42 GB** | **3.03 GB** | 1.719 / 1.913 | **44.49%** mean of six, all questions |
-| **Our 3B (c), Q4_K_M** (vision part f16) | Laptop CPU, no GPU (Intel i9-13900H, 14 threads, llama.cpp) | 3.27 GB (1.93 GB language + 1.34 GB vision) | — | **4.67 GB** of RAM | **84.04 / 96.68** | 39.72% on 360 questions (the T4's NF4: 40.83% on the same) |
-| Our 3B (b), fp16 | One T4 GPU | — | — | — | not timed | 32.47% mean of six, all questions |
-| Our first 7B, fp16 | Two T4 GPUs | — | 7.6 + 9.0 GB* | — | not timed | 38.37% mean of six, all questions |
+| **Our 3B (c), Q4_K_M** (vision part f16) | Laptop CPU, no GPU (Intel i9-13900H, 14 threads, llama.cpp) | 3.27 GB (1.93 GB language + 1.34 GB vision) | n/a | **4.67 GB** of RAM | **84.04 / 96.68** | 39.72% on 360 questions (the T4's NF4: 40.83% on the same) |
+| Our 3B (b), fp16 | One T4 GPU | n/a | n/a | n/a | not timed | 32.47% mean of six, all questions |
+| Our first 7B, fp16 | Two T4 GPUs | n/a | 7.6 + 9.0 GB* | n/a | not timed | 38.37% mean of six, all questions |
 
 \* As printed on loading in [L0 step 1's notebook](Champion_Task/l0-step1-image-size-check.ipynb) (the first 7B; our current 7B has the same size).
 
@@ -497,7 +497,7 @@ Source: the DisasterM3 paper, Table 2 ([arXiv:2505.21089](https://arxiv.org/abs/
 | DRE | 46.63 | 48.72 | 89.2% | 43.33 | 40.00 | 88.3% |
 | DSR | 35.38 | 34.63 | 56.5% | 35.00 | 35.00 | 65.0% |
 | ORR | 51.98 | 55.71 | 84.0% | 53.33 | 48.33 | 83.3% |
-| **Overall** | 43.74 (mean of six) | 44.49 (mean of six) | — | **40.83** (all 360) | **39.72** (all 360) | 80.3% |
+| **Overall** | 43.74 (mean of six) | 44.49 (mean of six) | n/a | **40.83** (all 360) | **39.72** (all 360) | 80.3% |
 
 - **Laptop against T4:** only the laptop right on 14 questions, only the T4 on 18 (p = 0.597).
 - **The 360 questions are a sample** (L3's 10 timed questions per task plus 50 drawn at random), so their scores differ from the full benchmark's. Compare the two columns of the same sample.
@@ -587,8 +587,8 @@ The plan was for the 3B to answer every question, and to pass a question to the 
 | Our 7B alone | 0% | 39.31 | 4.83 |
 | Our 3B (c), 4 bits, alone | 100% | 45.04 | 1.72 |
 | The hand-off at the chosen threshold (0.0000) | 100% | 45.04 | 1.72 |
-| A per-task split: the 7B for disaster type, bearing bodies and scene | 59.3% | **48.15** | — (both models loaded, about 11 GB) |
-| A perfect hand-off (right if either model is right): the ceiling | — | 54.98 | — |
+| A per-task split: the 7B for disaster type, bearing bodies and scene | 59.3% | **48.15** | n/a (both models loaded, about 11 GB) |
+| A perfect hand-off (right if either model is right): the ceiling | n/a | 54.98 | n/a |
 
 - **The hand-off never hands off.** The 3B alone beats the 7B on average, so the rule set the threshold to zero and the 3B answers everything.
 - **Splitting by task would gain about 3 points**, but it needs both models loaded at once. That decision is Abrar's.
@@ -628,7 +628,7 @@ No model passed in either format, so the system uses fixed, hand-written queries
 | Reports finished | 60 | 60 |
 | Minutes per scene | **6.2** | 18.0 |
 | GPU memory for the weights, per GPU | 7.9 GiB | 2.9 GiB |
-| Verdict, by the rule fixed before the run | **Stays the writer** | — |
+| Verdict, by the rule fixed before the run | **Stays the writer** | n/a |
 
 Sources: [T2b](Offline_RAG_KR2/results/t2b/README.md), [ID guard](Offline_RAG_KR2/results/t2b_id_guard/README.md).
 
@@ -678,7 +678,7 @@ Sources: [the comparison](Champion_Task/L2-step6-results/compare/README.md) ([no
 | Answers to questions about the photos | **Our 3B (c)** | NF4 4-bit (2.40 GB) | One T4: 3.03 GB peak, 1.72 s per question | Mean of six **44.49%** |
 | The same, no GPU | **Our 3B (c)** | Q4_K_M + f16 vision (3.27 GB) | A laptop CPU: 4.67 GB, 84 s per question | 39.72% on 360 questions, level with the T4 |
 | Reports | **Our 7B** | fp16 | Two T4 GPUs (7.9 GiB each) | 3 wrong or misused numbers left in 60 reports |
-| Queries on the building table | Fixed, hand-written queries | — | — | No model passed H2b |
+| Queries on the building table | Fixed, hand-written queries | n/a | n/a | No model passed H2b |
 
 ---
 
