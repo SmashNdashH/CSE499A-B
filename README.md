@@ -1,4 +1,4 @@
-> **Latest:** [1-minute video demonstration (24 Nov 2026)](others/CSE499B_1-min_video_demonstration.mp4) | [Update 5 (18 Nov 2026)](others/CSE499B_update_5.pdf) | [Visual walkthrough & screenshots](Essential_task_delegation/Wireframes/README.md) | [All weekly updates and presentations](#5-weekly-updates-and-presentations) | [Progress tracker](Essential_task_delegation/Progress_Tracker.md) | [CSE499A archive](#cse499a-senior-design-i-archived-readme)
+> **Latest:** [Every result, comparison and decision (1 Dec 2026)](#4-results-comparisons-and-decisions-as-of-1-dec-2026) | [Model comparison report](Essential_task_delegation/Model_Comparison_Report.md) | [Final deliverables plan (due 8 Dec)](Essential_task_delegation/Final_Deliverables_Plan.md) | [1-minute video demonstration (24 Nov 2026)](others/CSE499B_1-min_video_demonstration.mp4) | [Update 5 (18 Nov 2026)](others/CSE499B_update_5.pdf) | [Visual walkthrough & screenshots](Essential_task_delegation/Wireframes/README.md) | [All weekly updates and presentations](#5-weekly-updates-and-presentations) | [Progress tracker](Essential_task_delegation/Progress_Tracker.md) | [CSE499A archive](#cse499a-senior-design-i-archived-readme)
 
 ---
 
@@ -111,27 +111,69 @@ The gallery includes six validation pairs—one per disaster type—selected by 
 
 ---
 
-## 4. Project Standing & Results Summary (As of 18 Nov 2026 — Update 5)
+## 4. Results, Comparisons and Decisions (as of 1 Dec 2026)
 
-**Note on Metrics & Data Hygiene:**
-- **IoU (Intersection over Union)** measures pixel overlap between the model's map and the true map from `0` (no overlap) to `1` (exact match). Destroyed buildings make up only **0.33%** of all pixels in the dataset, making **Destroyed IoU** our hardest and most important metric.
-- **Clean Validation Set (`605` pairs):** An audit ([E5](Essential_task_delegation/Champion_Task/E5-results/E5/README.md)) found that 40 of the 645 validation pairs shared a pre-disaster image with the training set. All validation scores below are reported on the **605 leak-free pairs**.
-- **Unseen Test Set (`2,007` pairs):** Built from the benchmark's official test split ([E6](Essential_task_delegation/Champion_Task/E6-results/E6/README.md)), including 414 pairs from the Turkey earthquake. No model was tuned on these pairs; they are used strictly to confirm results.
+This section is the consolidated record: every step we took, what it scored, what it was compared with, and what we decided. Each overview table is followed by collapsible blocks (click a title) with the full comparison behind each decision; the benchmark ranking is shown in full. The CSE499A experiments are in the [archived CSE499A README](#cse499a-senior-design-i-archived-readme) at the bottom. The full tables are in [`Model_Comparison_Report.md`](Essential_task_delegation/Model_Comparison_Report.md), every decision with its reason is in [`Task_Ledger.md`](Essential_task_delegation/Task_Ledger.md), and the day-by-day log is in [`Progress_Tracker.md`](Essential_task_delegation/Progress_Tracker.md). The final paper, slides, poster, website and app are due on 8 Dec ([`Final_Deliverables_Plan.md`](Essential_task_delegation/Final_Deliverables_Plan.md)).
 
-### Four Core Objectives (`O1`–`O4`)
+### 4.1 How to read the numbers
 
-| Objective | Target | Where We Stand (18 Nov 2026) | Status |
+- **IoU (intersection over union)** measures how well a predicted area overlaps the true area: `0` is no overlap, `1` is a perfect match.
+  - **mIoU** is the average over the four classes (background, intact, damaged, destroyed).
+  - **Destroyed IoU** is our hardest and most important score: destroyed buildings are only **0.33%** of all pixels.
+  - **Building IoU** treats all three building classes as one ("is this a building at all?").
+- **Clean validation (605 pairs):** an audit ([E5](Essential_task_delegation/Champion_Task/E5-results/E5/README.md)) found that 40 of the 645 validation pairs share a before-photo with the training set. Validation scores below use the 605 clean pairs.
+- **Unseen test set (2,007 pairs):** built from the dataset's official test split ([E6](Essential_task_delegation/Champion_Task/E6-results/E6/README.md)), including 414 pairs from the Turkey earthquake. Nothing was tuned on it; it is used only to confirm.
+- **The question benchmark:** DisasterM3's **10,675 colour-photo questions** in six tasks:
+  - **DTR:** disaster type;
+  - **BBR:** objects bearing the disaster;
+  - **BDC:** building damage counting;
+  - **DRE:** road damage;
+  - **DSR:** disaster scene;
+  - **ORR:** relational reasoning.
+
+  The **mean of six** is the average of the six task scores.
+- **Fair counting questions (2,002):** in 1,580 counting questions the middle answer option is always right, so a **blind rule** that never looks at the photo scores 66.98%. On the counting questions whose largest option is 20 or less, the blind rule scores 40.9%, and models are judged there.
+- **"Beyond chance"** means an exact McNemar test: the same questions, compared one by one, with p < 0.05.
+- **TTA (test-time augmentation):** the map is predicted on 8 flipped and turned copies of the photo and averaged.
+- **Precision formats:**
+  - **fp16:** 16-bit numbers;
+  - **NF4:** 4-bit numbers, for a GPU;
+  - **Q4_K_M:** 4-bit numbers, for llama.cpp on a laptop CPU.
+- **LoRA / QLoRA:** training a small add-on to a model instead of the whole model; QLoRA keeps the base model in 4 bits while doing so.
+- **Distillation:** a small model learns from a big one; here our 3B (3 billion parameters) learned from our 7B.
+
+### 4.2 The four goals: where we stand
+
+| Goal | Target | Where we stand (1 Dec 2026) | Status |
 |---|---|---|---|
-| **O1. Building Damage Map** | Destroyed-building IoU `> 0.30` and mean IoU `> 0.52` | **Clean validation (`605` pairs):** Find-then-grade reaches **0.307** Destroyed IoU (mean of 3 graders: `0.316`, `0.305`, `0.298`; mIoU **0.547**).<br>**Unseen test set (`2,007` pairs):** Find-then-grade reaches **0.390** and our Before+After U-Net reaches **0.398** (mIoU **0.572**).<br>**Combined Mix ([E7 step 2c](Essential_task_delegation/Champion_Task/E7-results/step2c/README.md)):** Using the Before+After U-Net on xBD imagery and Find-then-grade on non-xBD imagery (chosen on validation before touching test) reaches **0.350** Destroyed IoU (**0.588** mIoU) on validation and **0.430** Destroyed IoU (**0.556** mIoU) on the 2,007 unseen test pairs. | **Met** on both validation and unseen test sets |
-| **O2. Counting & VLM Benchmark** | Beat the base VLM's `34.2%` on counting; re-score all 6 DisasterM3 tasks | **All 6 tasks re-scored** at full image resolution: mean accuracy rose to **39.20%** ([part A](Essential_task_delegation/Champion_Task/L0-step2-results/new-partA/L0S2/README.md), [part B](Essential_task_delegation/Champion_Task/L0-step2-results/new-partB/L0S2/README.md)).<br>**Counting from the building table:** **32.96%** (`32.47%` leak-free) across 3,583 questions ([H2](Essential_task_delegation/Champion_Task/H2-results/H2/README.md)).<br>**Benchmark audit discovery:** In 1,581 of the 3,583 questions (whenever the largest option is `> 20`), the 5 multiple-choice options are always `0.6×, 0.8×, 1.0×, 1.2×, 1.4×` the true answer, so a blind rule that never looks at the image scores **66.98%** ([check](Essential_task_delegation/Champion_Task/benchmark-option-rule-check.ipynb)). We now report **median count error** against true masks (**38%–40%** on the 2,007 test pairs). | **6 tasks re-scored**; counting reported with count error due to benchmark flaw |
-| **O3. Offline Report System** | DisasTeller reports generated offline on our own VLM with maps, counts, heatmaps, and citations | **Offline proof passed twice** with the internet switched off (11 Nov and 17 Nov).<br>**Quality-fix run (17 Nov, [README](Essential_task_delegation/Offline_RAG_KR2/README.md)):** False `"no danger"` claims dropped from **4 → 0**, invented contact numbers dropped from **1 → 0**, contradictions fell from **6 → 3**, and verifiable guideline citations rose from **11 → 24** across 4 reports (vs. **0** citations and **33** invented plan numbers in July's cloud Gemini reports). | **Offline proof met twice**; wiring reports to the chosen map table is next |
-| **O4. Field-Ready Edge Models** | Compact segmenter + 3B VLM distilled from our 7B teacher | **8-bit Field Segmenter (Done, [L1b](Essential_task_delegation/Champion_Task/L1B-results/L1b/README.md)):** **33 MB** ONNX model, **1.43× faster** on CPU (`1.6 s` per image on 4 threads), Destroyed IoU within `0.0003` of full precision, and **100% pixel agreement** inside a web browser.<br>**7B → 3B Distillation ([L2](Essential_task_delegation/Champion_Task/L2-step1-results/new-teacher/L2S1-new-teacher/README.md)):** 1,146 verified teacher answers generated and 5 Kaggle training/evaluation notebooks built and dry-run verified. | **Field segmenter done**; 3B training notebooks ready to run |
+| **O1. Building damage map** | Destroyed IoU above 0.30 and mIoU above 0.52 | **C4, the system's map** (the before-and-after U-Net on xBD-style photos, find-then-grade on the sharper ones): **0.3501** destroyed IoU and 0.5881 mIoU on clean validation; **0.4296** and 0.5555 once on the 2,007 unseen test pairs ([E7 step 2c](Essential_task_delegation/Champion_Task/E7-results/step2c/README.md)) | **Met** on validation and test |
+| **O2. Questions and counting** | Beat the base model's 34.2% on counting; re-score all six tasks | **Our distilled 3B scores 43.74 on the mean of six** (44.49 in 4 bits): above its teacher, our 7B (39.20), the paper's fine-tuned 7B (40.45) and GPT-4.1 (42.28) ([comparison](Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/README.md)). Counting: 49.79% on all counting questions, **57.45% on the fair ones** against the blind rule's 40.9%. But asked for a plain number with no options, it is right on only 35.6% once snapped to the nearest option ([L2 step 4d](Essential_task_delegation/Champion_Task/L2-step4-results/full/no-options/README.md)), so the counts the system reports come from the damage map, with a likely range ([H5](Essential_task_delegation/Tamanna_task_2/Plan_3/README.md)) | **Met**, with the counting caveat stated |
+| **O3. Offline reports** | Reports written offline by our own model, from our map, counts, heatmap and guidelines, with real citations | The whole chain ran with the internet off: **0 wrong, unsourced or misused numbers in the 12 reports** on two test pairs ([T2 step 5](Essential_task_delegation/Offline_RAG_KR2/results/t2_step5_c4/README.md)). Our 7B stays the writer: 3 wrong numbers against 15 for a small text-only model ([T2b](Essential_task_delegation/Offline_RAG_KR2/results/t2b/README.md)) | **Met** on two test pairs |
+| **O4. Field-ready models** | A compact segmenter and a 3B distilled from our 7B | **33 MB 8-bit U-Net**, 1.6–1.8 s per photo on a 4-thread CPU, within 0.0014 destroyed IoU of full precision, 3–5 s in a browser ([L1b](Essential_task_delegation/Champion_Task/L1B-results/L1b/README.md), [L1c](Essential_task_delegation/Champion_Task/L1C-results/L1c/README.md)). **The 3B in 4 bits peaks at 3.03 GB** on a T4; on a laptop CPU with no GPU it needs 4.67 GB and answers as on the T4, at 84 s per question ([laptop](Essential_task_delegation/Champion_Task/L3-results/laptop/README.md)). C4's full map also runs on a laptop CPU: 164 s per photo ([L3 step 8](Essential_task_delegation/Champion_Task/L3-results/step8/README.md)) | **Met** |
 
 ---
 
-### Deep-Dive: Why Combining Our Two Damage-Map Methods Worked ([E7](Essential_task_delegation/Champion_Task/E7-results/step2/README.md))
+### 4.3 Damage maps: every step, its result and the decision
 
-When we tested both segmentation methods on the **2,007 unseen test pairs**, they scored almost the same overall (`0.390` vs `0.398` Destroyed IoU—a gap within random resampling noise), but splitting by disaster event revealed a sharp contrast:
+| # | Step (dates) | What we tried | Result (destroyed IoU unless stated) | Compared with | Decision |
+|---|---|---|---|---|---|
+| 1 | CSE499A baseline (B1) | U-Net, ResNet-34, after-photo only, photos shrunk to 512 px | mIoU 0.4619, destroyed 0.1658 | — | Starting point |
+| 2 | Team sprint (13 Oct) | Each member changed one thing: sampling, copy-paste, architecture (U-Net++, DeepLabV3+, MA-Net), loss, encoder, crops | Best: Focal Tversky + Lovász loss with a ResNet-50 encoder, 0.5296 / 0.2790 | B1 | That loss and encoder became the reference recipe (R1) ([sprint](Essential_task_delegation/Ablation_Study_Reference_and_QA_Prep.md)) |
+| 3 | One change at a time from R1 (to 18 Oct) | Copy-paste, loss settings, U-Net++, a rare-class sampler, stronger augmentation, sampler + copy-paste (R9), each scored on all 645 pairs | No change beat R1 beyond seed noise. R9 reached **0.3001** with TTA on seed 42, but **0.2941** on seed 7 (mean 0.2971) | R1's three seeds: mean 0.2831 | **Fine-tuning the after-only U-Net closed (18 Oct)**; structural changes next |
+| 4 | Before-and-after input (R11) | The before-photo added as 3 more input channels | mIoU **0.5875** (+0.044), destroyed 0.2965; only 28% of missed destroyed pixels called background, against 58% for R9 | R9 | **Kept**: the U-Net half of the system ([R11](Essential_task_delegation/Champion_Task/R11-results/d4_R11/D4_R11.csv)) |
+| 5 | More training data (R12) | 1,619 extra xBD tiles | No change beyond noise (0.2945 against 0.2965) | R11 | Not used ([E4](Essential_task_delegation/Champion_Task/E4-results/E4/README.md)) |
+| 6 | Leak audit (E5, 26 Oct) | Image hashes compared across the splits | 40 of 645 validation pairs share a before-photo with training | — | **Every validation score is reported on the 605 clean pairs** |
+| 7 | Find-then-grade (R16 to R16c) | SAM 3 outlines every building on the before-photo; our Siamese ResNet-18 grader grades each building from before- and after-crops | **0.3065** on clean validation, mean of 3 grader seeds | 0.30 target | **Goal O1 met on clean validation**, narrowly ([step 5b](Essential_task_delegation/Champion_Task/R16c-results/step5b/README.md)) |
+| 8 | Ideas tested on the grader | Aligned crops; super-resolution of small crops (Swin2SR, Real-ESRGAN); a smaller destroyed penalty | 0.3048; 0.3025 and 0.3006; C4 falls from 0.3501 to 0.2287 | 0.3066 | **None adopted** ([step 6](Essential_task_delegation/Champion_Task/R16c-results/step6/README.md), [7](Essential_task_delegation/Champion_Task/R16c-results/step7/README.md), [8](Essential_task_delegation/Champion_Task/R16c-results/step8/README.md)) |
+| 9 | Smaller building finders (L4) | Three EfficientSAM3 models in place of SAM 3 | Building IoU 0.010–0.054 | SAM 3's 0.6302 | **SAM 3 stays the finder** ([L4](Essential_task_delegation/Champion_Task/L4-results/L4/README.md)) |
+| 10 | Our 7B as the grader (L0b) | The 7B's vision part trained on building crops | 176 of 300 buildings right | Our grader: 212 | **The grader stays** ([L0b](Essential_task_delegation/Champion_Task/L0b-results/L0b/README.md)) |
+| 11 | Mixing the two maps (E7, 19 Nov) | Five ways to combine the U-Net and find-then-grade, chosen on validation before the test | **C4 (U-Net on xBD-style photos, find-then-grade on the others): 0.3501** validation, **0.4296** on the 2,007 unseen test pairs | U-Net alone 0.3984, find-then-grade alone 0.3898 (test) | **C4 is the system's damage map** (table below) |
+| 12 | Field formats (L1, L1b, L1c) | ONNX, 8-bit with the first and last layers kept full precision | 33 MB, 1.6–1.8 s per photo on a CPU, loss ≤ 0.0014 destroyed IoU; 100% pixel match in a browser | Full precision | **The 8-bit U-Net is the field and browser model** |
+| 13 | A laptop with no GPU (L3 step 8, 30 Nov) | C4's full map (SAM 3 + grader) on a laptop CPU | 163.7 s per photo, 6.85 GB at peak; 7 of 8 outline sets match the GPU's | — | C4 can run with no GPU, slowly; the 8-bit U-Net stays the fast map |
+| 14 | Drone photos (Task A, Tamanna, 1 Dec) | The after-only U-Net (R9) on RescueNet's 450 drone test photos, shrunk to 0.5 m per pixel | Building IoU **0.318**, destroyed **0.099** | Bars fixed before the run: 0.47 and 0.23 | **Doesn't transfer to drone photos**; a fine-tune is the next question ([results](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md)) |
+| 15 | Generated before-photos (Layer 3, Ridita) | When no before-photo exists, generate one | Compressor check passed: 0.5755 mIoU with rebuilt before-photos, above the bar of 0.5604 | — | The fine-tune (step 3) is running; due 6 Dec ([Layer 3](Essential_task_delegation/Layer3_Task/Layer3_Task_Brief.md)) |
+
+**Why C4 works** ([E7](Essential_task_delegation/Champion_Task/E7-results/step2/README.md)): on the 2,007 unseen test pairs, the two methods score almost the same overall, but they fail in different places:
 
 | Method on 2,007 Unseen Test Pairs | Destroyed IoU (All 2,007 Pairs) | Destroyed IoU (Turkey Earthquake, 414 Pairs) | Destroyed IoU (All Other Events, 1,653 Pairs) | Mean IoU | Building Footprint IoU |
 |---|---:|---:|---:|---:|---:|
@@ -144,17 +186,661 @@ When we tested both segmentation methods on the **2,007 unseen test pairs**, the
 
 ---
 
-### Deep-Dive: Component-by-Component Scorecard
+#### The comparisons behind each damage-map step
 
-| System Component | How It Works | Key Measured Result | Source File |
+Click a step to see its full comparison. Numbers are on the 645 validation pairs unless a table says clean (605) or test (2,007).
+
+<details>
+<summary><b>Step 2 · The team sprint (13 Oct): one change each from the CSE499A baseline</b></summary>
+
+Not directly comparable across groups: the A runs trained for 10 epochs only, the B and C runs were scored on photos shrunk to 512 px, and the D runs on random crops.
+
+| Run | Who | Change from the baseline | mIoU | Damaged IoU | Destroyed IoU | Note |
+|---|---|---|---|---|---|---|
+| **B1** | — | The CSE499A baseline | 0.4619 | 0.2636 | 0.1658 | Destroyed recall 0.661, precision 0.18 |
+| A1 | Aryan | 10-epoch reference | 0.3978 | 0.1831 | 0.0898 | 10 epochs |
+| A2 | Aryan | Sampler: destroyed photos 10×, damaged 5× | 0.4051 | 0.1783 | 0.1017 | 10 epochs |
+| A3 | Aryan | Copy-paste of damaged and destroyed buildings | 0.4017 | 0.1783 | 0.0949 | 10 epochs |
+| B2 | Tamanna | U-Net++ | 0.4405 | 0.2458 | 0.1307 | |
+| B3 | Tamanna | U-Net++ with scSE attention | 0.4367 | 0.2311 | 0.1252 | |
+| B4 | Tamanna | DeepLabV3+ | 0.4052 | 0.1935 | 0.0923 | Highest destroyed recall (0.761), precision 0.095 |
+| B5 | Tamanna | MA-Net | 0.2314 | 0 | 0 | Predicted background everywhere |
+| C2 | Noman | Focal Tversky 0.3 / 0.7 / 2.0 | 0.5181 | 0.3306 | 0.2568 | The biggest single gain |
+| C3 | Noman | Focal Tversky 0.25 / 0.75 / 1.33 | 0.5203 | 0.3333 | 0.2727 | |
+| C4 (sprint run) | Noman | Focal Tversky, then + Lovász for the last 8 epochs | 0.5233 | 0.3326 | 0.2722 | Not the C4 damage map |
+| **C5** | Noman | The same with a ResNet-50 encoder | **0.5296** | **0.3372** | **0.2790** | The sprint's best |
+| C6 | Noman | The same with EfficientNet-B4 | 0.5257 | 0.3355 | 0.2725 | 36% slower |
+| D1c + TTA | Ridita | Random 768 px crops, with TTA | 0.4902 | 0.3192 | 0.1953 | Scored on crops |
+| D3 + TTA | Ridita | Another 768 px model, with TTA | 0.4864 | 0.3044 | 0.1946 | |
+
+Source: [Ablation_Study_Reference_and_QA_Prep.md §4](Essential_task_delegation/Ablation_Study_Reference_and_QA_Prep.md).
+</details>
+
+<details>
+<summary><b>Step 3 · One change at a time from R1 (to 18 Oct): 11 runs, two seeds where it mattered</b></summary>
+
+Every run uses R1's recipe (ResNet-50 U-Net, Focal Tversky then Lovász, 768 px crops, 40 epochs) with the one change listed.
+
+| Run | Change from R1 | mIoU | Damaged IoU | Destroyed IoU | Destroyed recall | mIoU, TTA | Destroyed IoU, TTA | GPU-h |
+|---|---|---|---|---|---|---|---|---|
+| R1 | The reference (seed 42) | 0.5374 | 0.3578 | 0.2686 | 0.467 | 0.5440 | 0.2822 | 7.2 |
+| R1b | R1 repeated, same seed | 0.5427 | 0.3602 | 0.2796 | 0.482 | 0.5452 | 0.2832 | 7.3 |
+| R1s7 | R1 with seed 7 | 0.5402 | 0.3542 | 0.2815 | 0.486 | 0.5443 | 0.2839 | 6.5 |
+| R2 | Copy-paste of destroyed buildings | 0.5369 | 0.3564 | 0.2681 | 0.432 | 0.5415 | 0.2676 | 6.5 |
+| R3 | Focal Tversky 0.25 / 0.75 / 1.33 | 0.5402 | 0.3635 | 0.2790 | 0.507 | 0.5444 | 0.2845 | 6.2 |
+| R4 | U-Net++ | 0.5267 | 0.3416 | 0.2551 | 0.464 | 0.5324 | 0.2628 | 20.1 |
+| R5 | Sampler (destroyed 10×, damaged 5×) | 0.5354 | 0.3460 | 0.2898 | 0.524 | 0.5391 | 0.2917 | 6.2 |
+| R8 | Stronger augmentation | 0.5342 | 0.3498 | 0.2703 | 0.452 | 0.5374 | 0.2714 | 6.3 |
+| R9 | Sampler + copy-paste | 0.5373 | 0.3471 | 0.2921 | 0.500 | 0.5440 | **0.3001** | 6.1 |
+| R10 | Sampler + R3's loss settings | 0.5345 | 0.3433 | 0.2891 | 0.520 | 0.5406 | 0.2969 | 6.7 |
+| R9s7 | R9 with seed 7 | 0.5382 | 0.3500 | 0.2847 | 0.503 | 0.5453 | 0.2941 | 6.4 |
+
+Averaged over seeds, with TTA: **R1's recipe** mIoU 0.5445, destroyed 0.2831; **R9's recipe** 0.5447 and **0.2971**. R9 passed 0.30 on one seed only, so the goal was not claimed and fine-tuning closed. Source: [Ablation_Study_Reference_and_QA_Prep.md §7](Essential_task_delegation/Ablation_Study_Reference_and_QA_Prep.md).
+</details>
+
+<details>
+<summary><b>Between steps 3 and 4 · Diagnosis and data checks (E1, E2, D5, D5b, E3, E5, E6): what they found and what each decided</b></summary>
+
+| Check | What it did | Result | Decision |
 |---|---|---|---|
-| **1. Building Damage Map** | Combined Mix, Find-then-Grade, or Before+After U-Net | **0.430** Destroyed IoU on 2,007 unseen test pairs (**0.350** on 605 clean validation pairs) | [E7 step 2c](Essential_task_delegation/Champion_Task/E7-results/step2c/README.md), [E5](Essential_task_delegation/Champion_Task/E5-results/E5/README.md) |
-| **2. Building Table & Counting** | Connected-component / instance table + fixed SQL/table queries | **32.96%** across all 3,583 benchmark questions (**37.0%** from table vs **27.0%** when passed through 7B VLM on 1,701 questions) | [H2](Essential_task_delegation/Champion_Task/H2-results/H2/README.md), [E7 step 1](Essential_task_delegation/Champion_Task/E7-results/step1/README.md) |
-| **3. Rescue Priority Heatmap** | Kernel density estimate of damaged/destroyed pixels + distance transform | **73.6%** of marked hot spots are within 20 px of a truly damaged or destroyed building (`694` hot spots across `645` images) | [T1 v3](Essential_task_delegation/Champion_Task/T1-results/T1-v3/README.md) |
-| **4. Offline Guideline Search (RAG)** | Hybrid semantic + keyword retrieval over 405 chunks (EMS-98, INSARAG, Sphere) | **27 / 30** (`90%`) test queries retrieve the exact target guideline section (pass bar was `24 / 30`) | [Offline_RAG_KR2](Essential_task_delegation/Offline_RAG_KR2/README.md) |
-| **5. Offline Report Generator** | Deterministic fixed flow calling tools and our fine-tuned 7B (`internet off`) | **24 real citations** across 4 reports, **0** `"no danger"` errors, **0** fake contact numbers, **0** external network calls | [Offline_RAG_KR2](Essential_task_delegation/Offline_RAG_KR2/README.md) |
-| **6. Fine-Tuned VLM (`Qwen2.5-VL-7B`)** | QLoRA fine-tuned on DisasterM3, evaluated at unlocked image resolution | **39.20%** 6-task mean accuracy (Disaster Type `76.8%`, Land Use `40.5%`, Relations `34.6%`, Roads `33.0%`, Counting `30.3%`, Objects `20.0%`) | [L0 step 2 part A](Essential_task_delegation/Champion_Task/L0-step2-results/new-partA/L0S2/README.md), [part B](Essential_task_delegation/Champion_Task/L0-step2-results/new-partB/L0S2/README.md) |
-| **7. In-Browser Field Model** | 8-bit static quantized U-Net (`33.1 MB`) running on ONNX Runtime Web (WASM) | **100%** pixel match with native CPU run (`0 / 1,048,576` differ); **3.1–5.2 s** per image locally in Chrome | [L1b](Essential_task_delegation/Champion_Task/L1B-results/L1b/README.md), [T3_Website](Essential_task_delegation/T3_Website/README.md) |
+| E0 | Rescored the sprint's runs under one protocol | The B-series reproduced; B1 with TTA 0.4689 / 0.1763 | One scoring protocol for every later run |
+| E1 · error diagnosis | Where do R9's missed destroyed pixels go? | **59.5% called background**, 24% intact, 17% damaged; building IoU 0.584 (0.591 with TTA) | Gate G2 (40% or more to background) → **before-and-after input (R11) first** |
+| E2 · majority vote per building | Give every predicted blob its majority class | Destroyed IoU fell from 0.292 to 0.228 (0.300 to 0.234 with TTA), on R1 and R9s7 too | **Dropped** |
+| D5 · xBD converter | Turn xBD tiles DisasterM3 left out into masks with DisasterM3's rules | Label map `[0, 1, 2, 2, 3, 255]`, agreeing on 97.8% of building pixels; **447 of the 1,007 new tiles are benchmark images** | Such tiles may train only a model that never answers benchmark questions |
+| D5b · xBD tier3 | The same for tier3's 6,369 tiles | 97.2% agreement; the 3,122 tiles that aren't benchmark images hold no destroyed building | R12 adds 612 tiles, for the damage map only |
+| E3 · SAM 3 as a finder | SAM 3, prompt "building", no training | Before-photo as a 2×2 grid: **building IoU 0.630** against R9's 0.591 (0.6302 against 0.5905 on clean pairs), 2.1 s per photo | **SAM 3 does the finding** (Gate G3) |
+| E5 · leak audit | Image hashes across train, validation and benchmark | 40 of 645 validation pairs share a before-photo with training; 186 benchmark questions use a training after-photo | Clean validation (605) and clean scores reported beside every number |
+| E6 · the test split | The official test split's ground truth, built once | 2,007 clean test pairs (414 from Turkey), nothing tuned on them | Used only to confirm choices made on validation |
+| BRIGHT audit (Ridita) | DisasterM3's copies of BRIGHT tiles checked for scale and alignment | 0.30 m per pixel (xBD: 1.25–2.82 m); before- and after-photos shifted by more than 2 px in 52% of pairs, more than 5 px in 10%, worst 56 px | Aligned crops tested for the grader (no help, step 8 below) |
+
+Sources: [Task_Ledger.md §4](Essential_task_delegation/Task_Ledger.md), [E1](Essential_task_delegation/Champion_Task/d4-champion-model-E1.ipynb), [D5](Essential_task_delegation/Champion_Task/d5-xbd-converter.ipynb), [E3](Essential_task_delegation/Champion_Task/e3-sam3-building-finding.ipynb), [E5](Essential_task_delegation/Champion_Task/E5-results/E5/README.md), [E6](Essential_task_delegation/Champion_Task/E6-results/E6/README.md).
+</details>
+
+<details>
+<summary><b>Steps 4–5 · Before-and-after input (R11), its seed repeat, and extra xBD data (R12)</b></summary>
+
+| Run | Change | mIoU | Damaged IoU | Destroyed IoU | Destroyed recall | mIoU, TTA | Damaged IoU, TTA | Destroyed IoU, TTA |
+|---|---|---|---|---|---|---|---|---|
+| R9 (for comparison) | After-photo only | 0.5373 | 0.3471 | 0.2921 | 0.500 | 0.5440 | — | 0.3001 |
+| **R11** | Before-photo added (6 channels), seed 42 | 0.5811 | 0.3828 | 0.2911 | 0.388 | **0.5875** | 0.3956 | 0.2965 |
+| R11s7 | R11 with seed 7 | 0.5867 | 0.4006 | 0.2869 | 0.374 | 0.5913 | 0.4081 | 0.2928 |
+| R12 | R11 + 1,619 extra xBD tiles | 0.5820 | 0.3894 | 0.2898 | 0.384 | 0.5883 | 0.3997 | 0.2945 |
+
+- mIoU rose by about 0.044; destroyed IoU did not.
+- **Misses are less harmful:** only 28% of R11's missed destroyed pixels are called background, against 58% for R9.
+- **R12:** +0.007 destroyed IoU on xBD photos and −0.002 on the others, both within noise ([E4](Essential_task_delegation/Champion_Task/E4-results/E4/README.md)).
+
+</details>
+
+<details>
+<summary><b>Steps 6–8 · Find-then-grade, from the first grader to the tests that didn't help (super-resolution, aligned crops, the destroyed penalty)</b></summary>
+
+| Step | What changed | Destroyed IoU (mIoU) | Verdict |
+|---|---|---|---|
+| R16 | First grader (96 px crops, equal class shares) | 0.261 at best | Calls too many intact buildings damaged |
+| R16b | Grades corrected by the real class shares | 0.274 (0.585) | Not kept |
+| R16c step 1 | A perfect grader on the same outlines: the ceiling | 0.614 (0.766) | The grader is the weak part, not the finding |
+| R16c step 2 | Stronger grader (128 px crops, 20 epochs, score offsets) + R11's pieces SAM 3 missed | 0.316 / 0.311, two seeds, all 645 | Kept; but **without the 40 leaked pairs (E5) steps 2–3 score 0.2838–0.2980** |
+| R16c step 3 | Step 2 with R11s7's pieces | 0.309 / 0.301 | Holds on a second U-Net seed |
+| R16c step 5 | Grader trained on SAM 3's own outlines; SAM 3's outlines only | Clean: 0.3161 / 0.3051 | Passes on clean data |
+| R16c step 5b | Third grader seed (44) | Clean: 0.2982; **mean of three 0.3065** | Goal O1 met on the mean, narrowly |
+| R16c step 6 | Crops aligned between the two photos | 0.3048 against 0.3066 | No help |
+| R16c step 7 | Small crops enlarged 2× by super-resolution | See below | Worse beyond noise |
+| R16c step 8 | A smaller penalty on the destroyed score | C4 falls from 0.3501 to 0.2287 | Keep today's penalty |
+
+**Super-resolution (our supervisor's suggestion, 20 Nov)**, on the 605 clean pairs:
+
+| Grader's input | Destroyed IoU | Macro F1 on the true buildings |
+|---|---|---|
+| **Ordinary resized crops (kept)** | **0.3066** | **0.732** |
+| Swin2SR 2× (trained for pixel accuracy) | 0.3025 | 0.715 |
+| Real-ESRGAN 2× (GAN-trained) | 0.3006 | 0.701 |
+
+The graders learned from ordinary crops, and Real-ESRGAN's invented texture hurts most. 62% of real xBD buildings are under 48 px on their longest side, which is why grading them is hard. Graders' macro F1: validation 0.737, 0.730, 0.754; test 0.698, 0.683, 0.686 (seeds 42, 43, 44). Sources: [R16c](Essential_task_delegation/Champion_Task/R16c-results/), [step 7](Essential_task_delegation/Champion_Task/R16c-results/step7/README.md).
+</details>
+
+<details>
+<summary><b>Step 9 · Building finders: SAM 3 against the small EfficientSAM3 models</b></summary>
+
+| Finder | Parameters | File | Time per photo on a T4: whole / four quarters | Peak GPU memory | Building IoU |
+|---|---|---|---|---|---|
+| **SAM 3** | 841 M | 3,450 MB | 0.54 s / 2.11 s | 4.07 GB | **0.6302** |
+| EfficientSAM3 EV-M | 97 M | 468 MB | 0.14 s / 0.59 s | 1.15 GB | 0.0103 |
+| EfficientSAM3 RV-M | 101 M | 482 MB | 0.16 s / 0.63 s | 1.17 GB | 0.0173 |
+| EfficientSAM3 TV-M | 104 M | 493 MB | 0.18 s / 0.71 s | 1.19 GB | 0.0541 |
+| For scale: R9 U-Net, TTA | 33 M | 130 MB | — | — | 0.5905 |
+
+A follow-up check suggests our setup of the small models may be at fault, so their scores aren't final; SAM 3 stays either way ([L4](Essential_task_delegation/Champion_Task/L4-results/L4/README.md), [L4b](Essential_task_delegation/Champion_Task/L4b-results/L4b/README.md)).
+</details>
+
+<details>
+<summary><b>Step 10 · Who grades a building: our trained grader against our 7B (300 true validation buildings)</b></summary>
+
+| Grader | Right of 300 |
+|---|---|
+| **Our Siamese grader (seed 42)** | **212** |
+| Our 7B as it is (called 298 of 300 intact) | 100 |
+| Our 7B with its upper vision blocks trained (L0b) | 176 (86 destroyed right, against the grader's 66) |
+| The two combined, rule A / rule B | 207 / 211 (no better than the grader: p = 0.59 / 1.0) |
+
+Source: [L0b](Essential_task_delegation/Champion_Task/L0b-results/L0b/README.md).
+</details>
+
+<details>
+<summary><b>Step 11 · The five ways to mix the two maps (clean validation), and the winner on the unseen test pairs</b></summary>
+
+Chosen on the 605 clean validation pairs by a rule fixed before the run; destroyed IoU is the mean of the three grader seeds.
+
+| Map | mIoU | Destroyed IoU | Building IoU |
+|---|---|---|---|
+| R9 alone (after-only U-Net, TTA) | 0.5402 | 0.2874 | 0.5905 |
+| R11 alone (before-and-after U-Net, TTA) | 0.5805 | 0.2692 | **0.7429** |
+| Find-then-grade alone | 0.5474 | 0.3068 | 0.6307 |
+| C1: R11 grades SAM 3's outlines | 0.5304 | 0.2139 | 0.6272 |
+| C2: the grader decides building or not, R11 the class | 0.5307 | 0.2125 | 0.6307 |
+| C3: blend of the two maps, weight 0.25 / 0.5 / 0.75 | 0.5314 / 0.5410 / 0.5559 | 0.2135 / 0.2391 / 0.3097 | 0.6293 / 0.6314 / 0.6321 |
+| **C4: R11 on xBD photos, find-then-grade on the others** | **0.5881** | **0.3501** | 0.6822 |
+
+**Once on the 2,007 unseen test pairs:**
+
+| Map | mIoU | Destroyed IoU | Building IoU | Destroyed precision | Destroyed recall | Turkey | Without Turkey |
+|---|---|---|---|---|---|---|---|
+| R11, TTA | **0.5721** | 0.3984 | **0.6944** | 0.5631 | 0.5766 | 0.0867 | **0.4672** |
+| Find-then-grade, seed 42 / 43 / 44 | 0.5179 / 0.5121 / 0.5087 | 0.4055 / 0.3983 / 0.3657 | 0.5395 / 0.5405 / 0.5447 | 0.6387 / 0.6416 / 0.5091 | 0.5262 / 0.5123 / 0.5650 | 0.3446 / 0.3299 / 0.2954 | 0.4230 / 0.4189 / 0.3896 |
+| **C4** | 0.5555 | **0.4296** | 0.6221 | — | — | 0.3231 | 0.4610 |
+| A perfect grader on SAM 3's outlines (ceiling) | 0.6648 | 0.5898 | 0.5457 | 0.8556 | 0.6550 | 0.6965 | 0.5626 |
+
+C4 beats R11 by +0.031 (95% of 10,000 redraws: +0.008 to +0.057) and find-then-grade by +0.040 (+0.027 to +0.055). Sources: [E7 step 2](Essential_task_delegation/Champion_Task/E7-results/step2/README.md), [step 2c](Essential_task_delegation/Champion_Task/E7-results/step2c/README.md).
+</details>
+
+<details>
+<summary><b>Step 12 · Every number format of the U-Nets (CPU and browser)</b></summary>
+
+On a 4-thread CPU with no GPU, 645 validation pairs without TTA; time is the median per photo.
+
+| Model | Format | File | Time per photo | mIoU | Destroyed IoU | Lost | Usable? |
+|---|---|---|---|---|---|---|---|
+| R9 | PyTorch FP32 | 130.4 MB | 4,632 ms | 0.5373 | 0.2921 | 0 | reference |
+| R9 | ONNX FP32 | 130 MB | 2,707 ms | 0.5373 | 0.2921 | 0 | yes |
+| R9 | ONNX INT8, dynamic | 32.7 MB | 15,468 ms | 0.5358 | 0.2897 | 0.0024 | accurate but 6× slower |
+| R9 | ONNX INT8, static, every layer | 33.1 MB | 1,801 ms | 0.5251 | 0.2817 | 0.0104 | no |
+| R9 | **ONNX INT8, static, first and last layers kept FP32** | **33.1 MB** | **1,601 ms** | 0.5363 | 0.2918 | **0.0003** | **yes: R9's field model** |
+| R11 | ONNX FP32 | 130 MB | 2,364 ms | 0.5811 | 0.2911 | 0 | reference |
+| R11 | **ONNX INT8, static, the same layers kept** | **33.2 MB** | **1,751 ms** | 0.5801 | 0.2897 | **0.0014** | **yes: R11's field model** |
+
+**In a browser** (R9's 8-bit file, one 1024 px photo): 3.3–4.0 s in Chrome on the first run, with **100% of pixels** the same as the native run; FP32 on WebGPU 1.2–1.7 s after the first run; INT8 on WebGPU fails. Sources: [L1b](Essential_task_delegation/Champion_Task/L1B-results/L1b/README.md), [L1c](Essential_task_delegation/Champion_Task/L1C-results/L1c/README.md), [browser test](Essential_task_delegation/Champion_Task/T3-browser-test/README.md).
+</details>
+
+<details>
+<summary><b>Step 14 · Drone photos: R9 on RescueNet's 450 test photos (Tamanna, 1 Dec)</b></summary>
+
+| Scale | Building IoU | Destroyed IoU | mIoU | Destroyed recall |
+|---|---|---|---|---|
+| **0.5 m per pixel, TTA (the rule)** | **0.3182** | **0.0994** | 0.3649 | 0.5773 |
+| Same predictions scored at the masks' full size | 0.3152 | 0.1000 | — | — |
+| 1.25 m per pixel (decides nothing) | 0.1147 | 0.0518 | — | — |
+| **Bars, fixed before the run** (80% of clean validation) | 0.47 | 0.23 | — | — |
+| R9 on clean validation, for scale | 0.5905 | 0.2874 | 0.5402 | — |
+
+The main error is background called destroyed, on 4.5 times the truly destroyed area (precision 0.11). Source: [Task A results](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md).
+</details>
+
+<details>
+<summary><b>Step 15 · Generated before-photos (Layer 3, Ridita): what R11 scores with each kind of before-photo</b></summary>
+
+R11 on the 605 clean pairs with 8-view TTA. The bar is halfway between R9 (no before-photo) and R11 with the real before-photo.
+
+| Before-photo given to R11 | mIoU | Against the bar of 0.5604 |
+|---|---|---|
+| The real before-photo | 0.5805 | above |
+| **The real before-photo after passing through InstructPix2Pix's VAE (step 3.0)** | **0.5755** | **above: the fine-tune (step 3) may start** |
+| Real, except edited at the damaged and destroyed buildings (step 2c) | 0.5334 | below |
+| R9, which reads no before-photo | 0.5402 | (the bar's lower end) |
+| Generated by pix2pix from the after-photo (step 2b) | 0.4216 | below |
+| The after-photo copied in | 0.4046 | below |
+| A flat gray picture | 0.2464 | below |
+
+A before-photo that carries no information is worse than none. Source: [Layer 3 results](Essential_task_delegation/Layer3_Task/results/).
+</details>
+
+### 4.4 Vision-language models: every step, its result and the decision
+
+All our language models are Qwen2.5-VL models (Alibaba's Qwen team), trained with QLoRA on DisasterM3's training questions. Scores are the mean of six on the 10,675 benchmark questions unless stated.
+
+| # | Step (dates) | What we tried | Result | Compared with | Decision |
+|---|---|---|---|---|---|
+| 1 | Our first 7B (CSE499A) | Qwen2.5-VL-7B fine-tuned with QLoRA | 38.37 | Untrained 7B: 31.17 (the paper) | Starting point |
+| 2 | Counts as text (H1 V2, Oct) | A line with the U-Net's counts added before each question | Every task fell (bearing bodies by 9.9 points) | The same 7B without it | **Dropped**; greedy answers became the standard ([ledger](Essential_task_delegation/Task_Ledger.md)) |
+| 3 | Counting through the 7B (Oct) | The map's count given to the 7B to pick an option | 27.0% on 1,701 questions | The table's own count: 37.0% | **Counts never pass through a language model**; they come from the building table |
+| 4 | A model writing database queries (H2b) | Our 7B and three smaller models turn questions into queries on the building table | None passed the reliability bar (best accuracy 73.9%, all with negative reliability scores) | Bar: 90% and a positive score | **Fixed, hand-written queries** ([H2b](Essential_task_delegation/Champion_Task/H2b-results/H2b/README.md)) |
+| 5 | A better teacher (L0, 28 Oct) | Our 7B trained further on disaster type and relational reasoning | **39.20** | The paper's fine-tuned 7B: 40.45 | **The teacher for distillation** |
+| 6 | Two ways to distil a 3B (L2, Nov) | (b) learns the 7B's probabilities; (c) learns the 7B's checked answers plus 806 options examples | (c) 45.12 against (b) 35.95, on 1,962 held-out training questions (p < 0.0001) | — | **(c) chosen** before the benchmark was opened ([L2 step 3](Essential_task_delegation/Champion_Task/L2-step3-results/full/L2S3/README.md)) |
+| 7 | The overflow fix (23 Nov) | One vision layer overflowed in fp16 (327 broken answers); it now runs at full precision | 0 broken answers | — | **The fix is in every 3B run** |
+| 8 | The 3B (c) on the benchmark (24 Nov) | All six tasks, fp16 and 4 bits | **43.74** fp16, **44.49** 4 bits (no difference beyond chance) | Its teacher 39.20; the paper's fine-tuned 7B 40.45 and 8B 41.73; GPT-4.1 42.28 | **The 3B is the field model**; it is ahead of every model in the paper's Table 2 ([comparison](Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/README.md)) |
+| 9 | Small open models, untrained (L2 step 6, 1 Dec) | Qwen3-VL-4B, InternVL3-2B, Qwen3-VL-2B and the untrained Qwen2.5-VL-3B, with our prompts and scorer | 33.37, 26.97, 26.50 and 25.82 (the paper: 26.25 for the last, so our scorer matches) | Our 3B: 43.74, ahead of all four beyond chance | **Our training, not model size, makes the difference** ([comparison](Essential_task_delegation/Champion_Task/L2-step6-results/compare/README.md)) |
+| 10 | Is the counting real? (L2 step 4d) | The 3B asked for a plain number, with no options | Right on 35.6% once snapped to the nearest option | Blind rule: 40.9% | **Its counting lead comes from reading the options**; reported counts come from the map |
+| 11 | Full photo size (L2 step 4e, 30 Nov) | The 3B at full size instead of 756 px | 44.20 fp16, 45.16 4 bits | 43.74 and 44.49 | **Within 1 point: the photo-size caveat is dropped** |
+| 12 | Hand-off to the 7B (L3) | The 3B passes a question to the 7B when unsure | The rule set the threshold to zero: the 3B alone (45.04) beats the 7B alone (39.31) | A per-task split: 48.15, but both models loaded (about 11 GB) | **The 3B answers everything**; no split (Abrar, 30 Nov) ([hand-off](Essential_task_delegation/Champion_Task/L3-results/full/L3/handoff/README.md)) |
+| 13 | Formats for the field (L3) | The 3B in 4 bits on a T4, and in Q4_K_M on a laptop CPU | 3.03 GB on a T4; 4.67 GB and 84 s per question on the laptop, 39.72% against the T4's 40.83% on the same 360 questions (p = 0.597) | — | **The laptop format answers like the GPU, slowly** |
+| 14 | Our 7B in 4 bits (L3 step 7, 29 Nov) | The 7B in NF4 on all 10,675 questions | 37.56 | 39.20 in fp16 (p < 10⁻⁴) | **Not level: the 7B stays in fp16** ([step 7](Essential_task_delegation/Champion_Task/L3-results/step7/full/README.md)) |
+| 15 | Reinforcement learning for counting (L2 step 5 and 5b, 30 Nov – 1 Dec) | GRPO training on counting questions with no options | Mean error 4.20 → 3.54 buildings, but exact counts 22.6% → 13.7%; snapped 34.2% | Blind rule: 40.9% | **Failed twice: the 3B stays as trained** ([5b](Essential_task_delegation/Champion_Task/L2-step5-results/b-full/L2S5B/README.md)) |
+| 16 | Who writes the reports (T2b) | Our 7B against Qwen2.5-3B-Instruct, 60 reports each | 3 wrong numbers against 15; 6.2 against 18.0 minutes per scene | — | **Our 7B stays the writer** ([T2b](Essential_task_delegation/Offline_RAG_KR2/results/t2b/README.md)) |
+
+#### The benchmark: every model, ranked (10,675 colour-photo questions, accuracy in %)
+
+"Paper" rows are the DisasterM3 paper's own numbers (Table 2, [arXiv:2505.21089](https://arxiv.org/abs/2505.21089)); "our run" rows are other people's models scored by our pipeline; "ours" are models we trained.
+
+| # | Model | Source | DTR | BBR | BDC | DRE | DSR | ORR | **Mean of six** |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Our 3B (c), 4 bits** | ours | 63.17 | 16.55 | 48.17 | **48.72** | 34.63 | 55.71 | **44.49** |
+| 2 | **Our 3B (c), fp16** | ours | 62.04 | 16.65 | **49.79** | 46.63 | 35.38 | 51.98 | **43.74** |
+| 3 | GPT-4.1 | paper | 79.6 | 7.2 | 25.5 | 25.0 | **52.4** | **64.0** | 42.28 |
+| 4 | InternVL3-8B, fine-tuned on DisasterM3 | paper | 79.3 | **23.9** | 29.1 | 24.9 | 42.6 | 50.6 | 41.73 |
+| 5 | Qwen2.5-VL-72B | paper | 74.8 | 6.8 | 34.8 | 28.9 | 47.0 | 50.8 | 40.52 |
+| 6 | Qwen2.5-VL-7B, fine-tuned on DisasterM3 | paper | **83.6** | 21.5 | 34.3 | 29.4 | 37.7 | 36.2 | 40.45 |
+| 7 | GPT-4o | paper | 80.5 | 10.6 | 24.2 | 21.4 | 49.4 | 49.8 | 39.32 |
+| 8 | InternVL3-78B | paper | 72.5 | 5.3 | 29.4 | 28.7 | 43.5 | 56.1 | 39.25 |
+| 9 | Our 7B (L0 step 2), fp16 | ours | 76.77 | 19.99 | 30.31 | 33.03 | 40.46 | 34.62 | 39.20 |
+| 10 | Our first 7B (CSE499A), fp16 | ours | 75.64 | 20.94 | 30.09 | 32.39 | 40.06 | 31.12 | 38.37 |
+| 11 | Our 7B, 4 bits | ours | 75.07 | 12.86 | 29.50 | 30.78 | 39.61 | 37.53 | 37.56 |
+| 12 | InternVL3-14B | paper | 62.0 | 4.9 | 27.4 | 23.6 | 42.5 | 54.1 | 35.75 |
+| 13 | Qwen2.5-VL-32B | paper | 54.7 | 11.6 | 33.2 | 30.9 | 36.7 | 44.8 | 35.32 |
+| 14 | Qwen3-VL-4B, untrained | our run | 64.02 | 7.33 | 24.45 | 23.88 | 26.21 | 54.31 | 33.37 |
+| 15 | Our 3B (b), soft labels | ours | 63.74 | 21.98 | 19.93 | 27.57 | 36.92 | 24.71 | 32.47 |
+| 16 | InternVL3-8B | paper | 53.5 | 4.0 | 30.3 | 24.1 | 39.6 | 36.2 | 31.28 |
+| 17 | Qwen2.5-VL-7B | paper | 66.6 | 4.7 | 34.2 | 29.3 | 28.3 | 23.9 | 31.17 |
+| 18 | InternVL3-2B, untrained | our run | 49.01 | 6.48 | 28.64 | 27.94 | 22.82 | 26.92 | 26.97 |
+| 19 | Kimi-VL-A3B-Think | paper | 51.6 | 7.4 | 24.4 | 25.4 | 27.0 | 24.4 | 26.70 |
+| 20 | Qwen3-VL-2B, untrained | our run | 61.47 | 8.82 | 24.03 | 23.98 | 23.67 | 17.02 | 26.50 |
+| 21 | Qwen2.5-VL-3B | paper | 56.1 | 5.7 | 29.9 | 21.2 | 30.8 | 13.8 | 26.25 |
+| 22 | Qwen2.5-VL-3B, untrained* | our run | 52.97 | 5.28 | 29.81 | 22.64 | 30.34 | 13.87 | 25.82 |
+| 23 | Kimi-VL-A3B-Instruct | paper | 66.3 | 4.0 | 20.4 | 15.0 | 28.9 | 18.9 | 25.58 |
+| 24 | LLaVA-OV-7B | paper | 53.5 | 3.7 | 26.4 | 24.2 | 16.3 | 22.7 | 24.47 |
+| 25 | TeoChat-7B (remote-sensing model) | paper | 64.9 | 2.0 | 22.5 | 23.3 | 6.9 | 18.2 | 22.97 |
+| 26 | EarthDial-4B (remote-sensing model) | paper | 58.1 | 3.2 | 30.2 | 20.8 | 10.6 | 14.5 | 22.90 |
+| — | Random guess | — | 20 | — | 20 | 20 | — | 20 | — |
+
+\* 443 of its answers (4%) overflowed in fp16 and are scored wrong; a rerun with the overflow fix is running (1 Dec). Our 3B (c) at full photo size scores 44.20 (fp16) and 45.16 (4 bits). Our 3B reads photos at 756 px; every other model at full size.
+
+**Question by question** (exact McNemar; points are over all questions pooled, so they differ from the mean of six):
+
+| A against B | Only A right | Only B right | A − B (pooled points) | p |
+|---|---|---|---|---|
+| Our 3B (c) against our 3B (b) | 2,428 | 912 | +14.20 | < 10⁻¹⁰⁰ |
+| Our 3B (c) against our 7B, its teacher | 1,732 | 852 | +8.24 | < 10⁻⁶⁰ |
+| Our 3B (c), 4 bits against fp16 | 439 | 439 | 0.00 | 1.0 |
+| Our 7B against our first 7B | 158 | 115 | +0.40 | 0.011 |
+| Our 7B, 4 bits against fp16 | 358 | 570 | −1.99 | 3.5 × 10⁻¹² |
+| Our 3B (c) against Qwen3-VL-4B | 2,829 | 1,152 | +15.71 | 2.4 × 10⁻¹⁶⁰ |
+| Our 3B (c) against Qwen3-VL-2B | 3,038 | 998 | +19.11 | 1.2 × 10⁻²³⁶ |
+| Our 3B (c) against InternVL3-2B | 2,585 | 761 | +17.09 | 3.5 × 10⁻²³⁰ |
+| Our 3B (c) against the untrained Qwen2.5-VL-3B | 2,779 | 927 | +17.35 | 2.3 × 10⁻²¹² |
+| Our 3B (c) on a laptop (Q4_K_M) against the T4 (NF4), 360 questions | 14 | 18 | — | 0.597 |
+
+The paper's rows can't be tested question by question, because only their percentages are published. Sources: [comparison of our models](Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/README.md), [small models](Essential_task_delegation/Champion_Task/L2-step6-results/compare/README.md), [7B in 4 bits](Essential_task_delegation/Champion_Task/L3-results/step7/full/README.md).
+
+#### The comparisons behind each language-model step
+
+<details>
+<summary><b>Steps 2–3 · Counting, from the first U-Net counter to the 3B: every counter we tried</b></summary>
+
+**All counting questions** (question sets differ by row, as noted):
+
+| Counter | Questions | Right | Source |
+|---|---|---|---|
+| R9's blobs, tuned on validation (H1 V1) | 4,982 (optical and radar) | 22.3% (optical 26.5%) | [H1 V1](Essential_task_delegation/Champion_Task/h1-v1-unet-counting.ipynb) |
+| Our first 7B, greedy, plain (H1 V2b) | 4,982 | 30.5% (optical 32.0%) | [ledger](Essential_task_delegation/Task_Ledger.md) |
+| Our first 7B with the U-Net's fact line (H1 V2b) | 4,982 | 26.6% | [ledger](Essential_task_delegation/Task_Ledger.md) |
+| R11's blobs (H2) | optical | 32.96% | [H2](Essential_task_delegation/Champion_Task/H2-results/H2/README.md) |
+| R11's map (E7 step 3) | 3,580 optical | 33.02% | [E7 step 3](Essential_task_delegation/Champion_Task/E7-results/step3/README.md) |
+| Find-then-grade's map, seed 42 (E7 step 3) | 3,580 | 32.88% | same |
+| **C4's map, joined blobs** (E7 step 3) | 3,580 | **35.34%** | same |
+| C4's building table, one row per building (E7 step 3b) | E5's clean questions | 33.18% (blobs: 34.89%) | [E7 step 3b](Essential_task_delegation/Champion_Task/E7-results/step3b/README.md) |
+| The paper's untrained 7B: the goal's bar | — | 34.2% | the paper |
+| **Our 3B (c), fp16** | 3,580 | **49.83%** | [E7 step 3c](Essential_task_delegation/Champion_Task/E7-results/step3c/README.md) |
+| Blind rule (never sees the photo) | 3,580 | 66.98% | [check](Essential_task_delegation/Champion_Task/benchmark-option-rule-check.ipynb) |
+
+**The fair counting questions** (largest option 20 or less), where the blind rule can't win by picking the middle:
+
+| Counter | Right | Mean count error (buildings) |
+|---|---|---|
+| Blind rule | 40.90% | 2.20 |
+| C4's map | 42.20% | 2.46 |
+| R11's map alone / find-then-grade alone | 41.55% / 40.25% | — |
+| Our 7B | 32.00% | 4.55 |
+| **Our 3B (c), fp16** | **57.45%** | **1.95** |
+| Our 3B (c), 4 bits | 53.90% | — |
+
+C4 against the blind rule: 585 against 559 (p = 0.46, level). 3B against C4: 616 against 311 (p < 10⁻²³). 3B against the blind rule: 616 against 285 (p < 10⁻²⁸).
+
+**With no options shown** (L2 step 4d), the 3B gives a plain number:
+
+| Count from | Exact | Within 1 | Median error | Mean error |
+|---|---|---|---|---|
+| 3B, no options | 21.9% | 40.2% | 2.0 | 4.12 |
+| 3B, with options | 57.4% | 68.4% | 0.0 | 1.95 |
+| C4, raw count | 13.2% | 42.8% | 2.0 | 3.78 |
+| C4, nearest option | 42.2% | 54.9% | 1.0 | 2.46 |
+| Blind rule | 40.9% | 56.8% | 1.0 | 2.20 |
+
+Snapped to the nearest option, the 3B's own number is right on 35.6%, below the blind rule (p = 0.002), so its lead comes from reading the options.
+
+**Counts passed through a language model** (Aryan's study, our fine-tuned 7B, Oct):
+
+| What the 7B was given | Right |
+|---|---|
+| The true count from the mask, with the photo | 96.5% |
+| The true count, without the photo | 92.7% |
+| The question only | 21.1% |
+| The photo only | 15.7% |
+| R11's count (1,701 questions) | 27.0% |
+| **R11's own count, nearest option, no language model (same 1,701)** | **37.0%** |
+
+So the 7B reads a count it is given, but passing a real model's count through it loses 10 points: counts come from the table.
+</details>
+
+<details>
+<summary><b>Step 4 · Can a model write database queries? (H2, H2b)</b></summary>
+
+H2 first: both Qwen2.5-Coder-3B and our 7B wrote valid queries for 100 counting questions (99 and 100 matching the table), but those all need the same query. H2b then tested free-form questions: 297 items, 261 answerable and 36 that can't be answered from the table. A pass needs at least 90% accuracy and a reliability score RS(10) above 0 (+1 right or a correct refusal, −10 for a wrong answer).
+
+| Model | Format | Accuracy | Unanswerable declined | RS(10) | Passes? |
+|---|---|---|---|---|---|
+| Our 7B | NF4 | 69.0% | 94.4% | −89.6 | No |
+| Our 7B | fp16 | 73.6% | 94.4% | −68.7 | No |
+| Qwen2.5-VL-3B, untrained | NF4 | 46.4% | 36.1% | −365.7 | No |
+| Qwen2.5-VL-3B, untrained | fp16 | 56.3% | 52.8% | −253.9 | No |
+| Qwen2.5-Coder-1.5B | NF4 | 56.7% | 25.0% | −283.8 | No |
+| Qwen2.5-Coder-1.5B | fp16 | 55.6% | 30.6% | −301.0 | No |
+| Qwen2.5-Coder-3B | NF4 | 72.0% | 80.6% | −162.6 | No |
+| Qwen2.5-Coder-3B | fp16 | **73.9%** | 75.0% | −151.5 | No |
+
+Weak for every model: pairs of buildings (6–28%), the "no destroyed building nearby" case (0–22%), positions and distances. **Decision: fixed, hand-written queries only.** Source: [H2b](Essential_task_delegation/Champion_Task/H2b-results/H2b/README.md).
+</details>
+
+<details>
+<summary><b>An outside check · GEOBench-VLM's xBD counting questions (H4, 21 Nov)</b></summary>
+
+- **119 of its 210 xBD pairs (57%) are DisasterM3 training photos**, pixel for pixel; 91 clean pairs were scored.
+- On the 182 clean no-damage and destroyed questions: our map's counting 36.3% against our 7B's 50.0% (p = 0.0003). But our count is nearer the true count 110 times against the 7B's 54 (p = 0.00001), and exact on destroyed questions 52.7% against 2.2%.
+- A rule using only the question type scores 77.5%: its options are built around the true count, and the truth is 0 in half the questions.
+- **Decision:** GEOBench's xBD counting can't support or refute our counting claim; our evidence stays on DisasterM3's clean benchmark. Source: [ledger, H4](Essential_task_delegation/Task_Ledger.md).
+
+</details>
+
+<details>
+<summary><b>Step 5 · A better teacher: photo size and a short extra training round (L0)</b></summary>
+
+| Our 7B | Disaster type | Relational reasoning | Mean of six |
+|---|---|---|---|
+| First 7B at 512 px (L0 step 1's control, reproducing H1 V2) | 71.1 | 23.3 | — |
+| First 7B at full size (L0 step 1) | 75.6 | 31.1 | 38.37 |
+| **After the extra round at full size (L0 step 2)** | **76.77** | **34.62** | **39.20** |
+| The paper's fine-tuned 7B | 83.6 | 36.2 | 40.45 |
+
+Full size recovered 36% and 61% of the two gaps to the paper; the extra round added the rest it could. L0 step 2 against the first 7B, question by question: 158 against 115 (p = 0.011). Sources: [L0 step 1](Essential_task_delegation/Champion_Task/L0-step1-results/L0S1/README.md), [L0 step 2](Essential_task_delegation/Champion_Task/L0-step2-results/new-partA/L0S2/README.md).
+</details>
+
+<details>
+<summary><b>Step 6 · Distillation: the teacher's answers and the choice between the two 3Bs</b></summary>
+
+**The training data from the 7B:**
+- **Checked answers:** with the old teacher, 1,085 of 4,000 (27%) passed the check. With the new teacher (L0 step 2), 1,079 of its worded answers were used.
+- **Multiple-choice examples:** 806 kept of 2,249 answered.
+- **Probabilities (for (b)):** the 7B's top-20 next-word probabilities on 38,271 checkable examples.
+
+**The choice, on 1,962 held-out training questions** (before the benchmark was opened):
+
+| Model | Rule's score* | DTR | BBR | BDC | DRE | DSR | ORR |
+|---|---|---|---|---|---|---|---|
+| Qwen2.5-VL-3B, untrained | 27.80 | 66.67 | 6.75 | 30.94 | 24.24 | 38.79 | 8.00 |
+| Our 3B (b), soft labels | 35.95 | **77.38** | **24.94** | 21.99 | 31.96 | **50.57** | 10.00 |
+| **Our 3B (c), the 7B's answers** | **45.12** | 73.81 | 19.22 | **53.23** | **48.48** | 41.95 | **47.00** |
+
+\* Leaves out counting questions whose largest option is above 20. Only (c) right on 338, only (b) on 185 (p < 0.0001). Source: [L2 step 3](Essential_task_delegation/Champion_Task/L2-step3-results/full/L2S3/README.md).
+</details>
+
+<details>
+<summary><b>Steps 7–8 · The overflow fix, the gaps between our models, and clean scores</b></summary>
+
+**The overflow:** before the fix, 327 answers (3B fp16) and 220 (3B, 4 bits) came out as only "!". With the layer `visual.blocks.31.mlp.down_proj` at full precision, 0.
+
+**The gaps that matter** (mean of six, points):
+
+| Comparison | Gap | Where |
+|---|---|---|
+| 3B (c) − untrained 3B | +17.49 | Largest on relational reasoning (+38.18) and road damage (+25.43) |
+| 3B (c) − 3B (b) | +11.27 | (c) far ahead on counting (+29.86) and relational reasoning (+27.27); (b) ahead on bearing bodies (+5.33) |
+| 3B (c) − our 7B (its teacher) | +4.54 | Ahead on counting (+19.48), relational (+17.36), road damage (+13.60); behind on disaster type (−14.73), scene (−5.08), bearing bodies (−3.34) |
+| Our 7B − untrained 7B | +8.03 | Ahead everywhere except counting (−3.89) |
+| Our 7B − the paper's fine-tuned 7B | −1.25 | Behind on disaster type (−6.83) and counting (−3.99); ahead on road damage (+3.63) and scene (+2.76) |
+
+**Clean scores** (without the 186 questions whose after-photo is a training photo):
+
+| Model | Mean of six, all | Clean | Change |
+|---|---|---|---|
+| Our 3B (b) | 32.47 | 32.21 | −0.26 |
+| Our 3B (c), fp16 | 43.74 | 43.43 | −0.31 |
+| Our 3B (c), 4 bits | 44.49 | 44.17 | −0.32 |
+| Our first 7B | 38.37 | 38.14 | −0.23 |
+| Our 7B | 39.20 | 38.99 | −0.21 |
+| Small open models (Qwen3-VL-4B / InternVL3-2B / Qwen3-VL-2B / Qwen2.5-VL-3B) | 33.37 / 26.97 / 26.50 / 25.82 | 33.12 / 26.68 / 26.24 / 25.65 | about −0.25 |
+
+No score moves by more than 1.11 points, and no task changes which model is ahead.
+</details>
+
+<details>
+<summary><b>Step 9 · Small open models, task by task against our 3B</b></summary>
+
+| Model | Task | Ours | Theirs | Ours − theirs | Only ours right | Only theirs right | p |
+|---|---|---|---|---|---|---|---|
+| Qwen3-VL-4B | DTR | 62.04 | 64.02 | −1.98 | 45 | 52 | 0.54 |
+| | BBR | 16.65 | 7.33 | +9.32 | 272 | 85 | 6.1 × 10⁻²⁴ |
+| | BDC | 49.79 | 24.45 | +25.34 | 1,336 | 428 | 1.9 × 10⁻¹⁰⁸ |
+| | DRE | 46.63 | 23.88 | +22.75 | 579 | 154 | 9.8 × 10⁻⁵⁹ |
+| | DSR | 35.38 | 26.21 | +9.17 | 443 | 259 | 3.8 × 10⁻¹² |
+| | ORR | 51.98 | 54.31 | −2.33 | 154 | 174 | 0.29 |
+| Qwen3-VL-2B | DTR | 62.04 | 61.47 | +0.57 | 48 | 46 | 0.92 |
+| | BBR | 16.65 | 8.82 | +7.83 | 259 | 102 | 7.1 × 10⁻¹⁷ |
+| | BDC | 49.79 | 24.03 | +25.76 | 1,268 | 345 | 7.5 × 10⁻¹²⁴ |
+| | DRE | 46.63 | 23.98 | +22.64 | 672 | 249 | 1.4 × 10⁻⁴⁵ |
+| | DSR | 35.38 | 23.67 | +11.71 | 448 | 213 | 3.6 × 10⁻²⁰ |
+| | ORR | 51.98 | 17.02 | +34.97 | 343 | 43 | 3.5 × 10⁻⁵⁹ |
+| InternVL3-2B | DTR | 62.04 | 49.01 | +13.03 | 73 | 27 | 4.7 × 10⁻⁶ |
+| | BBR | 16.65 | 6.48 | +10.17 | 265 | 61 | 1.9 × 10⁻³¹ |
+| | BDC | 49.79 | 28.64 | +21.16 | 983 | 225 | 2.8 × 10⁻¹¹³ |
+| | DRE | 46.63 | 27.94 | +18.68 | 549 | 200 | 2.0 × 10⁻³⁸ |
+| | DSR | 35.38 | 22.82 | +12.56 | 445 | 193 | 7.4 × 10⁻²⁴ |
+| | ORR | 51.98 | 26.92 | +25.06 | 270 | 55 | 3.2 × 10⁻³⁵ |
+| Qwen2.5-VL-3B, untrained | DTR | 62.04 | 52.97 | +9.07 | 60 | 28 | 0.00085 |
+| | BBR | 16.65 | 5.28 | +11.37 | 268 | 40 | 1.4 × 10⁻⁴² |
+| | BDC | 49.79 | 29.81 | +19.98 | 1,101 | 385 | 5.5 × 10⁻⁸⁰ |
+| | DRE | 46.63 | 22.64 | +23.98 | 729 | 281 | 1.9 × 10⁻⁴⁶ |
+| | DSR | 35.38 | 30.34 | +5.03 | 281 | 180 | 2.9 × 10⁻⁶ |
+| | ORR | 51.98 | 13.87 | +38.11 | 340 | 13 | 1.9 × 10⁻⁸³ |
+
+Beyond chance means p below 0.05 / 28 (Bonferroni). On the fair counting questions all four score 28.9–34.2%, below the blind rule's 40.91%; ours 57.39%. Source: [comparison](Essential_task_delegation/Champion_Task/L2-step6-results/compare/README.md).
+</details>
+
+<details>
+<summary><b>Steps 11–14 · Photo size, the hand-off, the field formats and the 7B in 4 bits</b></summary>
+
+**Full photo size against 756 px** (L2 step 4e):
+
+| Our 3B (c) | Mean of six, 756 px | Full size | Clean, 756 px | Clean, full | Fair counting, 756 px | Fair counting, full |
+|---|---|---|---|---|---|---|
+| fp16 | 43.74 | 44.20 | 43.43 | 43.92 | 57.39 | 58.49 |
+| 4 bits | 44.49 | 45.16 | 44.17 | 44.88 | 53.85 | 54.75 |
+
+**The hand-off** (reporting half of the questions):
+
+| Method | Share answered by the 3B | Mean of six | Seconds per question |
+|---|---|---|---|
+| Our 7B alone | 0% | 39.31 | 4.83 |
+| **Our 3B (c), 4 bits, alone** | 100% | **45.04** | **1.72** |
+| The hand-off at the chosen threshold (0) | 100% | 45.04 | 1.72 |
+| A per-task split (the 7B for disaster type, bearing bodies, scene) | 59.3% | 48.15 | both models loaded, about 11 GB |
+| A perfect hand-off (the ceiling) | — | 54.98 | — |
+
+The 3B's confidence was overconfident (calibration error 0.40), and 0.12 after scaling at temperature 2.0.
+
+**Memory and speed:**
+
+| Model and format | Where | Peak memory | Seconds per question | Accuracy |
+|---|---|---|---|---|
+| Our 7B, fp16 | Two T4s | 7.6 + 9.0 GB | — | 39.20 |
+| Our 7B, NF4 | One T4 | 8.64 GB | 4.83 | 37.56 |
+| Our 3B (c), fp16 | One T4 | 8.13 GB | 1.62 | 43.74 |
+| **Our 3B (c), NF4** | One T4 | **3.03 GB** | 1.72 | **44.49** |
+| Our 3B (c), Q4_K_M | Laptop CPU (i9-13900H) | 4.67 GB of RAM | 84.04 | 39.72 on 360 questions (the T4's NF4: 40.83 on the same) |
+
+**Our 7B in 4 bits against fp16, by task:** DTR 75.07 against 76.77; BBR 12.86 against 19.99 (−7.13, p < 10⁻⁴); BDC 29.50 against 30.31; DRE 30.78 against 33.03 (p = 0.0001); DSR 39.61 against 40.46; ORR 37.53 against 34.62 (+2.91, p = 0.003). Same answer on 78.8% of questions.
+
+Sources: [L2 step 4e](Essential_task_delegation/Champion_Task/L2-step4-results/full-size/full/compare/README.md), [hand-off](Essential_task_delegation/Champion_Task/L3-results/full/L3/handoff/README.md), [laptop](Essential_task_delegation/Champion_Task/L3-results/laptop/README.md), [L3 step 7](Essential_task_delegation/Champion_Task/L3-results/step7/full/README.md).
+</details>
+
+<details>
+<summary><b>Step 15 · Reinforcement learning for counting: the two runs side by side</b></summary>
+
+GRPO trains the model on a reward computed from its own answers: 8 (or 4) answers per question, each scored by how close it is to the true count.
+
+| | Run 1: the pilot (L2 step 5) | Run 2: the stronger recipe (L2 step 5b) |
+|---|---|---|
+| Learning rate | 2e-5 | 1e-4 |
+| Answers per question | 4 | 8 |
+| Questions per update | 8 | 4 |
+| True counts used | up to 30 | up to 20 (7,103 training questions) |
+| Training | 9 h: 152 updates, 1,216 questions | 9.0 h: 187 updates, 935 questions |
+| Question groups with no signal (all answers scored alike) | 22% | 501 of 935 (54%) |
+| Mean reward over training | 0.45 → 0.46 → 0.46 | 0.458 → 0.503 |
+| The trained adapter | Lost: its scoring stopped on an unreadable photo before the adapter was saved | Saved to Hugging Face before any scoring |
+| Exact count, no options (2,002 fair questions), before → after | — | 22.6% → 13.7% |
+| Mean count error, before → after | — | 4.20 → 3.54 buildings (95% interval of the change: −0.86 to −0.49) |
+| Snapped to the nearest option, before → after | — | 35.6% → 34.2% (blind rule 40.9%) |
+| Verdict | No result | **Fails**: below the blind rule; it learned to guess toward the middle |
+
+Sources: [run 2](Essential_task_delegation/Champion_Task/L2-step5-results/b-full/L2S5B/README.md), [run 1](Essential_task_delegation/Champion_Task/L2-step5-results/full/).
+</details>
+
+<details>
+<summary><b>Step 16 · Who writes the reports: our 7B against a small text-only model (T2b)</b></summary>
+
+| Measure | Our 7B | Qwen2.5-3B-Instruct (text only) |
+|---|---|---|
+| Wrong or misused numbers left after asking again | **3** | 15 |
+| Number problems in the first answers | 22 | 46 |
+| Made-up guideline IDs | 3, then 0 with the ID guard (23 Nov) | 0 |
+| Reports finished | 60 | 60 |
+| Minutes per scene | **6.2** | 18.0 |
+| GPU memory for the weights | 7.9 GiB per GPU | 2.9 GiB per GPU |
+
+Source: [T2b](Essential_task_delegation/Offline_RAG_KR2/results/t2b/README.md).
+</details>
+
+### 4.5 The rest of the system
+
+| Part | What it does | Result | Source |
+|---|---|---|---|
+| Building table and counts | One row per building from C4's map; fixed queries answer counts and distances | Fair counting from C4's map: 42.2% (blind rule 40.9%: level, p = 0.46) | [E7 step 3c](Essential_task_delegation/Champion_Task/E7-results/step3c/README.md) |
+| Count ranges (H5, Tamanna) | Every count gets a likely range, frozen on validation, tested once | Destroyed: 0.891 of photos covered (0.811 on photos with destroyed buildings); damaged: 0.888 (0.839), median width 8. 2.23× narrower than the blind rule. The unseen Noto earthquake fails (0.441) | [H5](Essential_task_delegation/Tamanna_task_2/Plan_3/README.md) |
+| Rescue-priority heatmap | Damage density, 3 hot spots and 3 safe areas per photo | 73.6% of hot spots within 20 px of real damage | [T1 v3](Essential_task_delegation/Champion_Task/T1-results/T1-v3/README.md) |
+| Offline guideline search | Hybrid search over 405 passages (EMS-98, INSARAG, Sphere) | 27 of 30 test queries find the right section (bar: 24) | [Offline_RAG_KR2](Essential_task_delegation/Offline_RAG_KR2/README.md) |
+| Offline reports | A fixed flow: facts from the map, guideline passages, our 7B writes, every number checked | 0 wrong, unsourced or misused numbers in 12 reports, internet off | [T2 step 5](Essential_task_delegation/Offline_RAG_KR2/results/t2_step5_c4/README.md) |
+| Website and app | 7 pages, the 8-bit U-Net in the browser, installable and offline | Part 1 of the app pushed 30 Nov; the local helper (C4 and the 3B on a laptop) by 6 Dec | [T3_Website](Essential_task_delegation/T3_Website/README.md) |
+
+#### The comparisons behind the rest of the system
+
+<details>
+<summary><b>Hot spots: the heatmap's three versions, and how it holds on unseen photos (T1, E7 step 3 and 3b)</b></summary>
+
+**Three versions, 20 photos checked by eye (T1):**
+
+| Version | Circles on damage | On the photo's edge |
+|---|---|---|
+| v1 | 36 of 48 | 52 of 57 safe spots |
+| v2 | 39 of 46 | 12 circles |
+| **v3 (kept)** | **41 of 46** | 1 circle (1% of all 645 photos, against v2's 20%) |
+
+**Marked point within 20 px of true damage:**
+
+| Photos | n | Hot spots | Within 20 px of true damage |
+|---|---|---|---|
+| Validation (R9's maps), all | 645 | 694 | 0.736 |
+| Validation, with destroyed buildings | 216 | 397 | 0.851 |
+| Validation, without | 429 | 297 | 0.582 |
+| **Test (C4's maps), all** | 2,007 | 2,775 | **0.569** |
+| Test, with destroyed buildings | 687 | 1,448 | **0.827** |
+| Test, without | 1,320 | 1,327 | 0.287 |
+
+On unseen photos with no real damage, C4 marks about twice as many false hot spots as on validation (0.75 against 0.35 per photo). A size gate (v4) kept 99.2% of the hits but didn't raise the share by the required 0.05, so **v3 stays** and every hot spot is worded as a place to check, not a finding. Sources: [T1 v3](Essential_task_delegation/Champion_Task/T1-results/T1-v3/README.md), [E7 step 3](Essential_task_delegation/Champion_Task/E7-results/step3/README.md), [step 3b](Essential_task_delegation/Champion_Task/E7-results/step3b/README.md).
+</details>
+
+<details>
+<summary><b>Offline reports: from the cloud version to a checked offline chain (T2 steps 5 and 7)</b></summary>
+
+| Run | Where the reports came from | What was measured |
+|---|---|---|
+| July (before our work) | DisasTeller on Google's Gemini, in the cloud | 0 citations, 33 invented plan numbers |
+| First offline proof (11 Nov, Ridita) | Our 7B, internet off | Passed; 4 false "no danger" claims, 1 invented contact number, 6 contradictions, 11 verifiable citations |
+| Quality-fix run (17 Nov, Ridita) | The same, with fixes | 0 false "no danger", 0 invented contacts, 3 contradictions, 24 verifiable citations |
+| T2 step 5, run 1 (20 Nov) | C4's facts on two test pairs | 129 numbers: **13 wrong** ("96%" repeated from one sentence), 5 unsourced staff numbers |
+| **T2 step 7, run 2 (20 Nov)** | **The same, with every number checked and re-asked** | **191 numbers: 0 wrong, 0 unsourced**; the 7B then reused counts as staff numbers, caught by eye |
+| Run 4 (20 Nov) | A stricter rule against reused counts | **0 wrong, unsourced or misused numbers in the 12 reports** |
+
+The guideline search behind them finds the right section for 27 of 30 test queries (bar: 24). Sources: [T2 step 5](Essential_task_delegation/Offline_RAG_KR2/results/t2_step5_c4/README.md), [Offline_RAG_KR2](Essential_task_delegation/Offline_RAG_KR2/README.md), [ledger](Essential_task_delegation/Task_Ledger.md).
+</details>
+
+<details>
+<summary><b>Count ranges (H5, Tamanna): the frozen variant against the plain one, and against the blind rule, on the unseen test pairs</b></summary>
+
+Ranges were frozen on validation (commit `676fc00db`) before the test files were opened, then tested once.
+
+**Destroyed buildings, 2,007 test photos** (coverage = share of photos whose true count falls in the range):
+
+| | **G (frozen)** | C0 (the simplest variant) |
+|---|---|---|
+| All photos | **0.891** | 0.823 |
+| Photos with destroyed buildings (684) | **0.811** | 0.648 |
+| Earthquake photos with destroyed buildings (179) | **0.732** | 0.475 |
+| Photos with 5 or more destroyed (347) | **0.793** | 0.571 |
+| Median width: all / with destroyed / earthquake | 4 / 14 / 22 | 4 / 12 / 16 |
+
+**Damaged buildings (G2):** 0.888 of all photos, 0.839 of the 950 with damaged buildings; median width 8 (expected at most 5: not met). Both classes pass the keep rule (at least 0.85).
+
+**Benchmark questions: our ranges against the blind rule's:**
+
+| Questions | n | Blind: coverage / width | Ours: coverage / width | Ours narrower by |
+|---|---|---|---|---|
+| All | 3,514 | 0.833 / 67 | 0.887 / 30 | 2.23× |
+| Intact | 1,848 | 0.772 / 93 | 0.860 / 41 | 2.27× |
+| Damaged | 961 | 0.940 / 54 | 0.900 / 19 | 2.84× |
+| Destroyed | 705 | 0.845 / 27 | 0.940 / 21 | 1.29× |
+| True answer 20 or more | 1,569 | 0.634 / 93 | 0.842 / 68 | 1.37× |
+
+The five events the segmenter never saw: 0.869 overall, 0.756 on photos with destroyed buildings; the Noto earthquake fails (0.441). Source: [H5 step 4](Essential_task_delegation/Tamanna_task_2/Plan_3/README.md).
+</details>
+
+### 4.6 What didn't work, and what it taught us
+
+- **Tuning the after-only U-Net** (13–18 Oct): no recipe beat the reference beyond seed noise. This led to the before-and-after input and find-then-grade.
+- **Extra xBD training tiles:** no gain beyond noise.
+- **Super-resolution, aligned crops and a smaller destroyed penalty for the grader:** none helped. Super-resolution made grading slightly worse.
+- **Smaller building finders (EfficientSAM3):** found almost no buildings in our photos.
+- **Our 7B as a building grader:** worse than the 45 MB grader.
+- **Counts passed through a language model, and models writing database queries:** both less reliable than the table and fixed queries.
+- **The 7B in 4 bits:** loses accuracy, unlike the 3B.
+- **Reinforcement learning for counting:** two runs; the model learned to guess toward the middle.
+- **Drone photos:** the satellite U-Net doesn't transfer to them as it is.
+- **The benchmark's counting options:** a blind rule scores 66.98%. We report fair counting and count error beside accuracy.
+
+### 4.7 Still running (1 Dec)
+
+- **The 3B's seed-7 repeat** (step 124 of 211), to measure seed noise; scored about 3 Dec.
+- **The untrained Qwen2.5-VL-3B's 443 overflowed answers,** asked again with the overflow fix, so its row is clean.
+- **Generated before-photos** (Layer 3 step 3, Ridita), by 6 Dec.
+- **A RescueNet fine-tune** for drone photos (Task A2, Tamanna), if approved.
+- **The app's local helper** (Aryan), by 6 Dec.
+- **The CVPR-style paper, slides, A0 poster, website and app:** due 8 Dec.
 
 ---
 
@@ -199,6 +885,8 @@ All Senior Design I deliverables—proposal, updates 1 to 5, [final report (PDF)
 | File | What it is |
 |---|---|
 | [`Project_Guide.md`](Essential_task_delegation/Project_Guide.md) | The whole project explained from zero: the data, every part of the system, every step and decision, every result in tables, and what remains |
+| [`Model_Comparison_Report.md`](Essential_task_delegation/Model_Comparison_Report.md) | Every model we trained or tested, side by side: damage maps, language models, every format, the paper's models and small open models |
+| [`Final_Deliverables_Plan.md`](Essential_task_delegation/Final_Deliverables_Plan.md) | The 8 Dec deliverables (paper, slides, poster, website and app), who feeds what, and the dates |
 | [`Team_Status.md`](Essential_task_delegation/Team_Status.md) | Plain-language overview for the team: glossary, each part's best result, each member's tasks |
 | [`Progress_Tracker.md`](Essential_task_delegation/Progress_Tracker.md) | What happened, newest first; the run board; every task's status |
 | [`Task_Ledger.md`](Essential_task_delegation/Task_Ledger.md) | Every finished task: why it ran, the rule fixed before it, its result, what it decided |

@@ -1,6 +1,14 @@
 # CSE499B progress tracker
 
 **Last updated:** 1 Dec 2026.
+- **1 Dec, 16:05: Tamanna's Task A (step A1) is done: the after-only U-Net (R9) doesn't transfer to drone photos** ([README](Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md), commit `c249639dd`). Checked against her files.
+  - **The run:** RescueNet's 450 test photos, shrunk to 0.5 m per pixel, with TTA, on a CPU (17.5 min, no GPU hours). All 7 checks passed.
+  - **Results:** building IoU **0.318** (bar 0.47) and destroyed IoU **0.099** (bar 0.23). mIoU 0.365, against 0.540 on clean validation. Both fall inside her expectation, written before the run.
+  - **The main error:** background called destroyed, on 4.5 times the truly destroyed area. So destroyed recall is 0.58 but precision only 0.11.
+  - **Checks on the method:** scoring at full mask size gives the same result. At 1.25 m per pixel it is worse (building IoU 0.115).
+  - **Next:** her one-page A2 plan (a fine-tune on RescueNet's training split). Abrar decides between running it before Saturday's reset on her account, or reporting it as future work.
+- **1 Dec, 16:20: the untrained Qwen2.5-VL-3B's 443 overflowed answers are being asked again** on account 2 ([notebook](Champion_Task/l2-step6b-base3b-overflow-fix.ipynb)). It uses L2 step 4's overflow fix, word for word, so its comparison row is clean.
+- **1 Dec: the README's results section is rebuilt as the consolidated record:** every step, its result, the comparison and the decision, for the damage maps, the language models and the rest of the system.
 - **1 Dec, 12:56: the 3B (c) seed-7 training, session 3 ended at step 124 of 211** ([results](Champion_Task/L2-step2-results/train-cs7-session3/)).
   - The loss stays at about 0.61–0.67. Checkpoint 124 is on Hugging Face, and the local copy is deleted. Private storage on Hugging Face: 89.4 GB of 100.
   - **Session 4 was pushed at 12:56** on account 1. It reaches about step 166, and leaves account 1 with about 2 GPU h until Saturday's reset.

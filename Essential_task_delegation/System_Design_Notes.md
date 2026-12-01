@@ -395,6 +395,7 @@ Both can live in one Next.js project, with a story page and a demo page: one des
     - the pass rule fixed before the run (building IoU at least 0.47, destroyed IoU at least 0.23);
     - her expectation: R9 fails both.
     - The licence pages disagree (CC0 against CC BY-NC-ND), so only numbers are shared.
+  - *(1 Dec) Result: R9 fails both bars:* building IoU 0.318 and destroyed IoU 0.099, mostly background called destroyed ([results](Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md)). So the scope stays satellite or straight-down aerial before-and-after photos at satellite scale. Drone photos need a fine-tune first (A2, pending Abrar's go).
 
 ## 5. Beyond Layer 1: the day-1 Layers 2–5
 

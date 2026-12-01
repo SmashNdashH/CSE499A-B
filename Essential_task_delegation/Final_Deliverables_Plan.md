@@ -26,7 +26,7 @@ The paper reports what has finished by 6 Dec. Anything still running then is sta
 | Layer 3's write-up | Ridita | The paper's Layer 3 paragraph | **6 Dec** (was 12 Dec) | — |
 | A second diffusion model on a rented GPU | Ridita | — | Only if it fits before 6 Dec; otherwise future work | Plan sent |
 | H5 step 3 (the frozen count ranges) and the test | Tamanna | The paper's counting section | **4 Dec** | **Done 1 Dec** (`f43434c8b`): destroyed 0.891 / 0.811, damaged 0.888 / 0.839 (width 8), 2.23× narrower than blind; Noto fails |
-| Task A: R9 on RescueNet's drone photos | Tamanna | The paper's limits and scope | **5 Dec** | Brief sent |
+| Task A: R9 on RescueNet's drone photos | Tamanna | The paper's limits and scope | **5 Dec** | **A1 done 1 Dec: doesn't transfer** (building IoU 0.318, destroyed 0.099; bars 0.47 and 0.23). A2 (fine-tune) on Abrar's go |
 | Task B: the after-photo-only mode on "Try it" | Tamanna | The website | **7 Dec** (was 9 Dec) | After Aryan's push |
 | Task C: her website ideas 2, 4, 5 (and 1 after the freeze) | Tamanna | The website | **7 Dec** (was 11 Dec) | Build in new files now; wire in on 6–7 Dec |
 | Task D: a ground-photo plan | Tamanna | Future work | Only a short note in the paper; no run before 8 Dec | — |

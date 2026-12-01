@@ -862,7 +862,7 @@ R16's two parts are **the finding** (which buildings are there) and **the gradin
   - **Decided 30 Nov (Abrar):**
     - **The site becomes an installable app,** with a local helper that runs C4 and the 3B on the laptop when the model files are there (Aryan, [T3_App_Brief.md](Aryan_Task/T3_App_Brief.md), by 6 Dec). Part 1 was pushed 30 Nov (`26b0c5629`); its offline "Try it" check with the model file follows.
     - **The scope is stated plainly:** satellite or straight-down aerial before-and-after photos, for planning across an area (System_Design_Notes §4.8).
-    - **The after-photo-only mode, RescueNet's drone photos and Tamanna's website ideas** go to Tamanna ([Plan_4_Brief.md](Tamanna_task_2/Plan_4/Plan_4_Brief.md)). Her Task A plan was approved 1 Dec.
+    - **The after-photo-only mode, RescueNet's drone photos and Tamanna's website ideas** go to Tamanna ([Plan_4_Brief.md](Tamanna_task_2/Plan_4/Plan_4_Brief.md)). Her Task A plan was approved 1 Dec; its A1 run (same day) shows R9 doesn't transfer to drone photos (building IoU 0.318, destroyed 0.099, against 0.47 and 0.23).
     - Everything is final on 8 Dec ([Final_Deliverables_Plan.md](Final_Deliverables_Plan.md)).
 
 ### L0 · A better 7B teacher before distilling
