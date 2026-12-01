@@ -103,7 +103,8 @@ export function TryItRunner() {
   const chooseSample = async (pair: PairEntry) => {
     for (const role of FIELD_MODEL.images) {
       const r = await fetch(pairUrl(pair.id, `${role}.webp`));
-      if (r.ok) await choose(role, await r.blob(), `${pair.info.image} (the gallery's ${role} photo)`, pair);
+      // The pair's name, not pair.info.image: that is the after-photo's file name, and the before-photo isn't named in pair.json.
+      if (r.ok) await choose(role, await r.blob(), `${pair.id} (the gallery's ${role} photo)`, pair);
     }
   };
 

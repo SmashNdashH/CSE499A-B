@@ -1,4 +1,4 @@
-> **Latest:** [Every result, comparison and decision (1 Dec 2026)](#4-results-comparisons-and-decisions-as-of-1-dec-2026) | [Model comparison report](Essential_task_delegation/Model_Comparison_Report.md) | [Final deliverables plan (due 8 Dec)](Essential_task_delegation/Final_Deliverables_Plan.md) | [1-minute video demonstration (24 Nov 2026)](others/CSE499B_1-min_video_demonstration.mp4) | [Update 5 (18 Nov 2026)](others/CSE499B_update_5.pdf) | [Visual walkthrough & screenshots](Essential_task_delegation/Wireframes/README.md) | [All weekly updates and presentations](#5-weekly-updates-and-presentations) | [Progress tracker](Essential_task_delegation/Progress_Tracker.md) | [CSE499A archive](others/CSE499A/README.md)
+> **Latest:** [Every result, comparison and decision (1 Dec 2026)](#4-results-comparisons-and-decisions-as-of-1-dec-2026) | [Model comparison report](Essential_task_delegation/Model_Comparison_Report.md) | [Final deliverables plan (due 8 Dec)](Essential_task_delegation/Final_Deliverables_Plan.md) | [1-minute video demonstration (1 Dec 2026)](others/CSE499B_1-min_video_demonstration.mp4) | [How to run each part](#how-to-run-each-part) | [Update 5 (18 Nov 2026)](others/CSE499B_update_5.pdf) | [Visual walkthrough & screenshots](Essential_task_delegation/Wireframes/README.md) | [All weekly updates and presentations](#5-weekly-updates-and-presentations) | [Progress tracker](Essential_task_delegation/Progress_Tracker.md) | [CSE499A archive](others/CSE499A/README.md)
 
 ---
 
@@ -876,6 +876,46 @@ All Senior Design I deliverables—proposal, updates 1 to 5, [final report (PDF)
 | [`Essential_task_delegation/Champion_Task/`](Essential_task_delegation/Champion_Task/) | All experiment notebooks (`E0`–`E7`, `R1`–`R16c`, `H1`–`H2b`, `T1`, `L0`–`L2`) and their result folders |
 | [`Essential_task_delegation/Offline_RAG_KR2/`](Essential_task_delegation/Offline_RAG_KR2/README.md) | Offline humanitarian guideline search (405 chunks), report bridge (`disasteller_inputs.py`), and offline DisasTeller runs |
 | [`others/`](others/) | Weekly update PDFs, review reports, presentations, and reviewed literature |
+
+### How to run each part
+
+The system has four parts, listed here in the order data flows through them. The models are trained in Kaggle notebooks on a free cloud GPU (an NVIDIA T4). The website and the guideline search run on any computer. Model weights and the full datasets are too large for GitHub, so they aren't in this repository; each notebook's results folder records what it ran with and what it scored.
+
+**1. The damage map (C4).** C4 combines two methods: the before-and-after U-Net on xBD-style photos, and find-then-grade on the others. Run these notebooks on Kaggle in this order:
+
+| Step | Notebook | What it does |
+|---|---|---|
+| Train the U-Net | [d4-champion-model-R11.ipynb](Essential_task_delegation/Champion_Task/d4-champion-model-R11.ipynb) | Trains the U-Net, a network that labels every pixel as background, intact, damaged or destroyed. Its input is the before-photo and after-photo stacked together. |
+| Find the buildings | [e3-sam3-building-finding.ipynb](Essential_task_delegation/Champion_Task/e3-sam3-building-finding.ipynb) | SAM 3, Meta's segmentation model, outlines every building when given the word "building". |
+| Train the grader | [r16c-step5-grader-on-sam3-outlines.ipynb](Essential_task_delegation/Champion_Task/r16c-step5-grader-on-sam3-outlines.ipynb) | Trains the grader, a small network (45 MB) that looks at each outlined building in both photos and rates its damage. |
+| Run both maps on the test pairs | [e7-step2-chain-on-test-pairs.ipynb](Essential_task_delegation/Champion_Task/e7-step2-chain-on-test-pairs.ipynb) | Makes both maps for the 2,007 unseen test pairs. |
+| Choose the mix, then test it once | [e7-step2c-mix-choice.ipynb](Essential_task_delegation/Champion_Task/e7-step2c-mix-choice.ipynb) | Picks C4 from five ways of combining the two maps, using validation data only. It then scores C4 once on the test pairs: destroyed IoU 0.4296. |
+| Building table and hot spots | [e7-step3-c4-table-and-hot-spots.ipynb](Essential_task_delegation/Champion_Task/e7-step3-c4-table-and-hot-spots.ipynb) | Turns the map into a table with one row per building, which the counts come from, and makes the rescue-priority heatmap. |
+
+**2. The field model.** [l1c-r11-int8.ipynb](Essential_task_delegation/Champion_Task/l1c-r11-int8.ipynb) converts the trained U-Net to an 8-bit ONNX file of 33 MB. It takes 1.6–1.8 s per photo on a 4-thread processor, runs inside the website, and loses at most 0.0014 destroyed IoU.
+
+**3. The small vision-language model (3B).** A vision-language model reads an image and answers questions about it in text.
+- [l2-step2-train-3b.ipynb](Essential_task_delegation/Champion_Task/l2-step2-train-3b.ipynb) trains Qwen2.5-VL-3B, a model with 3 billion parameters. It learns from the answers of our fine-tuned 7B model that match the true label, plus 806 multiple-choice examples.
+- [l2-step6-compare.ipynb](Essential_task_delegation/Champion_Task/l2-step6-compare.ipynb) scores it, and the other models, on the benchmark of 10,675 questions.
+
+**4. The offline reports.** In [`Essential_task_delegation/Offline_RAG_KR2/`](Essential_task_delegation/Offline_RAG_KR2/README.md):
+- **The guideline search, on any computer:**
+  - `python guideline_index.py` builds the search index of the guideline passages (EMS-98 damage grades, INSARAG search and rescue, Sphere humanitarian standards);
+  - `python guideline_index.py --query "collapsed ground floor"` searches it.
+- **The full report run, on Kaggle with the internet turned off:** [t2_step5_c4_fix3_run.ipynb](Essential_task_delegation/Offline_RAG_KR2/t2_step5_c4_fix3_run.ipynb). Our 7B writes six reports for each of two test pairs, using C4's building table, the counts and the guideline passages. Each pair takes about 6 minutes.
+- **The number check:** [t2_step7_number_check.ipynb](Essential_task_delegation/Offline_RAG_KR2/t2_step7_number_check.ipynb) checks every number in the reports against the facts. Result: 0 wrong, 0 unsourced and 0 misused.
+
+**The website.** It needs Node.js 22.18 or later.
+
+```text
+cd Essential_task_delegation/T3_Website
+npm install
+npm run dev        # then open http://127.0.0.1:3000
+```
+
+- **Explore** shows the gallery pairs stored in `public/data/`.
+- **Try it** runs the 33 MB field model on your own photos, inside the browser. The model file is not on GitHub, because model files are kept out of git. Copy the file made in part 2 into `public/model/`. Without it, the rest of the site still works, and Try it says the model is missing.
+- Every command and check is listed in [T3_Website/README.md](Essential_task_delegation/T3_Website/README.md).
 
 ### Inside `Essential_task_delegation/`, by category
 

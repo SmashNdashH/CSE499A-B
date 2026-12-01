@@ -1,6 +1,16 @@
 # CSE499B progress tracker
 
-**Last updated:** 1 Dec 2026.
+**Last updated:** 2 Dec 2026.
+- **2 Dec, 00:31: the 3B (c) seed-7 training, session 4 ended at step 166 of 211. Session 5 runs on account 3** ([results](Champion_Task/L2-step2-results/train-cs7-session4/)).
+  - **Session 4:** the loss keeps falling slowly, averaging 0.60 over its 42 steps (session 3: about 0.61–0.67), with no errors. Checkpoint 166 is on Hugging Face, and the local copy (1.4 GB) is deleted.
+  - **Session 5 started at once, at 00:31,** on account 3 (`redwannewaz/l2-step2-train-3b-cs7`), with the same notebook. Account 3 can read every input. At about 15 minutes per step it reaches about step 208 around 11:00, leaving account 3 about 4.5 GPU h.
+  - **Next:**
+    - session 6: the last 3 steps and the finished adapter, about 1 hour on account 3;
+    - the scoring, about 4.5 GPU h: account 5 (30 h, unused) once the scoring's inputs are shared with it. Account 2 can't take it before Friday, because 6 h stay free there.
+- **2 Dec: Try it's gallery photos are now labelled with the pair's name** ([TryItRunner.tsx](T3_Website/src/components/TryItRunner.tsx)), for example "santa_rosa_wildfire_00000058 (the gallery's before photo)".
+  - **Before:** both photos showed the after-photo's file name, because `pair.json` names only the after-photo. The photos themselves were always right.
+  - **Checks:** typecheck and lint pass.
+  - **Still to do:** the live site shows the fix only after the next build and deploy.
 - **1 Dec, night: the Signal deck and poster in the animated deck's look, with its fonts installed and embedded.**
   - **Slides:** `others/slides/CSE499B_Final_Presentation_Signal_deckstyle.pptx`. The Signal deck's 14 slides with the animated deck's fonts (Source Serif 4 headlines, DM Sans text, IBM Plex Mono labels), its colours, and the navy grid on the dark slides. `restyle_signal_like_deck.py` restyles it, then `embed_fonts.ps1` saves it from PowerPoint with 10 font files embedded, so it looks the same on the classroom PC. Six slides exported from PowerPoint were checked: the right fonts, nothing overflowing.
   - **Poster:** `others/poster/CSE499B_Poster_A0_landscape_v1_signal_deckstyle.pdf`, the first Signal poster restyled the same way.
@@ -1294,13 +1304,13 @@ Read-only checks also ran on your PC: the Turkey and counting breakdowns, dry ru
 
 ## Needs you now
 
-- **7. Project demonstration from 2 Dec: no `main.py` at the root (1 Dec).**
+- **7. Project demonstration from 2 Dec: no `main.py` at the root (1 Dec).** *(Decided 2 Dec: no `main.py`, because the rule is only about layout and the system isn't one program. Instead, the README has a new "How to run each part" section: every notebook in order, the guideline search, the report run and the website's commands. It's written and waits for your review and push.)*
   - **The rule:** the course manual asks for a main code file named `main` at the root, and the code is worth 8% of the course. Our repository has none.
   - **The deadline:** the code is due on GitHub before the first demonstration class.
   - **The fix:** a short `main.py` that runs our offline steps on one test pair, built tonight on your go and pushed with item 6.
   - The rest of the demonstration rules are in [Final_Deliverables_Plan](Final_Deliverables_Plan.md).
 
-- **6. Push the final-deliverable designs (1 Dec).** Every slide and poster version, the 71.6 s video, the paper figures and account 5 in the token setup. Run in PowerShell from `D:\CSE499AB_project`:
+- **6. Push the final-deliverable designs (1 Dec).** *(Done 2 Dec, 00:00: pushed as `95898e82a`, before the demonstration class.)* Every slide and poster version, the 71.6 s video, the paper figures and account 5 in the token setup. Run in PowerShell from `D:\CSE499AB_project`:
   ```powershell
   git add -- Essential_task_delegation others ':!others/CSE499B_update_6*'
   git status --short

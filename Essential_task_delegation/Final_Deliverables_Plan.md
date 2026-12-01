@@ -16,7 +16,8 @@ The course's marks: the Project Presentation is 20%, split into 10% for the pres
 ## Before that: the project demonstration (from 2 Dec)
 
 From the course manual (`Course Manual - Proj_Thesis.pdf`, read 1 Dec):
-- **When:** the two classes before the last one. Three of the six groups are called at random on day 1 and the other three on day 2, in back-to-back 20-minute slots. Each group starts and stops on time itself; if the group before runs over, the next group starts anyway when its slot begins.
+- **Our demonstration class:** Wed 25 Nov's class, postponed to Wed 2 Dec. That is the class where the supervisor asked to go through every part of the code and the repository, with the one-minute video.
+- **When, per the manual:** the two classes before the last one. Three of the six groups are called at random on day 1 and the other three on day 2, in back-to-back 20-minute slots. Each group starts and stops on time itself; if the group before runs over, the next group starts anyway when its slot begins.
 - **Marks:** 20% of the course: the demonstration 8%, the code 8%, and the viva (spoken questions) 4%.
 - **Due on GitHub before the first demonstration class:** the code and the one-minute demo video. Nothing pushed later counts. Groups present only from what's on GitHub, on the classroom computer, with no laptops.
 - **The repository layout the course requires:** a main code file named `main` at the root, `README.md`, `requirements.txt`, and the folders `data/`, `support/` and `others/`. `others/` holds the final PPTX and report PDF, the update PPTX and report PDF, and the one-minute video.
@@ -26,8 +27,8 @@ From the course manual (`Course Manual - Proj_Thesis.pdf`, read 1 Dec):
   - go through every part of the code on GitHub, in technical language;
   - play the one-minute video, which shows the system running.
 - **Gaps found on 1 Dec:**
-  - there is no `main.py` at the root (Abrar's call: tracker, "Needs you now", item 7);
-  - the 71.6 s video was still only on the PC (pushed by item 6).
+  - there is no `main.py` at the root. Abrar's call on 2 Dec: none. The README's new "How to run each part" section says how to run every part instead;
+  - the 71.6 s video was still only on the PC (pushed 2 Dec, 00:00, as `95898e82a`).
 
 ## The rule for numbers: everything that feeds the paper finishes by Sun 6 Dec
 
@@ -35,7 +36,7 @@ The paper reports what has finished by 6 Dec. Anything still running then is sta
 
 | Work | Owner | Feeds | Finish by | State on 30 Nov |
 |---|---|---|---|---|
-| The 3B (c) trained again with seed 7, then scored | Abrar's accounts | The 3B's seed noise | 3 Dec | Session 4 running (step 124 of 211 after session 3). Sessions 5–6 on account 3 on 2 Dec, once Abrar shares `l2-step1-new-teacher` with it; scoring 3 Dec |
+| The 3B (c) trained again with seed 7, then scored | Abrar's accounts | The 3B's seed noise | 3 Dec | Step 166 of 211 after session 4. Session 5 runs on account 3 since 2 Dec, 00:31, and reaches about step 208; session 6 there takes about 1 h. Scoring on 3 Dec, on account 5 once its inputs are shared |
 | The reinforcement-learning rerun (L2 step 5b) | Abrar's accounts | Counting with no options | 2 Dec | **Done 1 Dec: fails** (34.2% snapped, against the blind rule's 40.9%; mean error 4.20 → 3.54). "What didn't work" |
 | The small open models, untrained (L2 step 6) | Abrar's accounts | The six tasks, against models of our size | 2 Dec | Run B done: Qwen3-VL-4B 33.37, Qwen2.5-VL-3B 26.55 with the overflow fix (25.82 without), ours 43.74. **Done 1 Dec:** Qwen3-VL-2B 26.50, InternVL3-2B 26.97; ours ahead of all four beyond chance ([comparison](Champion_Task/L2-step6-results/compare/README.md)) |
 | Layer 3 step 3 (the diffusion fine-tune, InstructPix2Pix-style) | Ridita | Generated before-photos | **6 Dec** (was 8 Dec) | Compressor check passed; training next |
