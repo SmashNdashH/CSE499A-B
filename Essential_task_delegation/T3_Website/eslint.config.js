@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   // src/vendor holds third-party component source, kept close to how it was published.
-  { ignores: ['dist', 'dist-fixtures', 'node_modules', 'checks', 'src/vendor'] },
+  { ignores: ['dist', 'dist-fixtures', 'node_modules', 'checks', 'src/vendor', 'scripts/demo-video'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
