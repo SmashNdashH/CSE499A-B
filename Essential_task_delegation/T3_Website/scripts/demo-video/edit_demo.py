@@ -1,16 +1,23 @@
-"""Joins the eight scene recordings into the 60-second demo: 1920 x 1080, 30 fps, H.264 with a silent AAC track (as
-CSE499A's video has an audio track). Scenes play at normal speed except the ones given a speed below; the model's
-wait is fast-forwarded and its caption says so. The total is made exactly 60.0 s, holding the last frame if short."""
+"""Joins the scene recordings into the demo video: 1920 x 1080, 30 fps, H.264 with a silent AAC track (as CSE499A's
+video has an audio track). Scenes play at normal speed; the model's wait is fast-forwarded and its caption says so.
+
+Length rule (Abrar, 1 Dec 2026): about a minute. A little over 60 s is fine. Only if the total would pass 90 s are the
+other scenes sped up, all by the same amount, to fit 90 s. (The 24 Nov version was held to exactly 60.0 s.)
+
+    python scripts/demo-video/edit_demo.py [out-name.mp4]     # RUN_ID picks the folder, as in record_demo.mjs
+"""
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parents[2] / "checks" / "demo-video"   # T3_Website/checks/demo-video, where the scenes are
-TARGET = 60.0
-SPEED = {}                     # set below: the model's wait takes up the difference, between 2x and 5x
+RUN_ID = os.environ.get("RUN_ID", "2026-12-01")
+HERE = Path(__file__).resolve().parents[2] / "checks" / "demo-video" / RUN_ID   # where record_demo.mjs put the scenes
+MAX_TOTAL = 90.0
 MAX_RUN_SPEED = 5.0
-OUT = HERE / sys.argv[1] if len(sys.argv) > 1 else HERE / "demo.mp4"
+RUN_SHOWN = 3.6                  # the model's wait stays at least this long on screen, so its caption can be read
+OUT = HERE / (sys.argv[1] if len(sys.argv) > 1 else "demo.mp4")
 
 
 def duration(f):
@@ -22,44 +29,39 @@ def duration(f):
 
 
 files = sorted(HERE.glob("scene_*.webm"))
-assert len(files) == 8, f"{len(files)} scene files"
+assert len(files) == 9, f"{len(files)} scene files in {HERE}"
 durs = {f.stem.split("_", 2)[2]: duration(f) for f in files}
-# The model's wait keeps at least RUN_SHOWN seconds on screen, so its caption can be read, at 2x to 5x.
-RUN_SHOWN = 3.6
-SPEED["run"] = min(MAX_RUN_SPEED, max(2.0, durs["run"] / RUN_SHOWN))
+SPEED = {"run": min(MAX_RUN_SPEED, max(2.0, durs["run"] / RUN_SHOWN))}
 rest = sum(d for n, d in durs.items() if n != "run")
-room = TARGET - durs["run"] / SPEED["run"]
-uniform = max(1.0, rest / room)            # every other scene the same small speed-up, if one is needed at all
-assert uniform <= 1.15, f"the other scenes would need x{uniform:.3f}: re-record with shorter waits"
+run_out = durs["run"] / SPEED["run"]
+uniform = max(1.0, rest / (MAX_TOTAL - run_out))     # 1.0 unless the whole would pass 90 s
 for n in durs:
     if n != "run":
         SPEED[n] = uniform
 plan, total = [], 0.0
 for f in files:
     name = f.stem.split("_", 2)[2]
-    d = durs[name]
-    k = round(SPEED.get(name, 1.0), 4)
+    d, k = durs[name], round(SPEED[name], 4)
     plan.append((f, name, d, k, d / k))
     total += d / k
-assert total <= TARGET + 0.05, f"the scenes add up to {total:.2f} s: raise a speed"
-pad = max(0.0, TARGET - total)
 for f, name, d, k, out in plan:
-    print(f"{name:8s} {d:6.2f} s  x{k:<5}  -> {out:6.2f} s")
-print(f"total {total:.2f} s, last frame held {pad:.2f} s")
+    print(f"{name:8s} {d:6.2f} s  x{k:<6} -> {out:6.2f} s")
+print(f"total {total:.2f} s (other scenes x{uniform:.3f})")
+assert total <= MAX_TOTAL + 0.05
 
 inputs, chains = [], []
 for i, (f, name, d, k, out) in enumerate(plan):
     inputs += ["-i", str(f)]
     chains.append(f"[{i}:v]setpts=(PTS-STARTPTS)/{k},fps=30,scale=1920:1080:flags=lanczos,setsar=1[v{i}]")
 joined = "".join(f"[v{i}]" for i in range(len(plan)))
-graph = ";".join(chains) + f";{joined}concat=n={len(plan)}:v=1:a=0,tpad=stop_mode=clone:stop_duration={pad + 1:.3f},format=yuv420p[v]"
+graph = ";".join(chains) + f";{joined}concat=n={len(plan)}:v=1:a=0,format=yuv420p[v]"
 cmd = ["ffmpeg", "-v", "error", "-y", *inputs, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
        "-filter_complex", graph, "-map", "[v]", "-map", f"{len(plan)}:a",
        "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-r", "30", "-c:a", "aac", "-b:a", "96k",
-       "-t", f"{TARGET}", "-movflags", "+faststart", str(OUT)]
+       "-t", f"{total:.3f}", "-movflags", "+faststart", str(OUT)]
 subprocess.run(cmd, check=True)
 probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration,size:stream=codec_name,width,height,r_frame_rate",
                         "-of", "json", str(OUT)], capture_output=True, text=True).stdout
 info = json.loads(probe)
-print(f"wrote {OUT.name}: {float(info['format']['duration']):.2f} s, {int(info['format']['size']) / 1e6:.1f} MB,",
+print(f"wrote {OUT}: {float(info['format']['duration']):.2f} s, {int(info['format']['size']) / 1e6:.1f} MB,",
       [(s["codec_name"], s.get("width"), s.get("height"), s.get("r_frame_rate")) for s in info["streams"]])

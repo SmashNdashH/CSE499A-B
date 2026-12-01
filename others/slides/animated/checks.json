@@ -1,0 +1,116 @@
+[
+ {
+  "slide": 1,
+  "title": "Cover",
+  "notes": "Who we are and the one-sentence pitch: two satellite photos in; a damage map, exact counts and rescue reports out; all offline, on a laptop.",
+  "issues": []
+ },
+ {
+  "slide": 2,
+  "title": "Problem",
+  "notes": "Coordinators need building-level damage within hours; the field has no internet and only laptops; a language model asked for counts guesses.",
+  "issues": []
+ },
+ {
+  "slide": 3,
+  "title": "Chapter 01",
+  "notes": "Chapter one: the system.",
+  "issues": []
+ },
+ {
+  "slide": 4,
+  "title": "The chain",
+  "notes": "Walk the chain left to right. The map is C4; counts are fixed table queries; the 7B writes reports; the 3B answers questions on a laptop.",
+  "issues": []
+ },
+ {
+  "slide": 5,
+  "title": "A real pair",
+  "notes": "One clean validation pair from the Santa Rosa wildfire. Before, after, and our damage map: green intact, amber damaged, red destroyed. Destroyed IoU on this pair is 0.75.",
+  "issues": []
+ },
+ {
+  "slide": 6,
+  "title": "Chapter 02",
+  "notes": "Chapter two: the damage maps.",
+  "issues": []
+ },
+ {
+  "slide": 7,
+  "title": "How the score moved",
+  "notes": "Destroyed-building IoU on validation. Tuning stalled below 0.30 on two seeds; the before-photo and find-then-grade moved it; the mix C4 was chosen before the test.",
+  "issues": []
+ },
+ {
+  "slide": 8,
+  "title": "Unseen test pairs",
+  "notes": "Test pairs used once. The U-Net fails on Turkey's oblique photos; find-then-grade holds there; the mix uses each where it works. Both gains are beyond chance.",
+  "issues": []
+ },
+ {
+  "slide": 9,
+  "title": "Chapter 03",
+  "notes": "Chapter three: the language models.",
+  "issues": []
+ },
+ {
+  "slide": 10,
+  "title": "Distillation",
+  "notes": "Two students, chosen on held-out training questions before the benchmark: the one trained on the 7B's checked answers won, 45.12 to 35.95. On the benchmark it beats its teacher by 4.5 points.",
+  "issues": []
+ },
+ {
+  "slide": 11,
+  "title": "Benchmark",
+  "notes": "Gold rows are ours; grey rows are the DisasterM3 paper's own numbers (Table 2); the lightest are small open models we ran. Our scorer reproduces the paper: the untrained Qwen2.5-VL-3B scores 26.55 with ours, 26.25 in the paper.",
+  "issues": []
+ },
+ {
+  "slide": 12,
+  "title": "Counting",
+  "notes": "On 1,580 counting questions the middle option is always right, so a blind rule scores 66.98%. On the 2,002 fair questions our 3B leads only when it reads the options; its own number falls below the rule. So counts come from the map, with a likely range.",
+  "issues": []
+ },
+ {
+  "slide": 13,
+  "title": "Chapter 04",
+  "notes": "Chapter four: running in the field, and what we can trust.",
+  "issues": []
+ },
+ {
+  "slide": 14,
+  "title": "On a laptop",
+  "notes": "Memory and speed per format. On the laptop the 3B answers like the GPU on the same 360 questions, at 84 s each. The 8-bit map model loses 0.0014 destroyed IoU.",
+  "issues": []
+ },
+ {
+  "slide": 15,
+  "title": "Checked outputs",
+  "notes": "Reports: a fixed flow, every number checked against the facts and re-asked. Count ranges: frozen on validation, tested once on unseen photos.",
+  "issues": []
+ },
+ {
+  "slide": 16,
+  "title": "Tested and dropped",
+  "notes": "Each idea was tested against a rule fixed before the run; each negative result is reported, not hidden.",
+  "issues": []
+ },
+ {
+  "slide": 17,
+  "title": "Scope",
+  "notes": "Scope and the results still to come; the bracketed items are filled in as results arrive.",
+  "issues": []
+ },
+ {
+  "slide": 18,
+  "title": "Conclusion",
+  "notes": "Close on the three results.",
+  "issues": []
+ },
+ {
+  "slide": 19,
+  "title": "Close",
+  "notes": "Questions.",
+  "issues": []
+ }
+]

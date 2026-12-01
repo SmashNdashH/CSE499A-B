@@ -18,7 +18,7 @@ $Kaggle    = Join-Path $env:APPDATA "Python\Python313\Scripts\kaggle.exe"
 New-Item -ItemType Directory -Force $TokenDir, $KaggleCfg | Out-Null
 
 $Usernames = @{ acc1 = "abrarmohammedtanzim"; acc2 = "abrar2222864642"; acc3 = "redwannewaz" }
-foreach ($acc in "acc1", "acc2", "acc3", "acc4") {
+foreach ($acc in "acc1", "acc2", "acc3", "acc4", "acc5") {     # acc5 added 1 Dec 2026
     $file = Join-Path $TokenDir "$acc.token"
     $secure = Read-Host "Kaggle API token for $acc (hidden; Enter alone keeps the stored one)" -AsSecureString
     if ($secure.Length -gt 0) { $secure | ConvertFrom-SecureString | Set-Content -Path $file -Encoding ASCII }

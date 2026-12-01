@@ -22,7 +22,7 @@ ETD = REPO_ROOT / "Essential_task_delegation"
 FIG_DIR = REPO_ROOT / "others" / "CVPR_paper" / "figures"
 OUT_DIR = Path(__file__).resolve().parent
 
-FOOTER_TEXT = "Group 5 · Abdullah Al Noman · Tamanna Akter Mou · Aryan Sami · Ridita Afrin Riya · Abrar Mohammed Tanzim Alam"
+FOOTER_TEXT = "Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman"
 
 C_NAVY = RGBColor(15, 41, 66)
 C_ACCENT = RGBColor(31, 78, 121)
@@ -208,6 +208,7 @@ def main() -> None:
     s2c_r = {r["comparison"]: r for r in read_csv_rows("Champion_Task/E7-results/step2c/resampling.csv")}
     s4 = {r[""]: r for r in read_csv_rows("Champion_Task/L2-step4-results/full/comparison/six_tasks_all.csv")}
     s6_j = read_json("Champion_Task/L2-step6-results/compare/summary.json")
+    s6b_j = read_json("Champion_Task/L2-step6-results/full-B-fix/L2S6B/speed.json")
     s3c = {r[""]: r for r in read_csv_rows("Champion_Task/E7-results/step3c/accuracy_by_subset.csv")}
     noopt_t = {r[""]: r for r in read_csv_rows("Champion_Task/L2-step4-results/full/no-options/tests.csv")}["fair"]
     rl = read_json("Champion_Task/L2-step5-results/b-full/L2S5B/summary.json")
@@ -219,6 +220,7 @@ def main() -> None:
     s8 = read_json("Champion_Task/L3-results/step8/summary.json")
     r16s6 = {(r["variant"], r["pairs"]): r for r in read_csv_rows("Champion_Task/R16c-results/step6/scores.csv")}
     r16s7 = {(r["variant"], r["pairs"]): r for r in read_csv_rows("Champion_Task/R16c-results/step7/scores.csv")}
+    rn = {(r["scored_at"], r["mode"]): r for r in read_csv_rows("Tamanna_task_2/Plan_4/results/TaskA-RescueNet/scores.csv")}
     h5 = read_json("Tamanna_task_2/Plan_3/step4_results/summary.json")
 
     c4_key = "C4, R11 on xBD images, find-then-grade on the others"
@@ -271,15 +273,15 @@ def main() -> None:
     r3.font.color.rgb = RGBColor(203, 213, 225)
 
     members = [
-        ("Abdullah Al Noman", "2022095042"),
-        ("Tamanna Akter Mou", "2211951042"),
-        ("Aryan Sami", "2231407042"),
-        ("Ridita Afrin Riya", "2211622042"),
         ("Abrar Mohammed Tanzim Alam", "2222864042"),
+        ("Ridita Afrin Riya", "2211622042"),
+        ("Aryan Sami", "2231407042"),
+        ("Tamanna Akter Mou", "2211951042"),
+        ("Abdullah Al Noman", "2022095042"),
     ]
     for i, (name, sid) in enumerate(members):
-        mx = 0.6 + i * 2.45
-        mw = 2.4 if i < 4 else 2.95
+        mx = 0.6 + (0.0 if i == 0 else (2.85 + (i - 1) * 2.35))
+        mw = 2.75 if i == 0 else 2.25
         mb = sl.shapes.add_textbox(Inches(mx), Inches(5.15), Inches(mw), Inches(0.7))
         mtf = mb.text_frame
         mtf.word_wrap = True
@@ -325,7 +327,7 @@ def main() -> None:
         ("Satellite & UAV Benchmarks:", "xBD (Gupta et al., CVPRW 2019) established bi-temporal satellite building grading; DisasterM3 (Wang et al., NeurIPS 2025) adds 6 multimodal reasoning tasks; RescueNet (Rahnemoonfar et al., Scientific Data 2023) covers low-altitude UAV scenes."),
         ("Promptable Concept Segmentation:", "SAM 3 (Carion et al., 2025) enables text-prompted ('building') instance outlining on pre-disaster imagery without task-specific mask training."),
         ("Open VLMs & Quantized Adaptation:", "Qwen2.5-VL, InternVL3, and Qwen3-VL provide strong multimodal backbones; QLoRA (Dettmers et al., NeurIPS 2023) enables 4-bit adapter training on constrained GPUs."),
-        ("RL & Edge Gap:", "GRPO (DeepSeekMath, Shao et al., 2024) optimizes verifiable rewards; we test whether RL fixes option-free counting and evaluate INT8 ONNX + NF4/Q4_K_M on real field hardware."),
+        ("RL, Diffusion & Edge Gap:", "GRPO (DeepSeekMath, Shao et al., 2024) optimizes verifiable rewards; InstructPix2Pix (Brooks et al., CVPR 2023) motivates synthetic before-photo generation; we evaluate INT8 ONNX + NF4/Q4_K_M on field hardware."),
         ("[Placeholder — Literature Synthesis]:", "Insert 2-line gap statement linking these four threads to our modular architecture."),
     ], font_size=14.5)
     add_footer(sl, 3, TOTAL)
@@ -385,7 +387,7 @@ def main() -> None:
     add_header(sl, "4. Experiments · Vision-Language Models (Sections 4.3 & 4.10)", "Distilled 3B (c) Leads All Paper & Small Open Baselines on Mean of Six")
     add_fitted_image(sl, FIG_DIR / "fig2_six_tasks_comparison.png", 0.5, 1.15, 12.33, 4.55)
     add_bullets(sl, 0.6, 5.78, 12.1, 1.05, [
-        ("Summary:", f"Our 3B (c) scores {fmt_dec(s4['our 3B (c) in 4 bits']['mean'], 2)}% (NF4) and {fmt_dec(s4[k3bc]['mean'], 2)}% (fp16) vs. GPT-4.1 (42.28%), DisasterM3 7B-FT (40.45%), Our 7B ({fmt_dec(s4['our 7B (L0 step 2)']['mean'], 2)}%), and untrained Qwen3-VL-4B ({fmt_dec(s6_j['means_of_six']['Qwen3-VL-4B']['all'], 2)}%), InternVL3-2B ({fmt_dec(s6_j['means_of_six']['InternVL3-2B']['all'], 2)}%), Qwen3-VL-2B ({fmt_dec(s6_j['means_of_six']['Qwen3-VL-2B']['all'], 2)}%) (all McNemar p < 10^-159)."),
+        ("Summary:", f"Our 3B (c) scores {fmt_dec(s4['our 3B (c) in 4 bits']['mean'], 2)}% (NF4) and {fmt_dec(s4[k3bc]['mean'], 2)}% (fp16) vs. GPT-4.1 (42.28%), DisasterM3 7B-FT (40.45%), Our 7B ({fmt_dec(s4['our 7B (L0 step 2)']['mean'], 2)}%), and untrained Qwen3-VL-4B ({fmt_dec(s6_j['means_of_six']['Qwen3-VL-4B']['all'], 2)}%), InternVL3-2B ({fmt_dec(s6_j['means_of_six']['InternVL3-2B']['all'], 2)}%), Qwen2.5-VL-3B w/ fix ({fmt_dec(s6b_j['mean_of_six']['Qwen2.5-VL-3B-Instruct'], 2)}%), Qwen3-VL-2B ({fmt_dec(s6_j['means_of_six']['Qwen3-VL-2B']['all'], 2)}%)."),
     ], font_size=12.5)
     add_footer(sl, 7, TOTAL)
 
@@ -449,7 +451,7 @@ def main() -> None:
     set_slide_bg(sl, C_BG)
     add_header(sl, "6–7. Limits, Scope & Conclusion", "Operational Boundaries and Final Takeaways")
     add_bullets(sl, 0.6, 1.35, 12.1, 5.2, [
-        ("Imaging Scope:", "Validated on nadir (straight-down) bi-temporal optical satellite imagery only. Low-altitude oblique UAV imagery (RescueNet; no photos or masks reproduced due to licence) represents a distinct domain; R9 transfer check finishes 5 Dec."),
+        ("Imaging Scope:", f"Validated on nadir (straight-down) bi-temporal optical satellite imagery only. On RescueNet's 450 UAV test photos (0.5 m, TTA; no RescueNet imagery reproduced), zero-shot R9 drops to Building IoU {fmt_dec(rn[('0.5m', 'tta')]['building_iou'], 4)} and Destroyed IoU {fmt_dec(rn[('0.5m', 'tta')]['destroyed_iou'], 4)} (bars 0.47 / 0.23)."),
         ("Counting Scope:", "No evaluated VLM or map counter beats the blind rule without options; calibrated count ranges (H5) provide honest uncertainty bounds instead of overconfident point counts."),
         ("System Takeaway:", "Separating pixel-level damage mapping (C4 / INT8 R11), distilled scene reasoning (3B NF4 / Q4_K_M), deterministic queries, and guarded offline reporting delivers state-of-the-art benchmark accuracy on laptop-class hardware."),
         ("[Placeholder — Final Demo & Q&A]:", "Add live offline showcase URL / QR code and booth demo cue once deployment is frozen on 7 Dec."),

@@ -83,12 +83,14 @@ def load_all_metrics() -> dict:
     s8 = read_json("Champion_Task/L3-results/step8/summary.json")
     r16s6 = {(r["variant"], r["pairs"]): r for r in read_csv_rows("Champion_Task/R16c-results/step6/scores.csv")}
     r16s7 = {(r["variant"], r["pairs"]): r for r in read_csv_rows("Champion_Task/R16c-results/step7/scores.csv")}
+    s6b_j = read_json("Champion_Task/L2-step6-results/full-B-fix/L2S6B/speed.json")
+    rn = {(r["scored_at"], r["mode"]): r for r in read_csv_rows("Tamanna_task_2/Plan_4/results/TaskA-RescueNet/scores.csv")}
     h5 = read_json("Tamanna_task_2/Plan_3/step4_results/summary.json")
     return {
-        "s2": s2, "s2c_t": s2c_t, "s2c_r": s2c_r, "s4": s4, "s6_j": s6_j, "s6_by_m": s6_by_m,
+        "s2": s2, "s2c_t": s2c_t, "s2c_r": s2c_r, "s4": s4, "s6_j": s6_j, "s6_by_m": s6_by_m, "s6b_j": s6b_j,
         "s3c": s3c, "noopt": noopt, "noopt_t": noopt_t, "rl": rl,
         "l1c": l1c, "spd": spd, "lap": lap, "s7": s7, "s8": s8,
-        "r16s6": r16s6, "r16s7": r16s7, "h5": h5,
+        "r16s6": r16s6, "r16s7": r16s7, "h5": h5, "rn": rn,
     }
 
 
@@ -197,8 +199,8 @@ def build_poster_pdf(m: dict) -> None:
 
     rc = page.insert_textbox(
         cm_rect(2.5, 9.55, 79.1, 3.8),
-        "Abdullah Al Noman (2022095042)  ·  Tamanna Akter Mou (2211951042)  ·  Aryan Sami (2231407042)\n"
-        "Ridita Afrin Riya (2211622042)  ·  Abrar Mohammed Tanzim Alam (2222864042)",
+        "Abrar Mohammed Tanzim Alam (2222864042)  ·  Ridita Afrin Riya (2211622042)  ·  Aryan Sami (2231407042)\n"
+        "Tamanna Akter Mou (2211951042)  ·  Abdullah Al Noman (2022095042)",
         fontsize=26, fontname="helv", color=SLATE_LIGHT, align=fitz.TEXT_ALIGN_LEFT,
     )
     assert rc >= 0, f"Authors overflow rc={rc}"
@@ -276,7 +278,7 @@ def build_poster_pdf(m: dict) -> None:
           <tr class="alt"><td>Our 7B teacher (L0 step 2)</td><td class="num">{fmt_dec(s4['our 7B (L0 step 2)']['DTR'], 2)}</td><td class="num">{fmt_dec(s4['our 7B (L0 step 2)']['BDC'], 2)}</td><td class="num">{fmt_dec(s4['our 7B (L0 step 2)']['DRE'], 2)}</td><td class="num">{fmt_dec(s4['our 7B (L0 step 2)']['ORR'], 2)}</td><td class="num">{fmt_dec(s4['our 7B (L0 step 2)']['mean'], 2)}%</td></tr>
           <tr><td>Qwen3-VL-4B (untrained)</td><td class="num">{fmt_dec(q3_4b['DTR'], 2)}</td><td class="num">{fmt_dec(q3_4b['BDC'], 2)}</td><td class="num">{fmt_dec(q3_4b['DRE'], 2)}</td><td class="num">{fmt_dec(q3_4b['ORR'], 2)}</td><td class="num">{fmt_dec(s6['Qwen3-VL-4B']['all'], 2)}%</td></tr>
         </table>
-        <p>Also ahead of untrained InternVL3-2B ({fmt_dec(s6['InternVL3-2B']['all'], 2)}%), Qwen3-VL-2B ({fmt_dec(s6['Qwen3-VL-2B']['all'], 2)}%), and Qwen2.5-VL-3B ({fmt_dec(s6['Qwen2.5-VL-3B (untrained)']['all'], 2)}%), all p &lt; 10<sup>-159</sup>.</p>
+        <p>Also ahead of untrained InternVL3-2B ({fmt_dec(s6['InternVL3-2B']['all'], 2)}%), Qwen2.5-VL-3B w/ fix ({fmt_dec(m['s6b_j']['mean_of_six']['Qwen2.5-VL-3B-Instruct'], 2)}%), and Qwen3-VL-2B ({fmt_dec(s6['Qwen3-VL-2B']['all'], 2)}%), all p &lt; 10<sup>-159</sup>.</p>
     """, "Card 4")
 
     # Card 5: Building-Counting Audit (57.3 .. 86.2 cm)
@@ -300,8 +302,8 @@ def build_poster_pdf(m: dict) -> None:
             4-bit NF4 degraded the 7B ({fmt_dec(m['s7']['nf4_mean_of_six'], 2)}% vs. {fmt_dec(m['s7']['fp16_mean_of_six'], 2)}%, p &lt; 10^-11);
             GRPO RL learned to guess near the middle ({fmt_dec(rl['after']['exact_pct'], 2)}% exact vs. {fmt_dec(rl['before']['exact_pct'], 2)}% before).</li>
           <li><b>Offline Report Writer (T2b, 60 reports):</b> Our 7B stays the writer (3 vs. 15 number contradictions; 0 fake guideline IDs with guard; 6.2 vs. 18.0 min/scene).</li>
-          <li><b>Scope &amp; Limits:</b> Nadir optical satellite pairs only; UAV/oblique transfer (RescueNet, no imagery reproduced due to licence) and true option-free counting remain open.</li>
-          <li><span class="ph">[Ongoing until 6 Dec: 3B (c) seed-7 check (due 3 Dec), Layer 3 diffusion before-photos (due 6 Dec), RescueNet UAV scope check (due 5 Dec).]</span></li>
+          <li><b>Scope &amp; Limits (RescueNet UAV, 450 photos, no imagery shown):</b> Zero-shot R9 at 0.5 m TTA drops to Building IoU {fmt_dec(m['rn'][('0.5m','tta')]['building_iou'], 4)} and Destroyed IoU {fmt_dec(m['rn'][('0.5m','tta')]['destroyed_iou'], 4)} (bars 0.47 / 0.23): nadir satellite only.</li>
+          <li><span class="ph">[Ongoing until 6 Dec: 3B (c) seed-7 check (due 3 Dec), Layer 3 InstructPix2Pix diffusion (due 6 Dec).]</span></li>
         </ul>
     """, "Card 6")
 
@@ -309,7 +311,7 @@ def build_poster_pdf(m: dict) -> None:
     page.draw_rect(cm_rect(0, 114.5, PAGE_W_CM, 4.4), color=NAVY, fill=NAVY, width=0)
     rc = page.insert_textbox(
         cm_rect(2.5, 115.65, 79.1, 2.4),
-        "Group 5 · Abdullah Al Noman · Tamanna Akter Mou · Aryan Sami · Ridita Afrin Riya · Abrar Mohammed Tanzim Alam   |   CSE499B Section 13 · North South University",
+        "Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman   |   CSE499B Section 13 · North South University",
         fontsize=26, fontname="hebo", color=WHITE, align=fitz.TEXT_ALIGN_CENTER,
     )
     assert rc >= 0
@@ -377,7 +379,7 @@ def build_poster_tex(m: dict) -> None:
   \\vspace{{0.6cm}}
   {{\\color{{white}}\\fontsize{{60}}{{66}}\\selectfont\\bfseries Offline Post-Disaster Building-Damage Assessment and Rescue Guidance from Bi-Temporal Satellite Imagery\\par}}
   \\vspace{{0.6cm}}
-  {{\\color{{white}}\\fontsize{{26}}{{30}}\\selectfont Abdullah Al Noman (2022095042) \\textperiodcentered\\ Tamanna Akter Mou (2211951042) \\textperiodcentered\\ Aryan Sami (2231407042) \\textperiodcentered\\ Ridita Afrin Riya (2211622042) \\textperiodcentered\\ Abrar Mohammed Tanzim Alam (2222864042) --- CSE499B Section 13, Group 5, North South University\\par}}
+  {{\\color{{white}}\\fontsize{{26}}{{30}}\\selectfont Abrar Mohammed Tanzim Alam (2222864042) \\textperiodcentered\\ Ridita Afrin Riya (2211622042) \\textperiodcentered\\ Aryan Sami (2231407042) \\textperiodcentered\\ Tamanna Akter Mou (2211951042) \\textperiodcentered\\ Abdullah Al Noman (2022095042) --- CSE499B Section 13, Group 5, North South University\\par}}
   \\vspace{{0.6cm}}
 }}}}
 
@@ -394,26 +396,26 @@ def build_poster_tex(m: dict) -> None:
   \\includegraphics[width=32.5cm]{{../CVPR_paper/figures/fig1_damage_maps_test.pdf}} % 32.5 x 23.4 cm (>= 12 x 18 cm)
 \\end{{center}}
 C4 reaches Destroyed IoU
-{fmt_dec(c4['destroyed_iou (all)'], 4)} % from Champion_Task/E7-results/step2c/test_confirmation.csv
+{fmt_dec(c4['destroyed_iou (all)'], 4)} % from Essential_task_delegation/Champion_Task/E7-results/step2c/test_confirmation.csv
 vs.\\ R11 TTA
-{fmt_dec(r11['destroyed_iou (all)'], 4)} % from Champion_Task/E7-results/step2c/test_confirmation.csv
+{fmt_dec(r11['destroyed_iou (all)'], 4)} % from Essential_task_delegation/Champion_Task/E7-results/step2c/test_confirmation.csv
 and find-then-grade
-{fmt_dec(ftg['destroyed_iou (all)'], 4)}. % from Champion_Task/E7-results/step2c/test_confirmation.csv
+{fmt_dec(ftg['destroyed_iou (all)'], 4)}. % from Essential_task_delegation/Champion_Task/E7-results/step2c/test_confirmation.csv
 
 \\phead{{3. Edge \\& Laptop CPU Efficiency}}
 \\begin{{center}}
   \\includegraphics[width=36.5cm]{{../CVPR_paper/figures/fig4_efficiency_memory_speed.pdf}} % 36.5 x 14.3 cm (>= 12 x 18 cm)
 \\end{{center}}
 R11 INT8 (keep 1+3):
-{fmt_dec(l1c_w['file_mb'], 1)}~MB, % from Champion_Task/L1C-results/L1c/int8_r11.csv
-{l1c_w['ms_per_image']}~ms/pair, % from Champion_Task/L1C-results/L1c/int8_r11.csv
+{fmt_dec(l1c_w['file_mb'], 1)}~MB, % from Essential_task_delegation/Champion_Task/L1C-results/L1c/int8_r11.csv
+{l1c_w['ms_per_image']}~ms/pair, % from Essential_task_delegation/Champion_Task/L1C-results/L1c/int8_r11.csv
 Destroyed IoU loss
-{fmt_dec(l1c_w['destroyed_drop'], 4)}. % from Champion_Task/L1C-results/L1c/int8_r11.csv
+{fmt_dec(l1c_w['destroyed_drop'], 4)}. % from Essential_task_delegation/Champion_Task/L1C-results/L1c/int8_r11.csv
 3B (c) NF4 GPU peak
-{fmt_dec(spd['3B (c), 4 bits']['peak_gpu_gb'], 2)}~GB; % from Champion_Task/L3-results/full/L3/speed.csv
+{fmt_dec(spd['3B (c), 4 bits']['peak_gpu_gb'], 2)}~GB; % from Essential_task_delegation/Champion_Task/L3-results/full/L3/speed.csv
 laptop CPU Q4\\_K\\_M peak
-{fmt_dec(lap['memory']['peak_working_set_gb'], 2)}~GB RAM, % from Champion_Task/L3-results/laptop/summary.json
-{fmt_dec(lap['speed']['s_per_question_mean'], 2)}~s/Q. % from Champion_Task/L3-results/laptop/summary.json
+{fmt_dec(lap['memory']['peak_working_set_gb'], 2)}~GB RAM, % from Essential_task_delegation/Champion_Task/L3-results/laptop/summary.json
+{fmt_dec(lap['speed']['s_per_question_mean'], 2)}~s/Q. % from Essential_task_delegation/Champion_Task/L3-results/laptop/summary.json
 
 \\columnbreak
 
@@ -422,30 +424,36 @@ laptop CPU Q4\\_K\\_M peak
   \\includegraphics[width=36.5cm]{{../CVPR_paper/figures/fig2_six_tasks_comparison.pdf}} % 36.5 x 15.4 cm (>= 12 x 18 cm)
 \\end{{center}}
 Our 3B (c) scores
-{fmt_dec(s4['our 3B (c) in 4 bits']['mean'], 2)}\\% (NF4) % from Champion_Task/L2-step4-results/full/comparison/six_tasks_all.csv
+{fmt_dec(s4['our 3B (c) in 4 bits']['mean'], 2)}\\% (NF4) % from Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/six_tasks_all.csv
 and
-{fmt_dec(s4["our 3B (c), the 7B's answers"]['mean'], 2)}\\% (fp16), % from Champion_Task/L2-step4-results/full/comparison/six_tasks_all.csv
+{fmt_dec(s4["our 3B (c), the 7B's answers"]['mean'], 2)}\\% (fp16), % from Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/six_tasks_all.csv
 ahead of untrained Qwen3-VL-4B
-({fmt_dec(s6['Qwen3-VL-4B']['all'], 2)}\\%), % from Champion_Task/L2-step6-results/compare/summary.json
+({fmt_dec(s6['Qwen3-VL-4B']['all'], 2)}\\%), % from Essential_task_delegation/Champion_Task/L2-step6-results/compare/summary.json
 InternVL3-2B
-({fmt_dec(s6['InternVL3-2B']['all'], 2)}\\%), % from Champion_Task/L2-step6-results/compare/summary.json
+({fmt_dec(s6['InternVL3-2B']['all'], 2)}\\%), % from Essential_task_delegation/Champion_Task/L2-step6-results/compare/summary.json
+Qwen2.5-VL-3B w/ fix
+({fmt_dec(m['s6b_j']['mean_of_six']['Qwen2.5-VL-3B-Instruct'], 2)}\\%), % from Essential_task_delegation/Champion_Task/L2-step6-results/full-B-fix/L2S6B/speed.json
 and Qwen3-VL-2B
-({fmt_dec(s6['Qwen3-VL-2B']['all'], 2)}\\%). % from Champion_Task/L2-step6-results/compare/summary.json
+({fmt_dec(s6['Qwen3-VL-2B']['all'], 2)}\\%). % from Essential_task_delegation/Champion_Task/L2-step6-results/compare/summary.json
 
 \\phead{{5. Counting Audit: Trap \\& No-Options}}
 \\begin{{center}}
   \\includegraphics[width=36.5cm]{{../CVPR_paper/figures/fig3_counting_audit.pdf}} % 36.5 x 14.4 cm (>= 12 x 18 cm)
 \\end{{center}}
 Blind rule scores
-{fmt_dec(s3c['all']['blind rule'], 2)}\\% overall % from Champion_Task/E7-results/step3c/accuracy_by_subset.csv
-({fmt_dec(s3c['fair']['blind rule'], 2)}\\% on 2,000 fair Qs). % from Champion_Task/E7-results/step3c/accuracy_by_subset.csv
+{fmt_dec(s3c['all']['blind rule'], 2)}\\% overall % from Essential_task_delegation/Champion_Task/E7-results/step3c/accuracy_by_subset.csv
+({fmt_dec(s3c['fair']['blind rule'], 2)}\\% on 2,000 fair Qs). % from Essential_task_delegation/Champion_Task/E7-results/step3c/accuracy_by_subset.csv
 Without options, 3B (c) snapped accuracy falls to
-{fmt_dec(noopt_t['nearest_option_right_%'], 1)}\\%, % from Champion_Task/L2-step4-results/full/no-options/tests.csv
+{fmt_dec(noopt_t['nearest_option_right_%'], 1)}\\%, % from Essential_task_delegation/Champion_Task/L2-step4-results/full/no-options/tests.csv
 and GRPO RL fails at
-{fmt_dec(rl['after']['nearest_option_right_pct'], 2)}\\%. % from Champion_Task/L2-step5-results/b-full/L2S5B/summary.json
+{fmt_dec(rl['after']['nearest_option_right_pct'], 2)}\\%. % from Essential_task_delegation/Champion_Task/L2-step5-results/b-full/L2S5B/summary.json
 
 \\phead{{6. What Didn't Work, Scope \\& Limits}}
-Super-resolution crops, aligned crops, 4-bit 7B, and GRPO RL counting all failed pre-registered rules. Operational scope: nadir optical satellite imagery only (no RescueNet UAV photos or masks). [Placeholder: add seed-7 3B stability and Layer 3 diffusion notes after 6 Dec.]
+Super-resolution crops, aligned crops, 4-bit 7B, and GRPO RL counting all failed pre-registered rules. On RescueNet UAV test photos (0.5~m, TTA; no imagery shown), R9 drops to Building IoU
+{fmt_dec(m['rn'][('0.5m','tta')]['building_iou'], 4)} % from Essential_task_delegation/Tamanna_task_2/Plan_4/results/TaskA-RescueNet/scores.csv
+and Destroyed IoU
+{fmt_dec(m['rn'][('0.5m','tta')]['destroyed_iou'], 4)}. % from Essential_task_delegation/Tamanna_task_2/Plan_4/results/TaskA-RescueNet/scores.csv
+[Placeholder: add seed-7 3B stability and Layer 3 diffusion notes after 6 Dec.]
 
 \\end{{multicols}}
 \\end{{document}}

@@ -1,6 +1,42 @@
 # CSE499B progress tracker
 
 **Last updated:** 1 Dec 2026.
+- **1 Dec, night: the Signal deck and poster in the animated deck's look, with its fonts installed and embedded.**
+  - **Slides:** `others/slides/CSE499B_Final_Presentation_Signal_deckstyle.pptx`. The Signal deck's 14 slides with the animated deck's fonts (Source Serif 4 headlines, DM Sans text, IBM Plex Mono labels), its colours, and the navy grid on the dark slides. `restyle_signal_like_deck.py` restyles it, then `embed_fonts.ps1` saves it from PowerPoint with 10 font files embedded, so it looks the same on the classroom PC. Six slides exported from PowerPoint were checked: the right fonts, nothing overflowing.
+  - **Poster:** `others/poster/CSE499B_Poster_A0_landscape_v1_signal_deckstyle.pdf`, the first Signal poster restyled the same way.
+  - **Fonts:** open-licence fonts that allow embedding, installed for your Windows account only. Restart PowerPoint once if it was open. Google Slides and LibreOffice ignore embedded fonts, so present from PowerPoint or the animated HTML deck.
+  - The Signal deck and every other version stay as they were. The push is item 6 under "Needs you now".
+- **1 Dec, midnight: the animated deck and a matching poster** (Abrar's pick: the reference deck `others/review_deck_skill_comparison/4_frontend-slides.html`, kept locally and git-ignored).
+  - **Deck:** `others/slides/animated/CSE499B_Final_Presentation_Animated.html`. 19 slides, with the reference deck's stylesheet, slide controller and in-browser editing reused unchanged. Its PPTX copy for the course upload is `…_Animated.pptx`: one picture per slide, with speaker notes. All 19 slides checked: no overflow, nothing running into the footer.
+  - **Poster in the same style:** `others/poster/CSE499B_Poster_A0_landscape_v3_deck.pdf`.
+  - **Kept for comparison:** Neon's drafts; the first Signal versions (`…_v1_signal.pdf`, `CSE499B_Final_Presentation_Signal.pptx`); and the map-sheet versions (`CSE499B_Poster_A0_landscape.pdf`, `…_MapSheet.pptx`).
+- **1 Dec, 23:30: the poster and slides redesigned** (Abrar disliked the first drafts: the poster was portrait and plain).
+  - **The look:** navy and cream, Georgia headlines with gold italic emphasis, Consolas labels, thin rules.
+  - **Poster:** `others/poster/CSE499B_Poster_A0_landscape.pdf` (A0 landscape), from `poster.html` with `render_poster.mjs`. Headings 50–60 pt, text 24–28 pt, every chart and picture at least 12 × 18 cm.
+  - **Slides:** `others/slides/CSE499B_Final_Presentation_Signal.pptx` (14 slides, native PowerPoint charts, the Group 5 footer on every slide), from an earlier version of `build_slides.py` (it now builds the map-sheet deck).
+  - Neon's drafts are kept beside them. The video demo was replaced with the 71.6 s remake.
+  - **Account 5** (a family member's unused Kaggle account) is being added: `setup-tokens.ps1` now asks for acc5's token.
+- **1 Dec, 23:05:**
+  - **Tamanna's A2 smoke test passed** (account 4, T4). The duplicate check found 0 identical photos across train, validation and test (pixel MD5). One full epoch takes 1.06 min, so 40 epochs take about 0.71 h. The full run is approved.
+  - **The 1-minute video remade** (Abrar's go), in `T3_Website/checks/demo-video/2026-12-01/demo_final.mp4`, 71.6 s. The 3D-view scene is out. In are the installed app reopening with the network switched off, and the closing caption with the benchmark result (43.74, above every model in the DisasterM3 paper). No page errors; only 127.0.0.1 contacted; a 0.17 s black frame at the offline reload was cut. It replaces `others/CSE499B_1-min_video_demonstration.mp4` after Abrar has seen the contact sheet.
+  - **Tasks for the Antigravity agent written:** `others/neon_tasks.md` (local only): the paper skeleton, figures and tables from the results files, and the poster and slide layouts.
+- **1 Dec, 23:00: Ridita's and Tamanna's evening pushes checked.**
+  - **Ridita, step 3a** (`040b95813`): the smoke test passed all 5 checks, including generation (13.5 s per picture) and the reload of the checkpoint. Session 1 passed all 4 checks.
+    - It trained on 46,000 of 57,980 pairs (about 7.9 of 10 epochs) in 10.4 h, with every loss finite. The loss is flat, about 0.158 at the start and 0.156 at the end, as expected for a diffusion model; the R11 rule decides.
+    - Session 2 needs about 2.7 h of training, plus about 2.4 h to generate the 645 pictures, then the R11 scoring.
+    - Step 3b (the rented-GPU model) is written and tested on her PC. Her plan expects about 25 GPU h on CraftX (৳1,250–1,350) under a ৳1,500 cap, which Abrar is to confirm.
+  - **Tamanna, A2 notebooks** (`ba6bfe723`): all four are built. A2-0 records each photo's pixel MD5. A2-1 reads the duplicate report before training and holds both bars and the 2.5 h stop. A2-2 scores the test with and without any duplicated photos. None has run yet.
+- **1 Dec, 19:20: Tamanna's A2 plan checked and approved** ([plan](Tamanna_task_2/Plan_4/TaskA2_FineTune_Plan.md), `fc5245bba`).
+  - **The recipe:** R9's recipe, started from R9's weights, on RescueNet's 3,595 training photos at 0.5 m, with 128 px crops.
+  - **Choosing and testing:** the epoch is chosen on the 449 validation photos by min(building IoU ÷ 0.47, destroyed IoU ÷ 0.23). The test runs once on a CPU, with A1's bars.
+  - **Budget:** about 1.2 GPU h, with a 2.5 h stop, on her account before Saturday's reset.
+  - **Her expectation, kept:** passes both, building IoU 0.55–0.75 and destroyed IoU 0.25–0.45.
+  - **One check added:** a content hash of every photo across the three splits before training, with any duplicates reported. RescueNet's official split shares flights, so a pass means "this storm's drone photos", not a new event.
+- **1 Dec, evening: Ridita's Layer 3 status** (her message; not on GitHub yet).
+  - **Step 3a,** the InstructPix2Pix fine-tune, is training on Kaggle's T4. Its smoke test passed all checks. Session 1 of 2 ends tonight; 10 epochs, about 12.7 GPU h in all.
+  - **Due:** the 645 generated before-photos and their R11 scores by Wed 2 Dec night (Thu 3 Dec at the latest); the write-up by Sat 5 Dec.
+  - **A second model** (on a rented CraftX GPU) is built and tested on her PC. It runs only if its compressor check passes and it can finish by Sat 5 Dec noon.
+  - **Asked of her:** push the smoke test and session 1's outputs now, so they can be checked before session 2 ends.
 - **1 Dec, 16:58: the overflow-fix rerun (L2 step 6b) is done** (account 2, 0.52 h; [results](Champion_Task/L2-step6-results/full-B-fix/L2S6B/README.md), [notebook](Champion_Task/l2-step6b-base3b-overflow-fix.ipynb)).
   - The untrained Qwen2.5-VL-3B's 443 overflowed answers were asked again with L2 step 4's fix: **0 overflowed**. Its mean of six is **26.55** (25.82 before; the paper's 26.25), and 26.39 on the clean questions. That meets the expectation fixed before the run.
   - **Against our 3B (c):** 2,747 against 959 questions, +16.75 points pooled (p = 2.0 × 10⁻¹⁹⁷).
@@ -1257,6 +1293,21 @@ Every notebook run so far, on Kaggle or on your PC, and every planned run. Updat
 Read-only checks also ran on your PC: the Turkey and counting breakdowns, dry runs of the new notebooks, the folder audit, and L0 step 2's verdict (28 Oct, from both models' per-question answers). They read the results and write nothing into the project (only to a temporary folder).
 
 ## Needs you now
+
+- **7. Project demonstration from 2 Dec: no `main.py` at the root (1 Dec).**
+  - **The rule:** the course manual asks for a main code file named `main` at the root, and the code is worth 8% of the course. Our repository has none.
+  - **The deadline:** the code is due on GitHub before the first demonstration class.
+  - **The fix:** a short `main.py` that runs our offline steps on one test pair, built tonight on your go and pushed with item 6.
+  - The rest of the demonstration rules are in [Final_Deliverables_Plan](Final_Deliverables_Plan.md).
+
+- **6. Push the final-deliverable designs (1 Dec).** Every slide and poster version, the 71.6 s video, the paper figures and account 5 in the token setup. Run in PowerShell from `D:\CSE499AB_project`:
+  ```powershell
+  git add -- Essential_task_delegation others ':!others/CSE499B_update_6*'
+  git status --short
+  git commit -m "Final deliverables: animated deck, Signal deck in the deck's fonts (embedded), A0 landscape poster versions; 71.6 s video; paper figures; account 5 in token setup"
+  git pull --rebase --autostash origin main
+  git push origin main
+  ```
 
 - **5. Two calls on who the system serves and what website visitors get (25 Nov).** The full notes, as explained to you, are in [System_Design_Notes §4.7–4.8](System_Design_Notes.md).
   - **Text for a visitor's own photos.**

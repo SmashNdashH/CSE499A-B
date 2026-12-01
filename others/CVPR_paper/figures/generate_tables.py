@@ -1,7 +1,8 @@
 """Generate LaTeX tables for the CSE499B Group 5 CVPR draft directly from results files.
 
 Every numeric value is read from its CSV/JSON results file (or DisasterM3 Table 2 where
-no local CSV exists) and emitted with a trailing `% from ...` source comment.
+no local CSV exists) and emitted with a trailing `% from Essential_task_delegation/...` comment.
+Zero personal names appear in any table text or caption.
 """
 
 from __future__ import annotations
@@ -11,17 +12,16 @@ import json
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-ETD = REPO_ROOT / "Essential_task_delegation"
 OUT_DIR = Path(__file__).resolve().parent
 
 
-def read_csv_rows(rel_path: str) -> list[dict[str, str]]:
-    with (ETD / rel_path).open("r", encoding="utf-8", newline="") as f:
+def read_csv_rows(repo_rel_path: str) -> list[dict[str, str]]:
+    with (REPO_ROOT / repo_rel_path).open("r", encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
 
 
-def read_json(rel_path: str) -> dict:
-    with (ETD / rel_path).open("r", encoding="utf-8") as f:
+def read_json(repo_rel_path: str) -> dict:
+    with (REPO_ROOT / repo_rel_path).open("r", encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -35,13 +35,12 @@ def cell(val: str, src: str, bold: bool = False) -> str:
 
 
 def build_tab1_damage_maps() -> str:
-    """Section 3.6: 2,007 clean test pairs + validation selection reference."""
-    src_step2 = "Champion_Task/E7-results/step2/map_scores.csv"
-    src_step2c_test = "Champion_Task/E7-results/step2c/test_confirmation.csv"
-    src_step2c_res = "Champion_Task/E7-results/step2c/resampling.csv"
+    """Task 2(b): The four damage maps on the 2,007 unseen clean test pairs (README §4.3 step 11)."""
+    src_step2 = "Essential_task_delegation/Champion_Task/E7-results/step2/map_scores.csv"
+    src_step2c_test = "Essential_task_delegation/Champion_Task/E7-results/step2c/test_confirmation.csv"
+    src_step2c_res = "Essential_task_delegation/Champion_Task/E7-results/step2c/resampling.csv"
 
-    s2_rows = read_csv_rows(src_step2)
-    s2 = {(r["scope"], r["method"]): r for r in s2_rows}
+    s2 = {(r["scope"], r["method"]): r for r in read_csv_rows(src_step2)}
     s2c_test = {r["method"]: r for r in read_csv_rows(src_step2c_test)}
     s2c_res = {r["comparison"]: r for r in read_csv_rows(src_step2c_res)}
 
@@ -54,7 +53,7 @@ def build_tab1_damage_maps() -> str:
         "\\begin{table*}[t]",
         "\\centering",
         "\\small",
-        "\\caption{Damage-map performance on the 2,007 unseen clean test pairs (Section~3.6 of \\texttt{Model\\_Comparison\\_Report.md}). "
+        "\\caption{Damage-map performance on the 2,007 unseen clean test pairs (README~\\S4.3 step~11; \\texttt{Model\\_Comparison\\_Report.md}~\\S3.6). "
         "C4 selects R11 (TTA) on xBD imagery and find-then-grade (SAM~3 + three-seed Siamese ResNet-18 mean) on non-xBD sources. "
         f"Across 10,000 pair resamples, C4 leads R11 by $+{fmt_dec(res_r11['observed'], 4)}$ "
         f"(95\\% CI $[+{fmt_dec(res_r11['low_2.5%'], 4)}, +{fmt_dec(res_r11['high_97.5%'], 4)}]$) "
@@ -68,16 +67,14 @@ def build_tab1_damage_maps() -> str:
         "\\midrule",
     ]
 
-    # Rows from E7 step 2
-    step2_entries = [
-        ("R11, single view", "R11_std", False),
-        ("R11, TTA", "R11_tta", False),
-        ("Find-then-grade, seed 42", "chain_s42", False),
-        ("Find-then-grade, seed 43", "chain_s43", False),
-        ("Find-then-grade, seed 44", "chain_s44", False),
-        ("Find-then-grade, mean of three", "chain, mean of three", False),
-    ]
-    for label, key, _ in step2_entries:
+    for label, key in [
+        ("R11, single view", "R11_std"),
+        ("R11, TTA", "R11_tta"),
+        ("Find-then-grade, seed 42", "chain_s42"),
+        ("Find-then-grade, seed 43", "chain_s43"),
+        ("Find-then-grade, seed 44", "chain_s44"),
+        ("Find-then-grade, mean of three", "chain, mean of three"),
+    ]:
         all_r = s2[("clean pairs", key)]
         tur_r = s2[("Turkey only", key)]
         non_r = s2[("clean pairs, without Turkey", key)]
@@ -93,7 +90,6 @@ def build_tab1_damage_maps() -> str:
             "  \\\\",
         ])
 
-    # C4 row from E7 step 2c test_confirmation.csv
     c4_r = s2c_test[c4_key]
     lines.extend([
         "\\midrule",
@@ -108,7 +104,6 @@ def build_tab1_damage_maps() -> str:
         "\\midrule",
     ])
 
-    # Ceiling row from E7 step 2
     ceil_all = s2[("clean pairs", "ceiling_sam3")]
     ceil_tur = s2[("Turkey only", "ceiling_sam3")]
     ceil_non = s2[("clean pairs, without Turkey", "ceiling_sam3")]
@@ -130,99 +125,149 @@ def build_tab1_damage_maps() -> str:
 
 
 def build_tab2_six_tasks() -> str:
-    """Sections 4.2, 4.3, and 4.10: Six-task DisasterM3 optical benchmark (10,675 questions)."""
-    src_s4 = "Champion_Task/L2-step4-results/full/comparison/six_tasks_all.csv"
-    src_s6_p = "Champion_Task/L2-step6-results/compare/paired_tests.csv"
-    src_s6_j = "Champion_Task/L2-step6-results/compare/summary.json"
-    src_paper = "Model_Comparison_Report.md §4.3 (DisasterM3 Table 2, arXiv:2505.21089)"
+    """Task 2(a): Full 26-model ranked optical DisasterM3 benchmark (README §4.4 'every model, ranked')."""
+    src_s4 = "Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/six_tasks_all.csv"
+    src_s6_p = "Essential_task_delegation/Champion_Task/L2-step6-results/compare/paired_tests.csv"
+    src_s6_j = "Essential_task_delegation/Champion_Task/L2-step6-results/compare/summary.json"
+    src_s6b_r = "Essential_task_delegation/Champion_Task/L2-step6-results/full-B-fix/L2S6B/results.csv"
+    src_s6b_j = "Essential_task_delegation/Champion_Task/L2-step6-results/full-B-fix/L2S6B/speed.json"
+    src_l3s7_t = "Essential_task_delegation/Champion_Task/L3-results/step7/full/by_task.csv"
+    src_l3s7_j = "Essential_task_delegation/Champion_Task/L3-results/step7/full/summary.json"
+    src_paper = "DisasterM3 Table 2 (arXiv:2505.21089) via Essential_task_delegation/Model_Comparison_Report.md §4.3"
 
-    s4_rows = {r[""]: r for r in read_csv_rows(src_s4)}
+    s4 = {r[""]: r for r in read_csv_rows(src_s4)}
     s6_paired = read_csv_rows(src_s6_p)
     s6_json = read_json(src_s6_j)
+    s6b_res = {r["task"]: r for r in read_csv_rows(src_s6b_r)}
+    s6b_json = read_json(src_s6b_j)
+    l3s7_t = {r["task"]: r for r in read_csv_rows(src_l3s7_t)}
+    l3s7_j = read_json(src_l3s7_j)
 
-    # Index L2 step 6 per-task accuracies directly from paired_tests.csv
-    s6_by_model: dict[str, dict[str, str]] = {}
+    s6_by_m: dict[str, dict[str, str]] = {}
     for r in s6_paired:
         if r["task"] != "all questions (pooled)":
-            s6_by_model.setdefault(r["model"], {})[r["task"]] = r["theirs_%"]
+            s6_by_m.setdefault(r["model"], {})[r["task"]] = r["theirs_%"]
 
     tasks = ["DTR", "BBR", "BDC", "DRE", "DSR", "ORR"]
 
-    # Selected paper baselines copied verbatim from Model_Comparison_Report.md §4.3 (1 decimal as printed)
-    paper_rows = [
-        ("GPT-4.1 (commercial)", ["79.6", "7.2", "25.5", "25.0", "52.4", "64.0"], "42.28"),
-        ("InternVL3-8B, fine-tuned (paper)", ["79.3", "23.9", "29.1", "24.9", "42.6", "50.6"], "41.73"),
-        ("Qwen2.5-VL-72B, untrained (paper)", ["74.8", "6.8", "34.8", "28.9", "47.0", "50.8"], "40.52"),
-        ("Qwen2.5-VL-7B, fine-tuned (paper)", ["83.6", "21.5", "34.3", "29.4", "37.7", "36.2"], "40.45"),
-        ("GPT-4o (commercial)", ["80.5", "10.6", "24.2", "21.4", "49.4", "49.8"], "39.32"),
+    # Build unified list of all 26 ranked rows: (mean_float, label, source_tag, [6 (val_str, src)], (mean_str, mean_src), bold_row)
+    ranked: list[tuple[float, str, str, list[tuple[str, str]], tuple[str, str], bool]] = []
+
+    def add_s4(key: str, label: str, bold_row: bool = False) -> None:
+        r = s4[key]
+        ranked.append((
+            float(r["mean"]), label, "ours",
+            [(fmt_dec(r[t], 2), src_s4) for t in tasks],
+            (fmt_dec(r["mean"], 2), src_s4),
+            bold_row,
+        ))
+
+    add_s4("our 3B (c) in 4 bits", "Our 3B (c), 4-bit NF4", bold_row=True)
+    add_s4("our 3B (c), the 7B's answers", "Our 3B (c), fp16", bold_row=True)
+    add_s4("our 7B (L0 step 2)", "Our 7B (L0 step 2), fp16")
+    add_s4("our first 7B (CSE499A)", "Our first 7B (CSE499A), fp16")
+    add_s4("our 3B (b), soft labels", "Our 3B (b), soft labels (fp16)")
+
+    # Our 7B, 4 bits (L3 step 7)
+    ranked.append((
+        float(l3s7_j["nf4_mean_of_six"]), "Our 7B, 4-bit NF4", "ours",
+        [(fmt_dec(l3s7_t[t]["nf4_%"], 2), src_l3s7_t) for t in tasks],
+        (fmt_dec(l3s7_j["nf4_mean_of_six"], 2), src_l3s7_j),
+        False,
+    ))
+
+    # Small open VLMs (our L2 step 6 runs)
+    for m_key, m_label in [
+        ("Qwen3-VL-4B", "Qwen3-VL-4B, untrained"),
+        ("InternVL3-2B", "InternVL3-2B, untrained"),
+        ("Qwen3-VL-2B", "Qwen3-VL-2B, untrained"),
+    ]:
+        mv = float(s6_json["means_of_six"][m_key]["all"])
+        ranked.append((
+            mv, m_label, "our run",
+            [(fmt_dec(s6_by_m[m_key][t], 2), src_s6_p) for t in tasks],
+            (fmt_dec(mv, 2), src_s6_j),
+            False,
+        ))
+
+    # Qwen2.5-VL-3B untrained with overflow fix (L2 step 6b)
+    q25_3b_mean = float(s6b_json["mean_of_six"]["Qwen2.5-VL-3B-Instruct"])
+    ranked.append((
+        q25_3b_mean, "Qwen2.5-VL-3B, untrained (overflow fix)", "our run",
+        [(fmt_dec(s6b_res[t]["Qwen2.5-VL-3B-Instruct_%"], 2), src_s6b_r) for t in tasks],
+        (fmt_dec(q25_3b_mean, 2), src_s6b_j),
+        False,
+    ))
+
+    # All 16 DisasterM3 paper Table 2 models (exact 1-decimal task scores from paper)
+    paper_models = [
+        ("GPT-4.1", ["79.6", "7.2", "25.5", "25.0", "52.4", "64.0"], "42.28"),
+        ("InternVL3-8B, fine-tuned", ["79.3", "23.9", "29.1", "24.9", "42.6", "50.6"], "41.73"),
+        ("Qwen2.5-VL-72B", ["74.8", "6.8", "34.8", "28.9", "47.0", "50.8"], "40.52"),
+        ("Qwen2.5-VL-7B, fine-tuned", ["83.6", "21.5", "34.3", "29.4", "37.7", "36.2"], "40.45"),
+        ("GPT-4o", ["80.5", "10.6", "24.2", "21.4", "49.4", "49.8"], "39.32"),
+        ("InternVL3-78B", ["72.5", "5.3", "29.4", "28.7", "43.5", "56.1"], "39.25"),
+        ("InternVL3-14B", ["62.0", "4.9", "27.4", "23.6", "42.5", "54.1"], "35.75"),
+        ("Qwen2.5-VL-32B", ["54.7", "11.6", "33.2", "30.9", "36.7", "44.8"], "35.32"),
+        ("InternVL3-8B", ["53.5", "4.0", "30.3", "24.1", "39.6", "36.2"], "31.28"),
+        ("Qwen2.5-VL-7B", ["66.6", "4.7", "34.2", "29.3", "28.3", "23.9"], "31.17"),
+        ("Kimi-VL-A3B-Think", ["51.6", "7.4", "24.4", "25.4", "27.0", "24.4"], "26.70"),
+        ("Qwen2.5-VL-3B", ["56.1", "5.7", "29.9", "21.2", "30.8", "13.8"], "26.25"),
+        ("Kimi-VL-A3B-Instruct", ["66.3", "4.0", "20.4", "15.0", "28.9", "18.9"], "25.58"),
+        ("LLaVA-OV-7B", ["53.5", "3.7", "26.4", "24.2", "16.3", "22.7"], "24.47"),
+        ("TeoChat-7B (remote sensing)", ["64.9", "2.0", "22.5", "23.3", "6.9", "18.2"], "22.97"),
+        ("EarthDial-4B (remote sensing)", ["58.1", "3.2", "30.2", "20.8", "10.6", "14.5"], "22.90"),
     ]
+    for label, vals, mean_s in paper_models:
+        ranked.append((
+            float(mean_s), label, "paper",
+            [(v, src_paper) for v in vals],
+            (mean_s, src_paper),
+            False,
+        ))
+
+    ranked.sort(key=lambda x: x[0], reverse=True)
+    assert len(ranked) == 26, f"Expected 26 ranked models, got {len(ranked)}"
+
+    # Best per column across all 26 models
+    best_per_task = {t: max(float(row[3][idx][0]) for row in ranked) for idx, t in enumerate(tasks)}
 
     lines = [
         "% Auto-generated by others/CVPR_paper/figures/generate_tables.py",
         "\\begin{table*}[t]",
         "\\centering",
-        "\\small",
-        "\\caption{Six-task accuracy (\\%) on all 10,675 optical DisasterM3 benchmark questions (Sections~4.2, 4.3, and 4.10 of \\texttt{Model\\_Comparison\\_Report.md}). "
-        "Paper rows keep one-decimal task scores from DisasterM3 Table~2; our runs and small open-model runs keep two decimals from their results CSVs.}",
+        "\\footnotesize",
+        "\\setlength{\\tabcolsep}{4.5pt}",
+        "\\caption{Full benchmark ranking across all 26 models on the 10,675 optical DisasterM3 questions (README~\\S4.4, ``every model, ranked''). "
+        "Paper rows keep one-decimal task scores from DisasterM3 Table~2; our models and our untrained small-VLM runs keep two decimals from their results files.}",
         "\\label{tab:six_tasks_models}",
-        "\\begin{tabular}{@{}lccccccc@{}}",
+        "\\begin{tabular}{@{}rllccccccc@{}}",
         "\\toprule",
-        "Model & DTR & BBR & BDC & DRE & DSR & ORR & Mean of six \\\\",
+        "\\# & Model & Source & DTR & BBR & BDC & DRE & DSR & ORR & Mean of six \\\\",
         "\\midrule",
-        "\\multicolumn{8}{@{}l}{\\textit{Our models (greedy decoding; 3B rows use the fp16 overflow fix)}} \\\\",
     ]
 
-    our_entries = [
-        ("\\textbf{Our 3B (c), NF4 4-bit}", "our 3B (c) in 4 bits", True),
-        ("\\textbf{Our 3B (c), fp16}", "our 3B (c), the 7B's answers", False),
-        ("Our 3B (b), soft labels (fp16)", "our 3B (b), soft labels", False),
-        ("Our 7B (L0 step 2, fp16)", "our 7B (L0 step 2)", False),
-        ("Our first 7B (CSE499A, fp16)", "our first 7B (CSE499A)", False),
-    ]
-    for label, key, bold_mean in our_entries:
-        r = s4_rows[key]
-        lines.append(label)
-        for t in tasks:
-            is_best = (key == "our 3B (c), the 7B's answers" and t == "BDC") or (
-                key == "our 3B (c) in 4 bits" and t == "DRE"
-            )
-            lines.append(cell(fmt_dec(r[t], 2), src_s4, bold=is_best))
-        lines.append(cell(fmt_dec(r["mean"], 2), src_s4, bold=bold_mean))
+    for rank_idx, (_, label, src_tag, task_cells, (mean_s, mean_src), bold_row) in enumerate(ranked, 1):
+        lbl_tex = f"\\textbf{{{label}}}" if bold_row else label
+        lines.append(f"{rank_idx} & {lbl_tex} & {src_tag}")
+        for idx, t in enumerate(tasks):
+            v_str, v_src = task_cells[idx]
+            is_best = abs(float(v_str) - best_per_task[t]) < 1e-6
+            lines.append(cell(v_str, v_src, bold=is_best))
+        lines.append(cell(mean_s, mean_src, bold=bold_row))
         lines.append("  \\\\")
 
     lines.extend([
         "\\midrule",
-        "\\multicolumn{8}{@{}l}{\\textit{Small open VLMs, untrained (our L2 step 6 runs, fp16, same prompts and scorer)}} \\\\",
-    ])
-    for m_key, m_label in [
-        ("Qwen3-VL-4B", "Qwen3-VL-4B, untrained"),
-        ("InternVL3-2B", "InternVL3-2B, untrained"),
-        ("Qwen3-VL-2B", "Qwen3-VL-2B, untrained"),
-        ("Qwen2.5-VL-3B (untrained)", "Qwen2.5-VL-3B, untrained (our run)"),
-    ]:
-        lines.append(m_label)
-        for t in tasks:
-            lines.append(cell(fmt_dec(s6_by_model[m_key][t], 2), src_s6_p))
-        lines.append(cell(fmt_dec(s6_json["means_of_six"][m_key]["all"], 2), src_s6_j))
-        lines.append("  \\\\")
-
-    lines.extend([
-        "\\midrule",
-        "\\multicolumn{8}{@{}l}{\\textit{Selected DisasterM3 Table~2 baselines (paper's own evaluations)}} \\\\",
-    ])
-    for label, vals, mean_v in paper_rows:
-        lines.append(label)
-        for t, v in zip(tasks, vals):
-            is_best = (
-                (label.startswith("Qwen2.5-VL-7B, fine-tuned") and t == "DTR")
-                or (label.startswith("InternVL3-8B, fine-tuned") and t == "BBR")
-                or (label.startswith("GPT-4.1") and t in ("DSR", "ORR"))
-            )
-            lines.append(cell(v, src_paper, bold=is_best))
-        lines.append(cell(mean_v, src_paper))
-        lines.append("  \\\\")
-
-    lines.extend([
+        "--- & Random guess & ---",
+        cell("20", src_paper),
+        "  & --- % not defined in DisasterM3 Table 2",
+        cell("20", src_paper),
+        cell("20", src_paper),
+        "  & --- % not defined in DisasterM3 Table 2",
+        cell("20", src_paper),
+        "  & --- % not defined in DisasterM3 Table 2",
+        "  \\\\",
         "\\bottomrule",
         "\\end{tabular}",
         "\\end{table*}",
@@ -232,13 +277,15 @@ def build_tab2_six_tasks() -> str:
 
 
 def build_tab3_counting() -> str:
-    """Section 4.6 + L2 step 5b (Section 4.10): Counting trap, fair questions, no-options & GRPO."""
-    src_sub = "Champion_Task/E7-results/step3c/accuracy_by_subset.csv"
-    src_noopt = "Champion_Task/L2-step4-results/full/no-options/count_error.csv"
-    src_noopt_t = "Champion_Task/L2-step4-results/full/no-options/tests.csv"
-    src_rl = "Champion_Task/L2-step5-results/b-full/L2S5B/summary.json"
+    """Task 2(c): Fair counting results (README §4.4 steps 2-3 & step 15 GRPO RL)."""
+    src_sub = "Essential_task_delegation/Champion_Task/E7-results/step3c/accuracy_by_subset.csv"
+    src_err3c = "Essential_task_delegation/Champion_Task/E7-results/step3c/count_error.csv"
+    src_noopt = "Essential_task_delegation/Champion_Task/L2-step4-results/full/no-options/count_error.csv"
+    src_noopt_t = "Essential_task_delegation/Champion_Task/L2-step4-results/full/no-options/tests.csv"
+    src_rl = "Essential_task_delegation/Champion_Task/L2-step5-results/b-full/L2S5B/summary.json"
 
     sub_rows = {r[""]: r for r in read_csv_rows(src_sub)}
+    err3c = {r["count from"]: r for r in read_csv_rows(src_err3c)}
     noopt_rows = {r["count from"]: r for r in read_csv_rows(src_noopt)}
     noopt_tests = {r[""]: r for r in read_csv_rows(src_noopt_t)}
     rl_json = read_json(src_rl)
@@ -248,8 +295,8 @@ def build_tab3_counting() -> str:
         "\\begin{table}[t]",
         "\\centering",
         "\\footnotesize",
-        "\\caption{Building-counting audit on optical BDC questions (Section~4.6 and L2 step~5b in Section~4.10). "
-        "Top: accuracy (\\%) across all 3,580, fair 2,000 (largest option $\\le 20$), fair clean 1,945, and pattern 1,580 (middle option always right). "
+        "\\caption{Fair building-counting evaluation on optical BDC questions (README~\\S4.4 steps~2--3 and step~15). "
+        "Top: accuracy (\\%) on all 3,580, fair 2,000 (largest option $\\le 20$), fair clean 1,945, and pattern 1,580 (middle always right), plus mean error on fair questions where measured. "
         "Bottom: option-free counting on the 2,000 fair questions (snapped to nearest option, our 3B (c) scores "
         f"{fmt_dec(noopt_tests['fair']['nearest_option_right_%'], 1)}\\% vs.\\ blind rule {fmt_dec(noopt_tests['fair']['blind_rule_%'], 1)}\\%, "
         f"$p={noopt_tests['fair']['test1_p']}$).}}",
@@ -257,29 +304,32 @@ def build_tab3_counting() -> str:
         "\\label{tab:counting_audit}",
         "\\begin{tabular}{@{}lcccc@{}}",
         "\\toprule",
-        "\\multicolumn{5}{@{}l}{\\textit{Panel A: Multiple-choice accuracy (\\%) by question subset}} \\\\",
-        "Counter & All & Fair & Fair clean & Pattern \\\\",
+        "\\multicolumn{5}{@{}l}{\\textit{Panel A: Multiple-choice accuracy (\\%) and fair mean error (buildings)}} \\\\",
+        "Counter & All & Fair & Pattern & Fair MAE \\\\",
         "\\midrule",
     ]
 
     col_map = [
-        ("Blind rule (options only)", "blind rule"),
-        ("C4 map (joined blobs)", "C4 (blobs)"),
-        ("C4 building table", "C4 (building table)"),
-        ("R11 alone", "R11 alone"),
-        ("Find-then-grade alone", "find-then-grade alone"),
-        ("Our 7B (L0 step 2)", "our 7B"),
-        ("\\textbf{Our 3B (c), fp16}", "3B (c)"),
-        ("Our 3B (c), 4-bit", "3B (c), 4 bits"),
+        ("Blind rule (options only)", "blind rule", "blind rule"),
+        ("C4 map (joined blobs)", "C4 (blobs)", "C4 nearest option"),
+        ("C4 building table", "C4 (building table)", None),
+        ("R11 alone", "R11 alone", None),
+        ("Find-then-grade alone", "find-then-grade alone", None),
+        ("Our 7B (L0 step 2)", "our 7B", "our 7B"),
+        ("\\textbf{Our 3B (c), fp16}", "3B (c)", "3B (c)"),
+        ("Our 3B (c), 4-bit", "3B (c), 4 bits", None),
     ]
-    for label, col in col_map:
+    for label, col, mae_key in col_map:
         lines.append(label)
-        for subset_key, dec in [("all", 2), ("fair", 2), ("fair, clean", 2), ("pattern (largest above 20)", 2)]:
+        for subset_key in ("all", "fair", "pattern (largest above 20)"):
             val = sub_rows[subset_key][col]
-            # Preserve 100.0 as printed in CSV for blind rule on pattern
-            rendered = "100.0" if (col == "blind rule" and subset_key.startswith("pattern")) else fmt_dec(val, dec)
-            bold = (col == "3B (c)" and subset_key in ("fair", "fair, clean"))
+            rendered = "100.0" if (col == "blind rule" and subset_key.startswith("pattern")) else fmt_dec(val, 2)
+            bold = (col == "3B (c)" and subset_key == "fair")
             lines.append(cell(rendered, src_sub, bold=bold))
+        if mae_key is not None:
+            lines.append(cell(fmt_dec(err3c[mae_key]["mean_error"], 2), src_err3c, bold=(mae_key == "3B (c)")))
+        else:
+            lines.append("  & --- % not in E7-results/step3c/count_error.csv")
         lines.append("  \\\\")
 
     lines.extend([
@@ -305,7 +355,6 @@ def build_tab3_counting() -> str:
             "  \\\\",
         ])
 
-    # GRPO RL rerun (L2 step 5b)
     lines.extend([
         "3B (c) + GRPO RL (no opts)",
         cell(fmt_dec(rl_json["after"]["exact_pct"], 2), src_rl),
@@ -322,14 +371,15 @@ def build_tab3_counting() -> str:
 
 
 def build_tab4_efficiency() -> str:
-    """Sections 3.8, 4.4, and 4.10: Quantization, memory, and CPU/GPU latency."""
-    src_l1b = "Champion_Task/L1B-results/L1b/int8_retry.csv"
-    src_l1c = "Champion_Task/L1C-results/L1c/int8_r11.csv"
-    src_spd = "Champion_Task/L3-results/full/L3/speed.csv"
-    src_lap = "Champion_Task/L3-results/laptop/summary.json"
-    src_s8 = "Champion_Task/L3-results/step8/summary.json"
-    src_s4 = "Champion_Task/L2-step4-results/full/comparison/six_tasks_all.csv"
-    src_s7 = "Champion_Task/L3-results/step7/full/summary.json"
+    """Task 2(d): Memory and speed of the field formats (README §4.4 steps 11-14 & §4.3 steps 12-13)."""
+    src_l1b = "Essential_task_delegation/Champion_Task/L1B-results/L1b/int8_retry.csv"
+    src_l1c = "Essential_task_delegation/Champion_Task/L1C-results/L1c/int8_r11.csv"
+    src_spd = "Essential_task_delegation/Champion_Task/L3-results/full/L3/speed.csv"
+    src_lap = "Essential_task_delegation/Champion_Task/L3-results/laptop/summary.json"
+    src_s8 = "Essential_task_delegation/Champion_Task/L3-results/step8/summary.json"
+    src_s4 = "Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/six_tasks_all.csv"
+    src_s7 = "Essential_task_delegation/Champion_Task/L3-results/step7/full/summary.json"
+    src_fs = "Essential_task_delegation/Champion_Task/L2-step4-results/full-size/full/compare/summary.json"
 
     l1b = {r["variant"]: r for r in read_csv_rows(src_l1b)}
     l1c = {r["variant"]: r for r in read_csv_rows(src_l1c)}
@@ -338,6 +388,7 @@ def build_tab4_efficiency() -> str:
     s8 = read_json(src_s8)
     s4 = {r[""]: r for r in read_csv_rows(src_s4)}
     s7 = read_json(src_s7)
+    fs = read_json(src_fs)
 
     k_3bc = "our 3B (c), the 7B's answers"
     lines = [
@@ -345,8 +396,12 @@ def build_tab4_efficiency() -> str:
         "\\begin{table*}[t]",
         "\\centering",
         "\\small",
-        "\\caption{Quantization, disk size, peak memory, latency, and accuracy across GPU and CPU-only hardware "
-        "(Sections~3.8, 4.4, and 4.10 of \\texttt{Model\\_Comparison\\_Report.md}).}",
+        "\\caption{Memory, disk footprint, latency, and accuracy of the field formats across GPU and CPU-only hardware "
+        "(README~\\S4.4 steps~11--14 and \\S4.3 steps~12--13). "
+        f"At full image size instead of 756~px, our 3B (c) moves from {fmt_dec(fs['means_of_six']['fp16']['756px'], 2)}\\% to "
+        f"{fmt_dec(fs['means_of_six']['fp16']['full'], 2)}\\% (fp16) and {fmt_dec(fs['means_of_six']['4 bits']['756px'], 2)}\\% to "
+        f"{fmt_dec(fs['means_of_six']['4 bits']['full'], 2)}\\% (NF4).}}",
+        f"% full-size check from {src_fs}",
         "\\label{tab:quantization_laptop}",
         "\\begin{tabular}{@{}llcccc@{}}",
         "\\toprule",
@@ -385,6 +440,12 @@ def build_tab4_efficiency() -> str:
         "  \\\\",
         "\\midrule",
         "\\multicolumn{6}{@{}l}{\\textit{Vision-language models (per question; T4 timed on 60 questions, laptop scored on 360)}} \\\\",
+        "Our 7B (L0 step 2), fp16 & Two T4 GPUs",
+        "  & --- % merged fp16 weights",
+        "  & 7.6 + 9.0~GB % from Essential_task_delegation/Champion_Task/l0-step1-image-size-check.ipynb",
+        "  & --- % not timed one-by-one",
+        cell(f"Mean {fmt_dec(s4['our 7B (L0 step 2)']['mean'], 2)}\\%", src_s4),
+        "  \\\\",
         "Our 7B, NF4 4-bit & One T4 GPU",
         "  & --- % disk_gb blank in speed.csv",
         cell(f"{fmt_dec(spd['new 7B, 4 bits, full size']['peak_gpu_gb'], 2)}~GB", src_spd),
@@ -418,13 +479,14 @@ def build_tab4_efficiency() -> str:
 
 
 def build_tab5_negative_results() -> str:
-    """Section 5: Summary of negative results under pre-registered decision rules."""
-    src_s6 = "Champion_Task/R16c-results/step6/scores.csv"
-    src_s6r = "Champion_Task/R16c-results/step6/resampling.csv"
-    src_s7 = "Champion_Task/R16c-results/step7/scores.csv"
-    src_s7r = "Champion_Task/R16c-results/step7/resampling.csv"
-    src_l3s7 = "Champion_Task/L3-results/step7/full/summary.json"
-    src_rl = "Champion_Task/L2-step5-results/b-full/L2S5B/summary.json"
+    """Section 5 & 6: Negative results and domain transfer under pre-registered rules."""
+    src_s6 = "Essential_task_delegation/Champion_Task/R16c-results/step6/scores.csv"
+    src_s6r = "Essential_task_delegation/Champion_Task/R16c-results/step6/resampling.csv"
+    src_s7 = "Essential_task_delegation/Champion_Task/R16c-results/step7/scores.csv"
+    src_s7r = "Essential_task_delegation/Champion_Task/R16c-results/step7/resampling.csv"
+    src_l3s7 = "Essential_task_delegation/Champion_Task/L3-results/step7/full/summary.json"
+    src_rl = "Essential_task_delegation/Champion_Task/L2-step5-results/b-full/L2S5B/summary.json"
+    src_rn = "Essential_task_delegation/Tamanna_task_2/Plan_4/results/TaskA-RescueNet/scores.csv"
 
     s6 = {(r["variant"], r["pairs"]): r for r in read_csv_rows(src_s6)}
     s6r = read_csv_rows(src_s6r)[0]
@@ -432,21 +494,23 @@ def build_tab5_negative_results() -> str:
     s7r = {r["comparison"] + "|" + r["metric"]: r for r in read_csv_rows(src_s7r)}
     l3s7 = read_json(src_l3s7)
     rl = read_json(src_rl)
+    rn = {(r["scored_at"], r["mode"]): r for r in read_csv_rows(src_rn)}
 
     sr_s1 = s7r["S1 minus V0|destroyed IoU"]
     sr_s2 = s7r["S2 minus V0|destroyed IoU"]
+    rn_05 = rn[("0.5m", "tta")]
 
     lines = [
         "% Auto-generated by others/CVPR_paper/figures/generate_tables.py",
         "\\begin{table*}[t]",
         "\\centering",
         "\\small",
-        "\\caption{Summary of negative results evaluated under pre-registered decision rules (Section~5). "
-        "Synthetic before-photos (Layer~3 diffusion fine-tune) remain ongoing until 6~Dec and are omitted from numeric claims.}",
+        "\\caption{Summary of negative results and domain-transfer checks under pre-registered decision rules (Sections~5--6). "
+        "Layer~3 InstructPix2Pix diffusion fine-tuning remains ongoing until 6~Dec.}",
         "\\label{tab:negative_results}",
         "\\begin{tabular}{@{}llll@{}}",
         "\\toprule",
-        "Intervention & Baseline & Observed result & Decision \\\\",
+        "Intervention / Check & Baseline / Bar & Observed result & Decision \\\\",
         "\\midrule",
         "Aligned crops at grading (R16c step~6, V1)",
         cell(f"V0 Dest.\\ IoU {fmt_dec(s6[('V0', 'all')]['destroyed_iou'], 4)}", src_s6),
@@ -468,6 +532,10 @@ def build_tab5_negative_results() -> str:
         cell(f"Exact {fmt_dec(rl['before']['exact_pct'], 2)}\\%, snapped {fmt_dec(rl['before']['nearest_option_right_pct'], 2)}\\%", src_rl),
         cell(f"Exact {fmt_dec(rl['after']['exact_pct'], 2)}\\%, snapped {fmt_dec(rl['after']['nearest_option_right_pct'], 2)}\\% (vs.\\ blind {fmt_dec(rl['blind_rule_pct'], 2)}\\%)", src_rl),
         "  & Rejected \\\\",
+        "R9 zero-shot on RescueNet UAV (0.5~m, TTA)",
+        "  & Bars: Bldg 0.47, Dest.\\ 0.23 % from Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md",
+        cell(f"Bldg IoU {fmt_dec(rn_05['building_iou'], 4)}, Dest.\\ IoU {fmt_dec(rn_05['destroyed_iou'], 4)}, mIoU {fmt_dec(rn_05['miou'], 4)}", src_rn),
+        "  & Satellite only \\\\",
         "\\bottomrule",
         "\\end{tabular}",
         "\\end{table*}",

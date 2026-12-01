@@ -13,6 +13,22 @@ From Abrar, 30 Nov 2026. **Everything is final on Tue 8 Dec.** The weekly update
 
 The course's marks: the Project Presentation is 20%, split into 10% for the presentation and 10% for the report; the report's requirements stay as before.
 
+## Before that: the project demonstration (from 2 Dec)
+
+From the course manual (`Course Manual - Proj_Thesis.pdf`, read 1 Dec):
+- **When:** the two classes before the last one. Three of the six groups are called at random on day 1 and the other three on day 2, in back-to-back 20-minute slots. Each group starts and stops on time itself; if the group before runs over, the next group starts anyway when its slot begins.
+- **Marks:** 20% of the course: the demonstration 8%, the code 8%, and the viva (spoken questions) 4%.
+- **Due on GitHub before the first demonstration class:** the code and the one-minute demo video. Nothing pushed later counts. Groups present only from what's on GitHub, on the classroom computer, with no laptops.
+- **The repository layout the course requires:** a main code file named `main` at the root, `README.md`, `requirements.txt`, and the folders `data/`, `support/` and `others/`. `others/` holds the final PPTX and report PDF, the update PPTX and report PDF, and the one-minute video.
+- **In the slot:**
+  - introduce all five members by full name;
+  - show the GitHub home page with the README, then scroll through the commit history;
+  - go through every part of the code on GitHub, in technical language;
+  - play the one-minute video, which shows the system running.
+- **Gaps found on 1 Dec:**
+  - there is no `main.py` at the root (Abrar's call: tracker, "Needs you now", item 7);
+  - the 71.6 s video was still only on the PC (pushed by item 6).
+
 ## The rule for numbers: everything that feeds the paper finishes by Sun 6 Dec
 
 The paper reports what has finished by 6 Dec. Anything still running then is stated plainly as ongoing work, never guessed.

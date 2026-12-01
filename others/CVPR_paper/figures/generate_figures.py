@@ -152,17 +152,19 @@ def plot_fig1_damage_maps() -> None:
 
 
 def plot_fig2_six_tasks() -> None:
-    """Sections 4.3 & 4.10: Mean of six leaderboard + per-task breakdown vs small open VLMs."""
+    """Task 2(a): Mean of six leaderboard (README §4.4) + per-task breakdown vs small open VLMs."""
     s4 = {r[""]: r for r in read_csv_rows("L2-step4-results/full/comparison/six_tasks_all.csv")}
     s6_j = read_json("L2-step6-results/compare/summary.json")
     s6_p = read_csv_rows("L2-step6-results/compare/paired_tests.csv")
+    s6b_j = read_json("L2-step6-results/full-B-fix/L2S6B/speed.json")
+    s7_j = read_json("L3-results/step7/full/summary.json")
 
     s6_by_m: dict[str, dict[str, float]] = {}
     for r in s6_p:
         if r["task"] != "all questions (pooled)":
             s6_by_m.setdefault(r["model"], {})[r["task"]] = float(r["theirs_%"])
 
-    # Panel A: Mean of six (ordered top to bottom)
+    # Panel A: Mean of six (ordered top to bottom, reading every local score from CSV/JSON)
     leaderboard = [
         ("Our 3B (c), 4-bit NF4", float(s4["our 3B (c) in 4 bits"]["mean"]), C_NAVY),
         ("Our 3B (c), fp16", float(s4["our 3B (c), the 7B's answers"]["mean"]), C_TEAL),
@@ -171,11 +173,12 @@ def plot_fig2_six_tasks() -> None:
         ("Qwen2.5-VL-72B (paper)", 40.52, C_LIGHT),
         ("Qwen2.5-VL-7B FT (paper)", 40.45, C_SLATE),
         ("Our 7B, L0s2 (fp16)", float(s4["our 7B (L0 step 2)"]["mean"]), C_GOLD),
+        ("Our 7B, 4-bit NF4", float(s7_j["nf4_mean_of_six"]), C_RED),
         ("Qwen3-VL-4B (untrained)", float(s6_j["means_of_six"]["Qwen3-VL-4B"]["all"]), C_ORANGE),
         ("Our 3B (b), soft labels", float(s4["our 3B (b), soft labels"]["mean"]), "#60A5FA"),
         ("InternVL3-2B (untrained)", float(s6_j["means_of_six"]["InternVL3-2B"]["all"]), C_ORANGE),
+        ("Qwen2.5-VL-3B (untr., fix)", float(s6b_j["mean_of_six"]["Qwen2.5-VL-3B-Instruct"]), C_ORANGE),
         ("Qwen3-VL-2B (untrained)", float(s6_j["means_of_six"]["Qwen3-VL-2B"]["all"]), C_ORANGE),
-        ("Qwen2.5-VL-3B (untrained)", float(s6_j["means_of_six"]["Qwen2.5-VL-3B (untrained)"]["all"]), C_ORANGE),
     ]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 5.2), gridspec_kw={"width_ratios": [1.05, 1.25]})

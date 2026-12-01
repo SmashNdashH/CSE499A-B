@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE499B Final Presentation · Group 5</title>
+
+<!-- Fonts: Source Serif 4 (voice), DM Sans (substance), IBM Plex Mono (metadata) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500;1,8..60,600&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================
+   CSS CUSTOM PROPERTIES (THEME: "Signal")
+   Navy + cream dual surface, antique gold as the only accent.
+   Change these to re-theme the whole deck.
+   =========================================== */
+:root {
+    --navy: #1C2644;
+    --navy-alt: #232F55;
+    --cream: #F0ECE3;
+    --cream-alt: #E6E0D4;
+    --text-warm: #E2DCD0;
+    --muted-dark: #8A96A8;
+    --hint-dark: #4E5A6E;
+    --ink: #1A2030;
+    --muted-light: #5A6270;
+    --hint-light: #9AA0A8;
+    --gold: #C8A870;
+    --gold-ink: #7F6127;          /* gold darkened for text on cream (contrast ≥4.5:1) */
+    --border-dark: #2E3D5C;
+    --border-light: #CAC4B4;
+
+    --serif: 'Source Serif 4', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+
+    /* Spacing: design-system vw/vh tokens translated to the 1920×1080 stage */
+    --pad-x: 144px;   /* 7.5vw */
+    --pad-y: 60px;    /* 5.5vh */
+    --gap-lg: 43px;   /* 4vh   */
+    --gap-md: 27px;   /* 2.5vh */
+    --gap-sm: 13px;   /* 1.2vh */
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --stage-bg: #0E1424;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES (viewport-base.css, in full)
+   =========================================== */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+    .deck-controls {
+        display: none !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+/* ===========================================
+   SURFACES
+   .dark = navy with the 80px grid fingerprint; .light = cream paper.
+   Each surface sets its own border / muted / accent-text tokens.
+   =========================================== */
+.slide {
+    font-family: var(--sans);
+    font-size: 22px;
+    line-height: 1.6;
+    padding: var(--pad-y) var(--pad-x);
+}
+.slide.layout { display: grid; grid-template-rows: auto 1fr auto; }   /* chrome / body / foot */
+.dark  { --slide-bg: var(--navy);  color: var(--text-warm); --bd: var(--border-dark);  --mut: var(--muted-dark);  --acc: var(--gold);     --bar: #4E5A6E; --solid: var(--text-warm); }
+.light { --slide-bg: var(--cream); color: var(--ink);       --bd: var(--border-light); --mut: var(--muted-light); --acc: var(--gold-ink); --bar: #8A93A0; --solid: var(--ink); }
+.dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+}
+.slide > * { position: relative; }
+
+/* ===========================================
+   CHROME + FOOT BARS (mono metadata, hairline rules)
+   The foot carries the mandatory Group 5 footer on every slide.
+   =========================================== */
+.chrome, .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font: 500 15px/1.4 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mut);
+}
+.chrome { border-bottom: 1px solid var(--bd); padding-bottom: var(--gap-sm); margin-bottom: var(--gap-md); }
+.foot   { border-top: 1px solid var(--bd);    padding-top: var(--gap-sm);    margin-top: var(--gap-md); letter-spacing: 0.08em; }
+.foot.bare { position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: var(--pad-y); margin: 0; }
+
+/* ===========================================
+   TYPOGRAPHY
+   serif = voice, sans = substance, mono = timestamp.
+   <em> in any serif headline (and in .lead) = italic Source Serif in gold.
+   =========================================== */
+.kicker { font: 500 15px/1.4 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--acc); }
+.rule { width: 36px; height: 1px; background: var(--gold); margin: var(--gap-sm) 0 var(--gap-md); }
+h1, h2, h3, .h3 { font-family: var(--serif); font-weight: 600; }
+.display { font-size: 84px; line-height: 1.04; letter-spacing: -0.02em; font-weight: 700; max-width: 1560px; }
+.h1 { font-size: 100px; line-height: 1.08; letter-spacing: -0.01em; }
+h2 { font-size: 50px; line-height: 1.18; letter-spacing: -0.01em; max-width: 1560px; }
+h2.statement { font-size: 46px; line-height: 1.24; font-weight: 500; }
+.h3 { font-size: 32px; line-height: 1.3; font-weight: 500; }
+h1 em, h2 em, .h3 em, .display em, .h1 em { font-style: italic; color: var(--acc); font-weight: inherit; }
+.lead { font-size: 28px; line-height: 1.5; color: var(--mut); max-width: 1400px; }
+.lead em, p em { font-family: var(--serif); font-style: italic; color: var(--acc); }
+.mut { color: var(--mut); }
+.label { font: 500 14px/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mut); }
+.num { font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; color: var(--acc); }
+.stat { font-size: 88px; line-height: 1; }
+
+/* ===========================================
+   LAYOUT HELPERS
+   =========================================== */
+.body { display: flex; flex-direction: column; min-height: 0; }
+.cols { display: grid; gap: var(--gap-lg); }
+.c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: repeat(3, 1fr); }
+.c4 { grid-template-columns: repeat(4, 1fr); }
+.divided > * + * { border-left: 1px solid var(--bd); padding-left: var(--gap-lg); }
+.cols.divided { gap: var(--gap-lg); }
+.tile { border-top: 1px solid var(--bd); padding-top: var(--gap-md); }
+.step { border-top: 2px solid var(--gold); padding-top: var(--gap-md); }
+.mt-sm { margin-top: var(--gap-sm); } .mt-md { margin-top: var(--gap-md); } .mt-lg { margin-top: var(--gap-lg); }
+.push { margin-top: auto; }
+
+/* em-dash bullets in mono gold */
+.dash { list-style: none; display: grid; gap: var(--gap-sm); }
+.dash li { display: grid; grid-template-columns: 1.2em 1fr; column-gap: 0.5em; }
+.dash li::before { content: "—"; font-family: var(--mono); color: var(--acc); }
+
+/* tables: hairlines only */
+table { width: 100%; border-collapse: collapse; }
+th { font: 500 14px/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--mut); text-align: left; padding: 0 24px 12px 0; border-bottom: 1px solid var(--solid); }
+td { padding: 14px 24px 14px 0; border-bottom: 1px solid var(--bd); vertical-align: top; }
+.tight td { padding: 9px 20px 9px 0; font-size: 20px; line-height: 1.45; }
+td .num { font-size: 1.12em; }
+tr.band td:first-child { box-shadow: inset 3px 0 var(--gold); padding-left: 16px; }
+
+/* ===========================================
+   CHARTS (pure CSS bars, direct labels, gold = highlight)
+   =========================================== */
+.bars { display: grid; grid-template-columns: 340px 1fr; column-gap: 24px; row-gap: 18px; align-items: center; position: relative; }
+.plot { display: flex; flex-direction: column; gap: 6px; position: relative; z-index: 1; }
+.bar { height: 26px; background: var(--bar); width: calc(var(--v) / var(--max) * 100%); position: relative; }
+.bar.thin { height: 12px; background: var(--gold); }
+.bar.hi { background: var(--gold); }
+.bar span { position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); font: 500 16px/1 var(--mono); color: var(--mut); white-space: nowrap; }
+.bar span b { color: var(--acc); font-weight: 500; }
+.legend { display: flex; gap: 32px; }
+.legend i { display: inline-block; width: 28px; vertical-align: middle; margin-right: 10px; }
+.gates { position: absolute; top: 0; bottom: 0; left: 364px; right: 0; pointer-events: none; }
+.gate { position: absolute; top: -10px; bottom: -10px; border-left: 1px dashed var(--mut); }
+.gate em { position: absolute; top: -30px; left: 8px; font: 500 14px/1 var(--mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); white-space: nowrap; }
+
+/* pipeline diagram */
+.flow { display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr 92px 1fr 40px 1fr 40px 1fr; align-items: center; row-gap: var(--gap-sm); }
+.node { border: 1px solid var(--solid); padding: 16px 18px; min-height: 132px; font-size: 21px; line-height: 1.4; }
+.node.new { border: 1px dashed var(--acc); }
+.node .label { color: var(--acc); margin-bottom: 6px; }
+.arrow { text-align: center; color: var(--hint-light); font-size: 26px; line-height: 1; }
+.arrow small { display: block; font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); margin-top: 6px; }
+
+/* gantt */
+.gantt { display: grid; grid-template-columns: 560px repeat(4, 1fr) 210px; row-gap: 14px; align-items: center; }
+.gantt .h { font: 500 14px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mut); border-bottom: 1px solid var(--solid); padding-bottom: 12px; }
+.lane { grid-column: 2 / span 4; position: relative; height: 26px;
+        background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--bd) calc(25% - 1px) 25%); }
+.seg { position: absolute; top: 0; bottom: 0; left: calc(var(--a) / 16 * 100%); width: calc(var(--n) / 16 * 100%); }
+.seg.done { background: var(--ink); } .seg.prog { background: var(--gold); }
+.seg.plan { border: 1px solid var(--ink); background: var(--cream-alt); } .seg.cond { border: 1px dashed var(--ink); }
+.gantt .st { padding-left: 28px; font-size: 20px; }
+
+/* ===========================================
+   ANIMATIONS: one staggered fade-up per slide entrance
+   =========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+    transition-delay: calc(var(--d, 0) * 90ms);
+}
+.slide.visible .reveal { opacity: 1; transform: none; }
+@media print { .reveal { opacity: 1 !important; transform: none !important; } }
+
+/* ===========================================
+   INLINE EDITING (hover top-left corner or press E; Ctrl+S saves a copy)
+   =========================================== */
+.edit-hotzone { position: fixed; top: 0; left: 0; width: 80px; height: 80px; z-index: 10000; cursor: pointer; }
+.edit-toggle { position: fixed; top: 16px; left: 16px; z-index: 10001; opacity: 0; pointer-events: none; transition: opacity .3s ease;
+               font: 500 13px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; padding: 10px 14px;
+               background: var(--navy); color: var(--gold); border: 1px solid var(--gold); cursor: pointer; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+.editing [contenteditable] { outline: 1px dashed rgba(200,168,112,.5); }
+
+/* ===========================================
+   MAP PICTURES (added for the final deck)
+   The damage colours are data: green intact, amber damaged, red destroyed.
+   =========================================== */
+.trip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.trip img { width: 100%; height: 560px; object-fit: cover; display: block; border: 1px solid var(--bd); }
+.trip figcaption { margin-top: 12px; }
+img.pic { width: 100%; object-fit: cover; display: block; border: 1px solid var(--bd); }
+.dmg { display: flex; gap: 40px; align-items: center; font-size: 20px; }
+.dmg i { display: inline-block; width: 22px; height: 22px; margin-right: 10px; vertical-align: -4px; border: 1px solid var(--bd); }
+
+/* ===========================================
+   SPEAKER SCALE (added for the final deck): larger nodes, bars and lists where a slide would otherwise sit
+   in the top half of the stage
+   =========================================== */
+.big-nodes .node { min-height: 230px; font-size: 25px; padding: 22px 22px; }
+.bars.tall { row-gap: 20px !important; }
+.bars.tall .bar { height: 40px; }
+.bars.tall > div:not(.plot) { font-size: 25px; }
+.bars.tall .bar span { font-size: 20px; }
+.big-list { font-size: 26px !important; gap: 22px !important; }
+.tile p.big, p.big { font-size: 25px !important; }
+</style>
+</head>
+<body>
+<div class="edit-hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Edit mode (E)">Edit</button>
+
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- The slides of the CSE499B final presentation. build_animated.py wraps them in the "Signal" design system
+     (the stylesheet and controller of others/review_deck_skill_comparison/4_frontend-slides.html, unchanged).
+     data-notes holds each slide's speaker notes (copied into the PPTX export). Every number is copied from a
+     results file: README section 4 and Essential_task_delegation/Model_Comparison_Report.md. -->
+
+<!-- === 1 · COVER === -->
+<section class="slide dark" data-title="Cover" data-notes="Who we are and the one-sentence pitch: two satellite photos in; a damage map, exact counts and rescue reports out; all offline, on a laptop.">
+    <div style="padding-top:96px">
+        <div class="kicker reveal">CSE499B · Senior Design II · Final presentation</div>
+        <div class="rule reveal"></div>
+        <h1 class="display reveal" style="--d:1">Building damage after a disaster, assessed <em>offline</em> on a laptop</h1>
+        <p class="lead reveal mt-lg" style="--d:2;max-width:1300px">From two satellite photos to a damage map, exact counts and rescue reports: <em>no internet, no cloud API, no GPU needed.</em></p>
+        <div class="reveal mt-lg" style="--d:3;font-size:19px;line-height:1.7">
+            <p>Abrar Mohammed Tanzim Alam (2222864042) · Ridita Afrin Riya (2211622042) · Aryan Sami (2231407042) · Tamanna Akter Mou (2211951042) · Abdullah Al Noman (2022095042)</p>
+            <p class="label" style="margin-top:8px">Section 13 · Group 5 · Department of Electrical and Computer Engineering, North South University</p>
+        </div>
+    </div>
+    <div class="foot bare"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>01 / 19</span></div>
+</section>
+
+<!-- === 2 · THE PROBLEM === -->
+<section class="slide light layout" data-title="Problem" data-notes="Coordinators need building-level damage within hours; the field has no internet and only laptops; a language model asked for counts guesses.">
+    <div class="chrome"><span>The problem</span><span>02 / 19</span></div>
+    <div class="body">
+        <h2 class="statement reveal">Coordinators need to know which buildings collapsed, and how many, <em>within hours</em> and on the hardware they actually have.</h2>
+        <div class="cols c3 divided mt-lg">
+            <div class="reveal" style="--d:1"><div class="h3">Count, don't guess</div><p class="mt-sm">Passing a damage map's count through a language model lost <span class="num">10</span> points against the map's own count. Counts must come from the map.</p></div>
+            <div class="reveal" style="--d:2"><div class="h3">Find the rare class</div><p class="mt-sm">Destroyed buildings are <span class="num">0.33%</span> of pixels. Our CSE499A U-Net reached only <span class="num">0.17</span> IoU on them.</p></div>
+            <div class="reveal" style="--d:3"><div class="h3">Run where responders are</div><p class="mt-sm">No internet, no paid API, often no GPU. Everything has to fit on <em>one laptop</em>, and work offline.</p></div>
+        </div>
+        <p class="lead push reveal" style="--d:4;color:var(--ink)"><span class="kicker" style="margin-right:16px">Our answer</span>a system that <em>counts from the map, writes from guidelines,</em> and runs offline on a laptop.</p>
+    </div>
+    <div class="foot"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>CSE499B</span></div>
+</section>
+
+<!-- === 3 · CHAPTER 01 === -->
+<section class="slide dark" data-title="Chapter 01" data-notes="Chapter one: the system.">
+    <div style="padding-top:300px">
+        <div class="kicker reveal">01</div>
+        <div class="rule reveal"></div>
+        <h1 class="h1 reveal" style="--d:1">What we <em>built</em></h1>
+        <p class="lead reveal mt-md" style="--d:2">One chain · Two photos in · A map, counts and reports out</p>
+    </div>
+    <div class="foot bare"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>03 / 19</span></div>
+</section>
+
+<!-- === 4 · THE CHAIN === -->
+<section class="slide light layout" data-title="The chain" data-notes="Walk the chain left to right. The map is C4; counts are fixed table queries; the 7B writes reports; the 3B answers questions on a laptop.">
+    <div class="chrome"><span>What we built · The chain</span><span>04 / 19</span></div>
+    <div class="body">
+        <h2 class="reveal">One chain, from photos to <em>rescue guidance</em></h2>
+        <div class="flow mt-lg reveal big-nodes" style="--d:1;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr 40px 1fr">
+            <div class="node"><div class="label">Input</div>Two satellite photos of the same place, before and after</div><div class="arrow">→</div>
+            <div class="node new"><div class="label">Damage map</div>C4: our U-Net on xBD photos; SAM 3 outlines graded by our network elsewhere</div><div class="arrow">→</div>
+            <div class="node"><div class="label">Building table</div>Exact counts, distances, a likely range for each count</div><div class="arrow">→</div>
+            <div class="node"><div class="label">Hot spots</div>Where to search first, and open ground for staging</div><div class="arrow">→</div>
+            <div class="node new"><div class="label">Reports</div>Six reports by our 7B, with real guideline citations</div>
+        </div>
+        <div class="cols c3 push">
+            <div class="tile reveal" style="--d:2"><div class="h3">Questions</div><p class="mt-sm" style="font-size:24px">Our distilled <b>3B</b> answers questions about the photos, on a laptop.</p></div>
+            <div class="tile reveal" style="--d:3"><div class="h3">A website and app</div><p class="mt-sm" style="font-size:24px">The <span class="num">33 MB</span> map model runs inside the browser; the app installs and works offline.</p></div>
+            <div class="tile reveal" style="--d:4"><div class="h3">An honest output</div><p class="mt-sm" style="font-size:24px">Every screen says it: <em>a model's estimate, to be checked by people on the ground.</em></p></div>
+        </div>
+    </div>
+    <div class="foot"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>CSE499B</span></div>
+</section>
+
+<!-- === 5 · THE MAP, ON A REAL PAIR === -->
+<section class="slide dark layout" data-title="A real pair" data-notes="One clean validation pair from the Santa Rosa wildfire. Before, after, and our damage map: green intact, amber damaged, red destroyed. Destroyed IoU on this pair is 0.75.">
+    <div class="chrome"><span>What we built · A real pair</span><span>05 / 19</span></div>
+    <div class="body">
+        <h2 class="reveal">Santa Rosa wildfire: <em>before, after, and our map</em></h2>
+        <div class="trip mt-md">
+            <figure class="reveal" style="--d:1"><img src="../../poster/assets/santa_rosa_wildfire_00000058_before.jpg" alt="Before the wildfire"><figcaption class="label">Before</figcaption></figure>
+            <figure class="reveal" style="--d:2"><img src="../../poster/assets/santa_rosa_wildfire_00000058_after.jpg" alt="After the wildfire"><figcaption class="label">After</figcaption></figure>
+            <figure class="reveal" style="--d:3"><img src="../../poster/assets/santa_rosa_wildfire_00000058_map.jpg" alt="Our damage map over the after-photo"><figcaption class="label">Our damage map · destroyed IoU 0.75</figcaption></figure>
+        </div>
+        <div class="dmg reveal mt-md" style="--d:4"><span><i style="background:#3C8D5A"></i>Intact</span><span><i style="background:#E2A21B"></i>Damaged</span><span><i style="background:#C33D2E"></i>Destroyed</span><span class="mut" style="margin-left:auto">A clean validation pair · photos from DisasterM3 (xBD)</span></div>
+    </div>
+    <div class="foot"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>CSE499B</span></div>
+</section>
+
+<!-- === 6 · CHAPTER 02 === -->
+<section class="slide dark" data-title="Chapter 02" data-notes="Chapter two: the damage maps.">
+    <div style="padding-top:300px">
+        <div class="kicker reveal">02</div>
+        <div class="rule reveal"></div>
+        <h1 class="h1 reveal" style="--d:1">Damage <em>maps</em></h1>
+        <p class="lead reveal mt-md" style="--d:2">Tuning stalled · We changed the input · The mix, tested once on unseen pairs</p>
+    </div>
+    <div class="foot bare"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>06 / 19</span></div>
+</section>
+
+<!-- === 7 · HOW THE SCORE MOVED === -->
+<section class="slide light layout" data-title="How the score moved" data-notes="Destroyed-building IoU on validation. Tuning stalled below 0.30 on two seeds; the before-photo and find-then-grade moved it; the mix C4 was chosen before the test.">
+    <div class="chrome"><span>Damage maps · How the score moved</span><span>07 / 19</span></div>
+    <div class="body">
+        <h2 class="reveal">Changing what the model sees <em>beat tuning how it learns</em></h2>
+        <div class="cols c4 mt-lg">
+            <div class="step reveal" style="--d:1"><div class="num stat" style="color:var(--muted-light)">0.166</div><div class="h3 mt-sm">CSE499A baseline</div><p class="mt-sm mut big">An after-photo U-Net</p></div>
+            <div class="step reveal" style="--d:2"><div class="num stat" style="color:var(--muted-light)">0.297</div><div class="h3 mt-sm">15 recipes, two seeds</div><p class="mt-sm mut big">The tuning ceiling, below 0.30</p></div>
+            <div class="step reveal" style="--d:3"><div class="num stat" style="color:var(--muted-light)">0.307</div><div class="h3 mt-sm">Find-then-grade</div><p class="mt-sm mut big">SAM 3 outlines, graded by our network</p></div>
+            <div class="step reveal" style="--d:4"><div class="num stat">0.350</div><div class="h3 mt-sm">The mix (C4)</div><p class="mt-sm mut big">Chosen on validation, before the test</p></div>
+        </div>
+        <div class="cols c2 divided push">
+            <div class="reveal" style="--d:5"><div class="label">What moved it</div><p class="mt-sm" style="font-size:21px">The before-photo cut the worst misses: <span class="num">28%</span> of missed destroyed pixels called background, against <span class="num">58%</span>. Find-then-grade grades each building with a 45 MB network.</p></div>
+            <div class="reveal" style="--d:6"><div class="label">What didn't</div><p class="mt-sm" style="font-size:21px">Extra xBD tiles, majority voting, aligned crops, super-resolution (<span class="num">0.3025</span> and <span class="num">0.3006</span> against 0.3066) and small EfficientSAM3 finders.</p></div>
+        </div>
+    </div>
+    <div class="foot"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>CSE499B</span></div>
+</section>
+
+<!-- === 8 · UNSEEN TEST PAIRS === -->
+<section class="slide dark layout" data-title="Unseen test pairs" data-notes="Test pairs used once. The U-Net fails on Turkey's oblique photos; find-then-grade holds there; the mix uses each where it works. Both gains are beyond chance.">
+    <div class="chrome"><span>Damage maps · 2,007 unseen test pairs</span><span>08 / 19</span></div>
+    <div class="body">
+        <h2 class="reveal">On unseen pairs the mix reaches <em>0.43</em>, above the goal of 0.30</h2>
+        <div class="cols mt-md" style="grid-template-columns:1.25fr 1fr;align-items:start">
+            <div class="reveal" style="--d:1">
+                <div class="bars" style="--max:.55;grid-template-columns:300px 1fr;row-gap:8px">
+                    <div class="label" style="grid-column:1/-1;color:var(--gold)">All 2,007 pairs</div>
+                    <div>U-Net, before and after</div><div class="plot"><div class="bar" style="--v:.3984"><span>0.398</span></div></div>
+                    <div>Find-then-grade</div><div class="plot"><div class="bar" style="--v:.3898"><span>0.390</span></div></div>
+                    <div>The mix (ours)</div><div class="plot"><div class="bar hi" style="--v:.4296"><span><b>0.430</b></span></div></div>
+                    <div class="label" style="grid-column:1/-1;color:var(--gold);margin-top:10px">Turkey earthquake, oblique photos</div>
+                    <div>U-Net, before and after</div><div class="plot"><div class="bar" style="--v:.0867"><span>0.087</span></div></div>
+                    <div>Find-then-grade</div><div class="plot"><div class="bar" style="--v:.3231"><span>0.323</span></div></div>
+                    <div>The mix (ours)</div><div class="plot"><div class="bar hi" style="--v:.3231"><span><b>0.323</b></span></div></div>
+                    <div class="label" style="grid-column:1/-1;color:var(--gold);margin-top:10px">Every other event</div>
+                    <div>U-Net, before and after</div><div class="plot"><div class="bar" style="--v:.4672"><span>0.467</span></div></div>
+                    <div>Find-then-grade</div><div class="plot"><div class="bar" style="--v:.4105"><span>0.411</span></div></div>
+                    <div>The mix (ours)</div><div class="plot"><div class="bar hi" style="--v:.4610"><span><b>0.461</b></span></div></div>
+                </div>
+            </div>
+            <div class="reveal" style="--d:2">
+                <img class="pic" src="../../poster/assets/turkey_earthquake0_post_380_map.jpg" alt="Turkey earthquake: our find-then-grade map over the after-photo" style="height:430px">
+                <p class="mt-sm" style="font-size:19px">Turkey: the U-Net finds no destroyed building on this pair; find-then-grade outlines and grades each one (IoU <span class="num">0.46</span>).</p>
+                <p class="mt-sm mut" style="font-size:19px">The mix beats the U-Net by <span class="num">0.031</span> and find-then-grade by <span class="num">0.040</span>, beyond chance (10,000 resamples).</p>
+            </div>
+        </div>
+    </div>
+    <div class="foot"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>CSE499B</span></div>
+</section>
+
+<!-- === 9 · CHAPTER 03 === -->
+<section class="slide dark" data-title="Chapter 03" data-notes="Chapter three: the language models.">
+    <div style="padding-top:300px">
+        <div class="kicker reveal">03</div>
+        <div class="rule reveal"></div>
+        <h1 class="h1 reveal" style="--d:1">A small model that <em>beats the big ones</em></h1>
+        <p class="lead reveal mt-md" style="--d:2">Distilling a 3B from our 7B · The benchmark · Is the counting real?</p>
+    </div>
+    <div class="foot bare"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>09 / 19</span></div>
+</section>
+
+<!-- === 10 · DISTILLATION === -->
+<section class="slide light layout" data-title="Distillation" data-notes="Two students, chosen on held-out training questions before the benchmark: the one trained on the 7B's checked answers won, 45.12 to 35.95. On the benchmark it beats its teacher by 4.5 points.">
+    <div class="chrome"><span>Language models · Distillation</span><span>10 / 19</span></div>
+    <div class="body">
+        <h2 class="reveal">A 3B learned from our 7B, <em>then beat it</em></h2>
+        <div class="cols c3 mt-lg">
+            <div class="step reveal" style="--d:1"><div class="label">The teacher</div><div class="h3 mt-sm">Our 7B, fine-tuned</div><p class="mt-sm" style="font-size:20px">Qwen2.5-VL-7B with QLoRA on DisasterM3, trained again at full photo size: <span class="num">39.20</span> on the benchmark.</p></div>
+            <div class="step reveal" style="--d:2"><div class="label">Two students</div><div class="h3 mt-sm">Probabilities or answers</div><p class="mt-sm" style="font-size:20px">One learns the 7B's probabilities; one its checked answers plus 806 options examples.</p></div>
+            <div class="step reveal" style="--d:3"><div class="label">The choice</div><div class="h3 mt-sm">Checked answers won</div><p class="mt-sm" style="font-size:20px"><span class="num">45.12</span> against 35.95 on 1,962 held-out training questions (p &lt; 0.0001), before the benchmark was opened.</p></div>
+        </div>
+        <div class="cols c3 push">
+            <div class="tile reveal" style="--d:4"><div class="num stat">43.7%</div><p class="mut mt-sm" style="font-size:20px">our 3B in 16 bits, mean of six tasks, 10,675 questions</p></div>
+            <div class="tile reveal" style="--d:5"><div class="num stat">44.5%</div><p class="mut mt-sm" style="font-size:20px">in 4 bits: no loss from the smaller format (p = 1.0)</p></div>
+            <div class="tile reveal" style="--d:6"><div class="num stat">+4.5</div><p class="mut mt-sm" style="font-size:20px">points above its teacher: ahead on counting, roads and relations</p></div>
+        </div>
+    </div>
+    <div class="foot"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>CSE499B</span></div>
+</section>
+
+<!-- === 11 · THE BENCHMARK === -->
+<section class="slide dark layout" data-title="Benchmark" data-notes="Gold rows are ours; grey rows are the DisasterM3 paper's own numbers (Table 2); the lightest are small open models we ran. Our scorer reproduces the paper: the untrained Qwen2.5-VL-3B scores 26.55 with ours, 26.25 in the paper.">
+    <div class="chrome"><span>Language models · The benchmark</span><span>11 / 19</span></div>
+    <div class="body">
+        <h2 class="reveal">Above every model in the DisasterM3 paper, <em>GPT-4.1 included</em></h2>
+        <div class="cols mt-md" style="grid-template-columns:1.45fr 1fr;align-items:start">
+            <div class="bars tall reveal" style="--d:1;--max:50;grid-template-columns:380px 1fr;row-gap:9px">
+                <div style="color:var(--gold)">Our 3B, 4-bit</div><div class="plot"><div class="bar hi" style="--v:44.49"><span><b>44.5</b></span></div></div>
+                <div style="color:var(--gold)">Our 3B, 16-bit</div><div class="plot"><div class="bar hi" style="--v:43.74"><span><b>43.7</b></span></div></div>
+                <div>GPT-4.1</div><div class="plot"><div class="bar" style="--v:42.28"><span>42.3</span></div></div>
+                <div>InternVL3-8B, fine-tuned</div><div class="plot"><div class="bar" style="--v:41.73"><span>41.7</span></div></div>
+                <div>Qwen2.5-VL-72B</div><div class="plot"><div class="bar" style="--v:40.52"><span>40.5</span></div></div>
+                <div>Qwen2.5-VL-7B, fine-tuned</div><div class="plot"><div class="bar" style="--v:40.45"><span>40.5</span></div></div>
+                <div>GPT-4o</div><div class="plot"><div class="bar" style="--v:39.32"><span>39.3</span></div></div>
+                <div style="color:var(--gold)">Our 7B, the teacher</div><div class="plot"><div class="bar hi" style="--v:39.20;opacity:.7"><span><b>39.2</b></span></div></div>
+                <div class="mut">Qwen3-VL-4B</div><div class="plot"><div class="bar" style="--v:33.37;opacity:.55"><span>33.4</span></div></div>
+                <div class="mut">InternVL3-2B</div><div class="plot"><div class="bar" style="--v:26.97;opacity:.55"><span>27.0</span></div></div>
+                <div class="mut">Qwen2.5-VL-3B, base</div><div class="plot"><div class="bar" style="--v:26.55;opacity:.55"><span>26.6</span></div></div>
+                <div class="mut">Qwen3-VL-2B</div><div class="plot"><div class="bar" style="--v:26.50;opacity:.55"><span>26.5</span></div></div>
+            </div>
+            <div>
+                <div class="tile reveal" style="--d:2"><div class="label">Question by question</div><p class="mt-sm" style="font-size:21px">Ahead of all four small open models beyond chance: <span class="num">+15.7</span> to <span class="num">+19.1</span> points (p &lt; 10<sup>−159</sup>).</p></div>
+                <div class="tile reveal mt-lg" style="--d:3"><div class="label">How to read it</div><p class="mt-sm" style="font-size:21px">Gold: ours. Grey: the paper's own numbers. Faint: small open models we ran with the same prompts and scorer.</p></div>
+            </div>
+        </div>
+    </div>
+    <div class="foot"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>CSE499B</span></div>
+</section>
+
+<!-- === 12 · COUNTING === -->
+<section class="slide light layout" data-title="Counting" data-notes="On 1,580 counting questions the middle option is always right, so a blind rule scores 66.98%. On the 2,002 fair questions our 3B leads only when it reads the options; its own number falls below the rule. So counts come from the map, with a likely range.">
+    <div class="chrome"><span>Language models · Is the counting real?</span><span>12 / 19</span></div>
+    <div class="body">
+        <h2 class="reveal">The benchmark's counting <em>can be gamed</em>, so counts come from the map</h2>
+        <div class="cols mt-md" style="grid-template-columns:1.35fr 1fr;align-items:start">
+            <div class="bars tall reveal" style="--d:1;--max:65;grid-template-columns:420px 1fr;row-gap:14px">
+                <div style="color:var(--gold-ink)">Our 3B, reading the options</div><div class="plot"><div class="bar hi" style="--v:57.45"><span><b>57.5%</b></span></div></div>
+                <div>Our map, nearest option</div><div class="plot"><div class="bar" style="--v:42.2"><span>42.2%</span></div></div>
+                <div>Blind rule, never sees the photo</div><div class="plot"><div class="bar" style="--v:40.9;background:transparent;border:1px dashed var(--ink)"><span>40.9%</span></div></div>
+                <div>Our 3B, its own number</div><div class="plot"><div class="bar" style="--v:35.6;opacity:.6"><span>35.6%</span></div></div>
+                <div>Best small open model</div><div class="plot"><div class="bar" style="--v:34.9;opacity:.6"><span>34.9%</span></div></div>
+                <div>Our 7B</div><div class="plot"><div class="bar" style="--v:32.0;opacity:.6"><span>32.0%</span></div></div>
+            </div>
+            <div>
+                <div class="tile reveal" style="--d:2"><div class="label">The trap</div><p class="mt-sm" style="font-size:21px">On 1,580 counting questions the middle option is always right: a rule that never sees the photo scores <span class="num">66.98%</span>.</p></div>
+                <div class="tile reveal mt-md" style="--d:3"><div class="label">The honest test</div><p class="mt-sm" style="font-size:21px">2,002 fair questions, largest option 20 or less: the rule falls to <span class="num">40.9%</span>.</p></div>
+                <div class="tile reveal mt-md" style="--d:4"><div class="label">Our answer</div><p class="mt-sm" style="font-size:21px">Counts from the map, each with a likely range that covers <span class="num">89%</span> of test photos.</p></div>
+            </div>
+        </div>
+    </div>
+    <div class="foot"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>CSE499B</span></div>
+</section>
+
+<!-- === 13 · CHAPTER 04 === -->
+<section class="slide dark" data-title="Chapter 04" data-notes="Chapter four: running in the field, and what we can trust.">
+    <div style="padding-top:300px">
+        <div class="kicker reveal">04</div>
+        <div class="rule reveal"></div>
+        <h1 class="h1 reveal" style="--d:1">In the <em>field</em></h1>
+        <p class="lead reveal mt-md" style="--d:2">A laptop with no GPU · Checked reports · Honest counts · What didn't work</p>
+    </div>
+    <div class="foot bare"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>13 / 19</span></div>
+</section>
+
+<!-- === 14 · FORMATS === -->
+<section class="slide dark layout" data-title="On a laptop" data-notes="Memory and speed per format. On the laptop the 3B answers like the GPU on the same 360 questions, at 84 s each. The 8-bit map model loses 0.0014 destroyed IoU.">
+    <div class="chrome"><span>In the field · Formats</span><span>14 / 19</span></div>
+    <div class="body">
+        <h2 class="reveal">Everything runs on <em>a laptop with no GPU</em></h2>
+        <div class="cols mt-md" style="grid-template-columns:1.7fr 1fr;align-items:start">
+            <table class="tight reveal" style="--d:1">
+                <tr><th>Model and format</th><th>Where</th><th>Memory</th><th>Per item</th><th>Score</th></tr>
+                <tr class="band"><td>3B, 4-bit</td><td>T4 GPU</td><td><span class="num">3.03 GB</span></td><td>1.7 s</td><td>44.5%</td></tr>
+                <tr><td>3B, Q4_K_M</td><td>Laptop CPU</td><td>4.67 GB</td><td>84 s</td><td>as the GPU (p = 0.60)</td></tr>
+                <tr><td>7B, 4-bit</td><td>T4 GPU</td><td>8.64 GB</td><td>4.8 s</td><td>37.6%, −1.6 points</td></tr>
+                <tr class="band"><td>Map model, 8-bit</td><td>CPU, 4 threads</td><td><span class="num">33 MB</span> file</td><td>1.75 s</td><td>−0.0014 IoU</td></tr>
+                <tr><td>Map model, 8-bit</td><td>Web browser</td><td>33 MB file</td><td>3–5 s</td><td>100% of pixels the same</td></tr>
+                <tr><td>Full map (C4)</td><td>Laptop CPU</td><td>6.85 GB</td><td>164 s</td><td>7 of 8 photos the same</td></tr>
+            </table>
+            <div>
+                <div class="tile reveal" style="--d:2"><div class="num stat">4.67 GB</div><p class="mut mt-sm" style="font-size:20px">for our 3B on a laptop's CPU, no GPU</p></div>
+                <div class="tile reveal mt-lg" style="--d:3"><div class="num stat">33 MB</div><p class="mut mt-sm" style="font-size:20px">for the map model, which runs inside a web browser</p></div>
+            </div>
+        </div>
+    </div>
+    <div class="foot"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>CSE499B</span></div>
+</section>
+
+<!-- === 15 · TRUSTWORTHY OUTPUTS === -->
+<section class="slide light layout" data-title="Checked outputs" data-notes="Reports: a fixed flow, every number checked against the facts and re-asked. Count ranges: frozen on validation, tested once on unseen photos.">
+    <div class="chrome"><span>In the field · Checked outputs</span><span>15 / 19</span></div>
+    <div class="body">
+        <h2 class="reveal">Every number is <em>checked</em> before it is shown</h2>
+        <div class="cols c2 divided mt-lg">
+            <div class="reveal" style="--d:1">
+                <div class="h3">Offline reports, written by our 7B</div>
+                <p class="mt-sm" style="font-size:21px">Six reports per scene, from the map's facts and 405 guideline passages (EMS-98, INSARAG, Sphere), with the internet off.</p>
+                <ul class="dash mt-md big-list">
+                    <li><span>First run: <span class="num">13</span> wrong numbers of 129</span></li>
+                    <li><span>Every number checked and re-asked: <span class="num">0</span> of 191</span></li>
+                    <li><span>A stricter rule: <span class="num">0</span> wrong, unsourced or misused numbers in 12 reports</span></li>
+                    <li><span>The cloud version we started from: 0 citations, 33 invented plan numbers</span></li>
+                </ul>
+            </div>
+            <div class="reveal" style="--d:2">
+                <div class="h3">A likely range for every count</div>
+                <p class="mt-sm" style="font-size:21px">Frozen on validation before the test was opened, then tested once on 2,007 photos.</p>
+                <ul class="dash mt-md big-list">
+                    <li><span>Destroyed: <span class="num">0.891</span> of photos covered, 0.811 of those with destroyed buildings</span></li>
+                    <li><span>Damaged: <span class="num">0.888</span> covered</span></li>
+                    <li><span><span class="num">2.23×</span> narrower than a blind rule's ranges</span></li>
+                    <li><span>The unseen Noto earthquake fails (0.441): <em>stated as a limit</em></span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="foot"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>CSE499B</span></div>
+</section>
+
+<!-- === 16 · NEGATIVE RESULTS === -->
+<section class="slide dark layout" data-title="Tested and dropped" data-notes="Each idea was tested against a rule fixed before the run; each negative result is reported, not hidden.">
+    <div class="chrome"><span>In the field · Tested and dropped</span><span>16 / 19</span></div>
+    <div class="body">
+        <h2 class="reveal">Tested and dropped, <em>each against a rule fixed before the run</em></h2>
+        <div class="cols c3 mt-lg" style="row-gap:90px">
+            <div class="tile reveal" style="--d:1"><div class="h3">Tuning the recipe</div><p class="mt-sm mut big">15 one-change runs: none beat the reference beyond seed noise.</p></div>
+            <div class="tile reveal" style="--d:2"><div class="h3">Super-resolution</div><p class="mt-sm mut big">Sharper crops made grading worse: <span class="num">0.3025</span> and <span class="num">0.3006</span> against 0.3066.</p></div>
+            <div class="tile reveal" style="--d:3"><div class="h3">The 7B as grader</div><p class="mt-sm mut big"><span class="num">176</span> of 300 buildings right, against our 45 MB grader's 212.</p></div>
+            <div class="tile reveal" style="--d:4"><div class="h3">The 7B in 4 bits</div><p class="mt-sm mut big"><span class="num">37.56</span> against 39.20 in 16 bits (p &lt; 10<sup>−4</sup>): it stays in 16 bits.</p></div>
+            <div class="tile reveal" style="--d:5"><div class="h3">Reinforcement learning</div><p class="mt-sm mut big">Two runs: mean count error fell, but exact counts fell from <span class="num">22.6%</span> to 13.7%.</p></div>
+            <div class="tile reveal" style="--d:6"><div class="h3">Drone photos</div><p class="mt-sm mut big">The satellite U-Net: building IoU <span class="num">0.32</span> on RescueNet. [Fine-tune: 5 Dec]</p></div>
+        </div>
+    </div>
+    <div class="foot"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>CSE499B</span></div>
+</section>
+
+<!-- === 17 · SCOPE AND NEXT === -->
+<section class="slide light layout" data-title="Scope" data-notes="Scope and the results still to come; the bracketed items are filled in as results arrive.">
+    <div class="chrome"><span>In the field · Scope</span><span>17 / 19</span></div>
+    <div class="body">
+        <h2 class="reveal">Built for planning across an area, <em>from photos taken straight down</em></h2>
+        <div class="cols c2 divided mt-lg">
+            <div class="reveal" style="--d:1">
+                <div class="label">What it is for</div>
+                <ul class="dash mt-sm big-list">
+                    <li><span>Coordinators planning across an area, from satellite or straight-down aerial before-and-after photos</span></li>
+                    <li><span>Not ground or phone photos of a single building</span></li>
+                    <li><span>Hot spots are places to check, not findings</span></li>
+                    <li><span>Every output is an estimate, <em>to be checked by people on the ground</em></span></li>
+                </ul>
+            </div>
+            <div class="reveal" style="--d:2">
+                <div class="label">Still to come, before 8 Dec</div>
+                <ul class="dash mt-sm big-list">
+                    <li><span>The 3B trained again with a second seed, to measure seed noise [3 Dec]</span></li>
+                    <li><span>Generated before-photos for disasters with none [3 Dec]</span></li>
+                    <li><span>The map model fine-tuned on drone photos [5 Dec]</span></li>
+                    <li><span>The app's local helper: the full map and the 3B on a laptop [6 Dec]</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="foot"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>CSE499B</span></div>
+</section>
+
+<!-- === 18 · CONCLUSION === -->
+<section class="slide dark layout" data-title="Conclusion" data-notes="Close on the three results.">
+    <div class="chrome"><span>Conclusion</span><span>18 / 19</span></div>
+    <div class="body">
+        <h2 class="reveal">Two satellite photos in; a map, counts and reports out, <em>offline</em></h2>
+        <div class="cols c3 mt-lg">
+            <div class="tile reveal" style="--d:1"><div class="num stat">0.43</div><p class="mut mt-sm" style="font-size:20px">destroyed-building IoU on 2,007 unseen test pairs; the goal was 0.30</p></div>
+            <div class="tile reveal" style="--d:2"><div class="num stat">44.5%</div><p class="mut mt-sm" style="font-size:20px">our 3B on the benchmark, above every model in the DisasterM3 paper</p></div>
+            <div class="tile reveal" style="--d:3"><div class="num stat">0</div><p class="mut mt-sm" style="font-size:20px">wrong numbers in 12 reports written offline, each checked against the map</p></div>
+        </div>
+        <p class="lead push reveal" style="--d:4">Decision support for responders, <em>not a replacement for them.</em></p>
+    </div>
+    <div class="foot"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>CSE499B</span></div>
+</section>
+
+<!-- === 19 · CLOSE === -->
+<section class="slide dark" data-title="Close" data-notes="Questions.">
+    <div style="padding-top:320px">
+        <div class="kicker reveal">CSE499B · Final presentation · Group 5</div>
+        <div class="rule reveal"></div>
+        <h1 class="h1 reveal" style="--d:1">Thank you · <em>Questions?</em></h1>
+        <p class="lead reveal mt-md" style="--d:2">Every result, comparison and decision: github.com/SmashNdashH/CSE499A-B</p>
+    </div>
+    <div class="foot bare"><span>Group 5 · Abrar Mohammed Tanzim Alam · Ridita Afrin Riya · Aryan Sami · Tamanna Akter Mou · Abdullah Al Noman</span><span>19 / 19</span></div>
+</section>
+
+</main>
+</div>
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   Fixed 1920×1080 stage scaled to the window; keyboard, wheel and swipe nav;
+   #N in the URL opens slide N.
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = document.querySelectorAll('.slide');
+        this.stage = document.getElementById('deckStage');
+        this.current = 0;
+        this.setupStageScale();
+        this.setupKeyboardNav();
+        this.setupWheelNav();
+        this.setupTouchNav();
+        this.showSlide((parseInt(location.hash.slice(1), 10) || 1) - 1);
+    }
+    setupStageScale() {
+        const scale = () => {
+            const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+            const x = (innerWidth - 1920 * f) / 2, y = (innerHeight - 1080 * f) / 2;
+            this.stage.style.transform = `translate(${x}px, ${y}px) scale(${f})`;
+        };
+        scale();
+        addEventListener('resize', scale);
+    }
+    setupKeyboardNav() {
+        document.addEventListener('keydown', e => {
+            if (e.target.isContentEditable) return;
+            if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); this.showSlide(this.current + 1); }
+            if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.showSlide(this.current - 1); }
+            if (e.key === 'Home') this.showSlide(0);
+            if (e.key === 'End') this.showSlide(this.slides.length - 1);
+        });
+    }
+    setupWheelNav() {
+        let lock = false;
+        addEventListener('wheel', e => {
+            if (lock || Math.abs(e.deltaY) < 20) return;
+            lock = true; setTimeout(() => lock = false, 700);
+            this.showSlide(this.current + (e.deltaY > 0 ? 1 : -1));
+        }, { passive: true });
+    }
+    setupTouchNav() {
+        let x0 = null;
+        addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+        addEventListener('touchend', e => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) > 50) this.showSlide(this.current + (dx < 0 ? 1 : -1));
+            x0 = null;
+        });
+    }
+    showSlide(i) {
+        this.current = Math.max(0, Math.min(i, this.slides.length - 1));
+        this.slides.forEach((s, k) => {
+            s.classList.toggle('active', k === this.current);
+            s.classList.toggle('visible', k === this.current);
+        });
+        history.replaceState(null, '', '#' + (this.current + 1));
+    }
+}
+const deck = new SlidePresentation();
+
+/* ===========================================
+   INLINE EDITOR
+   E or the top-left hotzone toggles edit mode; Ctrl+S downloads the edited HTML.
+   =========================================== */
+const editor = {
+    isActive: false,
+    toggleEditMode() {
+        this.isActive = !this.isActive;
+        document.body.classList.toggle('editing', this.isActive);
+        document.getElementById('editToggle').classList.toggle('active', this.isActive);
+        document.querySelectorAll('.slide h1, .slide h2, .slide p, .slide li, .slide td, .slide .h3, .slide .node')
+            .forEach(el => this.isActive ? el.setAttribute('contenteditable', 'true') : el.removeAttribute('contenteditable'));
+    },
+    save() {
+        if (this.isActive) this.toggleEditMode();
+        const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html' });
+        const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'CSE499B_Final_Presentation_Animated.html' });
+        a.click();
+    }
+};
+const editToggle = document.getElementById('editToggle');
+const hotzone = document.querySelector('.edit-hotzone');
+let hideTimeout = null;
+editToggle.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('mouseenter', () => { clearTimeout(hideTimeout); editToggle.classList.add('show'); });
+hotzone.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+editToggle.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+editToggle.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+document.addEventListener('keydown', e => {
+    if ((e.key === 'e' || e.key === 'E') && !e.target.isContentEditable) editor.toggleEditMode();
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); editor.save(); }
+});
+</script>
+</body>
+</html>

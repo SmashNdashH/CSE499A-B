@@ -1,11 +1,12 @@
 // Records the one-minute CSE499B demo: the showcase website used as a visitor would, in Chrome.
 // A drawn mouse pointer and a short caption per scene are added to the page; everything else is the site as built.
 // Each scene is recorded to its own file (scene_NN_<name>.webm), so the edit can fit each to its slot of the minute.
-// Made 24 Nov 2026 for others/CSE499B_1-min_video_demonstration.mp4. To make it again, in T3_Website:
+// Made 24 Nov 2026 for others/CSE499B_1-min_video_demonstration.mp4; remade 1 Dec 2026 (the 3D view out; the installed
+// app reopening with the network off in; the closing caption gives the benchmark result). To make it again, in T3_Website:
 //   npm run build && npm run preview          (one terminal; the site at http://127.0.0.1:4173)
 //   node scripts/demo-video/record_demo.mjs  (another; needs Chrome, and ffmpeg on PATH)
-//   python scripts/demo-video/edit_demo.py   (joins the scenes into checks/demo-video/demo.mp4, exactly 60 s)
-// The recordings and the video go to checks/demo-video/, which git ignores.
+//   python scripts/demo-video/edit_demo.py   (joins the scenes into checks/demo-video/<RUN_ID>/demo.mp4)
+// The recordings and the video go to checks/demo-video/<RUN_ID>/, which git ignores.
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import fs from 'node:fs';
@@ -16,7 +17,8 @@ const require = createRequire(path.join(T3, 'package.json'));
 const puppeteer = (await import(pathToFileURL(require.resolve('puppeteer-core')).href)).default;
 const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:4173';
 const CHROME = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const OUT = path.join(T3, 'checks', 'demo-video');
+const RUN_ID = process.env.RUN_ID ?? '2026-12-01';      // each remake in its own folder; the 24 Nov scenes stay where they were
+const OUT = path.join(T3, 'checks', 'demo-video', RUN_ID);
 fs.mkdirSync(OUT, { recursive: true });
 // A 1440 x 810 window: the width the site is laid out and tested for. The edit scales it to 1920 x 1080.
 const W = 1440, H = 810, DPR = 4 / 3;
@@ -133,7 +135,7 @@ await scene('how', async () => {
   await wait(500);
 });
 
-// 3. Explore: a real test pair, a building's facts, a count, a fixed question, the 3D view
+// 3. Explore: a real test pair, a building's facts, a count, a fixed question (the 3D view was dropped on 1 Dec for time)
 await scene('explore', async () => {
   await navTo('Explore');
   const pairChip = await byText('.ws-chip', 'Santa Rosa');
@@ -156,14 +158,6 @@ await scene('explore', async () => {
   if (tmpl) {
     await caption('Fixed responder questions, answered by a checked database query', 'For example: intact buildings close to a destroyed one');
     await clickEl(tmpl); await wait(2200);
-  }
-  const city = await byText('.ws-chip', '3D damage city');
-  if (city) {
-    await caption('A 3D view of the same 2D map', 'Destroyed buildings sit flat, intact ones stand tall');
-    await clickEl(city); await wait(900);
-    const slider = await page.$('.city .oc-slider input');
-    if (slider) { await slider.focus(); for (let k = 0; k < 10; k++) { await page.keyboard.press('ArrowRight'); await wait(60); } }
-    await wait(1200);
   }
 });
 
@@ -206,14 +200,41 @@ await scene('reports', async () => {
   await wait(800);
 });
 
-// 8. Close
+// The installed app's stored copy must be in control before the network goes off (as in the browser check's offline pass).
+const swReady = await page.evaluate(async () => {
+  if (!('serviceWorker' in navigator)) return false;
+  const reg = await navigator.serviceWorker.ready;
+  return Boolean(reg.active);
+});
+if (!swReady) throw new Error('the service worker is not active: the offline scene would be false');
+
+// 8. The installable app, reopened with the network switched off
+await scene('offline', async () => {
+  const install = await byText('button.a-btn', 'Install app');
+  await caption('Install it as an app: it then works with no internet', install
+    ? 'The site offers to install itself; here the network is then switched off and the app reopens'
+    : 'Here the network is switched off, and the app reopens from its stored copy');
+  if (install) { const [x, y] = await centreOf(install); await moveTo(x, y); await wait(900); }
+  await page.setOfflineMode(true);
+  await wait(700);
+  await page.goto(BASE + '/explore', { waitUntil: 'domcontentloaded' });
+  await page.mouse.move(mx, my);
+  const isolated = await page.evaluate(() => window.crossOriginIsolated === true && document.body.innerText.trim().length > 40);
+  if (!isolated) throw new Error('offline: the page did not load from the stored copy');
+  await caption('Offline: the same site, loaded from the app\'s stored copy', 'No network at all, and the in-browser model still has its several processor threads');
+  await wait(3200);
+});
+
+// 9. Close: the headline result
 await scene('close', async () => {
   const home = await page.$('header .a-name, .a-name');
   if (home) await clickClear(home);
   await page.evaluate(() => scrollTo(0, 0));
-  await caption('Damage map · counts · search hot spots · reports · all offline', "A model's estimate, to be checked by people on the ground");
-  await wait(3600);
+  await caption('Our 3B, small enough for a laptop: 43.74 on the benchmark\'s six tasks',
+    "Above every model in the DisasterM3 paper, GPT-4.1 included · A model's estimate, to be checked by people on the ground");
+  await wait(4200);
 });
+await page.setOfflineMode(false);
 
 await browser.close();
 fs.writeFileSync(path.join(OUT, 'scenes.json'), JSON.stringify({ scenes, errors, hosts: [...requests] }, null, 1));
