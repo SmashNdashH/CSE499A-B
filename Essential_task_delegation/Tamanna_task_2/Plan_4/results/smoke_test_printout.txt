@@ -1,0 +1,42 @@
+Task A, step A1: the smoke test's printout (8 test photos, CPU), 1 Dec 2026.
+Copied from the notebook's saved outputs (Kaggle draft session); progress bars left out. Numbers only.
+
+--- Cell 1
+✓ All pinned versions already installed — proceeding.
+  torch 2.11.0+cpu, python 3.13.18
+
+--- Cell 2
+✓ Task A1  [SMOKE TEST]: R9 on RescueNet's test split at (0.5, 1.25) m per pixel
+  R9: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-r11-r9-checkpoints/R9/final_model.pth (130,440,207 bytes, MD5 06222115c3a7c1a819295b6b20031a69)
+  Device: CPU; outputs: /kaggle/working/TaskA-RescueNet
+
+--- Cell 4
+  Kaggle unzipped the data into /kaggle/input/datasets/tamannamou123/rescuenet-test; the zip's MD5 was checked in A0
+  [PASS] photos_and_masks: 450 photos, 450 masks, paired by name
+  [PASS] flight_data: flight height and full-frame focal length in 8 of 8 headers
+  [PASS] upright: every photo is stored upright (EXIF orientation 1)
+  [PASS] mask_size: each mask is the same size as its photo
+  [PASS] gsd_range: GSD 2.03 to 2.03 cm per pixel, median 2.03
+  Information: flight height 60.9 to 61.1 m; camera within 5 degrees of straight down on 8 of 8 photos; at 0.5 m a photo is about 162 x 122 pixels
+
+--- Cell 6
+✓ Prediction code ready (self-checks passed)
+
+--- Cell 8
+  [PASS] checkpoint_loads: R9's checkpoint loads into a 3-channel U-Net with every key matched
+  [PASS] mask_values: every mask has one channel, values 0 to 10, and its photo's size
+✓ R9: 8 photos at (0.5, 1.25) m per pixel in 0.3 min on cpu
+
+--- Cell 10
+        scored_at mode  photos   miou  building_iou  destroyed_iou  destroyed_recall  intact_iou  damaged_iou
+             0.5m  std       8 0.2772        0.2567         0.1868            0.6318         0.0       0.2846
+             0.5m  tta       8 0.2807        0.2898         0.2063            0.6615         0.0       0.2398
+0.5m_at_full_size  std       8 0.2778        0.2573         0.1871            0.6322         0.0       0.2870
+0.5m_at_full_size  tta       8 0.2817        0.2900         0.2061            0.6607         0.0       0.2445
+            1.25m  std       8 0.1482        0.1614         0.1184            0.6542         0.0       0.1538
+            1.25m  tta       8 0.1668        0.1738         0.1503            0.7773         0.0       0.1017
+R9 on clean validation (TTA, 605 photos), for scale: mIoU 0.5402, building IoU 0.5905, destroyed IoU 0.2874
+The rule at 0.5 m with TTA: building IoU 0.2898 (bar 0.47, not met); destroyed IoU 0.2063 (bar 0.23, not met)
+==> not decided: smoke test
+Information: photos holding each building grade: {'no damage': 1, 'minor damage': 3, 'major damage': 5, 'total destruction': 7}
+✓ All 7 checks passed. Wrote ['checks.json', 'config.json', 'confusion_0.5m.csv', 'confusion_0.5m_at_full_size.csv', 'confusion_1.25m.csv', 'per_photo.csv', 'scores.csv'] (numbers only)

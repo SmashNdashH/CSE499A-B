@@ -1,6 +1,6 @@
 # Task A plan: R9 on RescueNet's drone photos
 
-**Owner:** Tamanna. **From:** [Plan_4_Brief.md](Plan_4_Brief.md), section 2. **Status:** **approved by Abrar on 1 Dec 2026**, with one change: the MD5 is read in 16 MB chunks. Notebooks: [taska-a0-rescuenet-download.ipynb](taska-a0-rescuenet-download.ipynb) (A0) and [taska-a1-r9-rescuenet.ipynb](taska-a1-r9-rescuenet.ipynb) (A1, first cell = section 6). The facts below come from the official pages and from reading the zips' file lists and three validation photos' headers.
+**Owner:** Tamanna. **From:** [Plan_4_Brief.md](Plan_4_Brief.md), section 2. **Status:** **approved by Abrar on 1 Dec 2026**, with one change: the MD5 is read in 16 MB chunks. **Run on 1 Dec: R9 does not transfer** (building IoU 0.3182, destroyed IoU 0.0994); see [TaskA_RescueNet_README.md](TaskA_RescueNet_README.md). Notebooks: [taska-a0-rescuenet-download.ipynb](taska-a0-rescuenet-download.ipynb) (A0) and [taska-a1-r9-rescuenet.ipynb](taska-a1-r9-rescuenet.ipynb) (A1, first cell = section 6). The facts below come from the official pages and from reading the zips' file lists and three validation photos' headers.
 
 ## In short
 
