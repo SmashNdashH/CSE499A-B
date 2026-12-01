@@ -19,12 +19,13 @@ The paper reports what has finished by 6 Dec. Anything still running then is sta
 
 | Work | Owner | Feeds | Finish by | State on 30 Nov |
 |---|---|---|---|---|
-| The 3B (c) trained again with seed 7, then scored | Abrar's accounts | The 3B's seed noise | 3 Dec | Session 2 of about 6 running |
-| The reinforcement-learning rerun (L2 step 5b) | Abrar's accounts | Counting with no options | 2 Dec | Smoke test running |
+| The 3B (c) trained again with seed 7, then scored | Abrar's accounts | The 3B's seed noise | 3 Dec | Session 4 running (step 124 of 211 after session 3). Sessions 5–6 on account 3 on 2 Dec, once Abrar shares `l2-step1-new-teacher` with it; scoring 3 Dec |
+| The reinforcement-learning rerun (L2 step 5b) | Abrar's accounts | Counting with no options | 2 Dec | **Done 1 Dec: fails** (34.2% snapped, against the blind rule's 40.9%; mean error 4.20 → 3.54). "What didn't work" |
+| The small open models, untrained (L2 step 6) | Abrar's accounts | The six tasks, against models of our size | 2 Dec | Run B done: Qwen3-VL-4B 33.37, Qwen2.5-VL-3B 25.82, ours 43.74. **Done 1 Dec:** Qwen3-VL-2B 26.50, InternVL3-2B 26.97; ours ahead of all four beyond chance ([comparison](Champion_Task/L2-step6-results/compare/README.md)) |
 | Layer 3 step 3 (the diffusion fine-tune, InstructPix2Pix-style) | Ridita | Generated before-photos | **6 Dec** (was 8 Dec) | Compressor check passed; training next |
 | Layer 3's write-up | Ridita | The paper's Layer 3 paragraph | **6 Dec** (was 12 Dec) | — |
 | A second diffusion model on a rented GPU | Ridita | — | Only if it fits before 6 Dec; otherwise future work | Plan sent |
-| H5 step 3 (the frozen count ranges) and the test | Tamanna | The paper's counting section | **4 Dec** | Step 2 done; destroyed frozen as G |
+| H5 step 3 (the frozen count ranges) and the test | Tamanna | The paper's counting section | **4 Dec** | **Done 1 Dec** (`f43434c8b`): destroyed 0.891 / 0.811, damaged 0.888 / 0.839 (width 8), 2.23× narrower than blind; Noto fails |
 | Task A: R9 on RescueNet's drone photos | Tamanna | The paper's limits and scope | **5 Dec** | Brief sent |
 | Task B: the after-photo-only mode on "Try it" | Tamanna | The website | **7 Dec** (was 9 Dec) | After Aryan's push |
 | Task C: her website ideas 2, 4, 5 (and 1 after the freeze) | Tamanna | The website | **7 Dec** (was 11 Dec) | Build in new files now; wire in on 6–7 Dec |
@@ -36,8 +37,8 @@ The paper reports what has finished by 6 Dec. Anything still running then is sta
 1. **Introduction:** offline damage assessment for rescue coordinators, from free satellite before/after photos, on a laptop with no GPU.
 2. **Related work:** DisasterM3 and xBD; SAM 3; distilling vision-language models; low-bit inference.
 3. **Method:** C4's damage map (R11 on xBD-style photos, find-then-grade elsewhere); the 3B distilled from our 7B; the formats for a laptop (8-bit U-Net, 4-bit 3B); the offline report chain with its number checks.
-4. **Experiments:** the damage maps on 2,007 unseen test pairs; the six benchmark tasks against the paper's models; counting judged on the fair questions and with no options; memory and speed on a laptop; the seed-7 check; the count ranges.
-5. **What didn't work:** super-resolution, the 4-bit 7B, generated before-photos (Layer 3), the reinforcement-learning pilot if it fails.
+4. **Experiments:** the damage maps on 2,007 unseen test pairs; the six benchmark tasks against the paper's models and small open models of our size; counting judged on the fair questions and with no options; memory and speed on a laptop; the seed-7 check; the count ranges.
+5. **What didn't work:** super-resolution, the 4-bit 7B, generated before-photos (Layer 3), reinforcement learning for counting (two runs, both failed: the model learned to guess toward the middle).
 6. **Limits and scope:** satellite or straight-down photos only; drones (RescueNet); counting.
 7. **Conclusion.**
 

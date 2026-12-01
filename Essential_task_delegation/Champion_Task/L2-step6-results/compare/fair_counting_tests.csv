@@ -1,0 +1,9 @@
+model,vs,only_model_right,only_other_right,p
+Qwen3-VL-4B,blind rule,357,597,7.331122089509039e-15
+our 3B (c),Qwen3-VL-4B,725,155,8.801232467328575e-89
+Qwen3-VL-2B,blind rule,383,547,8.399323240275314e-08
+our 3B (c),Qwen3-VL-2B,642,148,4.470641230161365e-74
+InternVL3-2B,blind rule,356,536,1.8188971118801205e-09
+our 3B (c),InternVL3-2B,664,154,3.623976697788936e-76
+Qwen2.5-VL-3B (untrained),blind rule,416,551,1.5908399217286068e-05
+our 3B (c),Qwen2.5-VL-3B (untrained),606,141,1.8608993844678872e-69

@@ -47,6 +47,14 @@ The CSE499A final presentation ended with a Future Work list (slide 22 of [CSE49
 > - **O3, 20 Nov (T2 step 5): the whole chain ran offline on two test pairs.** C4's facts went to our 7B's six reports, with the grades and the labelled map written by code, and both pairs pass the five pass rules. The 7B turned one count into a wrong percentage, so step 7's zero-contradiction check doesn't pass yet. *(Run 2, the same evening, with a number check while the model writes, passes it: 0 wrong of 191 numbers. The 7B then reused damage counts as staff numbers. **Run 4 passes the stricter rule too: 0 wrong, unsourced or misused numbers in the 12 reports,** so O3's one chain holds on two test pairs, offline.)*
 > - **O3:** the heatmap is done (T1 v3), and an offline guideline search is built (Ridita, 25 Oct). **11 Nov:** DisasTeller on our 7B passed its proof run with the internet off, with a fixed flow instead of CrewAI's agents (Ridita). The reports' quality is still open.
 > - **O4, 25 Nov: met on the target machine.** The INT8 edge segmenter is done (L1b; R11's version L1c). The distilled 3B (c) averages 43.7% on the six tasks (44.5% in 4 bits) against the 7B teacher's 39.2%, with per-task accuracy against the 7B in the comparison (L2 step 4c). In 4 bits it peaks at 3.03 GB on a T4 and 4.67 GB on a laptop CPU, where it answers as on the T4 (39.7% against 40.8% on 360 questions) but takes about 84 s per question (L3 step 6).
+> - **O4, 29–30 Nov:**
+>   - C4's full damage map also runs on a laptop CPU: 163.7 s per photo for SAM 3, 6.85 GB at peak (L3 step 8).
+>   - The 7B in 4 bits loses accuracy (37.56 against 39.20, p < 10⁻⁴; L3 step 7), so the 3B stays the field model.
+>   - Full-size photos change the 3B's score by under 1 point (L2 step 4e).
+> - **O2, 1 Dec:**
+>   - **Count ranges pass their one test run** (H5, Tamanna): destroyed coverage 0.891, and 0.811 on photos with destroyed buildings; 2.23× narrower than the blind rule. Noto, an unseen earthquake, fails (0.441).
+>   - **Reinforcement learning didn't teach the 3B to count** (L2 step 5b): snapped 34.2%, against the blind rule's 40.9%.
+>   - **Against small open models, untrained** (L2 step 6): our 3B (c) 43.74 on the six tasks, Qwen3-VL-4B 33.37, InternVL3-2B 26.97, Qwen3-VL-2B 26.50, Qwen2.5-VL-3B 25.82. Ours is ahead of all four beyond chance, question by question.
 
 | Goal | Deliverable | Status | Where to look |
 |---|---|---|---|

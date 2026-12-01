@@ -1,0 +1,37 @@
+{
+ "run": "B",
+ "models": [
+  "Qwen/Qwen3-VL-4B-Instruct",
+  "Qwen/Qwen2.5-VL-3B-Instruct"
+ ],
+ "hours": 0.03,
+ "seconds": {
+  "Qwen/Qwen2.5-VL-3B-Instruct": 109.0,
+  "Qwen/Qwen3-VL-4B-Instruct": 110.5
+ },
+ "peak_gpu_gb": {
+  "Qwen/Qwen3-VL-4B-Instruct": 10.96,
+  "Qwen/Qwen2.5-VL-3B-Instruct": 9.1
+ },
+ "errors": {},
+ "overflowed": {
+  "Qwen3-VL-4B-Instruct": 0,
+  "Qwen2.5-VL-3B-Instruct": 0
+ },
+ "empty_answers": {
+  "Qwen3-VL-4B-Instruct": 5,
+  "Qwen2.5-VL-3B-Instruct": 5
+ },
+ "complete": true,
+ "smoke_test": true,
+ "mean_of_six": {
+  "Qwen3-VL-4B-Instruct": 27.38,
+  "Qwen2.5-VL-3B-Instruct": 17.54
+ },
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.22.0",
+  "bitsandbytes": "0.50.2"
+ }
+}

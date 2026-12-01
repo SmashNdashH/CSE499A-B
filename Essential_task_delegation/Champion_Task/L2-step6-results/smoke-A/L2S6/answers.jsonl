@@ -1,0 +1,70 @@
+{"id": "disaster_type_0", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "C"}
+{"id": "disaster_type_0", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "A"}
+{"id": "disaster_type_2", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "B"}
+{"id": "disaster_type_4", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "A"}
+{"id": "disaster_type_2", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "C"}
+{"id": "disaster_type_6", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "E"}
+{"id": "disaster_type_8", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "D"}
+{"id": "disaster_type_4", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "C"}
+{"id": "bearing_body_0", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "B, E, G, H"}
+{"id": "bearing_body_2", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "F, G, H"}
+{"id": "disaster_type_6", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "B"}
+{"id": "bearing_body_4", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "H, F, G, H"}
+{"id": "bearing_body_6", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "A, E, G"}
+{"id": "bearing_body_8", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "G, H"}
+{"id": "disaster_type_8", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "D"}
+{"id": "bearing_body_2293", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": ""}
+{"id": "building_damage_counting_0", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "C"}
+{"id": "building_damage_counting_2", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "C"}
+{"id": "bearing_body_0", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "B, G"}
+{"id": "building_damage_counting_4", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "C"}
+{"id": "building_damage_counting_6", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "C"}
+{"id": "bearing_body_2", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "F,G"}
+{"id": "building_damage_counting_8", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "B"}
+{"id": "building_damage_counting_2528", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": ""}
+{"id": "building_damage_counting_3915", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": ""}
+{"id": "road_damage_counting_0", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "C"}
+{"id": "bearing_body_4", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "H, G, B"}
+{"id": "road_damage_counting_2", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "B"}
+{"id": "road_damage_counting_4", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "C"}
+{"id": "road_damage_counting_6", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "C"}
+{"id": "bearing_body_6", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "A, E, G"}
+{"id": "road_damage_counting_7", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "C"}
+{"id": "road_damage_counting_1936", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": ""}
+{"id": "bearing_body_8", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "G, H"}
+{"id": "landuse_0", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "D, H"}
+{"id": "bearing_body_2293", "model": "OpenGVLab/InternVL3-2B-hf", "answer": ""}
+{"id": "landuse_1", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "C, D, F, H"}
+{"id": "landuse_2", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "A, D, G"}
+{"id": "landuse_3", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "H, G, D"}
+{"id": "landuse_4", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "D, H"}
+{"id": "landuse_1936", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": ""}
+{"id": "building_damage_counting_0", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "E"}
+{"id": "relational_reasoning_qa_0", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "B"}
+{"id": "relational_reasoning_qa_1", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "B"}
+{"id": "relational_reasoning_qa_2", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "A"}
+{"id": "relational_reasoning_qa_6", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "C"}
+{"id": "building_damage_counting_2", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "D"}
+{"id": "relational_reasoning_qa_7", "model": "Qwen/Qwen3-VL-2B-Instruct", "answer": "C"}
+{"id": "building_damage_counting_4", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "E"}
+{"id": "building_damage_counting_6", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "D"}
+{"id": "building_damage_counting_8", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "B"}
+{"id": "building_damage_counting_2528", "model": "OpenGVLab/InternVL3-2B-hf", "answer": ""}
+{"id": "building_damage_counting_3915", "model": "OpenGVLab/InternVL3-2B-hf", "answer": ""}
+{"id": "road_damage_counting_0", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "D"}
+{"id": "road_damage_counting_2", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "A"}
+{"id": "road_damage_counting_4", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "B"}
+{"id": "road_damage_counting_6", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "B"}
+{"id": "road_damage_counting_7", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "B"}
+{"id": "road_damage_counting_1936", "model": "OpenGVLab/InternVL3-2B-hf", "answer": ""}
+{"id": "landuse_0", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "D, H"}
+{"id": "landuse_1", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "A, C, G, H"}
+{"id": "landuse_2", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "A, D"}
+{"id": "landuse_3", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "H, G, H"}
+{"id": "landuse_4", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "D, F"}
+{"id": "landuse_1936", "model": "OpenGVLab/InternVL3-2B-hf", "answer": ""}
+{"id": "relational_reasoning_qa_0", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "E"}
+{"id": "relational_reasoning_qa_1", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "E"}
+{"id": "relational_reasoning_qa_2", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "D"}
+{"id": "relational_reasoning_qa_6", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "C"}
+{"id": "relational_reasoning_qa_7", "model": "OpenGVLab/InternVL3-2B-hf", "answer": "E"}

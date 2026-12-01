@@ -9,6 +9,7 @@
 > - E5 then found leaked validation pairs, Without the 40 leaked pairs, R16c steps 2 and 3 score 0.2838–0.2980, so their claim doesn't hold on clean data. Only R16c step 5's SAM 3-only map passes there (0.3161 and 0.3051), narrowly (26 Oct); with a third grader seed (0.2982), on the three-seed mean only (0.3065, 28 Oct).
 > - **19 Nov:** the damage map is C4, a mix of both levers: R11 (lever 1) on xBD photos, SAM 3 + grader (§7) on the sharper photos. It scores 0.3501 on the clean validation pairs and 0.4296 once on the unseen test pairs. On the test photos, its table and hot spots exist (E7 step 3), and counting from its map reaches 35.34%, above S4's 34.2% bar on accuracy, with the option flaw stated beside it.
 > - **19 Nov, L0b:** training the 7B's vision encoder (LoRA on its vision blocks) on 1,800 building crops lifts it from 100 to 176 of Part B's 300 buildings. That's still clearly below the 45 MB grader's 212, so the grader keeps the grading.
+> - **1 Dec:** reinforcement learning (GRPO) for counting was tried twice on the 3B and failed (§8.8); super-resolution was tried 20 Nov and isn't adopted (§8.8). The final deliverables are due 8 Dec ([Final_Deliverables_Plan.md](Final_Deliverables_Plan.md)).
 > - The current status is in [Progress_Tracker.md](Progress_Tracker.md).
 
 **Related docs:** [Segmentation_Model_Explained.md](Segmentation_Model_Explained.md) (how our U-Net and dataset work) · [segmentation_improvement_guide.md](Archive/segmentation_improvement_guide.md) (Tiers 1–6; archived) · [team_task_assignments.md](Archive/team_task_assignments.md) (Phase Gate, Task D5; archived) · [Ablation_Study_Reference_and_QA_Prep.md](Ablation_Study_Reference_and_QA_Prep.md) (verified sprint numbers and errata).
@@ -433,6 +434,14 @@ A caveat: on these questions, a rule that never looks at the image scores 66.98%
   - many generations per prompt, so heavy on a T4;
   - the reward must be checked against the reports' measured quality (Ridita's comparison) before it is trusted.
 - **Status:** not planned. A candidate after T2b decides who writes the reports. H2b showed no model met the reliability bar for writing SQL, so a reward for SQL is a second candidate.
+
+  **Tried for counting instead, 30 Nov–1 Dec (GRPO on the 3B (c), counting questions with no options): it failed twice.**
+  - **Pilot (L2 step 5):** the reward stayed flat (0.45 to 0.46), and the adapter was lost when its scoring stopped on an unreadable photo.
+  - **Rerun (L2 step 5b,** [results](Champion_Task/L2-step5-results/b-full/L2S5B/README.md)**):** learning rate 1e-4, 8 answers per question. It ran 187 updates in 9 h, and the reward rose from 0.458 to 0.503.
+    - The mean error fell from 4.20 to 3.54 buildings, but exact counts fell from 22.6% to 13.7%.
+    - Snapped to the nearest option, it is right on 34.2%, below the blind rule's 40.9% (p < 0.0001), so it fails its rule.
+    - It learned to guess toward the middle. 501 of 935 question groups gave no signal, because all 8 answers scored the same.
+  - **What could still work:** a reward that pays only for exact or within-1 answers, or training on photos with fewer buildings first. Neither fits before 8 Dec; future work.
 
 ---
 

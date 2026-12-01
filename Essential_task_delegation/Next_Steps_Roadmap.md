@@ -726,6 +726,13 @@ R16's two parts are **the finding** (which buildings are there) and **the gradin
 - **Steps:** her plan's section 6: reproduce (done on the PC, 24 Nov), extend on validation and freeze the variant by her rule, build `count_ranges.py`, then one test run. Her section 7 fixes the expectations and the keep rule: the ranges go into reports and the website only if photo-level test coverage is at least 0.85.
 - **Test files:** private Kaggle dataset `tamannamou123/h5-inputs` (R11's test maps and E6's four-class masks).
 - **Checked 24 Nov:** her pilot reproduces to 3 decimals; split by photo, 3.12× instead of 3.15× ([ledger, H5](Task_Ledger.md#h5--honest-count-ranges-tamannas-plan-3-approved-24-nov)).
+- **Damaged (30 Nov, Abrar):** option (ii), a median-width limit of 5, with the 88% coverage safeguard. The rule then picks G2.
+- **Done 1 Dec (Tamanna; freeze commit `676fc00db` 30 Nov 23:05, test commit `f43434c8b`):** every reproduction check passed before the one test run.
+  - Destroyed (G): coverage 0.891 overall and 0.811 on photos with destroyed buildings; median width 4, and 22 on quake photos with destroyed buildings.
+  - Damaged (G2): 0.888 and 0.839; median width 8, against the expected at most 5.
+  - Both pass the keep rule. Questions: 2.23× narrower than the blind rule, 1.29× on destroyed counts.
+  - The five unseen events: 0.869 / 0.756. Noto fails (0.441).
+  - ([results](Tamanna_task_2/Plan_3/step4_results/); the test dataset is deleted after Abrar's yes.)
 
 ### T2 · DisasTeller on local models
 - **Source:** [Plan] the CSE499A future work "DisasTeller backend swap" and KR3.
@@ -852,6 +859,11 @@ R16's two parts are **the finding** (which buildings are there) and **the gradin
     - "Try it" with an after-photo alone, using the after-only model (R9);
     - a plain statement of who the system serves: rescue coordinators with satellite or straight-down aerial photos, not rescuers with phone photos;
     - a test on drone photos with RescueNet's labels.
+  - **Decided 30 Nov (Abrar):**
+    - **The site becomes an installable app,** with a local helper that runs C4 and the 3B on the laptop when the model files are there (Aryan, [T3_App_Brief.md](Aryan_Task/T3_App_Brief.md), by 6 Dec). Part 1 was pushed 30 Nov (`26b0c5629`); its offline "Try it" check with the model file follows.
+    - **The scope is stated plainly:** satellite or straight-down aerial before-and-after photos, for planning across an area (System_Design_Notes §4.8).
+    - **The after-photo-only mode, RescueNet's drone photos and Tamanna's website ideas** go to Tamanna ([Plan_4_Brief.md](Tamanna_task_2/Plan_4/Plan_4_Brief.md)). Her Task A plan was approved 1 Dec.
+    - Everything is final on 8 Dec ([Final_Deliverables_Plan.md](Final_Deliverables_Plan.md)).
 
 ### L0 · A better 7B teacher before distilling
 - **Decided 19 Oct:** improve the 7B first, then distil (L2). A student learns from its teacher, and ours trails the paper's own fine-tune of the same model.
@@ -987,6 +999,12 @@ R16's two parts are **the finding** (which buildings are there) and **the gradin
 - *On the fair counting questions it gets 53.3% against the 7B's 33.2% and the blind rule's 36.2%.*
 
 *[Comparison](Champion_Task/L2-step4-results/full/comparison/README.md); ledger, L2 step 2.)*
+
+*(29 Nov – 1 Dec: four more L2 runs.*
+- ***Step 4e, full photo size:** fp16 44.20 and 4 bits 45.16 against 43.74 and 44.49 at 756 px, within 1 point, so the photo-size caveat is dropped ([compare](Champion_Task/L2-step4-results/full-size/full/compare/README.md)).*
+- ***Step 5 and 5b, reinforcement learning (GRPO) on counting with no options: both fail.** The pilot's reward stayed flat, and its adapter was lost to an unreadable photo. The rerun (stronger recipe; the adapter pushed before scoring) lowered the mean error from 4.20 to 3.54 buildings, but exact counts fell from 22.6% to 13.7%, and snapped it is right on 34.2% against the blind rule's 40.9%. The 3B (c) stays as trained ([results](Champion_Task/L2-step5-results/b-full/L2S5B/README.md); Research_Directions §8.8).*
+- ***Step 6, small open models, untrained, on all 10,675 questions:** Qwen3-VL-4B 33.37, Qwen2.5-VL-3B 25.82 (the paper: 26.25), against our 3B (c) at 43.74 ([run B](Champion_Task/L2-step6-results/full-B/L2S6/README.md)); Qwen3-VL-2B 26.50 and InternVL3-2B 26.97 (run A). Question by question, ours is ahead of all four beyond chance; the only levels are disaster type (Qwen3-VL-2B and -4B) and relational reasoning (Qwen3-VL-4B) ([comparison](Champion_Task/L2-step6-results/compare/README.md)).*
+- ***Seed 7:** the 3B (c) trained again with seed 7 (`c-s7`), for the seed noise. Step 124 of 211 after session 3 (1 Dec); session 4 runs on account 1, sessions 5–6 on account 3 on 2 Dec, scoring on 3 Dec.)*
   - **Built 8 Nov, dry-run checked on the PC:** [l2-step1b-soft-labels](Champion_Task/l2-step1b-soft-labels.ipynb) (account 3; **running 18 Nov**), [l2-step1c-options-rerun](Champion_Task/l2-step1c-options-rerun.ipynb) (account 2; **done 18 Nov: 806 kept of 2,249 answered, [results](Champion_Task/L2-step1-results/options-rerun/L2S1c/README.md)**), [l2-step2-train-3b](Champion_Task/l2-step2-train-3b.ipynb) (`MODE` b on account 3, c ready now), [l2-step3-heldout-select](Champion_Task/l2-step3-heldout-select.ipynb) and [l2-step4-winner-benchmark](Champion_Task/l2-step4-winner-benchmark.ipynb) (account 2). Run steps in the tracker; details in the [ledger](Task_Ledger.md), L2 step 2.
 
 ### L2b · Explanations as a second skill ("why?" on request)
@@ -1022,6 +1040,10 @@ R16's two parts are **the finding** (which buildings are there) and **the gradin
   - *By the rule fixed 23 Nov, the 3B answers everything, since it beats the 7B alone.*
   - *A per-task split, its rule stated before computing, reaches 48.15%: the 7B answers disaster type, bearing bodies and scene. But it needs both models loaded, about 11 GB: Abrar's call.*
   - *Step 6, the laptop CPU, done 25 Nov ([l3-step6-laptop-cpu.ipynb](Champion_Task/l3-step6-laptop-cpu.ipynb), llama.cpp b12237): 4.67 GB at peak and 39.72% against the T4's 40.83% on the same 360 questions (no difference beyond chance), but 84 s per question, mostly reading the photos (about 47 s each). [Laptop results](Champion_Task/L3-results/laptop/README.md); ledger, L3.)*
+- *(29–30 Nov: steps 7 and 8, and the split decided.*
+  - ***Step 7, the 7B in 4 bits on all 10,675 questions:** 37.56 against 39.20 in fp16 (p < 10⁻⁴; bearing bodies −7.13), so it isn't level and the 7B stays in fp16 ([results](Champion_Task/L3-results/step7/full/README.md)).*
+  - ***Step 8, C4 on a laptop CPU** (SAM 3 with four run-time redirections to the CPU): 163.7 s per photo for SAM 3, 0.54 s for the grader, 6.85 GB at peak; 7 of 8 outline sets match the GPU's. C4 runs with no GPU, slowly ([results](Champion_Task/L3-results/step8/README.md)).*
+  - ***The per-task split is not used** (Abrar, 30 Nov: it needs both models loaded, about 11 GB more than the field can spare). The 3B answers everything.)*
 
 ### L4 · EfficientSAM3 against SAM 3
 - **Source:** [Paper] EfficientSAM3 (its paper reports no results yet, so we measure) and [Plan] the edge step of the SAM 3 test plan (Research_Directions §7.4).

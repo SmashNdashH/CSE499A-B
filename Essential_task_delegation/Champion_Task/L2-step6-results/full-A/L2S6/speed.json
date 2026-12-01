@@ -1,0 +1,37 @@
+{
+ "run": "A",
+ "models": [
+  "Qwen/Qwen3-VL-2B-Instruct",
+  "OpenGVLab/InternVL3-2B-hf"
+ ],
+ "hours": 11.0,
+ "seconds": {
+  "Qwen/Qwen3-VL-2B-Instruct": 21122.5,
+  "OpenGVLab/InternVL3-2B-hf": 39599.7
+ },
+ "peak_gpu_gb": {
+  "Qwen/Qwen3-VL-2B-Instruct": 5.47,
+  "OpenGVLab/InternVL3-2B-hf": 7.74
+ },
+ "errors": {},
+ "overflowed": {
+  "Qwen3-VL-2B-Instruct": 0,
+  "InternVL3-2B-hf": 0
+ },
+ "empty_answers": {
+  "Qwen3-VL-2B-Instruct": 8,
+  "InternVL3-2B-hf": 7
+ },
+ "complete": false,
+ "smoke_test": false,
+ "mean_of_six": {
+  "Qwen3-VL-2B-Instruct": 26.5,
+  "InternVL3-2B-hf": 19.79
+ },
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.22.0",
+  "bitsandbytes": "0.50.2"
+ }
+}

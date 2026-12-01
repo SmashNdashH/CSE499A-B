@@ -1,0 +1,38 @@
+[{"stream_name":"stderr","time":7.785502606,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.785545578,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.798837307,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.798868508,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.798874263,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.798878475,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.436794826,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.436824288,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.436832864,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.436836088,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":28.629721739,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'peft': '0.22.0', 'bitsandbytes': '0.50.2'}, python 3.13.16; torchao: not installed\n"}
+,{"stream_name":"stdout","time":28.632010484,"data":"  GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":56.419481768,"data":"✓ L2 step 6  [SMOKE TEST], run A: ['Qwen/Qwen3-VL-2B-Instruct', 'OpenGVLab/InternVL3-2B-hf']\n"}
+,{"stream_name":"stdout","time":57.728022872,"data":"✓ 10,675 optical questions {'BDC': 3583, 'DSR': 2007, 'BBR': 2006, 'DRE': 1868, 'ORR': 858, 'DTR': 353}; 0 with an image missing (counted wrong)\n"}
+,{"stream_name":"stdout","time":58.385068477,"data":"{'Qwen/Qwen3-VL-2B-Instruct': '0 already answered', 'OpenGVLab/InternVL3-2B-hf': '0 already answered'}\n"}
+,{"stream_name":"stderr","time":118.834604413,"data":"[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.\n"}
+,{"stream_name":"stderr","time":118.834650371,"data":"\n"}
+,{"stream_name":"stderr","time":118.834656758,"data":"[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.\n"}
+,{"stream_name":"stdout","time":255.773212176,"data":"All answered after 0.04 h; seconds: {'Qwen/Qwen3-VL-2B-Instruct': 67.8, 'OpenGVLab/InternVL3-2B-hf': 131.2}; peak GPU memory: {'Qwen/Qwen3-VL-2B-Instruct': 5.47, 'OpenGVLab/InternVL3-2B-hf': 7.74}; errors: none\n"}
+,{"stream_name":"stdout","time":255.850454695,"data":"task  questions  Qwen3-VL-2B-Instruct_%  InternVL3-2B-hf_%  our_3B_c_fp16_%  base_3B_paper_%\n"}
+,{"stream_name":"stdout","time":255.850478228,"data":" DTR          5                   20.00              60.00            62.04             56.1\n"}
+,{"stream_name":"stdout","time":255.850483976,"data":" BBR          6                   16.67              16.67            16.65              5.7\n"}
+,{"stream_name":"stdout","time":255.850499401,"data":" BDC          7                   14.29              14.29            49.79             29.9\n"}
+,{"stream_name":"stdout","time":255.85050352,"data":" DRE          6                   16.67              33.33            46.63             21.2\n"}
+,{"stream_name":"stdout","time":255.8505071,"data":" DSR          6                   50.00               0.00            35.38             30.8\n"}
+,{"stream_name":"stdout","time":255.850511111,"data":" ORR          5                    0.00              20.00            51.98             13.8\n"}
+,{"stream_name":"stdout","time":255.850514474,"data":"\n"}
+,{"stream_name":"stdout","time":255.850517525,"data":"Mean of six: {'Qwen3-VL-2B-Instruct': 19.61, 'InternVL3-2B-hf': 24.05}; overflowed: {'Qwen3-VL-2B-Instruct': 0, 'InternVL3-2B-hf': 0}; empty answers: {'Qwen3-VL-2B-Instruct': 5, 'InternVL3-2B-hf': 5}; complete: True\n"}
+,{"stream_name":"stdout","time":255.850521373,"data":"✓ Wrote /kaggle/working/L2S6\n"}
+,{"stream_name":"stderr","time":261.513757295,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":261.513791132,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":261.662793368,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":261.662817689,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":262.42005844,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":262.532555379,"data":"[NbConvertApp] Writing 374374 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":265.085092411,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":265.714444375,"data":"[NbConvertApp] Writing 664886 bytes to __results__.html\n"}
+]

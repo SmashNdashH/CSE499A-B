@@ -2,6 +2,33 @@
 
 From Abrar, for Noman, Aryan, Ridita and Tamanna. This puts you where I am: what the system is, every result so far, what's decided, what's still open and what comes next. It includes Aryan's and Ridita's pushes of 17 Nov and Abrar's runs of 17–18 Nov. Your own part is in section 6. Every number links to the file it comes from: quote numbers from those files, not from this page.
 
+> **1 Dec: where things stand now.** This file is the 18 Nov snapshot. What's current:
+> - **Everything is final on Tue 8 Dec:**
+>   - the paper (CVPR style), printed double-sided and uploaded as a PDF;
+>   - the slides as a PPTX;
+>   - the A0 poster;
+>   - the website and app.
+>
+>   Numbers for the paper come in by Sun 6 Dec. Who does what, and when: [Final_Deliverables_Plan.md](Final_Deliverables_Plan.md).
+> - **Tamanna:**
+>   - H5's test run is done and both classes are kept (destroyed 0.891, damaged 0.888 overall; Noto fails).
+>   - Next is Task A, R9 on RescueNet: plan approved 1 Dec, result by Sat 5 Dec. Then Tasks B and C by Mon 7 Dec ([Plan_4_Brief.md](Tamanna_task_2/Plan_4/Plan_4_Brief.md)).
+> - **Aryan:**
+>   - part 1 of the app (installable, offline) is pushed; its offline "Try it" check with the model file is next;
+>   - part 2, the local helper, by Sun 6 Dec ([T3_App_Brief.md](Aryan_Task/T3_App_Brief.md)).
+> - **Ridita:**
+>   - Layer 3's compressor check passed (0.5755 against the bar of 0.5604);
+>   - step 3 (the diffusion fine-tune) and the write-up by Sun 6 Dec ([Layer3_Task/](Layer3_Task/)).
+> - **Abrar's runs since 29 Nov:**
+>   - the 7B in 4 bits isn't level (37.56 against 39.20);
+>   - the 3B at full photo size: no change;
+>   - C4 runs on a laptop CPU (164 s per photo);
+>   - reinforcement learning for counting failed twice;
+>   - small open models, untrained, score 33.37 (Qwen3-VL-4B), 26.97 (InternVL3-2B), 26.50 (Qwen3-VL-2B) and 25.82 (Qwen2.5-VL-3B), against our 3B's 43.74, which is ahead of all four beyond chance;
+>   - the 3B's seed-7 repeat is training.
+>
+>   Details: [Model_Comparison_Report.md](Model_Comparison_Report.md) §4.10.
+
 **Two things first:**
 - **Update 5 is tomorrow, Wed 18 Nov.** Section 3's results aren't in a weekly update yet. Until they are, keep them out of anything our supervisor or the public sees: the update PDFs, the README front page and any public website. Inside the team, use them freely.
 - **`git pull` first:** several linked files are new in this push.

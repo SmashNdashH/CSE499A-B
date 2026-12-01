@@ -1,11 +1,76 @@
 # CSE499B progress tracker
 
-**Last updated:** 30 Nov 2026.
+**Last updated:** 1 Dec 2026.
+- **1 Dec, 12:56: the 3B (c) seed-7 training, session 3 ended at step 124 of 211** ([results](Champion_Task/L2-step2-results/train-cs7-session3/)).
+  - The loss stays at about 0.61–0.67. Checkpoint 124 is on Hugging Face, and the local copy is deleted. Private storage on Hugging Face: 89.4 GB of 100.
+  - **Session 4 was pushed at 12:56** on account 1. It reaches about step 166, and leaves account 1 with about 2 GPU h until Saturday's reset.
+  - **Session 5 needs account 3, which needs one share from Abrar:** the notebook `abrarmohammedtanzim/l2-step1-new-teacher`, shared with `redwannewaz` as a viewer. Account 3 can already see `l2-step1c-options-rerun`.
+  - Expected: sessions 5–6 on 2 Dec, scoring on 3 Dec. So the seed-7 result can reach the paper before 6 Dec.
+- **1 Dec, 11:28: the small-model benchmark (L2 step 6) is complete, and compared on the PC** ([comparison](Champion_Task/L2-step6-results/compare/README.md), [notebook](Champion_Task/l2-step6-compare.ipynb)).
+  - InternVL3-2B's second session (1.4 h, account 4) answered the last 2,222 questions. All four models are complete, with no errors.
+  - **Mean of six:**
+    - our 3B (c) **43.74**;
+    - Qwen3-VL-4B 33.37, InternVL3-2B 26.97, Qwen3-VL-2B 26.50, untrained Qwen2.5-VL-3B 25.82.
+    - Clean subset: 43.43 against 33.12 or lower.
+  - **Question by question (exact McNemar):** ours is ahead of all four beyond chance, by +15.7 to +19.1 points pooled (every p < 10⁻¹⁵⁹).
+    - By task, ours is ahead beyond chance on every task against InternVL3-2B and the untrained Qwen2.5-VL-3B.
+    - Level with ours, with no difference beyond chance:
+      - Qwen3-VL-2B on disaster type (61.5 against 62.0, p = 0.92);
+      - Qwen3-VL-4B on disaster type (64.0 against 62.0, p = 0.54) and on relational reasoning (54.3 against 52.0, p = 0.29).
+  - **Fair counting (2,002 questions):** ours 57.39; the four small models 28.9–34.2, all below the blind rule's 40.91 beyond chance.
+  - **Scorer check:** the untrained Qwen2.5-VL-3B scores 25.82 with our pipeline, against the paper's 26.25. Four of its six tasks are within 0.5 points, DRE is 1.4 points above, and DTR is 3.1 points below.
+- **1 Dec, 09:59: run A of the small-model benchmark stopped at Kaggle's 11 h limit** (account 4; [results so far](Champion_Task/L2-step6-results/full-A/L2S6/README.md)).
+  - **Qwen3-VL-2B, untrained, is complete:** a mean of six of 26.50, with 0 overflowed answers and 8 empty ones (the unreadable photos), at 5.47 GB peak.
+  - **InternVL3-2B answered 8,453 of 10,675.** Its partial scores aren't usable, because unanswered questions count as wrong.
+  - **The second session started at 10:00** (`l2-step6-small-vlm-benchmark-resume`, account 4). It takes in the stopped run's answers, so only InternVL3-2B's remaining 2,222 questions are left, about 2.3 h.
+- **1 Dec, 09:14: the reinforcement-learning counting run (L2 step 5b) finished and fails its pass rule** (account 3; [results](Champion_Task/L2-step5-results/b-full/L2S5B/README.md)). Nothing was lost: the adapter went to Hugging Face (`rl-count-b/final`) before scoring, and both scorings finished.
+  - **Training:** 187 updates on 935 questions in 9 h. The mean reward rose from 0.458 to 0.503. 501 of the 935 question groups gave no learning signal, because all 8 answers scored the same.
+  - **Counting questions with no options (2,002 fair questions):**
+    - exact answers fell from 22.6% to 13.7%;
+    - the mean error fell from 4.20 to 3.54 buildings, a real drop: the 95% interval is −0.86 to −0.49;
+    - the nearest option is right on 34.2%, against 35.6% before (no significant change, p = 0.20).
+  - **Pass rule: fails.** Test 1 fails: after snapping to the nearest option, the model is right on 34.2%, below the blind rule's 40.9% (p < 0.0001). Test 2 passes: its mean error of 3.54 is below C4's 3.78.
+  - **What it learned:** to guess numbers closer to the middle. That lowers the average error but gives fewer exact counts. **The 3B (c) stays as it is.** This is a negative result for the paper: two runs, the second with a stronger recipe, did not teach counting.
+- **1 Dec, 08:35: the small-model benchmark, run B, finished** (account 2, 10.7 h, complete, no errors; [results](Champion_Task/L2-step6-results/full-B/L2S6/README.md)).
+  - **Mean of six tasks:** untrained Qwen3-VL-4B 33.37, untrained Qwen2.5-VL-3B 25.82, against **our 3B (c) at 43.74**.
+  - The untrained Qwen2.5-VL-3B's 25.82 is close to the DisasterM3 paper's 26.25 for the same model, which checks our scorer.
+  - 443 of the untrained 3B's answers (4%) overflowed in fp16 (answers made only of "!"). This is the known Qwen2.5-VL overflow; this notebook applies no fix, while our 3B's numbers come from L2 run 5, which has it. The notebook's rule: rerun in fp32, or report it beside the number.
+  - Per-question comparison against our 3B (exact McNemar) on the PC when run A is in.
+- **1 Dec, 02:07: the 3B (c) seed-7 training, session 2 ended at step 83 of 211** ([results](Champion_Task/L2-step2-results/train-cs7-session2/)).
+  - The loss kept falling, from 1.71 at step 1 to 0.62 at step 83. The checkpoint at step 83 is on Hugging Face, and the local copy is deleted. Private storage on Hugging Face: 86.5 GB of 100.
+  - Each step takes about 15 min, so the training needs about 3 more sessions after this one. Account 1 has 23.4 GPU h left, enough for sessions 3 and 4, which reach about step 167.
+  - **Session 3 pushed at 02:12** on account 1. Session 5 needs account 3 after the RL run, or account 1 after Saturday's reset. So the training ends around 4–5 Dec, with scoring after that.
+- **1 Dec, 00:05: Tamanna's H5 test is done, four days early** ([README](Tamanna_task_2/Plan_3/README.md), [step 4 results](Tamanna_task_2/Plan_3/step4_results/)).
+  - **The test was used once, after the freeze:** the freeze commit `676fc00db` went up on 30 Nov at 23:05 and the test commit `f43434c8b` at 00:05. Every reproduction check passed first, for example R11's destroyed IoU of 0.3984 on the 2,007 clean test pairs.
+  - **Destroyed (variant G):** coverage 0.891 overall and 0.811 on photos with destroyed buildings. The median width is 4 overall and 22 on earthquake photos with destroyed buildings. It passes the keep rule (at least 0.85).
+  - **Damaged (variant G2):** coverage 0.888 overall and 0.839 on photos with damaged buildings. It passes the keep rule, but its median width is 8, against the expected at most 5 (not met).
+  - **Benchmark questions:** the ranges are 2.23× narrower than the blind rule's, and 1.29× on destroyed counts.
+  - **Five events the segmenter never saw:** coverage 0.869 overall and 0.756 on photos with destroyed buildings. The Noto earthquake fails: 0.441 on its 34 photos with destroyed buildings.
+  - All numbers checked against her `summary.json` and CSVs. **Waiting on Abrar's yes:** she deletes the Kaggle dataset `tamannamou123/h5-inputs` and her local copy of the test masks. Then her Task A plan (RescueNet).
+- **30 Nov, 22:56: Aryan pushed part 1 of the installable app** (`26b0c5629`), before the brief's OK step. Still open: the offline "Try it" with the model file and both times, `npm run deploy:check`, the lint ignore for the demo-video script, and the installable and Lighthouse results. These go in a follow-up commit.
 - **30 Nov, 21:00: two new runs for the paper.**
   - **The small-model benchmark (your plan): L2 step 6** ([notebook](Champion_Task/l2-step6-small-vlm-benchmark.ipynb)).
     - **Run A** on account 4: Qwen3-VL-2B and InternVL3-2B. **Run B** on account 2, within its 6 h reserve: Qwen3-VL-4B and SmolVLM2-2.2B.
     - All untrained, on all 10,675 questions, with L2 step 4's prompts and scorer. The answers are pushed to Hugging Face every 30 min.
     - Both smoke tests were pushed at 20:57.
+  - **21:43, run B's smoke test:**
+    - **Qwen3-VL-4B passed:** letter answers; the only 5 empty answers are the 5 questions that use the known unreadable photo; peak 11.0 GB; about 3.3 s per question. The answers reached Hugging Face.
+    - **SmolVLM2-2.2B failed in its own image processing** on the first question (`shape '[-1, 14, 2048]' is invalid`). It is swapped, as the notebook's rule allows, for the untrained Qwen2.5-VL-3B: the base our 3B was trained from, scored by our own pipeline. That also checks our scoring against the paper's 26.25.
+    - The new smoke test was pushed at 21:44 and **passed at 21:49**: no errors, no overflow, 5 empty answers each (the unreadable photo's questions), about 3.1 s per question.
+    - **Run B's full run started at 21:52** (account 2, about 9.5 h). Account 2 keeps more than 6 h.
+  - **22:01, run A's smoke test passed** (account 4, started 21:56 after one re-push): Qwen3-VL-2B and InternVL3-2B both answered with letters, with no errors and no overflow, and 5 empty answers each (the unreadable photo).
+    - InternVL3-2B takes about 3.75 s per question, so its full run may need a short second session after the 11 h stop.
+    - **Run A's full run was pushed at 22:02, but it sat in Kaggle's queue until 22:56.** The RL smoke test on account 3 sat queued from 21:44 to 22:52.
+      - Each account held two queued copies, Kaggle's limit, so the 10-minute re-pushes were refused and went unreported.
+      - Fix: both notebooks were deleted, which is the only way to cancel a queued copy from the PC. Their earlier outputs were already saved here.
+      - Run A was pushed again and started at 22:57 (account 4). The RL smoke test moved to account 1, the only account with a free slot, and started at 22:55.
+      - From now on a run queued longer than 3 minutes is cancelled and pushed again.
+  - **23:07, the RL smoke test (L2 step 5b) passed** on account 1 ([results](Champion_Task/L2-step5-results/b-smoke-v2/)).
+    - Training: 2 updates on 8 questions in 0.13 h, with no non-finite losses.
+    - Uploads: the adapter went to Hugging Face after each update and to `rl-count-b/final-smoke` before any scoring.
+    - Both scorings finished. The unreadable photo's 2 questions got empty answers, scored wrong, instead of stopping the run.
+    - **The full run started at 23:08 on account 3** (about 10.5 h).
+  - **Kaggle's queue:** run A's smoke test (account 4) and the RL rerun's (account 3) have waited since about 21:00. The re-push watcher now pushes each again every 10 min while it is queued.
   - **The RL rerun's first smoke test caught a fault in the new checkpoint upload** before any long run. peft's README in the adapter folder names a temporary path, which Hugging Face refuses. That file is now skipped, and the smoke test was pushed again at 21:05.
 - **30 Nov, night: the final deliverables are due Tue 8 Dec (your go), by [Final_Deliverables_Plan.md](Final_Deliverables_Plan.md).** The weekly updates are over: update 6 onwards are records only.
   - **Due:**

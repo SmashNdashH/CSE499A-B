@@ -1,4 +1,4 @@
-# Model comparison report: every model we trained or tested (25 Nov 2026)
+# Model comparison report: every model we trained or tested (25 Nov 2026; §4.10 added 1 Dec)
 
 This report puts every model in the project side by side, scored the same way, in two families:
 
@@ -634,6 +634,39 @@ Sources: [T2b](Offline_RAG_KR2/results/t2b/README.md), [ID guard](Offline_RAG_KR
 
 ---
 
+### 4.10 Added 29 Nov – 1 Dec: small open models, the 4-bit 7B, full-size photos, a laptop CPU, reinforcement learning
+
+**Small open models, untrained, on all 10,675 questions** (L2 step 6, run B; L2 step 4's prompts and scorer; fp16, greedy, each model at its default photo size):
+
+| Model | DTR | BBR | BDC | DRE | DSR | ORR | Mean of six |
+|---|---|---|---|---|---|---|---|
+| **Our 3B (c), fp16** | 62.04 | 16.65 | 49.79 | 46.63 | 35.38 | 51.98 | **43.74** |
+| Qwen3-VL-4B, untrained | 64.02 | 7.33 | 24.45 | 23.88 | 26.21 | 54.31 | 33.37 |
+| InternVL3-2B, untrained | 49.01 | 6.48 | 28.64 | 27.94 | 22.82 | 26.92 | 26.97 |
+| Qwen3-VL-2B, untrained | 61.47 | 8.82 | 24.03 | 23.98 | 23.67 | 17.02 | 26.50 |
+| Qwen2.5-VL-3B, untrained, our run | 52.97 | 5.28 | 29.81 | 22.64 | 30.34 | 13.87 | 25.82 |
+| Qwen2.5-VL-3B, untrained, the paper | 56.1 | 5.7 | 29.9 | 21.2 | 30.8 | 13.8 | 26.25 |
+
+- **Our scorer matches the paper's:** our run of the untrained 3B scores 25.82, against the paper's 26.25.
+- **Overflow:** 443 of that run's answers (4%) overflowed in fp16 (only "!"). This notebook has no overflow fix; our 3B's row (L2 run 5) has it.
+- **Question by question (exact McNemar):**
+  - our 3B is ahead of all four beyond chance, +15.7 to +19.1 points pooled over the 10,675 questions;
+  - by task, it is ahead on every task against InternVL3-2B and the untrained Qwen2.5-VL-3B;
+  - level, with no difference beyond chance: Qwen3-VL-2B on disaster type (p = 0.92), and Qwen3-VL-4B on disaster type (p = 0.54) and relational reasoning (p = 0.29).
+- **Fair counting (2,002 questions):** ours 57.39; the four 28.9–34.2, all below the blind rule's 40.91.
+- **Clean subset (without the 186 copied after-photos):** 43.43 for ours against 33.12 or lower.
+
+Sources: [the comparison](Champion_Task/L2-step6-results/compare/README.md) ([notebook](Champion_Task/l2-step6-compare.ipynb)); runs [B](Champion_Task/L2-step6-results/full-B/L2S6/README.md) and [A](Champion_Task/L2-step6-results/full-A-session2/L2S6/README.md) (InternVL3-2B finished in a second session).
+
+**Other results:**
+
+| What | Result | Reading | Source |
+|---|---|---|---|
+| Our 7B in 4 bits (NF4), all 10,675 questions | Mean of six 37.56, against 39.20 in fp16 (p < 10⁻⁴); BBR −7.13 | The 4-bit 7B isn't level; the 7B stays in fp16 | [L3 step 7](Champion_Task/L3-results/step7/full/README.md) |
+| Our 3B (c) at full photo size | fp16 44.20, NF4 45.16; fair counting 58.49 and 54.75 | The size caveat is dropped: the smaller photos cost nothing | [L2 step 4e](Champion_Task/L2-step4-results/full-size/full/compare/README.md) |
+| C4 on a laptop CPU | 163 s per photo (SAM 3), grader 0.54 s, peak 6.85 GB; 7 of 8 outline sets match the GPU's | C4 runs with no GPU, slowly | [L3 step 8](Champion_Task/L3-results/step8/README.md) |
+| Reinforcement learning (GRPO) on counting with no options | Exact counts 22.6% → 13.7%; mean error 4.20 → 3.54 buildings; snapped 34.2% against the blind rule's 40.9% | Fails: it learned to guess toward the middle; the 3B (c) stays as trained | [L2 step 5b](Champion_Task/L2-step5-results/b-full/L2S5B/README.md) |
+
 ## 5. What the system uses now
 
 | Job | Model | Format | Where it runs | Its score |
@@ -651,8 +684,7 @@ Sources: [T2b](Offline_RAG_KR2/results/t2b/README.md), [ID guard](Offline_RAG_KR
 
 | Gap | Why it matters | What it would take |
 |---|---|---|
-| Our 7B in 4 bits on the benchmark's questions (only its memory and speed were measured) | The 4-bit 7B is the one that fits a single T4 | One benchmark run of the 4-bit 7B |
-| C4 on a CPU or in a browser | SAM 3 is 3.45 GB and was only run on a GPU, so the no-GPU map is R11 alone and loses find-then-grade's gain outside xBD | A CPU timing of SAM 3, or a smaller finder that works (EfficientSAM3 didn't) |
+| C4 in a browser | Measured on a laptop CPU on 30 Nov (163 s per photo, §4.10), not in a browser, where SAM 3's 3.45 GB doesn't fit | A smaller finder that works (EfficientSAM3 didn't) |
 | R11's 8-bit file in a browser | The browser test used R9's 8-bit file. R11's has the same size and differs only in its first layer, but it hasn't been timed there | A rerun of the T3 browser kit with R11's file |
 | The 3B (c) in Q4_K_M on all 10,675 questions | It was scored on 360 questions, at about 84 s each | About 10 days of laptop time, so not planned |
 | The 3B (b) in 4 bits | (c) was chosen, so (b) was never converted | Not needed |

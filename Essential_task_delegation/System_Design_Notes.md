@@ -250,6 +250,9 @@ Both can live in one Next.js project, with a story page and a demo page: one des
       - *Two ways to run the field model's questions:*
         - *the 3B alone (fits "about 6 GB");*
         - *a per-task split that sends disaster type, bearing bodies and scene to the 7B: 48.15% against 45.04% on the reporting half, but both models loaded, about 11 GB.*
+    - *(30 Nov) **Decided: the 3B alone,** no per-task split (Abrar: the field can't spare 11 GB).*
+    - *(29 Nov) **The 7B in 4 bits is not level** with fp16 on the benchmark: 37.56 against 39.20 (p < 10⁻⁴), so where the 7B runs, it runs in fp16 (L3 step 7).*
+    - *(30 Nov) **C4 runs on a laptop CPU:** SAM 3 takes 163.7 s per photo and the grader 0.54 s, 6.85 GB at peak; 7 of 8 outline sets match the GPU's (L3 step 8). So the full damage map is possible with no GPU, at about 3 minutes per photo; R11 alone stays the fast map.*
       - *Abrar's call. Ledger, L3.*
 - **Stretch: uploads on the public site with no server (decided 24 Oct: try it).**
   - ONNX Runtime Web can run an ONNX model in the visitor's browser, so their images never leave their device.
@@ -387,6 +390,11 @@ Both can live in one Next.js project, with a story page and a demo page: one des
   - **Option 1:** the scope is stated plainly on the website (through Aryan's app brief, part 1) and in the final report: the planning level, satellite or straight-down aerial photos, not ground or phone photos.
   - **Options 2 and 3:** the after-photo-only mode on "Try it", and R9 scored on RescueNet's drone photos, both by Tamanna, by [her Plan 4 brief](Tamanna_task_2/Plan_4/Plan_4_Brief.md).
   - **Option 4** (the 7B describing ground photos) also goes to Tamanna: a plan first (Task D of her brief), and a run only on Abrar's go.
+  - *(1 Dec) Option 3's plan is approved* ([TaskA_RescueNet_Plan.md](Tamanna_task_2/Plan_4/TaskA_RescueNet_Plan.md)):
+    - RescueNet's test split (450 photos, about 2 cm per pixel from each photo's flight data), shrunk to 0.5 m per pixel, on a CPU;
+    - the pass rule fixed before the run (building IoU at least 0.47, destroyed IoU at least 0.23);
+    - her expectation: R9 fails both.
+    - The licence pages disagree (CC0 against CC BY-NC-ND), so only numbers are shared.
 
 ## 5. Beyond Layer 1: the day-1 Layers 2–5
 

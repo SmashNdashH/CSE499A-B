@@ -1,0 +1,66 @@
+{
+ "smoke_test": true,
+ "config": {
+  "seed": 42,
+  "group": 8,
+  "temperature": 1.0,
+  "max_new_tokens": 8,
+  "lr": 0.0001,
+  "warmup_updates": 10,
+  "questions_per_update": 4,
+  "max_questions": 8,
+  "push_every_updates": 1,
+  "train_hours": 9.0,
+  "lora": {
+   "r": 16,
+   "alpha": 32,
+   "dropout": 0.0
+  },
+  "max_count": 20,
+  "clip": 1.0,
+  "eval_batch": 8,
+  "eval_questions": 16,
+  "smoke_test": true
+ },
+ "questions_trained": 8,
+ "updates": 2,
+ "groups_skipped": 1,
+ "non_finite_losses": 0,
+ "train_hours": 0.13,
+ "peak_gpu0_gb": 8.47,
+ "mean_reward_first_200": 0.275,
+ "mean_reward_last_200": 0.275,
+ "before_error": null,
+ "adapter": "AbrarAlam/disasterm3-qwen25vl3b-l2/rl-count-b/final",
+ "before": {
+  "exact_pct": 11.11,
+  "nearest_option_right_pct": 27.78,
+  "mean_abs_error": 3.19,
+  "with_a_number_pct": 88.89
+ },
+ "after": {
+  "exact_pct": 11.11,
+  "nearest_option_right_pct": 27.78,
+  "mean_abs_error": 3.19,
+  "with_a_number_pct": 88.89
+ },
+ "blind_rule_pct": 27.78,
+ "test1_after_vs_blind": {
+  "only_after_right": 5,
+  "only_blind_right": 5,
+  "p": 1.0,
+  "passes": false
+ },
+ "test2_mean_error_below_3.78": true,
+ "passes": false,
+ "after_vs_before_snapped": {
+  "only_after_right": 0,
+  "only_before_right": 0,
+  "p": 1.0
+ },
+ "mean_error_change": {
+  "observed": 0.0,
+  "low_2.5%": 0.0,
+  "high_97.5%": 0.0
+ }
+}

@@ -1,0 +1,70 @@
+{"id": "disaster_type_0", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "A"}
+{"id": "disaster_type_0", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "A"}
+{"id": "disaster_type_2", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "B"}
+{"id": "disaster_type_2", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "C"}
+{"id": "disaster_type_4", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "C"}
+{"id": "disaster_type_4", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "C"}
+{"id": "disaster_type_6", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "B"}
+{"id": "disaster_type_6", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "B"}
+{"id": "disaster_type_8", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "D"}
+{"id": "disaster_type_8", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "D"}
+{"id": "bearing_body_0", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "B, E, G"}
+{"id": "bearing_body_0", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "B, E, F, G"}
+{"id": "bearing_body_2", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "F, G"}
+{"id": "bearing_body_2", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "F, G, H"}
+{"id": "bearing_body_4", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "B, E, F, H"}
+{"id": "bearing_body_4", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "H, E, F, G"}
+{"id": "bearing_body_6", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "A, G"}
+{"id": "bearing_body_6", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "A, H"}
+{"id": "bearing_body_8", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "G"}
+{"id": "bearing_body_2293", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": ""}
+{"id": "bearing_body_8", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "G, H"}
+{"id": "bearing_body_2293", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": ""}
+{"id": "building_damage_counting_0", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "C"}
+{"id": "building_damage_counting_0", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "C"}
+{"id": "building_damage_counting_2", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "D"}
+{"id": "building_damage_counting_2", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "B"}
+{"id": "building_damage_counting_4", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "C"}
+{"id": "building_damage_counting_4", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "D"}
+{"id": "building_damage_counting_6", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "C"}
+{"id": "building_damage_counting_6", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "D"}
+{"id": "building_damage_counting_8", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "B"}
+{"id": "building_damage_counting_2528", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": ""}
+{"id": "building_damage_counting_3915", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": ""}
+{"id": "building_damage_counting_8", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "B"}
+{"id": "building_damage_counting_2528", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": ""}
+{"id": "building_damage_counting_3915", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": ""}
+{"id": "road_damage_counting_0", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "A"}
+{"id": "road_damage_counting_0", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "E"}
+{"id": "road_damage_counting_2", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "C"}
+{"id": "road_damage_counting_2", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "B"}
+{"id": "road_damage_counting_4", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "A"}
+{"id": "road_damage_counting_4", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "E"}
+{"id": "road_damage_counting_6", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "A"}
+{"id": "road_damage_counting_6", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "C"}
+{"id": "road_damage_counting_7", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "D"}
+{"id": "road_damage_counting_1936", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": ""}
+{"id": "road_damage_counting_7", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "C"}
+{"id": "road_damage_counting_1936", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": ""}
+{"id": "landuse_0", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "D, H"}
+{"id": "landuse_0", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "D, H"}
+{"id": "landuse_1", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "A, C, D, G, H"}
+{"id": "landuse_1", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "A, C, D, F, H"}
+{"id": "landuse_2", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "A, G"}
+{"id": "landuse_2", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "A, D, H"}
+{"id": "landuse_3", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "B, D, G, H"}
+{"id": "landuse_3", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "G, H"}
+{"id": "landuse_4", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "D, H"}
+{"id": "landuse_1936", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": ""}
+{"id": "landuse_4", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "D, H"}
+{"id": "landuse_1936", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": ""}
+{"id": "relational_reasoning_qa_0", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "E"}
+{"id": "relational_reasoning_qa_0", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "A"}
+{"id": "relational_reasoning_qa_1", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "E"}
+{"id": "relational_reasoning_qa_1", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "A"}
+{"id": "relational_reasoning_qa_2", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "E"}
+{"id": "relational_reasoning_qa_2", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "E"}
+{"id": "relational_reasoning_qa_6", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "B"}
+{"id": "relational_reasoning_qa_6", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "B"}
+{"id": "relational_reasoning_qa_7", "model": "Qwen/Qwen2.5-VL-3B-Instruct", "answer": "D"}
+{"id": "relational_reasoning_qa_7", "model": "Qwen/Qwen3-VL-4B-Instruct", "answer": "E"}

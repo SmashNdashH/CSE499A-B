@@ -1,0 +1,106 @@
+[{"stream_name":"stderr","time":6.88170984,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.881748407,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.833974873,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.834005146,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.834010748,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.834015128,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.437225143,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.437259932,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.437263852,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.437266372,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":22.629451011,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'peft': '0.22.0', 'bitsandbytes': '0.50.2'}, python 3.13.16; torchao: not installed\n"}
+,{"stream_name":"stdout","time":22.633211642,"data":"  GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":52.687540784,"data":"✓ L2 step 5b  [SMOKE TEST]: config {'seed': 42, 'group': 8, 'temperature': 1.0, 'max_new_tokens': 8, 'lr': 0.0001, 'warmup_updates': 10, 'questions_per_update': 4, 'max_questions': 8, 'push_every_updates': 1, 'train_hours': 9.0, 'lora': {'r': 16, 'alpha': 32, 'dropout': 0.0}, 'max_count': 20, 'clip': 1.0, 'eval_batch': 8, 'eval_questions': 16, 'smoke_test': True}\n"}
+,{"stream_name":"stdout","time":56.370047558,"data":"✓ 8 training questions used (of 7,103; 0 with a photo missing; truth 1-20, held-out photos left out); 18 fair benchmark questions; 0 with an image missing\n"}
+,{"stream_name":"stdout","time":56.370084694,"data":"saster image:\n"}
+,{"stream_name":"stdout","time":56.37009096,"data":"\u003cimage\u003e\n"}
+,{"stream_name":"stdout","time":56.370096275,"data":"\n"}
+,{"stream_name":"stdout","time":56.370101033,"data":"Question: Count the buildings that were partially damaged in the incident.\n"}
+,{"stream_name":"stdout","time":56.370106299,"data":"\n"}
+,{"stream_name":"stdout","time":56.370110826,"data":"Your task is to respond with ONLY the number (e.g., 7). Do not include any explanation or other text. | truth 13\n"}
+,{"stream_name":"stdout","time":157.452901872,"data":"✓ The starting model (the 3B (c) in 4 bits) is scoring the fair questions on GPU 1\n"}
+,{"stream_name":"stdout","time":162.265955326,"data":"✓ Policy: the 3B (c) in 4 bits + LoRA r16 on 252 projections, 29,933,568 trainable parameters; the vision part frozen, with the fix\n"}
+,{"stream_name":"stderr","time":178.392841031,"data":"[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.\n"}
+,{"stream_name":"stderr","time":178.392883136,"data":"\n"}
+,{"stream_name":"stderr","time":178.392887989,"data":"[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.\n"}
+,{"stream_name":"stdout","time":414.614734827,"data":"  pushed update 1 to AbrarAlam/disasterm3-qwen25vl3b-l2/rl-count-b/checkpoints\n"}
+,{"stream_name":"stdout","time":414.615521611,"data":"update 1: questions 4, mean reward (last 10 updates) 0.350, grad norm 3.236, skipped groups 0, 63.1 s per question\n"}
+,{"stream_name":"stdout","time":620.718882246,"data":"  pushed update 2 to AbrarAlam/disasterm3-qwen25vl3b-l2/rl-count-b/checkpoints\n"}
+,{"stream_name":"stdout","time":620.719935153,"data":"update 2: questions 8, mean reward (last 10 updates) 0.275, grad norm 1.757, skipped groups 1, 57.3 s per question\n"}
+,{"stream_name":"stdout","time":623.624441776,"data":"✓ Pushed the trained adapter to AbrarAlam/disasterm3-qwen25vl3b-l2/rl-count-b/final-smoke, before scoring\n"}
+,{"stream_name":"stdout","time":623.624471144,"data":"✓ Trained on 8 questions in 0.13 h (2 updates, 1 groups skipped, 0 non-finite losses); peak GPU 0 memory 8.47 GB\n"}
+,{"stream_name":"stdout","time":659.125979391,"data":"{\n"}
+,{"stream_name":"stdout","time":659.126042431,"data":" \"smoke_test\": true,\n"}
+,{"stream_name":"stdout","time":659.126051025,"data":" \"config\": {\n"}
+,{"stream_name":"stdout","time":659.126056641,"data":"  \"seed\": 42,\n"}
+,{"stream_name":"stdout","time":659.126061728,"data":"  \"group\": 8,\n"}
+,{"stream_name":"stdout","time":659.126066734,"data":"  \"temperature\": 1.0,\n"}
+,{"stream_name":"stdout","time":659.126071779,"data":"  \"max_new_tokens\": 8,\n"}
+,{"stream_name":"stdout","time":659.126076802,"data":"  \"lr\": 0.0001,\n"}
+,{"stream_name":"stdout","time":659.126081764,"data":"  \"warmup_updates\": 10,\n"}
+,{"stream_name":"stdout","time":659.126086734,"data":"  \"questions_per_update\": 4,\n"}
+,{"stream_name":"stdout","time":659.126091774,"data":"  \"max_questions\": 8,\n"}
+,{"stream_name":"stdout","time":659.126098812,"data":"  \"push_every_updates\": 1,\n"}
+,{"stream_name":"stdout","time":659.12610816,"data":"  \"train_hours\": 9.0,\n"}
+,{"stream_name":"stdout","time":659.12611178,"data":"  \"lora\": {\n"}
+,{"stream_name":"stdout","time":659.126115332,"data":"   \"r\": 16,\n"}
+,{"stream_name":"stdout","time":659.126136511,"data":"   \"alpha\": 32,\n"}
+,{"stream_name":"stdout","time":659.126142356,"data":"   \"dropout\": 0.0\n"}
+,{"stream_name":"stdout","time":659.126148098,"data":"  },\n"}
+,{"stream_name":"stdout","time":659.126153808,"data":"  \"max_count\": 20,\n"}
+,{"stream_name":"stdout","time":659.126159464,"data":"  \"clip\": 1.0,\n"}
+,{"stream_name":"stdout","time":659.126164884,"data":"  \"eval_batch\": 8,\n"}
+,{"stream_name":"stdout","time":659.126169697,"data":"  \"eval_questions\": 16,\n"}
+,{"stream_name":"stdout","time":659.126174647,"data":"  \"smoke_test\": true\n"}
+,{"stream_name":"stdout","time":659.126179551,"data":" },\n"}
+,{"stream_name":"stdout","time":659.126184378,"data":" \"questions_trained\": 8,\n"}
+,{"stream_name":"stdout","time":659.126189735,"data":" \"updates\": 2,\n"}
+,{"stream_name":"stdout","time":659.126194897,"data":" \"groups_skipped\": 1,\n"}
+,{"stream_name":"stdout","time":659.126199672,"data":" \"non_finite_losses\": 0,\n"}
+,{"stream_name":"stdout","time":659.126204554,"data":" \"train_hours\": 0.13,\n"}
+,{"stream_name":"stdout","time":659.12620947,"data":" \"peak_gpu0_gb\": 8.47,\n"}
+,{"stream_name":"stdout","time":659.12621658,"data":" \"mean_reward_first_200\": 0.275,\n"}
+,{"stream_name":"stdout","time":659.126226164,"data":" \"mean_reward_last_200\": 0.275,\n"}
+,{"stream_name":"stdout","time":659.126244257,"data":" \"before_error\": null,\n"}
+,{"stream_name":"stdout","time":659.12625998,"data":" \"adapter\": \"AbrarAlam/disasterm3-qwen25vl3b-l2/rl-count-b/final\",\n"}
+,{"stream_name":"stdout","time":659.12626466,"data":" \"before\": {\n"}
+,{"stream_name":"stdout","time":659.12626862,"data":"  \"exact_pct\": 11.11,\n"}
+,{"stream_name":"stdout","time":659.12627268,"data":"  \"nearest_option_right_pct\": 27.78,\n"}
+,{"stream_name":"stdout","time":659.126276578,"data":"  \"mean_abs_error\": 3.19,\n"}
+,{"stream_name":"stdout","time":659.126280555,"data":"  \"with_a_number_pct\": 88.89\n"}
+,{"stream_name":"stdout","time":659.126284535,"data":" },\n"}
+,{"stream_name":"stdout","time":659.126288323,"data":" \"after\": {\n"}
+,{"stream_name":"stdout","time":659.126292151,"data":"  \"exact_pct\": 11.11,\n"}
+,{"stream_name":"stdout","time":659.126296107,"data":"  \"nearest_option_right_pct\": 27.78,\n"}
+,{"stream_name":"stdout","time":659.1263,"data":"  \"mean_abs_error\": 3.19,\n"}
+,{"stream_name":"stdout","time":659.126303847,"data":"  \"with_a_number_pct\": 88.89\n"}
+,{"stream_name":"stdout","time":659.126307732,"data":" },\n"}
+,{"stream_name":"stdout","time":659.126311564,"data":" \"blind_rule_pct\": 27.78,\n"}
+,{"stream_name":"stdout","time":659.126322611,"data":" \"test1_after_vs_blind\": {\n"}
+,{"stream_name":"stdout","time":659.126352884,"data":"  \"only_after_right\": 5,\n"}
+,{"stream_name":"stdout","time":659.126358363,"data":"  \"only_blind_right\": 5,\n"}
+,{"stream_name":"stdout","time":659.126362403,"data":"  \"p\": 1.0,\n"}
+,{"stream_name":"stdout","time":659.126366217,"data":"  \"passes\": false\n"}
+,{"stream_name":"stdout","time":659.126370114,"data":" },\n"}
+,{"stream_name":"stdout","time":659.126373906,"data":" \"test2_mean_error_below_3.78\": true,\n"}
+,{"stream_name":"stdout","time":659.126377901,"data":" \"passes\": false,\n"}
+,{"stream_name":"stdout","time":659.126381748,"data":" \"after_vs_before_snapped\": {\n"}
+,{"stream_name":"stdout","time":659.126385748,"data":"  \"only_after_right\": 0,\n"}
+,{"stream_name":"stdout","time":659.126389497,"data":"  \"only_before_right\": 0,\n"}
+,{"stream_name":"stdout","time":659.126393335,"data":"  \"p\": 1.0\n"}
+,{"stream_name":"stdout","time":659.126397185,"data":" },\n"}
+,{"stream_name":"stdout","time":659.126400885,"data":" \"mean_error_change\": {\n"}
+,{"stream_name":"stdout","time":659.126404774,"data":"  \"observed\": 0.0,\n"}
+,{"stream_name":"stdout","time":659.126408648,"data":"  \"low_2.5%\": 0.0,\n"}
+,{"stream_name":"stdout","time":659.126412667,"data":"  \"high_97.5%\": 0.0\n"}
+,{"stream_name":"stdout","time":659.126426397,"data":" }\n"}
+,{"stream_name":"stdout","time":659.12644345,"data":"}\n"}
+,{"stream_name":"stderr","time":665.035499801,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":665.03553697,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":665.371638229,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":665.371683548,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":666.223722959,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":666.329973839,"data":"[NbConvertApp] Writing 275985 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":668.92651166,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":669.633473535,"data":"[NbConvertApp] Writing 636495 bytes to __results__.html\n"}
+]
