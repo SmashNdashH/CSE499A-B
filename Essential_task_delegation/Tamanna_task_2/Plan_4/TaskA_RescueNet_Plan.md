@@ -11,6 +11,7 @@
 | Counts | 4,494 photos: train 3,595, validation 449, **test 450**. The test zip holds 450 photos (`test-org-img/*.jpg`) and their 450 masks (`test-label-img/*_lab.png`). |
 | Scale | Read from each photo's own header: about **2.0 cm per pixel** (61 m flying height, camera pointing straight down). Each photo is shrunk to **0.5 m per pixel**, about **162 × 122 pixels**. 1.25 m per pixel (about 65 × 49) is reported beside it and decides nothing. |
 | First cell | Section 6, ready to paste into the notebook. |
+| Kaggle | My account, beside Abrar's `l2-step6-small-vlm-benchmark` run, which I don't stop or touch. A0 and A1 both run on CPU, so Task A uses **none** of the account's GPU hours. They stay for Abrar's run and, if needed, A2 after the Saturday reset. |
 
 ## 1. Source and counts
 
@@ -63,17 +64,26 @@ Here 43.27 mm is a full frame's diagonal. For these photos that is 61 × 43.27 /
 
 ## 4. Steps
 
-**A0: the data (no scoring)**
-- The notebook downloads `segmentation-testset.zip` from figshare itself, with Internet on, and checks its MD5. The zip is deleted when the session ends, so no copy is kept anywhere. **Fallback, as the brief says:** a private Kaggle dataset on my account, with the zip unchanged.
-- Checks, which stop the run if they fail:
+**A0: the data, a private Kaggle dataset (no scoring, no GPU)**
+- A small CPU notebook on my account, `taska-a0-rescuenet-download`, downloads `segmentation-testset.zip` from figshare into its output and checks the MD5:
+  ```python
+  !wget -q https://ndownloader.figshare.com/files/40583084 -O /kaggle/working/segmentation-testset.zip
+  import hashlib; h = hashlib.md5(open("/kaggle/working/segmentation-testset.zip", "rb").read()).hexdigest()
+  assert h == "6dbd095cf14d9ddfdf1312d5f1949aeb", h
+  ```
+- Its output becomes a **private** dataset, `tamannamou123/rescuenet-test`, holding the zip unchanged. Nothing passes through my PC.
+- Fallback: download the zip on my PC and upload it on Kaggle's website as the same private dataset.
+- A1 reads the photos straight from the zip, or from its folders if Kaggle unzipped it.
+- Checks in A1, which stop the run if they fail:
   - 450 photos and 450 masks, paired by name (`10794.jpg` with `10794_lab.png`);
   - each mask the same size as its photo, with values 0 to 10;
   - each photo has a flying height and a full-frame focal length in its header;
   - every GSD between 1 and 5 cm.
 - Reported, deciding nothing: the GSD spread (smallest, median, largest), the share of photos whose camera points within 5° of straight down, and how many photos hold each building class.
 
-**A1: the score (Kaggle, my account)**
-- R9's checkpoint from Abrar's private Kaggle dataset `abrarmohammedtanzim/disasterm3-r11-r9-checkpoints` (shared on request), found as in E5 step 2.
+**A1: the score (Kaggle, my account, CPU)**
+- **On CPU, not GPU.** Shrunk to 0.5 m, a photo is about 162 × 122 pixels, so R9's 8 views of all 450 photos are a small job. E5's code already falls back to the CPU (`DEVICE = "cuda" if available else "cpu"`), so no line changes. The smoke test (8 photos) shows whether CPU is fast enough. If it isn't, I ask Abrar before switching to a GPU.
+- R9's checkpoint from Abrar's private Kaggle dataset `abrarmohammedtanzim/disasterm3-r11-r9-checkpoints`, which he shares once he has OK'd this plan. It's found as in E5 step 2.
 - E5 step 2's prediction code, word for word: ImageNet normalisation, padding to a multiple of 32 by reflection, the 8 views, one confusion matrix over the whole test set. Every change is listed in the first cell.
 - The rule is applied at 0.5 m with 8-view test-time augmentation (TTA), as the brief says.
 
@@ -89,7 +99,7 @@ The README (source, licence, counts, the GSD spread, the rule's result, the scor
 # Task A, step A1 · R9 on RescueNet's drone photos (test split)
 
 Plan 4, Task A ([Plan_4_Brief.md](Plan_4_Brief.md) §2; plan: [TaskA_RescueNet_Plan.md](TaskA_RescueNet_Plan.md)).
-Owner: Tamanna. Kaggle (my account), GPU T4.
+Owner: Tamanna. Kaggle (my account), CPU: no GPU hours.
 
 **Why**
 - Our system reads satellite photos (0.3–2.8 m per pixel). Rescue teams often fly drones, whose photos also look
@@ -103,7 +113,7 @@ Owner: Tamanna. Kaggle (my account), GPU T4.
   bytes, MD5 6dbd095cf14d9ddfdf1312d5f1949aeb. It holds 450 photos (4000 × 3000 JPEG) and 450 masks.
 - Licence: figshare says CC0; the GitHub README says CC BY-NC-ND 4.0. We follow the stricter terms: cited,
   non-commercial, and no photo, mask or picture drawn from them is shared. This notebook saves numbers only.
-- Downloaded into this session and checked by MD5; nothing is kept.
+- Read from my private Kaggle dataset `tamannamou123/rescuenet-test`: the figshare zip, unchanged, checked by MD5 in A0.
 
 **Classes, fixed before the run** (the same as DisasterM3's mapping, D5):
 
@@ -164,7 +174,7 @@ If it fails, a fine-tune on RescueNet's training split (A2) is future work, and 
 - At 1.25 m: lower still, since a house becomes about 10 pixels.
 
 **Checks that stop the run**
-- The zip's MD5 matches.
+- The zip's MD5 matches (if Kaggle unzipped it, the 450 + 450 file names match the zip's list instead).
 - 450 photos and 450 masks, paired by name, each mask the same size as its photo, with values 0–10.
 - Every photo has a height and a full-frame focal length in its header.
 - Every GSD is between 1 and 5 cm.
@@ -178,8 +188,10 @@ the photos holding each building class; the standard (no-TTA) scores.
 masks or pictures are saved.
 
 **How to run on Kaggle**
-1. Settings: GPU T4 and Internet on. Attach `abrarmohammedtanzim/disasterm3-r11-r9-checkpoints`. If
-   `find_checkpoint` doesn't find R9 there, add the secret `HF_TOKEN`, as in E5 step 2.
+1. Settings: Accelerator **None** (CPU) and Internet on (for Cell 1's pinned install). Attach
+   `tamannamou123/rescuenet-test` and `abrarmohammedtanzim/disasterm3-r11-r9-checkpoints`. If `find_checkpoint`
+   doesn't find R9 there, add the secret `HF_TOKEN`, as in E5 step 2. Abrar's `l2-step6-small-vlm-benchmark`
+   notebook on this account is left alone.
 2. Run All with `SMOKE_TEST = True` (8 photos).
 3. Then set `SMOKE_TEST = False` and Save & Run All (Commit).
 ```
