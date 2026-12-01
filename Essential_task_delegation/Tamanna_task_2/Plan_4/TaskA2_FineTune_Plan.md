@@ -1,6 +1,10 @@
 # Task A2 plan: a short fine-tune of R9 on RescueNet's drone photos
 
-**Owner:** Tamanna. **Why:** A1 failed both bars. At 0.5 m with TTA, R9 scored building IoU 0.3182 and destroyed IoU 0.0994 ([A1 README](TaskA_RescueNet_README.md)). **Status:** sent to Abrar for his OK; nothing has run yet. Abrar said yes to A2 on 1 Dec, to run on my Kaggle account before the GPU reset on Sat 5 Dec, 06:00, with about 5 GPU hours.
+**Owner:** Tamanna. **Why:** A1 failed both bars. At 0.5 m with TTA, R9 scored building IoU 0.3182 and destroyed IoU 0.0994 ([A1 README](TaskA_RescueNet_README.md)). **Status:** **approved by Abrar on 1 Dec 2026.** The expectation stays as written. He added one thing: every photo is hashed by its pixels across train, validation and test before training (section 1). It runs on my Kaggle account before the GPU reset on Sat 5 Dec, 06:00, with about 5 GPU hours. **Notebooks:**
+- [taska-a2-0-train-data.ipynb](taska-a2-0-train-data.ipynb)
+- [taska-a2-0-val-data.ipynb](taska-a2-0-val-data.ipynb)
+- [taska-a2-1-finetune-r9.ipynb](taska-a2-1-finetune-r9.ipynb)
+- [taska-a2-2-test-once.ipynb](taska-a2-2-test-once.ipynb)
 
 ## 1. Data: two private Kaggle datasets (CPU, no GPU hours)
 
@@ -13,6 +17,10 @@
   - downloads the zip and checks its size and MD5 (read in 16 MB chunks), as A0 did;
   - checks the photos and masks as A1 did: paired by name, the same size, mask values 0–10, flight data in every header, every GSD between 1 and 5 cm;
   - shrinks every photo to **0.5 m per pixel** with A1's own code: each photo's GSD from its header, `INTER_AREA` for photos, `INTER_NEAREST` for masks, and the same class mapping (2 → intact, 3 and 4 → damaged, 5 → destroyed, everything else → background).
+- **Abrar's addition (1 Dec):** every photo is hashed by content (MD5 of its decoded pixels).
+  - The validation notebook runs second. It also hashes the 450 test photos: it decodes them only, reads no test mask and scores nothing.
+  - It then reports how many photos are identical across the three splits, before training starts.
+  - Any test photo that also appears in train or validation is listed, and A2-2 scores the test both with and without them.
 - The output (the zip unchanged, plus the small 0.5 m arrays) becomes the private dataset. The training zip is 17.4 GiB, which fits Kaggle's 19.5 GiB output limit. The two splits go in separate notebooks because together they would not fit.
 - This is RescueNet's official split. Photos from the same flights fall in all three splits, so A2 measures **the same storm seen by the same drone**, not a new event.
 
@@ -41,6 +49,8 @@ The loaders read A2-0's arrays instead of image files. There is no Hugging Face 
   - the checkpoint is A2's chosen epoch;
   - the output folder is `TaskA2-RescueNet/`.
 - There is no smoke test on the test split, because A1 already proved the pipeline. It runs once on CPU, with the same 7 checks and the same scoring.
+- It also checks that the checkpoint's MD5 matches A2-1's full-run `choice.json`.
+- Every score is given for all 450 test photos and again without the duplicates found in A2-0.
 - **The bars are the same:** at 0.5 m with TTA on the 450 test photos, the fine-tuned model passes if its building IoU is **≥ 0.47** and its destroyed IoU is **≥ 0.23**. A1's R9 numbers are reported beside it.
 
 **My expectation, written before the run:** it passes both, with building IoU 0.55 to 0.75 and destroyed IoU 0.25 to 0.45. Damaged stays the weakest class.
@@ -49,7 +59,7 @@ The loaders read A2-0's arrays instead of image files. There is no Hugging Face 
 
 | Step | Estimate |
 |---|---|
-| GPU smoke test: 1 epoch on 64 photos, validation on 16 photos; prints minutes per epoch. Then I stop the session. | about 0.1 h |
+| GPU smoke test: one full epoch on all 3,595 photos, plus a full validation, so the minutes per epoch are measured rather than scaled from 64 photos (changed while building). Then I stop the session. On a T4: Kaggle's current PyTorch build no longer supports the P100. | about 0.1 h |
 | Training: 40 epochs × 449 batches of 128 × 128. R9's epoch was 724 batches of 768 × 768 in 9.2 min, which is 36 times more pixels per batch. | about 0.4 h |
 | Validation with TTA every epoch: 40 × 449 photos | about 0.6 h |
 | Set-up (pinned install, loading data) | about 0.1 h |
