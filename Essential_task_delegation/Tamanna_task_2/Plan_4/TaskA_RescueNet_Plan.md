@@ -1,6 +1,6 @@
 # Task A plan: R9 on RescueNet's drone photos
 
-**Owner:** Tamanna. **From:** [Plan_4_Brief.md](Plan_4_Brief.md), section 2. **Status:** plan for Abrar, 1 Dec 2026. **Nothing has been run.** No RescueNet photo or mask has been downloaded. The facts below come from the official pages and from reading the zips' file lists and three validation photos' headers.
+**Owner:** Tamanna. **From:** [Plan_4_Brief.md](Plan_4_Brief.md), section 2. **Status:** **approved by Abrar on 1 Dec 2026**, with one change: the MD5 is read in 16 MB chunks. Notebooks: [taska-a0-rescuenet-download.ipynb](taska-a0-rescuenet-download.ipynb) (A0) and [taska-a1-r9-rescuenet.ipynb](taska-a1-r9-rescuenet.ipynb) (A1, first cell = section 6). The facts below come from the official pages and from reading the zips' file lists and three validation photos' headers.
 
 ## In short
 
@@ -68,8 +68,12 @@ Here 43.27 mm is a full frame's diagonal. For these photos that is 61 × 43.27 /
 - A small CPU notebook on my account, `taska-a0-rescuenet-download`, downloads `segmentation-testset.zip` from figshare into its output and checks the MD5:
   ```python
   !wget -q https://ndownloader.figshare.com/files/40583084 -O /kaggle/working/segmentation-testset.zip
-  import hashlib; h = hashlib.md5(open("/kaggle/working/segmentation-testset.zip", "rb").read()).hexdigest()
-  assert h == "6dbd095cf14d9ddfdf1312d5f1949aeb", h
+  import hashlib
+  h = hashlib.md5()
+  with open("/kaggle/working/segmentation-testset.zip", "rb") as f:
+      for b in iter(lambda: f.read(1 << 24), b""):   # 16 MB at a time (Abrar's change of 1 Dec)
+          h.update(b)
+  assert h.hexdigest() == "6dbd095cf14d9ddfdf1312d5f1949aeb", h.hexdigest()
   ```
 - Its output becomes a **private** dataset, `tamannamou123/rescuenet-test`, holding the zip unchanged. Nothing passes through my PC.
 - Fallback: download the zip on my PC and upload it on Kaggle's website as the same private dataset.
