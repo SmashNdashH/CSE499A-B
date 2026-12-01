@@ -21,7 +21,7 @@ The paper reports what has finished by 6 Dec. Anything still running then is sta
 |---|---|---|---|---|
 | The 3B (c) trained again with seed 7, then scored | Abrar's accounts | The 3B's seed noise | 3 Dec | Session 4 running (step 124 of 211 after session 3). Sessions 5–6 on account 3 on 2 Dec, once Abrar shares `l2-step1-new-teacher` with it; scoring 3 Dec |
 | The reinforcement-learning rerun (L2 step 5b) | Abrar's accounts | Counting with no options | 2 Dec | **Done 1 Dec: fails** (34.2% snapped, against the blind rule's 40.9%; mean error 4.20 → 3.54). "What didn't work" |
-| The small open models, untrained (L2 step 6) | Abrar's accounts | The six tasks, against models of our size | 2 Dec | Run B done: Qwen3-VL-4B 33.37, Qwen2.5-VL-3B 25.82, ours 43.74. **Done 1 Dec:** Qwen3-VL-2B 26.50, InternVL3-2B 26.97; ours ahead of all four beyond chance ([comparison](Champion_Task/L2-step6-results/compare/README.md)) |
+| The small open models, untrained (L2 step 6) | Abrar's accounts | The six tasks, against models of our size | 2 Dec | Run B done: Qwen3-VL-4B 33.37, Qwen2.5-VL-3B 26.55 with the overflow fix (25.82 without), ours 43.74. **Done 1 Dec:** Qwen3-VL-2B 26.50, InternVL3-2B 26.97; ours ahead of all four beyond chance ([comparison](Champion_Task/L2-step6-results/compare/README.md)) |
 | Layer 3 step 3 (the diffusion fine-tune, InstructPix2Pix-style) | Ridita | Generated before-photos | **6 Dec** (was 8 Dec) | Compressor check passed; training next |
 | Layer 3's write-up | Ridita | The paper's Layer 3 paragraph | **6 Dec** (was 12 Dec) | — |
 | A second diffusion model on a rented GPU | Ridita | — | Only if it fits before 6 Dec; otherwise future work | Plan sent |

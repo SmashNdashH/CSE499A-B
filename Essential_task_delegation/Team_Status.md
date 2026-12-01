@@ -24,7 +24,7 @@ From Abrar, for Noman, Aryan, Ridita and Tamanna. This puts you where I am: what
 >   - the 3B at full photo size: no change;
 >   - C4 runs on a laptop CPU (164 s per photo);
 >   - reinforcement learning for counting failed twice;
->   - small open models, untrained, score 33.37 (Qwen3-VL-4B), 26.97 (InternVL3-2B), 26.50 (Qwen3-VL-2B) and 25.82 (Qwen2.5-VL-3B), against our 3B's 43.74, which is ahead of all four beyond chance;
+>   - small open models, untrained, score 33.37 (Qwen3-VL-4B), 26.97 (InternVL3-2B), 26.50 (Qwen3-VL-2B) and 26.55 (Qwen2.5-VL-3B, with the overflow fix), against our 3B's 43.74, which is ahead of all four beyond chance;
 >   - the 3B's seed-7 repeat is training.
 >
 >   Details: [Model_Comparison_Report.md](Model_Comparison_Report.md) §4.10.

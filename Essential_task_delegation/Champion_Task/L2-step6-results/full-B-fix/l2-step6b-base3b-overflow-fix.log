@@ -1,0 +1,36 @@
+[{"stream_name":"stderr","time":6.70123064,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.701276735,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.617211979,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.617248364,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.6172520200000005,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.617254749,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.215579336,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.215609363,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.215614095,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.215619578,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":25.502144932,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'peft': '0.22.0', 'bitsandbytes': '0.50.2'}, python 3.13.16; torchao: not installed\n"}
+,{"stream_name":"stdout","time":25.505643815,"data":"  GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":50.624815462,"data":"✓ L2 step 6, run B-fix: ['Qwen/Qwen2.5-VL-3B-Instruct']\n"}
+,{"stream_name":"stdout","time":52.07540695,"data":"✓ 10,675 optical questions {'BDC': 3583, 'DSR': 2007, 'BBR': 2006, 'DRE': 1868, 'ORR': 858, 'DTR': 353}; 0 with an image missing (counted wrong)\n"}
+,{"stream_name":"stdout","time":52.999166308,"data":"overflowed answers from run B, asked again: {'Qwen/Qwen2.5-VL-3B-Instruct': 443}\n"}
+,{"stream_name":"stdout","time":52.999201941,"data":"{'Qwen/Qwen2.5-VL-3B-Instruct': '10,232 already answered'}\n"}
+,{"stream_name":"stdout","time":1979.79515814,"data":"All answered after 0.52 h; seconds: {'Qwen/Qwen2.5-VL-3B-Instruct': 1880.2}; peak GPU memory: {'Qwen/Qwen2.5-VL-3B-Instruct': 9.13}; errors: none\n"}
+,{"stream_name":"stdout","time":1979.996169226,"data":"task  questions  Qwen2.5-VL-3B-Instruct_%  our_3B_c_fp16_%  base_3B_paper_%\n"}
+,{"stream_name":"stdout","time":1979.996193334,"data":" DTR        353                     55.24            62.04             56.1\n"}
+,{"stream_name":"stdout","time":1979.99619908,"data":" BBR       2006                      5.53            16.65              5.7\n"}
+,{"stream_name":"stdout","time":1979.99620429,"data":" BDC       3583                     30.76            49.79             29.9\n"}
+,{"stream_name":"stdout","time":1979.996209663,"data":" DRE       1868                     23.23            46.63             21.2\n"}
+,{"stream_name":"stdout","time":1979.996215368,"data":" DSR       2007                     30.64            35.38             30.8\n"}
+,{"stream_name":"stdout","time":1979.996220853,"data":" ORR        858                     13.87            51.98             13.8\n"}
+,{"stream_name":"stdout","time":1979.996227175,"data":"\n"}
+,{"stream_name":"stdout","time":1979.996232507,"data":"Mean of six: {'Qwen2.5-VL-3B-Instruct': 26.55}; overflowed: {'Qwen2.5-VL-3B-Instruct': 0}; empty answers: {'Qwen2.5-VL-3B-Instruct': 8}; complete: True\n"}
+,{"stream_name":"stdout","time":1980.056059764,"data":"✓ Wrote /kaggle/working/L2S6B\n"}
+,{"stream_name":"stderr","time":1986.030834519,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1986.030886332,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1986.191416702,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1986.191464136,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1987.001316802,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1987.100408494,"data":"[NbConvertApp] Writing 203783 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1989.70271434,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1990.355873834,"data":"[NbConvertApp] Writing 539625 bytes to __results__.html\n"}
+]

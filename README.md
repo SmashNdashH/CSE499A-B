@@ -417,7 +417,7 @@ All our language models are Qwen2.5-VL models (Alibaba's Qwen team), trained wit
 | 6 | Two ways to distil a 3B (L2, Nov) | (b) learns the 7B's probabilities; (c) learns the 7B's checked answers plus 806 options examples | (c) 45.12 against (b) 35.95, on 1,962 held-out training questions (p < 0.0001) | — | **(c) chosen** before the benchmark was opened ([L2 step 3](Essential_task_delegation/Champion_Task/L2-step3-results/full/L2S3/README.md)) |
 | 7 | The overflow fix (23 Nov) | One vision layer overflowed in fp16 (327 broken answers); it now runs at full precision | 0 broken answers | — | **The fix is in every 3B run** |
 | 8 | The 3B (c) on the benchmark (24 Nov) | All six tasks, fp16 and 4 bits | **43.74** fp16, **44.49** 4 bits (no difference beyond chance) | Its teacher 39.20; the paper's fine-tuned 7B 40.45 and 8B 41.73; GPT-4.1 42.28 | **The 3B is the field model**; it is ahead of every model in the paper's Table 2 ([comparison](Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/README.md)) |
-| 9 | Small open models, untrained (L2 step 6, 1 Dec) | Qwen3-VL-4B, InternVL3-2B, Qwen3-VL-2B and the untrained Qwen2.5-VL-3B, with our prompts and scorer | 33.37, 26.97, 26.50 and 25.82 (the paper: 26.25 for the last, so our scorer matches) | Our 3B: 43.74, ahead of all four beyond chance | **Our training, not model size, makes the difference** ([comparison](Essential_task_delegation/Champion_Task/L2-step6-results/compare/README.md)) |
+| 9 | Small open models, untrained (L2 step 6, 1 Dec) | Qwen3-VL-4B, InternVL3-2B, Qwen3-VL-2B and the untrained Qwen2.5-VL-3B, with our prompts and scorer | 33.37, 26.97, 26.50 and 26.55 (the last with the overflow fix; the paper: 26.25, so our scorer matches) | Our 3B: 43.74, ahead of all four beyond chance | **Our training, not model size, makes the difference** ([comparison](Essential_task_delegation/Champion_Task/L2-step6-results/compare/README.md)) |
 | 10 | Is the counting real? (L2 step 4d) | The 3B asked for a plain number, with no options | Right on 35.6% once snapped to the nearest option | Blind rule: 40.9% | **Its counting lead comes from reading the options**; reported counts come from the map |
 | 11 | Full photo size (L2 step 4e, 30 Nov) | The 3B at full size instead of 756 px | 44.20 fp16, 45.16 4 bits | 43.74 and 44.49 | **Within 1 point: the photo-size caveat is dropped** |
 | 12 | Hand-off to the 7B (L3) | The 3B passes a question to the 7B when unsure | The rule set the threshold to zero: the 3B alone (45.04) beats the 7B alone (39.31) | A per-task split: 48.15, but both models loaded (about 11 GB) | **The 3B answers everything**; no split (decided 30 Nov) ([hand-off](Essential_task_delegation/Champion_Task/L3-results/full/L3/handoff/README.md)) |
@@ -451,16 +451,16 @@ All our language models are Qwen2.5-VL models (Alibaba's Qwen team), trained wit
 | 17 | Qwen2.5-VL-7B | paper | 66.6 | 4.7 | 34.2 | 29.3 | 28.3 | 23.9 | 31.17 |
 | 18 | InternVL3-2B, untrained | our run | 49.01 | 6.48 | 28.64 | 27.94 | 22.82 | 26.92 | 26.97 |
 | 19 | Kimi-VL-A3B-Think | paper | 51.6 | 7.4 | 24.4 | 25.4 | 27.0 | 24.4 | 26.70 |
-| 20 | Qwen3-VL-2B, untrained | our run | 61.47 | 8.82 | 24.03 | 23.98 | 23.67 | 17.02 | 26.50 |
-| 21 | Qwen2.5-VL-3B | paper | 56.1 | 5.7 | 29.9 | 21.2 | 30.8 | 13.8 | 26.25 |
-| 22 | Qwen2.5-VL-3B, untrained* | our run | 52.97 | 5.28 | 29.81 | 22.64 | 30.34 | 13.87 | 25.82 |
+| 20 | Qwen2.5-VL-3B, untrained* | our run | 55.24 | 5.53 | 30.76 | 23.23 | 30.64 | 13.87 | 26.55 |
+| 21 | Qwen3-VL-2B, untrained | our run | 61.47 | 8.82 | 24.03 | 23.98 | 23.67 | 17.02 | 26.50 |
+| 22 | Qwen2.5-VL-3B | paper | 56.1 | 5.7 | 29.9 | 21.2 | 30.8 | 13.8 | 26.25 |
 | 23 | Kimi-VL-A3B-Instruct | paper | 66.3 | 4.0 | 20.4 | 15.0 | 28.9 | 18.9 | 25.58 |
 | 24 | LLaVA-OV-7B | paper | 53.5 | 3.7 | 26.4 | 24.2 | 16.3 | 22.7 | 24.47 |
 | 25 | TeoChat-7B (remote-sensing model) | paper | 64.9 | 2.0 | 22.5 | 23.3 | 6.9 | 18.2 | 22.97 |
 | 26 | EarthDial-4B (remote-sensing model) | paper | 58.1 | 3.2 | 30.2 | 20.8 | 10.6 | 14.5 | 22.90 |
 | — | Random guess | — | 20 | — | 20 | 20 | — | 20 | — |
 
-\* 443 of its answers (4%) overflowed in fp16 and are scored wrong; a rerun with the overflow fix is running (1 Dec). Our 3B (c) at full photo size scores 44.20 (fp16) and 45.16 (4 bits). Our 3B reads photos at 756 px; every other model at full size.
+\* With the overflow fix our 3B uses: 443 of its answers (4%) first came out as only "!" in fp16 (25.82); asked again with the fix, 0 overflowed ([step 6b](Essential_task_delegation/Champion_Task/L2-step6-results/full-B-fix/L2S6B/README.md)). 26.55 against the paper's 26.25 for the same model: our scorer matches. Our 3B (c) at full photo size scores 44.20 (fp16) and 45.16 (4 bits). Our 3B reads photos at 756 px; every other model at full size.
 
 **Question by question** (exact McNemar; points are over all questions pooled, so they differ from the mean of six):
 
@@ -474,7 +474,7 @@ All our language models are Qwen2.5-VL models (Alibaba's Qwen team), trained wit
 | Our 3B (c) against Qwen3-VL-4B | 2,829 | 1,152 | +15.71 | 2.4 × 10⁻¹⁶⁰ |
 | Our 3B (c) against Qwen3-VL-2B | 3,038 | 998 | +19.11 | 1.2 × 10⁻²³⁶ |
 | Our 3B (c) against InternVL3-2B | 2,585 | 761 | +17.09 | 3.5 × 10⁻²³⁰ |
-| Our 3B (c) against the untrained Qwen2.5-VL-3B | 2,779 | 927 | +17.35 | 2.3 × 10⁻²¹² |
+| Our 3B (c) against the untrained Qwen2.5-VL-3B (with the overflow fix) | 2,747 | 959 | +16.75 | 2.0 × 10⁻¹⁹⁷ |
 | Our 3B (c) on a laptop (Q4_K_M) against the T4 (NF4), 360 questions | 14 | 18 | — | 0.597 |
 
 The paper's rows can't be tested question by question, because only their percentages are published. Sources: [comparison of our models](Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/README.md), [small models](Essential_task_delegation/Champion_Task/L2-step6-results/compare/README.md), [7B in 4 bits](Essential_task_delegation/Champion_Task/L3-results/step7/full/README.md).
@@ -624,7 +624,7 @@ Full size recovered 36% and 61% of the two gaps to the paper; the extra round ad
 | Our 3B (c), 4 bits | 44.49 | 44.17 | −0.32 |
 | Our first 7B | 38.37 | 38.14 | −0.23 |
 | Our 7B | 39.20 | 38.99 | −0.21 |
-| Small open models (Qwen3-VL-4B / InternVL3-2B / Qwen3-VL-2B / Qwen2.5-VL-3B) | 33.37 / 26.97 / 26.50 / 25.82 | 33.12 / 26.68 / 26.24 / 25.65 | about −0.25 |
+| Small open models (Qwen3-VL-4B / InternVL3-2B / Qwen3-VL-2B / Qwen2.5-VL-3B with the fix) | 33.37 / 26.97 / 26.50 / 26.55 | 33.12 / 26.68 / 26.24 / 26.39 | about −0.25 |
 
 No score moves by more than 1.11 points, and no task changes which model is ahead.
 </details>
@@ -652,14 +652,14 @@ No score moves by more than 1.11 points, and no task changes which model is ahea
 | | DRE | 46.63 | 27.94 | +18.68 | 549 | 200 | 2.0 × 10⁻³⁸ |
 | | DSR | 35.38 | 22.82 | +12.56 | 445 | 193 | 7.4 × 10⁻²⁴ |
 | | ORR | 51.98 | 26.92 | +25.06 | 270 | 55 | 3.2 × 10⁻³⁵ |
-| Qwen2.5-VL-3B, untrained | DTR | 62.04 | 52.97 | +9.07 | 60 | 28 | 0.00085 |
-| | BBR | 16.65 | 5.28 | +11.37 | 268 | 40 | 1.4 × 10⁻⁴² |
-| | BDC | 49.79 | 29.81 | +19.98 | 1,101 | 385 | 5.5 × 10⁻⁸⁰ |
-| | DRE | 46.63 | 22.64 | +23.98 | 729 | 281 | 1.9 × 10⁻⁴⁶ |
-| | DSR | 35.38 | 30.34 | +5.03 | 281 | 180 | 2.9 × 10⁻⁶ |
+| Qwen2.5-VL-3B, untrained (overflow fix) | DTR | 62.04 | 55.24 | +6.80 | 53 | 29 | 0.011 |
+| | BBR | 16.65 | 5.53 | +11.12 | 263 | 40 | 2.2 × 10⁻⁴¹ |
+| | BDC | 49.79 | 30.76 | +19.03 | 1,084 | 402 | 1.9 × 10⁻⁷² |
+| | DRE | 46.63 | 23.23 | +23.40 | 728 | 291 | 8.3 × 10⁻⁴⁴ |
+| | DSR | 35.38 | 30.64 | +4.74 | 279 | 184 | 1.2 × 10⁻⁵ |
 | | ORR | 51.98 | 13.87 | +38.11 | 340 | 13 | 1.9 × 10⁻⁸³ |
 
-Beyond chance means p below 0.05 / 28 (Bonferroni). On the fair counting questions all four score 28.9–34.2%, below the blind rule's 40.91%; ours 57.39%. Source: [comparison](Essential_task_delegation/Champion_Task/L2-step6-results/compare/README.md).
+Beyond chance means p below 0.05 / 28 (Bonferroni): so disaster type is level against Qwen3-VL-4B, Qwen3-VL-2B and the untrained Qwen2.5-VL-3B (p = 0.011), and relational reasoning against Qwen3-VL-4B; every other task is a lead for ours. On the fair counting questions all four score 28.9–34.9%, below the blind rule's 40.91%; ours 57.39%. Source: [comparison](Essential_task_delegation/Champion_Task/L2-step6-results/compare/README.md).
 </details>
 
 <details>
@@ -836,7 +836,6 @@ The five events the segmenter never saw: 0.869 overall, 0.756 on photos with des
 ### 4.7 Still running (1 Dec)
 
 - **The 3B's seed-7 repeat** (step 124 of 211), to measure seed noise; scored about 3 Dec.
-- **The untrained Qwen2.5-VL-3B's 443 overflowed answers,** asked again with the overflow fix, so its row is clean.
 - **Generated before-photos** (Layer 3 step 3), by 6 Dec.
 - **A RescueNet fine-tune** for drone photos (Task A2), if approved.
 - **The app's local helper**, by 6 Dec.

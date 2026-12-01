@@ -54,7 +54,7 @@ The CSE499A final presentation ended with a Future Work list (slide 22 of [CSE49
 > - **O2, 1 Dec:**
 >   - **Count ranges pass their one test run** (H5, Tamanna): destroyed coverage 0.891, and 0.811 on photos with destroyed buildings; 2.23× narrower than the blind rule. Noto, an unseen earthquake, fails (0.441).
 >   - **Reinforcement learning didn't teach the 3B to count** (L2 step 5b): snapped 34.2%, against the blind rule's 40.9%.
->   - **Against small open models, untrained** (L2 step 6): our 3B (c) 43.74 on the six tasks, Qwen3-VL-4B 33.37, InternVL3-2B 26.97, Qwen3-VL-2B 26.50, Qwen2.5-VL-3B 25.82. Ours is ahead of all four beyond chance, question by question.
+>   - **Against small open models, untrained** (L2 step 6): our 3B (c) 43.74 on the six tasks, Qwen3-VL-4B 33.37, InternVL3-2B 26.97, Qwen3-VL-2B 26.50, Qwen2.5-VL-3B 26.55 (with the overflow fix; the paper: 26.25). Ours is ahead of all four beyond chance, question by question.
 
 | Goal | Deliverable | Status | Where to look |
 |---|---|---|---|

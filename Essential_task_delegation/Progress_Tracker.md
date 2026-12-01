@@ -1,6 +1,12 @@
 # CSE499B progress tracker
 
 **Last updated:** 1 Dec 2026.
+- **1 Dec, 16:58: the overflow-fix rerun (L2 step 6b) is done** (account 2, 0.52 h; [results](Champion_Task/L2-step6-results/full-B-fix/L2S6B/README.md), [notebook](Champion_Task/l2-step6b-base3b-overflow-fix.ipynb)).
+  - The untrained Qwen2.5-VL-3B's 443 overflowed answers were asked again with L2 step 4's fix: **0 overflowed**. Its mean of six is **26.55** (25.82 before; the paper's 26.25), and 26.39 on the clean questions. That meets the expectation fixed before the run.
+  - **Against our 3B (c):** 2,747 against 959 questions, +16.75 points pooled (p = 2.0 × 10⁻¹⁹⁷).
+    - By task, disaster type is now level (62.04 against 55.24, p = 0.011, above the Bonferroni line of 0.0018). Every other task is a lead.
+    - On fair counting it scores 34.92%, against the blind rule's 40.91%.
+  - The README, comparison report, ledger, roadmap, deliverables plan, goal-status page and team status are updated.
 - **1 Dec, 16:42: Aryan's part 1 follow-up is pushed** (`477a3854a`). All five open items are done:
   - the model file is in place (33,163,619 bytes, git-ignored);
   - lint passes, with the demo-video script ignored;

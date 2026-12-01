@@ -644,16 +644,18 @@ Sources: [T2b](Offline_RAG_KR2/results/t2b/README.md), [ID guard](Offline_RAG_KR
 | Qwen3-VL-4B, untrained | 64.02 | 7.33 | 24.45 | 23.88 | 26.21 | 54.31 | 33.37 |
 | InternVL3-2B, untrained | 49.01 | 6.48 | 28.64 | 27.94 | 22.82 | 26.92 | 26.97 |
 | Qwen3-VL-2B, untrained | 61.47 | 8.82 | 24.03 | 23.98 | 23.67 | 17.02 | 26.50 |
-| Qwen2.5-VL-3B, untrained, our run | 52.97 | 5.28 | 29.81 | 22.64 | 30.34 | 13.87 | 25.82 |
+| Qwen2.5-VL-3B, untrained, our run with the overflow fix | 55.24 | 5.53 | 30.76 | 23.23 | 30.64 | 13.87 | 26.55 |
+| Qwen2.5-VL-3B, untrained, our run without it (443 overflowed) | 52.97 | 5.28 | 29.81 | 22.64 | 30.34 | 13.87 | 25.82 |
 | Qwen2.5-VL-3B, untrained, the paper | 56.1 | 5.7 | 29.9 | 21.2 | 30.8 | 13.8 | 26.25 |
 
-- **Our scorer matches the paper's:** our run of the untrained 3B scores 25.82, against the paper's 26.25.
-- **Overflow:** 443 of that run's answers (4%) overflowed in fp16 (only "!"). This notebook has no overflow fix; our 3B's row (L2 run 5) has it.
+- **Our scorer matches the paper's:** our run of the untrained 3B scores **26.55** with the overflow fix, against the paper's 26.25.
+- **Overflow:** in run B, 443 of its answers (4%) overflowed in fp16 (only "!"), giving 25.82. They were asked again with L2 step 4's fix (L2 step 6b, 1 Dec, 0.52 h, [results](Champion_Task/L2-step6-results/full-B-fix/L2S6B/README.md)): 0 overflowed. The other three models had no overflow.
 - **Question by question (exact McNemar):**
   - our 3B is ahead of all four beyond chance, +15.7 to +19.1 points pooled over the 10,675 questions;
-  - by task, it is ahead on every task against InternVL3-2B and the untrained Qwen2.5-VL-3B;
-  - level, with no difference beyond chance: Qwen3-VL-2B on disaster type (p = 0.92), and Qwen3-VL-4B on disaster type (p = 0.54) and relational reasoning (p = 0.29).
-- **Fair counting (2,002 questions):** ours 57.39; the four 28.9–34.2, all below the blind rule's 40.91.
+  - against the untrained Qwen2.5-VL-3B with the fix: 2,747 against 959, +16.75 points pooled (p = 2.0 × 10⁻¹⁹⁷);
+  - by task, it is ahead on every task against InternVL3-2B;
+  - level, with no difference beyond chance (Bonferroni, p above 0.0018): disaster type against Qwen3-VL-2B (p = 0.92), Qwen3-VL-4B (p = 0.54) and the fixed Qwen2.5-VL-3B (p = 0.011), and relational reasoning against Qwen3-VL-4B (p = 0.29).
+- **Fair counting (2,002 questions):** ours 57.39; the four 28.9–34.9, all below the blind rule's 40.91.
 - **Clean subset (without the 186 copied after-photos):** 43.43 for ours against 33.12 or lower.
 
 Sources: [the comparison](Champion_Task/L2-step6-results/compare/README.md) ([notebook](Champion_Task/l2-step6-compare.ipynb)); runs [B](Champion_Task/L2-step6-results/full-B/L2S6/README.md) and [A](Champion_Task/L2-step6-results/full-A-session2/L2S6/README.md) (InternVL3-2B finished in a second session).

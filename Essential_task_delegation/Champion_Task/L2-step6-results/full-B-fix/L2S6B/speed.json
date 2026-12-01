@@ -1,0 +1,31 @@
+{
+ "run": "B-fix",
+ "models": [
+  "Qwen/Qwen2.5-VL-3B-Instruct"
+ ],
+ "hours": 0.52,
+ "seconds": {
+  "Qwen/Qwen2.5-VL-3B-Instruct": 1880.2
+ },
+ "peak_gpu_gb": {
+  "Qwen/Qwen2.5-VL-3B-Instruct": 9.13
+ },
+ "errors": {},
+ "overflowed": {
+  "Qwen2.5-VL-3B-Instruct": 0
+ },
+ "empty_answers": {
+  "Qwen2.5-VL-3B-Instruct": 8
+ },
+ "complete": true,
+ "smoke_test": false,
+ "mean_of_six": {
+  "Qwen2.5-VL-3B-Instruct": 26.55
+ },
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.22.0",
+  "bitsandbytes": "0.50.2"
+ }
+}
