@@ -1,0 +1,151 @@
+{
+ "task": "Layer 3 step 3a",
+ "smoke_test": true,
+ "session": 1,
+ "status": "done",
+ "minutes_this_session": 12.0,
+ "device": "Tesla T4",
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "diffusers": "0.43.0",
+  "bitsandbytes": "0.50.2",
+  "numpy": "2.1.3",
+  "opencv": "4.14.0",
+  "pandas": "2.3.3",
+  "matplotlib": "3.10.0"
+ },
+ "config": {
+  "smoke_test": true,
+  "train_pairs": 120,
+  "chunk": 60,
+  "model": "timbrooks/instruct-pix2pix",
+  "revision": "31519b5cb02a7fd89b906d88731cd4d6a7bbf88d",
+  "prompt": "turn it into the same place before the disaster",
+  "crop": 512,
+  "batch_size": 1,
+  "grad_accum": 4,
+  "lr": 5e-05,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "weight_decay": 0.01,
+  "adam_eps": 1e-08,
+  "max_grad_norm": 1.0,
+  "amp": true,
+  "gradient_checkpointing": true,
+  "cond_dropout": 0.0,
+  "seed": 42,
+  "pairs_in_data": 5798,
+  "train_names_sha256": "c0d98652d814a1fb1f49624f4bdc704fd00a3baa07c71df8bc4fb2ad2c9d7517"
+ },
+ "model_files_sha256": {
+  "unet/diffusion_pytorch_model.safetensors": "fba63ff10c4271b953216b714c4f333c9d26d022e24ac226f09fde475812bd2a",
+  "text_encoder/model.safetensors": "7b3a12df205cb3c74dd4eae4354d93f606ae6b3bc29d5d06fd97921cb9ad8a81",
+  "vae/diffusion_pytorch_model.safetensors": "a2b5134f4dbc140d9c11f11cba3233099e00af40f262f136c691fb7d38d2194c"
+ },
+ "unet_parameters": 859532484,
+ "pairs_done": 120,
+ "sessions": [
+  1
+ ],
+ "training_minutes": 1.6,
+ "peak_gpu_gb": 10.12,
+ "smoke_proposal": {
+  "seconds_per_pair": 0.761,
+  "save_minutes": 0.09,
+  "train_pairs": 57980,
+  "train_hours": 16.0,
+  "cap": 57980,
+  "seconds_per_generated_picture": 13.54
+ },
+ "seconds_per_generated_picture": [
+  23.42,
+  14.49,
+  13.79,
+  13.07,
+  12.93,
+  13.11,
+  13.56,
+  13.92,
+  13.82,
+  13.57,
+  13.34,
+  13.37
+ ],
+ "unet_final": null,
+ "resumed_from": null,
+ "step0_pairs_csv": "/kaggle/input/notebooks/riditaafrin/layer3-step0-pairs-and-checks/layer3-step0/pairs.csv",
+ "val_pairs_sharing_a_photo_with_training": 40,
+ "sample_pairs": [
+  {
+   "pair_index": 4657,
+   "after_image": "turkey_earthquake4_post_727.png",
+   "event": "turkey_earthquake"
+  },
+  {
+   "pair_index": 4694,
+   "after_image": "turkey_earthquake4_post_764.png",
+   "event": "turkey_earthquake"
+  },
+  {
+   "pair_index": 31,
+   "after_image": "beriut_explosion_post_32.png",
+   "event": "beriut_explosion"
+  },
+  {
+   "pair_index": 65,
+   "after_image": "hawaii_wildfire_post_995.png",
+   "event": "hawaii_wildfire"
+  },
+  {
+   "pair_index": 6197,
+   "after_image": "hurricane_harvey_00000298_post_disaster.png",
+   "event": "hurricane_harvey"
+  },
+  {
+   "pair_index": 1193,
+   "after_image": "kalehe_flooding_post_1008.png",
+   "event": "kalehe_flooding"
+  },
+  {
+   "pair_index": 6227,
+   "after_image": "midwest_flooding_00000287_post_disaster.png",
+   "event": "midwest_flooding"
+  },
+  {
+   "pair_index": 1737,
+   "after_image": "moore_tornado_00000129_post_disaster.png",
+   "event": "moore_tornado"
+  },
+  {
+   "pair_index": 2227,
+   "after_image": "palu_tsunami_00000059_post_disaster.png",
+   "event": "palu_tsunami"
+  },
+  {
+   "pair_index": 3422,
+   "after_image": "portugal_wildfire_00001782_post_disaster.png",
+   "event": "portugal_wildfire"
+  },
+  {
+   "pair_index": 3692,
+   "after_image": "santa_rosa_wildfire_00000361_post_disaster.png",
+   "event": "santa_rosa_wildfire"
+  },
+  {
+   "pair_index": 4060,
+   "after_image": "socal_fire_00000912_post_disaster.png",
+   "event": "socal_fire"
+  }
+ ],
+ "label": "Every generated picture is generated, not a photo.",
+ "checks": {
+  "1. Step 0's pairs.csv: its full run; 6,443 pairs, 5,798 / 645, 605 clean; 1024 x 1024": "passed",
+  "2. Training sees only training photos, each chunk exactly the positions planned": "passed",
+  "3. This session trained what it planned, every loss finite, and the reloaded checkpoint matched": "passed",
+  "4. The starting model is the pinned InstructPix2Pix: weight files as recorded, 8 input channels, noise prediction": "passed",
+  "5. The sample sheet: 12 clean validation pairs, 2 of them Turkey, each picture 1024 x 1024, labelled": "passed"
+ }
+}
