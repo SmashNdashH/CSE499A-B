@@ -63,7 +63,7 @@ Below is the step-by-step flow as shown on the **How it works** page of our show
 | Step 1: Two Satellite Photos | Step 2: Every Building Gets a Grade |
 |---|---|
 | ![Step 1: Before and after photos](Essential_task_delegation/Wireframes/02_how-it-works_step1_two-photos.jpg) | ![Step 2: Building damage map](Essential_task_delegation/Wireframes/03_how-it-works_step2_every-building-gets-a-class.jpg) |
-| **Input:** A $1024 \times 1024$ before-disaster photo and after-disaster photo of the same location from the [DisasterM3](others/lit%20review_research%20papers/) dataset. | **Segmentation & Grading:** Each building is classified as **Intact** (green), **Damaged** (yellow), or **Destroyed** (red, hatched). |
+| **Input:** A $1024 \times 1024$ before-disaster photo and after-disaster photo of the same location from the [DisasterM3](others/lit%20review_research%20papers/) dataset. | **Segmentation & Grading:** Each building is classified as **Intact** (green), **Damaged** (yellow), or **Destroyed** (red, hatched). The system's map, **C4**, uses the before-and-after U-Net on xBD-style photos and find-then-grade on the others: destroyed IoU **0.430** on 2,007 unseen test pairs, against 0.398 and 0.390 for each alone. |
 
 | Step 3: Each Building Becomes a Table Row | Step 4: Counts Come From the Table |
 |---|---|
@@ -73,7 +73,7 @@ Below is the step-by-step flow as shown on the **How it works** page of our show
 | Step 5: Where to Search First (Heatmap) | Step 6 & 7: Offline Guidelines & Six Reports |
 |---|---|
 | ![Step 5: Danger heatmap and safe areas](Essential_task_delegation/Wireframes/06_how-it-works_step5_where-to-look-first.jpg) | ![Step 7: Six offline reports](Essential_task_delegation/Wireframes/08_how-it-works_step7_six-reports-written-offline.jpg) |
-| **Hot Spots & Safe Staging:** Purple shows dense damage. Circles `1`–`3` mark priority search hot spots; squares `S1`–`S3` mark open ground farthest from damage. | **Offline Reports:** Hybrid search retrieves relevant EMS-98, INSARAG, and Sphere passages (`27/30` recall), and our fine-tuned 7B writes six responder reports offline. |
+| **Hot Spots & Safe Staging:** Purple shows dense damage. Circles `1`–`3` mark priority search hot spots; squares `S1`–`S3` mark open ground farthest from damage. | **Offline Reports:** Hybrid search retrieves relevant EMS-98, INSARAG, and Sphere passages (`27/30` recall), and our fine-tuned 7B writes six responder reports offline, from C4's building table, counts and heatmap. Every number is checked while it writes: **0** wrong, unsourced or misused numbers in the 12 reports for two test pairs. |
 
 ---
 

@@ -1,6 +1,6 @@
 # The showcase website, in pictures
 
-Screenshots of **Aftermap** (a working name), our project's showcase website. Its code is in [`T3_Website/`](../T3_Website/README.md). They were taken on 17 Nov 2026 from the built site running on one PC. The site isn't online yet and is still being built, so these show it as of that day.
+Screenshots of **Aftermap** (a working name), our project's showcase website. Its code is in [`T3_Website/`](../T3_Website/README.md). They were taken on 17 Nov 2026 from the built site running on one PC. The site isn't online yet and is still being built, so these show it as of that day. The How it works pictures (02–08) were retaken on 2 Dec 2026, after that page's text was brought up to date: the chosen damage map (C4) and the reports written from it.
 
 **What the site shows.** Our system takes one satellite photo of a place from before a disaster and one from after. It marks every building as intact, damaged or destroyed, counts them, and marks where to search first, all with no internet. Every page ends with the same line: *a model's estimate, to be checked by people on the ground.*
 
@@ -53,7 +53,7 @@ One scrolling story. The same pair stays pinned on the right and changes at each
 
 ![How it works, step 2](03_how-it-works_step2_every-building-gets-a-class.jpg)
 
-**03 · Step 2, every building gets a class.** The damage map appears. The text names both ways we make it, find-then-grade and the before-and-after model, says we haven't chosen between them yet, and gives each one's score on destroyed buildings.
+**03 · Step 2, every building gets a class.** The damage map appears. The text names both ways we make it, the before-and-after U-Net and find-then-grade, and the mix we use, C4: the U-Net on xBD-style photos, find-then-grade on the others, chosen on validation before the test. It gives C4's score on destroyed buildings over 2,007 unseen test pairs (0.430) beside each method alone (0.398 and 0.390).
 
 ![How it works, step 3](04_how-it-works_step3_each-building-becomes-a-row.jpg)
 
@@ -69,11 +69,11 @@ One scrolling story. The same pair stays pinned on the right and changes at each
 
 ![How it works, step 6](07_how-it-works_step6_what-the-guidelines-say.jpg)
 
-**07 · Step 6, what the guidelines say.** An offline search over the response guidelines we collected (Sphere, INSARAG and others). The picture fades, because this step isn't about the pair.
+**07 · Step 6, what the guidelines say.** An offline search over the response guidelines we collected (Sphere, INSARAG and others). The picture fades, because this step ran on two other test pairs.
 
 ![How it works, step 7](08_how-it-works_step7_six-reports-written-offline.jpg)
 
-**08 · Step 7, six reports, written offline.** Our fine-tuned language model writes six reports for different teams. The picture stays faded, and the caption says why: this step isn't connected to our damage maps yet.
+**08 · Step 7, six reports, written offline.** Our fine-tuned language model writes six reports for different teams, from C4's building table, counts and heatmap, and every number is checked while it writes: 0 wrong, unsourced or misused numbers in the 12 reports for two test pairs. The picture stays faded, and the caption says why: the reports were written for two other test pairs, a Turkey earthquake pair and another Santa Rosa pair.
 
 ## Explore, the building map
 

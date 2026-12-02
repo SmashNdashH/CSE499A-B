@@ -283,5 +283,17 @@
     "measures": "Median count error as a share of the true count: find-then-grade's table (grader seed 42) and the before-and-after U-Net's table",
     "image_set": "3,580 optical counting questions of the benchmark, true counts from the test masks", "model": "Building tables from find-then-grade (seed 42) and from the before-and-after U-Net",
     "source": "Essential_task_delegation/Champion_Task/E7-results/step2/README.md", "find": ["median_error_%", "|             40   |", "|             38   |"], "public_from": "2026-11-18"
+  },
+  {
+    "id": "test_c4_destroyed_iou", "value": 0.4296, "display": "0.430",
+    "measures": "Overlap between predicted and true destroyed-building pixels (IoU) of the system's damage map, C4: the before-and-after U-Net on xBD-style photos and find-then-grade on the others, a mix chosen on validation before the test",
+    "image_set": "2,007 unseen test pairs", "model": "C4: the before-and-after U-Net with test-time augmentation on xBD images; find-then-grade on the others",
+    "source": "Essential_task_delegation/Champion_Task/E7-results/step2c/README.md", "find": ["0.4296", "C4, R11 on xBD images, find-then-grade on the others"], "public_from": "2026-11-19"
+  },
+  {
+    "id": "report_number_check", "value": 0, "display": "0",
+    "measures": "Numbers in the reports that are wrong, unsourced, or a building count reused as another quantity, checked against the facts each report was written from",
+    "image_set": "12 reports, six for each of two test pairs (a Turkey earthquake pair and a Santa Rosa wildfire pair)", "model": "Our fine-tuned Qwen2.5-VL-7B in DisasTeller's fixed flow, internet off, from C4's building table, counts and heatmap",
+    "source": "Essential_task_delegation/Offline_RAG_KR2/results/t2_step5_c4_fix3/README.md", "find": ["0 wrong, 0 unsourced and 0 misused numbers", "12 reports"], "public_from": "2026-11-20"
   }
 ]

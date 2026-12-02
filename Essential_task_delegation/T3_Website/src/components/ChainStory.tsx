@@ -6,7 +6,6 @@ import type { Building } from '../types/disaster.ts';
 import { CLASS_IDS, CLASS_NAMES } from '../types/disaster.ts';
 import type { PaletteId } from '../core/palette.ts';
 import { countsByClass } from '../core/queries.ts';
-import { fact, type Fact } from '../core/facts.ts';
 import { METHOD_LABELS, prettyEvent, useGalleryIndex, useMethodData } from '../core/useGallery.ts';
 import { DEFAULT_LAYERS, OfflineCanvas, type Layers } from './OfflineCanvas.tsx';
 import { Num, Provenance } from './ResultsTables.tsx';
@@ -56,7 +55,6 @@ export function ChainStory({ palette }: { palette: PaletteId }) {
 
   const methodLabel = (METHOD_LABELS[method.id] ?? method.id).toLowerCase();
   const counts = data ? countsByClass(data.buildings) : null;
-  const proof = fact('proof_run') as (Fact & { value: Record<string, number> }) | undefined;
   const onThisPair = <>On this pair the map is the output of the {methodLabel}{index.fixture && ' (a development fixture)'}.</>;
 
   const steps: Step[] = [
@@ -68,9 +66,9 @@ export function ChainStory({ palette }: { palette: PaletteId }) {
     },
     {
       title: 'Every building gets a class',
-      body: <>The damage map marks each building intact, damaged or destroyed. We have two ways to make it, and haven't chosen between them yet. {onThisPair}</>,
-      model: 'Either find-then-grade (SAM 3, a model that outlines objects, finds each building on the before photo, and our grader compares its before and after crops), or a U-Net (a network that labels every pixel) that reads both photos together.',
-      number: <>Overlap with the true destroyed buildings (IoU, from 0 to 1): <Num id="ftg_destroyed_iou_clean" /> for find-then-grade and <Num id="pair_unet_destroyed_iou_clean" /> for the U-Net.{data?.accuracy.iou.destroyed != null && <> The map shown on this image scores {data.accuracy.iou.destroyed.toFixed(3)}.</>} <Provenance id="ftg_destroyed_iou_clean" /></>,
+      body: <>The damage map marks each building intact, damaged or destroyed. We make it two ways and use each where it does better: the U-Net on xBD-style photos, find-then-grade on the others. This mix, called C4, was chosen on the validation pairs before the test pairs were opened. {onThisPair}</>,
+      model: 'A U-Net (a network that labels every pixel) that reads both photos together, and find-then-grade: SAM 3, a model that outlines objects, finds each building on the before photo, and our grader compares its before and after crops.',
+      number: <>Overlap with the true destroyed buildings (IoU, from 0 to 1) on unseen test pairs: <Num id="test_c4_destroyed_iou" /> for C4, against <Num id="test_pair_unet_destroyed_iou" /> for the U-Net alone and <Num id="test_ftg_destroyed_iou" /> for find-then-grade alone.{data?.accuracy.iou.destroyed != null && <> The map shown on this image scores {data.accuracy.iou.destroyed.toFixed(3)}.</>} <Provenance id="test_c4_destroyed_iou" /></>,
     },
     {
       title: 'Each building becomes a row',
@@ -98,14 +96,14 @@ export function ChainStory({ palette }: { palette: PaletteId }) {
     },
     {
       title: 'Six reports, written offline',
-      body: <>Our fine-tuned language model writes six reports for different teams, using the guideline passages. <b>This step isn't connected to our damage maps yet.</b> The reports written so far are about a published system's own sample photos from Wajima, Japan, and their quality hasn't been judged.</>,
+      body: <>Our fine-tuned language model writes six reports for different teams, from C4's building table, the counts, the heatmap and the guideline passages. Every number it writes is checked against those facts while it writes, and a section with a wrong number is asked again.</>,
       model: 'Our fine-tuned Qwen2.5-VL-7B, inside DisasTeller.',
-      number: proof ? <>{proof.value.reports} reports and {proof.value.sections} sections written with the internet off, after {proof.value.searches} guideline searches. <Provenance id="proof_run" /></> : null,
+      number: <><Num id="report_number_check" /> wrong, unsourced or misused numbers in the 12 reports written for two test pairs with the internet off. <Provenance id="report_number_check" /></>,
     },
   ];
 
   const layers = step === 0 ? NO_LAYERS : step === 4 ? HEAT_LAYERS : DEFAULT_LAYERS;
-  const detached = step >= 5; // the last two steps aren't about this pair
+  const detached = step >= 5; // the last two steps ran on two other test pairs, not this one
 
   return (
     <div className="story">
@@ -130,7 +128,7 @@ export function ChainStory({ palette }: { palette: PaletteId }) {
             </dl>
           ) : <p>No counts: this pair has no building table. Missing is not zero.</p>)}
           {step === 4 && (data ? <p>{data.hotspots.hot_spots.length} hot spot{data.hotspots.hot_spots.length === 1 ? '' : 's'} and {data.hotspots.safe_areas.length} safe area{data.hotspots.safe_areas.length === 1 ? '' : 's'} marked on this image.</p> : <p>No heatmap for this pair.</p>)}
-          {detached && <p>This step isn't about this pair. It is shown faded because the link from our maps to the reports isn't built yet.</p>}
+          {detached && <p>This step ran on two other test pairs, a Turkey earthquake pair and another Santa Rosa pair, so this picture is shown faded.</p>}
         </div>
       </div>
       <ol className="story-steps">
