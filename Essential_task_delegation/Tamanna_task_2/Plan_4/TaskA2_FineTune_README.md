@@ -33,8 +33,34 @@
 - **It shows** that a short fine-tune adapts R9 to the drone camera and the 0.5 m scale.
 - **It doesn't show transfer to a new disaster.** RescueNet's official split takes training, validation and test photos from the same storm (Hurricane Michael) and the same drone flights.
   - The pixel hash finds only *identical* photos. Neighbouring frames from one flight can overlap and show the same buildings slightly shifted, and that overlap **was not measured**.
-  - Part of the jump may come from seeing the same streets in training. If Abrar wants it measured, the GPS positions in the photo headers could find test photos whose ground overlaps a training photo's, and the test could be scored without them.
+  - Part of the jump may come from seeing the same streets in training. Abrar asked on 2 Dec for this to be measured with the photos' GPS positions: see A2-3 below.
 - **How the fine-tuned model now scores on satellite photos was not measured.** R9 itself, its 8-bit file and the website are unchanged.
+
+## A2-3: the GPS overlap check (asked by Abrar on 2 Dec; CPU only)
+
+**His request:** read every photo's GPS position from its header and work out the ground it covers. List the test photos whose ground overlaps any training or validation photo's, with the overlap share. Then score the test split again without them (epoch 38, the same code, TTA) and report two rows: all 450 photos, and only the photos with no overlap.
+
+**My expectation, written before the run:**
+- **Almost every test photo overlaps.** I expect 430 to 450 of the 450 test photos to overlap at least one training or validation photo, and 0 to 20 to have no overlap at all. I expect the median overlap share to be above 80%.
+- **Why:** RescueNet's photos come from continuous drone flights. Its official split is by photo, not by flight or by area, so each test photo's neighbours on the same flight line are mostly training photos.
+- Before writing this, I read only three validation photos' headers, to learn which fields they carry. No overlap was computed.
+- **If 10 or more test photos have no overlap,** I expect A2 to stay above both bars on them, but lower than on all 450: building IoU 0.60 to 0.74, destroyed IoU 0.35 to 0.56.
+- **If fewer than 10 have none,** the no-overlap row is reported but too small to read as a score. RescueNet's own split then can't measure transfer to unseen ground, and that is the finding.
+
+**The method, fixed before the run** (notebook [taska-a2-3-gps-overlap.ipynb](taska-a2-3-gps-overlap.ipynb)):
+- **Each photo's position** is its EXIF GPS latitude and longitude, in metres east and north of the photos' mean position. Over a few kilometres this flat projection is accurate to well under a metre.
+- **Each photo's ground** is a rectangle centred on that position:
+  - its size is the photo's width and height times its GSD (A1's formula, from the header), about 81 × 61 m;
+  - it is turned to the camera's heading (DJI's gimbal yaw). A rectangle turned by 180° is the same rectangle.
+- **A test photo's overlap share** is the share of its ground covered by at least one training or validation photo's rectangle. It is measured on a 0.5 m grid of points across the test photo, the same scale the scores use. The shares with training alone and with validation alone are reported too.
+- **"Overlap" means a share above 0.** Abrar's no-overlap row is the photos with a share of exactly 0.
+- **Two information rows, decided now:** test photos with overlap shares below 10% and below 50%. GPS error of a few metres can make neighbouring photos touch at their edges, so these show how the scores change with the threshold. They decide nothing.
+- **The scores are A2-2's own per-photo counts** (epoch 38, TTA; [per_photo.csv][perphoto]), summed over each set by A2-2's `metrics()`, as A2-2 scored its "without duplicates" row.
+  - The model isn't run again, and the test masks aren't read again. A rerun would give the same counts.
+  - The notebook first checks that summing all 450 photos reproduces A2-2's [scores.csv][scores] exactly.
+- **Control:** R9's A1 counts ([A1's per_photo.csv](results/TaskA-RescueNet/per_photo.csv)) are scored on the same sets. R9 never saw RescueNet, so if R9's scores also shift on the no-overlap photos, those photos are simply harder or easier, not unseen.
+
+**Result:** not run yet.
 
 ## The epoch, chosen on validation only
 
@@ -154,8 +180,8 @@ The fine-tuned weights (`a2_chosen.pth`, [130,439,435 bytes][choice]) stay in th
 
 ## Next
 
-- These results and three lines go to Abrar.
-- If he wants it: the GPS-overlap check above, to score the test without photos whose ground also appears in training.
+- These results and three lines went to Abrar on 2 Dec.
+- On 2 Dec he asked for the GPS overlap check (section A2-3 above). The expectation and method were written before it ran.
 - Nothing was tuned on the test split. The rule, the epoch choice and the expectation were fixed in the plan before the run, and A2-2 ran once.
 
 ## Files
