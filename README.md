@@ -1,4 +1,4 @@
-> **Latest:** [Every result, comparison and decision (1 Dec 2026)](#4-results-comparisons-and-decisions-as-of-1-dec-2026) | [Model comparison report](Essential_task_delegation/Model_Comparison_Report.md) | [Final deliverables plan (due 8 Dec)](Essential_task_delegation/Final_Deliverables_Plan.md) | [1-minute video demonstration (1 Dec 2026)](others/CSE499B_1-min_video_demonstration.mp4) | [How to run each part](#how-to-run-each-part) | [Update 5 (18 Nov 2026)](others/CSE499B_update_5.pdf) | [Visual walkthrough & screenshots](Essential_task_delegation/Wireframes/README.md) | [All weekly updates and presentations](#5-weekly-updates-and-presentations) | [Progress tracker](Essential_task_delegation/Progress_Tracker.md) | [CSE499A archive](others/CSE499A/README.md)
+> **Latest:** [What's new: our novelties and innovations](#whats-new-our-novelties-and-innovations) | [Every result, comparison and decision (1 Dec 2026)](#4-results-comparisons-and-decisions-as-of-1-dec-2026) | [Model comparison report](Essential_task_delegation/Model_Comparison_Report.md) | [Final deliverables plan (due 8 Dec)](Essential_task_delegation/Final_Deliverables_Plan.md) | [1-minute video demonstration (1 Dec 2026)](others/CSE499B_1-min_video_demonstration.mp4) | [How to run each part](#how-to-run-each-part) | [Update 5 (18 Nov 2026)](others/CSE499B_update_5.pdf) | [Visual walkthrough & screenshots](Essential_task_delegation/Wireframes/README.md) | [All weekly updates and presentations](#5-weekly-updates-and-presentations) | [Progress tracker](Essential_task_delegation/Progress_Tracker.md) | [CSE499A archive](others/CSE499A/README.md)
 
 ---
 
@@ -36,6 +36,105 @@ In the first 72 hours of a disaster, responders face three practical barriers th
 3. **Cloud AI does not work when the internet is down:** Field teams cannot rely on internet connectivity or paid cloud APIs during an active disaster.
 
 > **Decision Support Only:** Every screen and printed report carries the reminder: *"A model's estimate, to be checked by people on the ground."* Heatmaps show damage density, not survivor locations.
+
+---
+
+## What's New: Our Novelties and Innovations
+
+**In one line:**
+- a 3-billion-parameter model that outscores GPT-4.1 and every model in the DisasterM3 paper;
+- a damage map that runs inside a web browser with no internet;
+- rescue reports with zero wrong numbers.
+
+All of it runs offline, and all of it was trained on free GPUs.
+
+Each point below is new against the DisasterM3 paper (the NeurIPS 2025 benchmark we build on) and the closest systems we reviewed (BDAChat, GeoPixel and DisasTeller), or is a result no model in that paper reaches. Every claim links to the run that proves it.
+
+### Model training
+
+- **Our 3B model beats GPT-4.1 and every model in the DisasterM3 paper.**
+  - At just 3 billion parameters it scores **43.74** on the benchmark's six tasks.
+  - That beats GPT-4.1 (42.28), the paper's fine-tuned 7B (40.45) and 8B (41.73), and its own 7B teacher (39.20).
+  - In 4 bits, small enough for a laptop, it scores **44.49**.
+
+  Source: [comparison](Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/README.md).
+- **A student that surpasses its teacher.** Our distillation recipe trains the small model only on the teacher's answers that are verified correct, plus 806 multiple-choice examples. So it inherits the teacher's knowledge without its mistakes. It beat the classic recipe (copying the teacher's probabilities) by **45.12 to 35.95** on held-out questions (p < 0.0001). Source: [L2 step 3](Essential_task_delegation/Champion_Task/L2-step3-results/full/L2S3/README.md).
+- **Our training, not model size, makes the difference.** Four open models, untrained for disasters, score 26.5 to 33.4 with the same prompts. They include the newer Qwen3-VL at 2B and at 4B. Our 3B is ahead of all four beyond chance. Source: [L2 step 6](Essential_task_delegation/Champion_Task/L2-step6-results/compare/README.md).
+- **A one-layer fix that rescues 16-bit Qwen2.5-VL on free GPUs.**
+  - **The problem:** free T4 GPUs lack the bfloat16 number format, so one layer of the model's vision part overflows in 16-bit, and the model answers only "!". That broke 327 answers.
+  - **The fix:** we traced the overflow to that single layer and run only it at full precision. Result: **0 broken answers**.
+  - **The check:** our rerun of the untrained model reproduces the paper's score (26.55 against 26.25).
+
+  Sources: [diagnosis](Essential_task_delegation/Champion_Task/L2-step2-results/fp16-diagnostic/L2S2b/README.md), [rerun](Essential_task_delegation/Champion_Task/L2-step6-results/full-B-fix/L2S6B/README.md).
+- **From satellite to drone photos in under one GPU hour.**
+  - Fine-tuned for 0.8 GPU hours at 0.5 m per pixel, our satellite U-Net passes both bars on RescueNet's drone photos.
+  - Building IoU is **0.738** and destroyed-building IoU **0.559**, up from 0.318 and 0.099.
+  - The test photos come from the same storm as its training photos.
+
+  Source: [A2](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md).
+
+### Model design
+
+- **Buildings found with zero training.**
+  - SAM 3, Meta's foundation segmentation model, outlines every building on the before-photo from the single word "building": no labels, no clicks, no fine-tuning.
+  - A 45 MB Siamese grader then rates each building's damage from its before and after crops.
+  - The closest published system, BDAChat, needs a SAM fine-tuned on labelled buildings and a 7B language model for every building.
+
+  Sources: [step 5b](Essential_task_delegation/Champion_Task/R16c-results/step5b/README.md), [how we compare](Essential_task_delegation/Research_Directions_Beyond_Finetuning.md#84-what-we-can-and-cannot-claim).
+- **C4: a hybrid damage map that beats both of its parts.**
+  - **How it works:** C4 sends each photo to the method that handles it best: the before-and-after U-Net for xBD-style photos, and find-then-grade for the rest.
+  - **How it was chosen:** on validation, then scored once on 2,007 unseen test pairs.
+  - **The result:** destroyed-building IoU **0.430**, above both parts alone (0.398 and 0.390) and 43% above our 0.30 goal.
+
+  Source: [E7 step 2c](Essential_task_delegation/Champion_Task/E7-results/step2c/README.md).
+- **Counts that never come from a language model.**
+  - Every building becomes a row in a table: its class, area, position, and distance to the nearest destroyed building. Every count is an exact query on that table.
+  - Language models guess numbers: passing the counts through our 7B cut accuracy from 37.0% to 27.0%. So no count ever goes through one.
+
+  Source: [ledger](Essential_task_delegation/Task_Ledger.md).
+- **Every count comes with a likely range.** The range is frozen on validation and tested once. It contains the true number of destroyed buildings on **89.1%** of unseen photos, and it's **2.23× narrower** than a blind rule's ranges. Source: [H5](Essential_task_delegation/Tamanna_task_2/Plan_3/README.md).
+- **Rescue reports with zero wrong numbers.**
+  - **What writes them:** our 7B writes six reports for rescue teams with the internet off.
+  - **What they're written from:** the building table, the counts, the heatmap, and the EMS-98, INSARAG and Sphere guidelines.
+  - **The checker:** a built-in checker verifies every number against those facts while the model writes, and sends back any section with a wrong, unsourced or misused number.
+  - **The result:** **0** bad numbers in 12 reports. The cloud system we started from, DisasTeller on Google's Gemini, had 0 citations and 33 invented plan numbers.
+
+  Sources: [run 4](Essential_task_delegation/Offline_RAG_KR2/results/t2_step5_c4_fix3/README.md), [number check](Essential_task_delegation/Offline_RAG_KR2/results/t2_step7/README.md).
+- **Before-photos generated when none exist (training now, due 6 Dec).**
+  - **Why:** our best maps compare a before-photo with an after-photo. For places that have no before-photo, a generator is being trained to make one.
+  - **A first check passed:** a before-photo is generated through an image compressor, so we tested whether the U-Net still works when its before-photos have passed through that compressor and back. It scores 0.5755 mIoU that way, above the bar of 0.5604.
+
+  Source: [Layer 3](Essential_task_delegation/Layer3_Task/Layer3_Task_Brief.md).
+
+### Testing the benchmark itself
+
+- **We found three flaws in a NeurIPS 2025 benchmark.**
+  - **Leaks:** comparing image contents by pixel hash shows that 40 of the 645 validation pairs share a before-photo with training, and 186 benchmark questions use a training photo. We report every score on the clean data too. Source: [E5](Essential_task_delegation/Champion_Task/E5-results/E5/README.md).
+  - **Counting questions answerable without the photo:** a rule that never looks at the image gets 66.98% right; it picks the middle option whenever the largest is above 20. On the 2,000 questions where that trick fails, our 3B scores **57.45%** against the rule's 40.9%. Source: [E7 step 3c](Essential_task_delegation/Champion_Task/E7-results/step3c/README.md).
+  - **Misaligned photo pairs:** before- and after-photos are shifted by more than 2 pixels in 52% of the benchmark's BRIGHT pairs. Source: [ledger](Essential_task_delegation/Task_Ledger.md).
+
+### Offline: in a browser and on a laptop
+
+- **The damage map runs entirely inside a web browser.**
+  - **What runs:** the before-and-after U-Net, compressed to 8 bits (33 MB, within 0.0014 destroyed IoU of full precision).
+  - **Where:** on the visitor's own photos, in their browser, in 3–5 seconds. There's no server and no upload.
+  - **The match:** the output is the same, pixel for pixel, as the model run natively.
+  - **Offline:** the site installs as an app and keeps working with the internet off.
+
+  Sources: [L1c](Essential_task_delegation/Champion_Task/L1C-results/L1c/README.md), [browser test](Essential_task_delegation/Champion_Task/T3-browser-test/README.md), [website](Essential_task_delegation/T3_Website/README.md).
+- **No GPU needed.**
+  - **The 3B:** on an ordinary laptop processor, in 4 bits, it needs 4.67 GB of RAM and answers as well as on a GPU: 39.72% against 40.83% on the same 360 questions (p = 0.597, no real difference).
+  - **C4's full map:** 163.7 seconds per photo on the same kind of processor.
+
+  Sources: [laptop](Essential_task_delegation/Champion_Task/L3-results/laptop/README.md), [map on a CPU](Essential_task_delegation/Champion_Task/L3-results/step8/README.md).
+- **A website that proves its numbers.** Every number on the site is tied to its source file and the exact text in it. The build refuses to publish if a single number doesn't match (48 numbers checked). Source: [how it works](Essential_task_delegation/T3_Website/README.md#where-every-number-comes-from).
+
+**How we know it's real:**
+- every expectation and pass rule was written down before its run;
+- every test set was scored once;
+- every head-to-head comparison uses paired statistical tests.
+
+See [how to read the numbers](#41-how-to-read-the-numbers).
 
 ---
 
@@ -836,15 +935,37 @@ The five events the segmenter never saw: 0.869 overall, 0.756 on photos with des
 ### 4.6 What didn't work, and what it taught us
 
 - **Tuning the after-only U-Net** (13–18 Oct): no recipe beat the reference beyond seed noise. This led to the before-and-after input and find-then-grade.
+  - Because the after-photo alone lacks the information: a collapsed building no longer looks like a building, and 59.5% of the destroyed pixels the model missed were called background ([E1](Essential_task_delegation/Champion_Task/E1-results/E1/README.md)).
 - **Extra xBD training tiles:** no gain beyond noise.
+  - Because the training budget stayed at 5,798 crops per epoch, so the 1,619 extra tiles only widened the pool those crops were drawn from.
+  - Even on the xBD photos, where every extra tile belonged, destroyed IoU moved by only +0.007, inside the seed noise of 0.013 ([E4](Essential_task_delegation/Champion_Task/E4-results/E4/README.md)).
 - **Super-resolution, aligned crops and a smaller destroyed penalty for the grader:** none helped. Super-resolution made grading slightly worse.
+  - Because the grader was already suited to the photos as they are:
+    - **Aligned crops:** it had learned on the same shifted photos, so realigning them moved destroyed IoU by only −0.002.
+    - **Super-resolution:** the enlargements added no real detail. Swin2SR's were no closer to the true photos than plain resizing, and Real-ESRGAN's were further off. They also made small crops look unlike the ones the grader learned from.
+    - **A smaller destroyed penalty:** every step toward calling more buildings destroyed added more false alarms than hits, and C4 fell from 0.350 to 0.229.
+
+    Sources: [step 6](Essential_task_delegation/Champion_Task/R16c-results/step6/README.md), [step 7](Essential_task_delegation/Champion_Task/R16c-results/step7/README.md), [step 8](Essential_task_delegation/Champion_Task/R16c-results/step8/README.md).
 - **Smaller building finders (EfficientSAM3):** found almost no buildings in our photos.
+  - Because they replace SAM 3's large image encoder with small ones (EfficientViT, RepViT, TinyViT) and its text encoder with a small MobileCLIP one.
+  - Those don't pick out buildings seen from above: the best scored building IoU 0.054, against SAM 3's 0.630 ([L4](Essential_task_delegation/Champion_Task/L4-results/L4/README.md)).
 - **Our 7B as a building grader:** worse than the 45 MB grader.
+  - Because the small grader is built for exactly this job: it compares each building's before and after crops side by side.
+  - The 7B, after a short training on 1,800 building crops, got 176 of 300 buildings right, against the grader's 212. A full training run would have cost about 34 GPU hours ([L0b](Essential_task_delegation/Champion_Task/L0b-results/L0b/README.md)).
 - **Counts passed through a language model, and models writing database queries:** both less reliable than the table and fixed queries.
+  - Because a language model doesn't reliably copy a number it's given: 27.0% right, against the table's own 37.0% on the same 1,701 questions.
+  - And a model writing its own query can get the logic wrong: one forgot to filter by image and answered 33,880 for a single photo ([ledger](Essential_task_delegation/Task_Ledger.md), [H2](Essential_task_delegation/Champion_Task/H2-results/H2/README.md)).
 - **The 7B in 4 bits:** loses accuracy, unlike the 3B.
+  - Because rounding to 4 bits hit one task hard: recognising damaged objects, where several options can be right. There it changed nearly half of the 7B's answers and cost 7.1 points.
+  - The 3B's changed answers cancelled out: 439 right only in 4 bits, and 439 right only in 16 bits ([7B](Essential_task_delegation/Champion_Task/L3-results/step7/full/README.md), [3B](Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/README.md)).
 - **Reinforcement learning for counting:** two runs; the model learned to guess toward the middle.
+  - Because the reward gave partial credit for near misses, so shifting answers toward typical values paid off: the mean error fell from 4.20 to 3.54, even as exact counts fell from 22.6% to 13.7%.
+  - And 501 of 935 question groups taught it nothing, because all eight answers in each scored the same ([L2 step 5b](Essential_task_delegation/Champion_Task/L2-step5-results/b-full/L2S5B/README.md)).
 - **Drone photos:** the satellite U-Net doesn't transfer to them as it is. Fine-tuned on RescueNet's drone photos it passes both bars, within the same storm (step 14).
+  - Because it had only ever seen satellite photos: on drone photos it called large areas of background destroyed, 4.5 times the truly destroyed area.
+  - 0.8 GPU hours of training on drone photos then taught it the difference.
 - **The benchmark's counting options:** a blind rule scores 66.98%. We report fair counting and count error beside accuracy.
+  - Because whenever the largest option is above 20, the right answer is always the middle of the five values, on all 1,580 such questions. So the option list gives the answer away ([E7 step 3c](Essential_task_delegation/Champion_Task/E7-results/step3c/README.md)).
 
 ### 4.7 Still running (2 Dec)
 
