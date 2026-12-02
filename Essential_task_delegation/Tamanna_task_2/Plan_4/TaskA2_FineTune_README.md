@@ -33,7 +33,8 @@
 - **It shows** that a short fine-tune adapts R9 to the drone camera and the 0.5 m scale.
 - **It doesn't show transfer to a new disaster.** RescueNet's official split takes training, validation and test photos from the same storm (Hurricane Michael) and the same drone flights.
   - The pixel hash finds only *identical* photos. Neighbouring frames from one flight can overlap and show the same buildings slightly shifted, and that overlap **was not measured**.
-  - Part of the jump may come from seeing the same streets in training. Abrar asked on 2 Dec for this to be measured with the photos' GPS positions: see A2-3 below.
+  - Part of the jump may come from seeing the same streets in training. Abrar asked on 2 Dec for this to be measured with the photos' GPS positions.
+  - **Measured (A2-3 below): 449 of the 450 test photos show ground that training or validation photos also show, 421 of them completely** ([overlap_per_test_photo.csv][ovphoto]).
 - **How the fine-tuned model now scores on satellite photos was not measured.** R9 itself, its 8-bit file and the website are unchanged.
 
 ## A2-3: the GPS overlap check (asked by Abrar on 2 Dec; CPU only)
@@ -60,7 +61,41 @@
   - The notebook first checks that summing all 450 photos reproduces A2-2's [scores.csv][scores] exactly.
 - **Control:** R9's A1 counts ([A1's per_photo.csv](results/TaskA-RescueNet/per_photo.csv)) are scored on the same sets. R9 never saw RescueNet, so if R9's scores also shift on the no-overlap photos, those photos are simply harder or easier, not unseen.
 
-**Result:** not run yet.
+**Result.** Run on 2 Dec on CPU, [4.1 min][ovconfig]; [all 11 checks passed][ovchecks], including that all 450 photos reproduce A2-2's and A1's reported scores exactly.
+
+- **449 of the 450 test photos overlap** a training or validation photo; [1 doesn't][ovconfig].
+  - All 449 overlap a training photo, and [436][ovconfig] also overlap a validation photo.
+- **Most are covered completely.** The median overlap share is [1.000][ovconfig], and 421 of the 450 test photos have every 0.5 m point of their ground covered by training or validation photos ([overlap_per_test_photo.csv][ovphoto]).
+  - Only [2][ovconfig] have a share below 10%, and 4 below 90%.
+- **Why:**
+  - The photos were taken about 17 m apart along each flight line: the median distance from a test photo's centre to the nearest training or validation photo's centre is 17.1 m. Each photo covers about [81 × 61 m][ovconfig].
+  - So a test photo's ground is overlapped by a median of 38 training photos and 5 validation photos ([overlap_per_test_photo.csv][ovphoto]).
+  - For 448 of the 450, one single training or validation photo covers at least half of it.
+- **Where and when:** all 4,494 photos come from one area of about 3 × 4 km (latitude [29.927 to 29.955, longitude −85.430 to −85.389][ovchecks]), taken on [13 and 14 Oct 2018][ovconfig].
+
+**Against my expectation:** all three parts came out inside ([config.json][ovconfig]).
+- 449 overlapping (expected 430 to 450).
+- 1 with no overlap (expected 0 to 20).
+- Median share 1.000 (expected above 0.80).
+- With fewer than 10 photos without overlap, the score expectation doesn't apply, as written before the run.
+
+**The two rows Abrar asked for** (0.5 m with TTA; [scores_by_overlap.csv][ovscores]):
+
+| Test photos | Photos | A2 building IoU | A2 destroyed IoU | R9 (control) building IoU | R9 (control) destroyed IoU |
+|---|---|---|---|---|---|
+| All | 450 | 0.7382 | 0.5594 | 0.3182 | 0.0994 |
+| No overlap | 1 | 0.8279 | 0.0000 (see below) | 0.6842 | 0.0000 (see below) |
+
+- **The one photo without overlap (16508.jpg) holds no damaged or destroyed building.** It has [15,285 background and 3,795 intact pixels][perphoto] at 0.5 m.
+  - Neither model predicts any destroyed pixel in it, so its destroyed IoU of 0 is 0 out of 0, not a miss. The notebook's "does not pass" verdict on that row means nothing.
+  - One photo can't be read as a score, as I wrote before the run.
+- **The two information rows** (share below 10% and below 50%) hold the same 2 photos: 16508.jpg and 16196.jpg (0.9% overlap). Neither holds a destroyed building ([per_photo.csv][perphoto]).
+
+**What it means:**
+- **RescueNet's official test split shows almost no ground that training didn't see.** So A2's pass measures how well R9 adapts to the drone camera and the 0.5 m scale **on streets it was trained on**. It does not measure unseen ground or a new disaster.
+- **With only one photo free of overlap, this check can't split the jump from A1 to A2** into how much comes from the new camera and scale and how much from having seen the same ground.
+- **An honest test of unseen ground within RescueNet would need a split by area:** hold out one part of the town, with a gap around it, and fine-tune on the rest. That would be a new run (a plan, GPU hours) and is Abrar's decision.
+- **In the paper, A2's numbers should carry this caveat.**
 
 ## The epoch, chosen on validation only
 
@@ -176,12 +211,13 @@ The fine-tuned weights (`a2_chosen.pth`, [130,439,435 bytes][choice]) stay in th
 
 ## For the paper
 
-"Fine-tuning R9 on RescueNet's 3,595 drone training photos at 0.5 m per pixel (40 epochs, 46 minutes on one T4) raises its building IoU on the 450 test photos from 0.32 to 0.74 and its destroyed IoU from 0.10 to 0.56. RescueNet's training and test photos come from the same storm and the same drone flights, so this shows that the model adapts to a new camera and scale, not that it transfers to a new disaster."
+"Fine-tuning R9 on RescueNet's 3,595 drone training photos at 0.5 m per pixel (40 epochs, 46 minutes on one T4) raises its building IoU on the 450 test photos from 0.32 to 0.74 and its destroyed IoU from 0.10 to 0.56. But RescueNet's official split is by photo, not by area: 449 of the 450 test photos show ground that training or validation photos also show, 421 of them completely. So this shows that the model adapts to a new camera and scale on ground it was trained on, not that it transfers to unseen ground or a new disaster."
 
 ## Next
 
 - These results and three lines went to Abrar on 2 Dec.
-- On 2 Dec he asked for the GPS overlap check (section A2-3 above). The expectation and method were written before it ran.
+- On 2 Dec he asked for the GPS overlap check (section A2-3 above). The expectation and method were pushed before it ran, and it ran the same day: 449 of 450 test photos overlap.
+- For Abrar to decide: whether to test unseen ground with a split by area (a new plan and GPU hours), or to report A2 with the caveat above.
 - Nothing was tuned on the test split. The rule, the epoch choice and the expectation were fixed in the plan before the run, and A2-2 ran once.
 
 ## Files
@@ -191,6 +227,7 @@ The fine-tuned weights (`a2_chosen.pth`, [130,439,435 bytes][choice]) stay in th
 | [results/TaskA2-data/](results/TaskA2-data/) (A2-0) | [duplicates_across_splits.json][dup], [test_photos_in_train_or_val.csv][dupcsv], [checks_train.json][chtrain], [config_train.json][ctrain], [checks_val.json][chval], [config_val.json][cval] |
 | [results/TaskA2-finetune/](results/TaskA2-finetune/) (A2-1) | [choice.json][choice] (the chosen epoch, its validation scores and confusion, R9 unchanged on validation, the checkpoint's MD5, the duplicate report), [val_per_epoch.csv][valcsv], [config.json][ftconfig], [checks.json][ftchecks] |
 | [results/TaskA2-RescueNet/](results/TaskA2-RescueNet/) (A2-2) | [scores.csv][scores] (both photo sets), six confusion CSVs, [per_photo.csv][perphoto], [checks.json][checks], [config.json][config] |
+| [results/TaskA2-overlap/](results/TaskA2-overlap/) (A2-3) | [overlap_per_test_photo.csv][ovphoto] (every test photo's overlap shares; no GPS coordinates), [scores_by_overlap.csv][ovscores] (A2 and R9 on each set), [checks.json][ovchecks], [config.json][ovconfig] |
 
 Also: [results/a2_smoke_test_printout.txt][smoke], the GPU smoke test's printout.
 
@@ -201,6 +238,7 @@ The zips, the 0.5 m arrays (`.pkl`), the per-photo hash lists and the weights st
 2. [taska-a2-0-val-data.ipynb](taska-a2-0-val-data.ipynb) on CPU, with `rescuenet-test` and `rescuenet-train` attached; make its output `rescuenet-val`.
 3. [taska-a2-1-finetune-r9.ipynb](taska-a2-1-finetune-r9.ipynb) on a T4 with `SMOKE_TEST = False`. That one line in Cell 2 is the only difference from the committed notebook.
 4. [taska-a2-2-test-once.ipynb](taska-a2-2-test-once.ipynb) on CPU, with `rescuenet-test` and A2-1's output attached.
+5. [taska-a2-3-gps-overlap.ipynb](taska-a2-3-gps-overlap.ipynb) on CPU, with the three RescueNet datasets and the outputs of A2-2 and A1 attached.
 
 [scores]: results/TaskA2-RescueNet/scores.csv
 [config]: results/TaskA2-RescueNet/config.json
@@ -220,6 +258,10 @@ The zips, the 0.5 m arrays (`.pkl`), the per-photo hash lists and the weights st
 [chval]: results/TaskA2-data/checks_val.json
 [cval]: results/TaskA2-data/config_val.json
 [smoke]: results/a2_smoke_test_printout.txt
+[ovphoto]: results/TaskA2-overlap/overlap_per_test_photo.csv
+[ovscores]: results/TaskA2-overlap/scores_by_overlap.csv
+[ovchecks]: results/TaskA2-overlap/checks.json
+[ovconfig]: results/TaskA2-overlap/config.json
 [A1scores]: results/TaskA-RescueNet/scores.csv
 [A1cm]: results/TaskA-RescueNet/confusion_0.5m.csv
 [E5]: ../../Champion_Task/E5-results/E5/README.md

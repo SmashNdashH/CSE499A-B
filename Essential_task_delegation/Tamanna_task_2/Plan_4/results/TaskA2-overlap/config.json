@@ -1,0 +1,123 @@
+{
+ "task": "Plan 4, Task A2, step A2-3 (GPS overlap check)",
+ "asked_by": "Abrar, 2 Dec 2026",
+ "photos": {
+  "train": 3595,
+  "val": 449,
+  "test": 450
+ },
+ "sources": {
+  "train": "folder",
+  "val": "folder",
+  "test": "folder"
+ },
+ "method": {
+  "position": "EXIF GPS, flat projection around the mean position",
+  "ground": "rectangle: width x height x GSD (A1's formula), turned to the gimbal yaw",
+  "grid_m": 0.5,
+  "overlap": "share of the test photo's grid points inside at least one training or validation photo's rectangle; overlap means share > 0",
+  "information_thresholds": [
+   0.1,
+   0.5
+  ],
+  "scores": "A2-2's per-photo counts (epoch 38, TTA) summed by A2-2's metrics(); R9's A1 counts as a control"
+ },
+ "checkpoint": "704f02d36aaca622f73b04fb83df2950",
+ "chosen_epoch": 38,
+ "information": {
+  "heading_agrees_with_aircraft_within_5_deg": 4369,
+  "gimbal_roll_not_0_or_180": 0,
+  "within_5_deg_of_straight_down": 4492,
+  "taken": [
+   "2018:10:13 13:17:49",
+   "2018:10:14 16:19:19"
+  ],
+  "footprint_m_median": [
+   81.1,
+   60.8
+  ]
+ },
+ "overlap": {
+  "overlapping": 449,
+  "no_overlap": 1,
+  "with_train": 449,
+  "with_val": 436,
+  "share_quantiles": {
+   "0.1": 1.0,
+   "0.25": 1.0,
+   "0.5": 1.0,
+   "0.75": 1.0,
+   "0.9": 1.0
+  },
+  "below_thresholds": {
+   "0.1": 2,
+   "0.5": 2
+  }
+ },
+ "expectation": {
+  "overlapping_photos": [
+   430,
+   450
+  ],
+  "no_overlap_photos": [
+   0,
+   20
+  ],
+  "median_share_above": 0.8,
+  "if_10_or_more_without_overlap": {
+   "building_iou": [
+    0.6,
+    0.74
+   ],
+   "destroyed_iou": [
+    0.35,
+    0.56
+   ]
+  }
+ },
+ "expectation_met": {
+  "overlapping_photos": true,
+  "no_overlap_photos": true,
+  "median_share_above": true
+ },
+ "score_expectation_met": null,
+ "rule": {
+  "building_iou": 0.47,
+  "destroyed_iou": 0.23
+ },
+ "result": {
+  "all": {
+   "photos": 450,
+   "building_iou": 0.7382093812719067,
+   "destroyed_iou": 0.5593522902029032,
+   "building_iou_met": true,
+   "destroyed_iou_met": true,
+   "verdict": "A2 PASSES"
+  },
+  "no_overlap": {
+   "photos": 1,
+   "building_iou": 0.8279332351476978,
+   "destroyed_iou": 0.0,
+   "building_iou_met": true,
+   "destroyed_iou_met": false,
+   "verdict": "A2 does NOT pass"
+  },
+  "overlap_below_10pct": {
+   "photos": 2,
+   "building_iou": 0.8562559694351222,
+   "destroyed_iou": 0.0,
+   "building_iou_met": true,
+   "destroyed_iou_met": false,
+   "verdict": "A2 does NOT pass"
+  },
+  "overlap_below_50pct": {
+   "photos": 2,
+   "building_iou": 0.8562559694351222,
+   "destroyed_iou": 0.0,
+   "building_iou_met": true,
+   "destroyed_iou_met": false,
+   "verdict": "A2 does NOT pass"
+  }
+ },
+ "minutes": 4.1
+}

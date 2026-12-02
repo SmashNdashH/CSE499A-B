@@ -1,0 +1,46 @@
+{
+ "train_photos": {
+  "passed": true,
+  "detail": "3595 photos in /kaggle/input/datasets/tamannamou123/rescuenet-train/segmentation-trainset/train-org-img (folder)"
+ },
+ "val_photos": {
+  "passed": true,
+  "detail": "449 photos in /kaggle/input/datasets/tamannamou123/rescuenet-val/segmentation-validationset/val-org-img (folder)"
+ },
+ "test_photos": {
+  "passed": true,
+  "detail": "450 photos in /kaggle/input/datasets/tamannamou123/rescuenet-test/test-org-img (folder)"
+ },
+ "names_unique": {
+  "passed": true,
+  "detail": "no photo name is in two splits"
+ },
+ "a22_is_epoch_38": {
+  "passed": true,
+  "detail": "A2-2's counts come from epoch 38, checkpoint MD5 704f02d36aaca622f73b04fb83df2950"
+ },
+ "gps_and_heading": {
+  "passed": true,
+  "detail": "GPS position, flight height, focal length and camera heading in 4494 of 4494 headers"
+ },
+ "gps_region": {
+  "passed": true,
+  "detail": "4494 of 4494 positions in Florida's panhandle (latitude 29.927 to 29.955, longitude -85.430 to -85.389)"
+ },
+ "A2_counts_match_photos": {
+  "passed": true,
+  "detail": "A2's per-photo counts cover the same 450 test photos whose headers were read"
+ },
+ "R9_counts_match_photos": {
+  "passed": true,
+  "detail": "R9's per-photo counts cover the same 450 test photos whose headers were read"
+ },
+ "A2_reproduced": {
+  "passed": true,
+  "detail": "all 450 photos give A2's reported scores (largest difference 8.3e-17)"
+ },
+ "R9_reproduced": {
+  "passed": true,
+  "detail": "all 450 photos give R9's reported scores (largest difference 8.3e-17)"
+ }
+}
