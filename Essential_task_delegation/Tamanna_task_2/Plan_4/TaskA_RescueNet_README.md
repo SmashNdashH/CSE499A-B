@@ -115,6 +115,7 @@ The matrices at full size ([confusion_0.5m_at_full_size.csv][cmfull]) and at 1.2
 
 - A1 failed and finished early. On 1 Dec Abrar said yes to **A2**: a short fine-tune of R9 on RescueNet's training split, scored once on the test split.
 - The one-page plan is [TaskA2_FineTune_Plan.md](TaskA2_FineTune_Plan.md). It goes to Abrar first, and runs on my account before the GPU reset on Sat 5 Dec, 06:00.
+- **A2 ran on 1–2 Dec and passes both bars:** building IoU [0.7382](results/TaskA2-RescueNet/scores.csv), destroyed IoU [0.5594](results/TaskA2-RescueNet/scores.csv). See [TaskA2_FineTune_README.md](TaskA2_FineTune_README.md).
 - Nothing was tuned on the test split: the rule, the scale and the expectation were all fixed in the first cell before the run.
 
 ## Files

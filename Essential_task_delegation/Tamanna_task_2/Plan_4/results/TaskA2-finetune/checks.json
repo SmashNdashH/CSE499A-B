@@ -1,0 +1,18 @@
+{
+ "train_data": {
+  "passed": true,
+  "detail": "3595 photos at 0.5 m, each mask its photo's size, classes 0-3"
+ },
+ "val_data": {
+  "passed": true,
+  "detail": "449 photos at 0.5 m, each mask its photo's size, classes 0-3"
+ },
+ "r9_checkpoint": {
+  "passed": true,
+  "detail": "/kaggle/input/datasets/abrarmohammedtanzim/disasterm3-r11-r9-checkpoints/R9/final_model.pth: 130,440,207 bytes, MD5 06222115c3a7c1a819295b6b20031a69 (the file A1 scored)"
+ },
+ "r9_loads": {
+  "passed": true,
+  "detail": "R9's weights load into a 3-channel U-Net with every key matched"
+ }
+}

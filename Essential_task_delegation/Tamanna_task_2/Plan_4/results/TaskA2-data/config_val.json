@@ -1,0 +1,33 @@
+{
+ "task": "Plan 4, Task A2, step A2-0",
+ "split": "val",
+ "url": "https://ndownloader.figshare.com/files/40582916",
+ "zip_bytes": 2373908074,
+ "zip_md5": "51360be8ea3f73233605a767801c9d1c",
+ "photos": 449,
+ "target_m_per_px": 0.5,
+ "class_mapping": {
+  "2": 1,
+  "3": 2,
+  "4": 2,
+  "5": 3
+ },
+ "gsd_cm": {
+  "min": 1.944,
+  "median": 2.027,
+  "max": 2.5
+ },
+ "flight_height_m": {
+  "min": 58.4,
+  "max": 75.1
+ },
+ "straight_down_within_5_deg": 449,
+ "photos_holding_each_grade": {
+  "no damage": 185,
+  "minor damage": 164,
+  "major damage": 117,
+  "total destruction": 92
+ },
+ "within_split_pixel_duplicates": 0,
+ "minutes": 7.3
+}

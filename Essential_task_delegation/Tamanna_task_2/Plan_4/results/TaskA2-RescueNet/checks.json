@@ -1,0 +1,34 @@
+{
+ "photos_and_masks": {
+  "passed": true,
+  "detail": "450 photos, 450 masks, paired by name"
+ },
+ "flight_data": {
+  "passed": true,
+  "detail": "flight height and full-frame focal length in 450 of 450 headers"
+ },
+ "upright": {
+  "passed": true,
+  "detail": "every photo is stored upright (EXIF orientation 1)"
+ },
+ "mask_size": {
+  "passed": true,
+  "detail": "each mask is the same size as its photo"
+ },
+ "gsd_range": {
+  "passed": true,
+  "detail": "GSD 1.98 to 2.50 cm per pixel, median 2.03"
+ },
+ "checkpoint_is_chosen_epoch": {
+  "passed": true,
+  "detail": "MD5 704f02d36aaca622f73b04fb83df2950: A2-1's chosen epoch 38, from its full run (not the smoke test)"
+ },
+ "checkpoint_loads": {
+  "passed": true,
+  "detail": "A2's chosen checkpoint loads into a 3-channel U-Net with every key matched"
+ },
+ "mask_values": {
+  "passed": true,
+  "detail": "every mask has one channel, values 0 to 10, and its photo's size"
+ }
+}

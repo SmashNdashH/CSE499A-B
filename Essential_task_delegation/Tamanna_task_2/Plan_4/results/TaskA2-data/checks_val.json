@@ -1,0 +1,42 @@
+{
+ "zip_md5": {
+  "passed": true,
+  "detail": "/kaggle/working/segmentation-validationset.zip: 2,373,908,074 bytes, MD5 51360be8ea3f73233605a767801c9d1c"
+ },
+ "photos_and_masks": {
+  "passed": true,
+  "detail": "449 photos, 449 masks, paired by name"
+ },
+ "flight_data": {
+  "passed": true,
+  "detail": "flight height and full-frame focal length in 449 of 449 headers"
+ },
+ "upright": {
+  "passed": true,
+  "detail": "every photo is stored upright (EXIF orientation 1)"
+ },
+ "mask_size": {
+  "passed": true,
+  "detail": "each mask is the same size as its photo"
+ },
+ "mask_values": {
+  "passed": true,
+  "detail": "every mask has one channel and values 0 to 10"
+ },
+ "gsd_range": {
+  "passed": true,
+  "detail": "GSD 1.94 to 2.50 cm per pixel, median 2.03"
+ },
+ "test_photos": {
+  "passed": true,
+  "detail": "450 test photos hashed from /kaggle/input/datasets/tamannamou123/rescuenet-test"
+ },
+ "train_hashes": {
+  "passed": true,
+  "detail": "/kaggle/input/datasets/tamannamou123/rescuenet-train/hashes_train.csv"
+ },
+ "train_hash_count": {
+  "passed": true,
+  "detail": "3595 training photos in hashes_train.csv"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "method": "MD5 of each photo's decoded pixels (with their shape), full size; identical pixels match whatever the file name or header",
+ "photos": {
+  "train": 3595,
+  "val": 449,
+  "test": 450
+ },
+ "within_split": {
+  "train": 0,
+  "val": 0,
+  "test": 0
+ },
+ "across_splits": {
+  "train/val": {
+   "identical_images": 0,
+   "train_photos": 0,
+   "val_photos": 0,
+   "identical_files": 0
+  },
+  "train/test": {
+   "identical_images": 0,
+   "train_photos": 0,
+   "test_photos": 0,
+   "identical_files": 0
+  },
+  "val/test": {
+   "identical_images": 0,
+   "val_photos": 0,
+   "test_photos": 0,
+   "identical_files": 0
+  }
+ },
+ "test_photos_in_train_or_val": []
+}

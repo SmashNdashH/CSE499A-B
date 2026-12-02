@@ -1,6 +1,6 @@
 # Task A2 plan: a short fine-tune of R9 on RescueNet's drone photos
 
-**Owner:** Tamanna. **Why:** A1 failed both bars. At 0.5 m with TTA, R9 scored building IoU 0.3182 and destroyed IoU 0.0994 ([A1 README](TaskA_RescueNet_README.md)). **Status:** **approved by Abrar on 1 Dec 2026.** The expectation stays as written. He added one thing: every photo is hashed by its pixels across train, validation and test before training (section 1). It runs on my Kaggle account before the GPU reset on Sat 5 Dec, 06:00, with about 5 GPU hours. **Notebooks:**
+**Owner:** Tamanna. **Why:** A1 failed both bars. At 0.5 m with TTA, R9 scored building IoU 0.3182 and destroyed IoU 0.0994 ([A1 README](TaskA_RescueNet_README.md)). **Status:** **approved by Abrar on 1 Dec 2026. Run 1–2 Dec: passes both bars** (building IoU [0.7382](results/TaskA2-RescueNet/scores.csv), destroyed IoU [0.5594](results/TaskA2-RescueNet/scores.csv)); see [TaskA2_FineTune_README.md](TaskA2_FineTune_README.md). The expectation stays as written. He added one thing: every photo is hashed by its pixels across train, validation and test before training (section 1). It runs on my Kaggle account before the GPU reset on Sat 5 Dec, 06:00, with about 5 GPU hours. **Notebooks:**
 - [taska-a2-0-train-data.ipynb](taska-a2-0-train-data.ipynb)
 - [taska-a2-0-val-data.ipynb](taska-a2-0-val-data.ipynb)
 - [taska-a2-1-finetune-r9.ipynb](taska-a2-1-finetune-r9.ipynb)

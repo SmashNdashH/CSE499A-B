@@ -1,0 +1,74 @@
+Task A2, step A2-1: the GPU smoke test's printout (one full epoch on all 3,595 training photos, then all 449
+validation photos, on a Tesla T4). SMOKE_TEST = True. Copied from the saved outputs of the notebook as downloaded from Kaggle;
+progress bars and Albumentations' update notice left out. Numbers only. Abrar gave his OK for the full run after this.
+
+--- Cell 1
+✓ All pinned versions already installed — proceeding.
+  torch 2.11.0+cu130, python 3.13.16
+
+--- Cell 2
+✓ Task A2-1  [SMOKE TEST]: R9 fine-tuned on RescueNet at 0.5 m per pixel
+  arch               Unet
+  encoder            resnet50
+  crop               128
+  batch              8
+  accum              1
+  ft_alpha           0.3
+  ft_beta            0.7
+  ft_gamma           2.0
+  lovasz_start_frac  0.8
+  lovasz_weight      0.4
+  use_copy_paste     True
+  paste_prob         0.5
+  max_paste          3
+  use_sampler        True
+  sampler_weights    (1.0, 1.0, 5.0, 10.0)
+  use_enhanced_aug   False
+  seed               42
+  epochs             1
+  lr                 0.0001
+  weight_decay       1e-05
+  eval_only          False
+  Device: Tesla T4; outputs: /kaggle/working/TaskA2-finetune
+
+--- Cell 3
+✓ Seeded with 42
+
+--- Cell 4
+  [PASS] train_data: 3595 photos at 0.5 m, each mask its photo's size, classes 0-3
+  [PASS] val_data: 449 photos at 0.5 m, each mask its photo's size, classes 0-3
+Identical photos across splits (A2-0's pixel MD5s), before training:
+  train/val: 0 identical images (0 identical files)
+  train/test: 0 identical images (0 identical files)
+  val/test: 0 identical images (0 identical files)
+  Within a split: {'train': 0, 'val': 0, 'test': 0}
+==> 0 of 450 test photos also appear in train or validation.
+  [PASS] r9_checkpoint: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-r11-r9-checkpoints/R9/final_model.pth: 130,440,207 bytes, MD5 06222115c3a7c1a819295b6b20031a69 (the file A1 scored)
+
+--- Cell 5
+✓ Prediction code ready (self-checks passed)
+
+--- Cell 6
+✓ Instance bank (train only): {'damaged': 3594, 'destroyed': 1605}
+Loaded 5199 minority instances for Copy-Paste
+✓ WeightedRandomSampler: 729 photos at top weight
+✓ train_loader: 449 batches of 8 (random 128×128 crops)
+
+--- Cell 7
+✓ Phased loss: FT(α=0.3, β=0.7, γ=2.0), Lovász from epoch 1
+
+--- Cell 8
+  [PASS] r9_loads: R9's weights load into a 3-channel U-Net with every key matched
+✓ Start: R9, 32.5M parameters; AdamW lr 0.0001, cosine over 1 epochs
+
+--- Cell 9
+Epoch 0, R9 unchanged (reference only): val TTA building 0.3067, destroyed 0.0618, mIoU 0.3801 | score 0.269
+Ep  1/1 | lr 1.00e-04 | train 0.3326 | val TTA building 0.5461, destroyed 0.2908, mIoU 0.5270 | score 1.162  <- chosen so far | 1.1 min
+
+--- Cell 10
+ epoch  train_loss  tta_building_iou  tta_destroyed_iou  tta_miou  tta_damaged_iou  score
+     0         NaN            0.3067             0.0618    0.3801           0.1536 0.2686
+     1      0.3326            0.5461             0.2908    0.5270           0.4239 1.1619
+SMOKE TEST on Tesla T4: one epoch = 1.06 min (training 0.51 + validation 0.55); 40 epochs ≈ 0.71 h; this notebook so far 2.1 min. All 4 checks passed.
+==> Send Abrar this line, stop the session, and wait for his OK before the full run.
+  Wrote ['a2_chosen.pth', 'checks.json', 'choice.json', 'config.json', 'val_per_epoch.csv']. a2_chosen.pth stays private: never in git or on the website.

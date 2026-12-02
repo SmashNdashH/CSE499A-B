@@ -1,0 +1,110 @@
+{
+ "task": "Plan 4, Task A2, step A2-1",
+ "smoke_test": false,
+ "gpu": "Tesla T4",
+ "epochs_run": 40,
+ "epochs_planned": 40,
+ "training_complete": true,
+ "minutes_per_epoch": 1.03,
+ "notebook_minutes": 45.5,
+ "rule_for_the_choice": "highest min(building IoU / 0.47, destroyed IoU / 0.23) on validation at 0.5 m with TTA; ties to the higher mIoU; epoch 0 (R9 unchanged) is reference only",
+ "chosen_epoch": 38,
+ "chosen_val": {
+  "std_miou": 0.6471435058008295,
+  "std_building_iou": 0.7167305929954524,
+  "std_intact_iou": 0.5646315363365942,
+  "std_damaged_iou": 0.5994071109475558,
+  "std_destroyed_iou": 0.4520755166457952,
+  "std_destroyed_recall": 0.6912730286223633,
+  "tta_miou": 0.6614591435341123,
+  "tta_building_iou": 0.7320915389687628,
+  "tta_intact_iou": 0.5863442976290661,
+  "tta_damaged_iou": 0.6145645227014259,
+  "tta_destroyed_iou": 0.4702459063159398,
+  "tta_destroyed_recall": 0.6755184001310753,
+  "score": 1.5576415722739634
+ },
+ "chosen_val_confusion_tta": [
+  [
+   8383607,
+   12997,
+   46582,
+   41881
+  ],
+  [
+   25644,
+   156422,
+   50651,
+   1156
+  ],
+  [
+   56362,
+   19902,
+   286553,
+   4897
+  ],
+  [
+   34305,
+   3,
+   1323,
+   74178
+  ]
+ ],
+ "r9_unchanged_val": {
+  "epoch": 0,
+  "lr": null,
+  "train_loss": null,
+  "train_min": null,
+  "val_min": 0.75,
+  "std_miou": 0.3638077384586911,
+  "std_building_iou": 0.2831014263268827,
+  "std_intact_iou": 0.37806649051096064,
+  "std_damaged_iou": 0.14575578113015397,
+  "std_destroyed_iou": 0.05123409078512664,
+  "std_destroyed_recall": 0.35071806500374736,
+  "tta_miou": 0.38006441943910124,
+  "tta_building_iou": 0.3066659673239481,
+  "tta_intact_iou": 0.4117256122830498,
+  "tta_damaged_iou": 0.15361409321898764,
+  "tta_destroyed_iou": 0.06179603101166146,
+  "tta_destroyed_recall": 0.38376635794876707,
+  "score": 0.2686783957028759
+ },
+ "checkpoint": "/kaggle/working/TaskA2-finetune/a2_chosen.pth",
+ "checkpoint_bytes": 130439435,
+ "checkpoint_md5": "704f02d36aaca622f73b04fb83df2950",
+ "duplicates_across_splits": {
+  "method": "MD5 of each photo's decoded pixels (with their shape), full size; identical pixels match whatever the file name or header",
+  "photos": {
+   "train": 3595,
+   "val": 449,
+   "test": 450
+  },
+  "within_split": {
+   "train": 0,
+   "val": 0,
+   "test": 0
+  },
+  "across_splits": {
+   "train/val": {
+    "identical_images": 0,
+    "train_photos": 0,
+    "val_photos": 0,
+    "identical_files": 0
+   },
+   "train/test": {
+    "identical_images": 0,
+    "train_photos": 0,
+    "test_photos": 0,
+    "identical_files": 0
+   },
+   "val/test": {
+    "identical_images": 0,
+    "val_photos": 0,
+    "test_photos": 0,
+    "identical_files": 0
+   }
+  },
+  "test_photos_in_train_or_val": []
+ }
+}
