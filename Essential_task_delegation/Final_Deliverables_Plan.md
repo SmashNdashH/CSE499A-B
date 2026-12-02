@@ -37,13 +37,14 @@ The paper reports what has finished by 6 Dec. Anything still running then is sta
 | Work | Owner | Feeds | Finish by | State on 30 Nov |
 |---|---|---|---|---|
 | The 3B (c) trained again with seed 7, then scored | Abrar's accounts | The 3B's seed noise | 3 Dec | Step 166 of 211 after session 4. Session 5 runs on account 3 since 2 Dec, 00:31, and reaches about step 208; session 6 there takes about 1 h. Scoring on 3 Dec, on account 5 once its inputs are shared |
+| The "no photo" check (L2 step 7): our 3B with its photos taken out, and a text-only 3B given C4's facts | Abrar's accounts (account 5) | The paper's ablation: does the 3B need the photo? | 3 Dec | Smoke test passed 2 Dec, 08:56; the full run started 08:59 (about 1 h) |
 | The reinforcement-learning rerun (L2 step 5b) | Abrar's accounts | Counting with no options | 2 Dec | **Done 1 Dec: fails** (34.2% snapped, against the blind rule's 40.9%; mean error 4.20 → 3.54). "What didn't work" |
 | The small open models, untrained (L2 step 6) | Abrar's accounts | The six tasks, against models of our size | 2 Dec | Run B done: Qwen3-VL-4B 33.37, Qwen2.5-VL-3B 26.55 with the overflow fix (25.82 without), ours 43.74. **Done 1 Dec:** Qwen3-VL-2B 26.50, InternVL3-2B 26.97; ours ahead of all four beyond chance ([comparison](Champion_Task/L2-step6-results/compare/README.md)) |
 | Layer 3 step 3 (the diffusion fine-tune, InstructPix2Pix-style) | Ridita | Generated before-photos | **6 Dec** (was 8 Dec) | Compressor check passed; training next |
 | Layer 3's write-up | Ridita | The paper's Layer 3 paragraph | **6 Dec** (was 12 Dec) | — |
 | A second diffusion model on a rented GPU | Ridita | — | Only if it fits before 6 Dec; otherwise future work | Plan sent |
 | H5 step 3 (the frozen count ranges) and the test | Tamanna | The paper's counting section | **4 Dec** | **Done 1 Dec** (`f43434c8b`): destroyed 0.891 / 0.811, damaged 0.888 / 0.839 (width 8), 2.23× narrower than blind; Noto fails |
-| Task A: R9 on RescueNet's drone photos | Tamanna | The paper's limits and scope | **5 Dec** | **A1 done 1 Dec: doesn't transfer** (building IoU 0.318, destroyed 0.099; bars 0.47 and 0.23). A2 (fine-tune) on Abrar's go |
+| Task A: R9 on RescueNet's drone photos | Tamanna | The paper's limits and scope | **5 Dec** | **A1 done 1 Dec: doesn't transfer** (building IoU 0.318, destroyed 0.099; bars 0.47 and 0.23). **A2 done 2 Dec: the fine-tune passes** (0.738 and 0.559), within the same storm and drone flights. The GPS overlap check is due 4 Dec, on Abrar's go |
 | Task B: the after-photo-only mode on "Try it" | Tamanna | The website | **7 Dec** (was 9 Dec) | After Aryan's push |
 | Task C: her website ideas 2, 4, 5 (and 1 after the freeze) | Tamanna | The website | **7 Dec** (was 11 Dec) | Build in new files now; wire in on 6–7 Dec |
 | Task D: a ground-photo plan | Tamanna | Future work | Only a short note in the paper; no run before 8 Dec | — |

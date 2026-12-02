@@ -170,7 +170,7 @@ This section is the consolidated record: every step we took, what it scored, wha
 | 11 | Mixing the two maps (E7, 19 Nov) | Five ways to combine the U-Net and find-then-grade, chosen on validation before the test | **C4 (U-Net on xBD-style photos, find-then-grade on the others): 0.3501** validation, **0.4296** on the 2,007 unseen test pairs | U-Net alone 0.3984, find-then-grade alone 0.3898 (test) | **C4 is the system's damage map** (table below) |
 | 12 | Field formats (L1, L1b, L1c) | ONNX, 8-bit with the first and last layers kept full precision | 33 MB, 1.6–1.8 s per photo on a CPU, loss ≤ 0.0014 destroyed IoU; 100% pixel match in a browser | Full precision | **The 8-bit U-Net is the field and browser model** |
 | 13 | A laptop with no GPU (L3 step 8, 30 Nov) | C4's full map (SAM 3 + grader) on a laptop CPU | 163.7 s per photo, 6.85 GB at peak; 7 of 8 outline sets match the GPU's | n/a | C4 can run with no GPU, slowly; the 8-bit U-Net stays the fast map |
-| 14 | Drone photos (Task A, 1 Dec) | The after-only U-Net (R9) on RescueNet's 450 drone test photos, shrunk to 0.5 m per pixel | Building IoU **0.318**, destroyed **0.099** | Bars fixed before the run: 0.47 and 0.23 | **Doesn't transfer to drone photos**; a fine-tune is the next question ([results](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md)) |
+| 14 | Drone photos (Task A, 1–2 Dec) | The after-only U-Net (R9) on RescueNet's 450 drone test photos, shrunk to 0.5 m per pixel (A1); then R9 fine-tuned on RescueNet's 3,595 training photos at 0.5 m (A2) | A1: building IoU **0.318**, destroyed **0.099**. A2: **0.738** and **0.559** | Bars fixed before the run: 0.47 and 0.23 | **R9 doesn't transfer as it is, but a 0.8 GPU-hour fine-tune passes both bars** on RescueNet's official split: the same storm and drone flights, with overlap between neighbouring frames still being checked ([A1](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md), [A2](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md)) |
 | 15 | Generated before-photos (Layer 3) | When no before-photo exists, generate one | Compressor check passed: 0.5755 mIoU with rebuilt before-photos, above the bar of 0.5604 | n/a | The fine-tune (step 3) is running; due 6 Dec ([Layer 3](Essential_task_delegation/Layer3_Task/Layer3_Task_Brief.md)) |
 
 **Why C4 works** ([E7](Essential_task_delegation/Champion_Task/E7-results/step2/README.md)): on the 2,007 unseen test pairs, the two methods score almost the same overall, but they fail in different places:
@@ -372,17 +372,30 @@ On a 4-thread CPU with no GPU, 645 validation pairs without TTA; time is the med
 </details>
 
 <details>
-<summary><b>Step 14 · Drone photos: R9 on RescueNet's 450 test photos (1 Dec)</b></summary>
+<summary><b>Step 14 · Drone photos: R9 on RescueNet's 450 test photos, as it is (A1, 1 Dec) and fine-tuned (A2, 2 Dec)</b></summary>
 
 | Scale | Building IoU | Destroyed IoU | mIoU | Destroyed recall |
 |---|---|---|---|---|
-| **0.5 m per pixel, TTA (the rule)** | **0.3182** | **0.0994** | 0.3649 | 0.5773 |
+| **A2, R9 fine-tuned on RescueNet: 0.5 m per pixel, TTA** | **0.7382** | **0.5594** | 0.6626 | 0.7185 |
+| A2, the same predictions scored at the masks' full size | 0.7430 | 0.5622 | n/a | n/a |
+| A2 at 1.25 m per pixel (decides nothing) | 0.3233 | 0.1102 | n/a | n/a |
+| **A1, R9 as it is: 0.5 m per pixel, TTA (the rule)** | **0.3182** | **0.0994** | 0.3649 | 0.5773 |
 | Same predictions scored at the masks' full size | 0.3152 | 0.1000 | n/a | n/a |
 | 1.25 m per pixel (decides nothing) | 0.1147 | 0.0518 | n/a | n/a |
 | **Bars, fixed before the run** (80% of clean validation) | 0.47 | 0.23 | n/a | n/a |
 | R9 on clean validation, for scale | 0.5905 | 0.2874 | 0.5402 | n/a |
 
-The main error is background called destroyed, on 4.5 times the truly destroyed area (precision 0.11). Source: [Task A results](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md).
+**A1:** the main error is background called destroyed, on 4.5 times the truly destroyed area (precision 0.11). Source: [Task A results](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md).
+
+**A2:**
+- **The recipe:** R9's recipe, started from R9's own weights, on RescueNet's 3,595 training photos at 0.5 m per pixel, with 128 px crops.
+- **The epoch:** chosen on the 449 validation photos by a rule fixed before the run: epoch 38 of 40, with building IoU 0.7321 and destroyed IoU 0.4702. The test was then scored once.
+- **Duplicates:** no photo is pixel-identical across or within the splits.
+- **The damage grades:** all three score about the same (intact 0.554, damaged 0.563, destroyed 0.559). The main error is intact called damaged, on 24% of intact pixels.
+- **Cost:** 0.8 GPU hours on a T4.
+- **The caveat:** train and test come from the same storm and the same drone flights, and overlap between neighbouring frames isn't measured yet. A check using each photo's GPS position is due 4 Dec. Until then this shows the same storm seen by the same drone, not new drone photos.
+
+Source: [Task A2 results](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md).
 </details>
 
 <details>
@@ -830,14 +843,15 @@ The five events the segmenter never saw: 0.869 overall, 0.756 on photos with des
 - **Counts passed through a language model, and models writing database queries:** both less reliable than the table and fixed queries.
 - **The 7B in 4 bits:** loses accuracy, unlike the 3B.
 - **Reinforcement learning for counting:** two runs; the model learned to guess toward the middle.
-- **Drone photos:** the satellite U-Net doesn't transfer to them as it is.
+- **Drone photos:** the satellite U-Net doesn't transfer to them as it is. Fine-tuned on RescueNet's drone photos it passes both bars, within the same storm (step 14).
 - **The benchmark's counting options:** a blind rule scores 66.98%. We report fair counting and count error beside accuracy.
 
-### 4.7 Still running (1 Dec)
+### 4.7 Still running (2 Dec)
 
-- **The 3B's seed-7 repeat** (step 124 of 211), to measure seed noise; scored about 3 Dec.
+- **The 3B's seed-7 repeat** (step 166 of 211 after session 4), to measure seed noise; scored about 3 Dec.
+- **The "no photo" check** (L2 step 7): our 3B with its photos taken out, and a text-only 3B given our map's facts, on the same 10,675 questions. Does the model need the photo?
 - **Generated before-photos** (Layer 3 step 3), by 6 Dec.
-- **A RescueNet fine-tune** for drone photos (Task A2), if approved.
+- **The overlap check on RescueNet** (A2's caveat): test photos whose ground overlaps a training photo's, found from their GPS positions, by 4 Dec.
 - **The app's local helper**, by 6 Dec.
 - **The CVPR-style paper, slides, A0 poster, website and app:** due 8 Dec.
 

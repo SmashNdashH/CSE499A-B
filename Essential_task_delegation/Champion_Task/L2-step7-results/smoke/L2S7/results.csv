@@ -1,0 +1,7 @@
+task,questions,with_facts,ours_3b_no_photo_%,ours_3b_no_photo_with_facts_%,text3b_with_facts_%,text3b_with_facts_with_facts_%,ours_3b_c_with_photos_%
+DTR,5,5,0.0,0.0,0.0,0.0,62.04
+BBR,6,5,16.67,20.0,0.0,0.0,16.65
+BDC,7,5,42.86,20.0,0.0,0.0,49.79
+DRE,6,5,50.0,40.0,33.33,40.0,46.63
+DSR,6,5,16.67,0.0,0.0,0.0,35.38
+ORR,5,0,0.0,,0.0,,51.98

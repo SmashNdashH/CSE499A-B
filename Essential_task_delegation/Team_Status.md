@@ -12,7 +12,7 @@ From Abrar, for Noman, Aryan, Ridita and Tamanna. This puts you where I am: what
 >   Numbers for the paper come in by Sun 6 Dec. Who does what, and when: [Final_Deliverables_Plan.md](Final_Deliverables_Plan.md).
 > - **Tamanna:**
 >   - H5's test run is done and both classes are kept (destroyed 0.891, damaged 0.888 overall; Noto fails).
->   - Task A's first run (R9 on RescueNet's drone photos) is done: it doesn't transfer (building IoU 0.318, destroyed 0.099). The fine-tune (A2) waits for Abrar's go. Then Tasks B and C by Mon 7 Dec ([Plan_4_Brief.md](Tamanna_task_2/Plan_4/Plan_4_Brief.md)).
+>   - Task A is done: R9 on RescueNet's drone photos doesn't transfer as it is (A1: building IoU 0.318, destroyed 0.099), and fine-tuned on RescueNet it passes both bars (A2: 0.738 and 0.559, the same storm and drone flights). A GPS check for overlapping frames is offered for 4 Dec. Then Tasks B and C by Mon 7 Dec ([Plan_4_Brief.md](Tamanna_task_2/Plan_4/Plan_4_Brief.md)).
 > - **Aryan:**
 >   - part 1 of the app (installable, offline) is pushed; its offline "Try it" check with the model file is next;
 >   - part 2, the local helper, by Sun 6 Dec ([T3_App_Brief.md](Aryan_Task/T3_App_Brief.md)).

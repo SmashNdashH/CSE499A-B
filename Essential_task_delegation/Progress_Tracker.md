@@ -1,6 +1,20 @@
 # CSE499B progress tracker
 
 **Last updated:** 2 Dec 2026.
+- **2 Dec, 08:59: the "no photo" check (L2 step 7) runs on account 5** ([notebook](Champion_Task/l2-step7-no-photo-check.ipynb), `torshaalam/l2-step7-no-photo-check`, version 2).
+  - **Smoke test passed (08:53–08:56)** ([saved](Champion_Task/L2-step7-results/smoke/L2S7/README.md)): both models loaded on their own T4 (8.5 and 6.2 GB), every answer came back as option letters, with 0 empty and no errors, at about 0.3 s per question. So the full run should take under an hour.
+  - **The question:** how much of our 3B's 43.74 (mean of six) comes from seeing the photo, and can text alone match it?
+  - **Run 1:** our 3B (c) with its photos taken out of the prompt.
+  - **Run 2:** Qwen2.5-3B-Instruct, text only, given C4's facts for each question's after-photo. The facts are building counts by class, how much of the image the buildings and the destroyed buildings cover, and the hot spots, with no file or event names. C4's table covers 9,962 of the 10,675 questions.
+  - **Expectation and rule, fixed before the run:** both runs well below 43.74, with only counting rising in run 2. A text-only model replaces the 3B only if it scores level with it on the paired McNemar test; otherwise both runs become the paper's "no photo" baselines.
+  - **Inputs:** the benchmark mirror (shared with account 5), its token dataset, and the new private `torshaalam/l2s7-c4-facts`.
+- **2 Dec: Tamanna's A2 passes both bars: R9 fine-tuned on RescueNet's drone photos** ([results](Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md), `60b6a986b`).
+  - **Test, 450 photos at 0.5 m with TTA, scored once:** building IoU **0.7382** and destroyed IoU **0.5594**, against bars of 0.47 and 0.23. R9 as it was scored 0.3182 and 0.0994.
+  - **The epoch:** chosen on validation by the rule fixed before the run: epoch 38 of 40 (validation 0.7321 and 0.4702).
+  - **Duplicates:** no photo is pixel-identical across or within the splits.
+  - **Cost:** 0.8 GPU h on a T4. The CPU run noted below was replaced by this T4 run.
+  - **Against her expectation:** destroyed IoU came in above her 0.25–0.45 range, and damaged isn't the weakest grade (all three score about 0.55).
+  - **Caveat:** train and test share the storm and the drone flights, and overlap between neighbouring frames isn't measured. She can find it from the photos' GPS positions (CPU only); due 4 Dec if you approve. Until then the paper says "the same storm seen by the same drone".
 - **2 Dec, 00:31: the 3B (c) seed-7 training, session 4 ended at step 166 of 211. Session 5 runs on account 3** ([results](Champion_Task/L2-step2-results/train-cs7-session4/)).
   - **Session 4:** the loss keeps falling slowly, averaging 0.60 over its 42 steps (session 3: about 0.61–0.67), with no errors. Checkpoint 166 is on Hugging Face, and the local copy (1.4 GB) is deleted.
   - **Session 5 started at once, at 00:31,** on account 3 (`redwannewaz/l2-step2-train-3b-cs7`), with the same notebook. Account 3 can read every input. At about 15 minutes per step it reaches about step 208 around 11:00, leaving account 3 about 4.5 GPU h.

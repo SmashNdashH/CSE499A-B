@@ -396,6 +396,7 @@ Both can live in one Next.js project, with a story page and a demo page: one des
     - her expectation: R9 fails both.
     - The licence pages disagree (CC0 against CC BY-NC-ND), so only numbers are shared.
   - *(1 Dec) Result: R9 fails both bars:* building IoU 0.318 and destroyed IoU 0.099, mostly background called destroyed ([results](Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md)). So the scope stays satellite or straight-down aerial before-and-after photos at satellite scale. Drone photos need a fine-tune first (A2, pending Abrar's go).
+  - *(2 Dec) A2's result: the fine-tune passes both bars.* R9 fine-tuned on RescueNet's 3,595 training photos at 0.5 m scores building IoU 0.738 and destroyed IoU 0.559 on the 450 test photos ([results](Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md)). The train and test photos come from the same storm and drone flights, so this shows the map can be adapted to straight-down drone photos at 0.5 m, not that it works on a new event without training. It falls to 0.32 and 0.11 at 1.25 m, so drone photos must be brought to 0.5 m first.
 
 ## 5. Beyond Layer 1: the day-1 Layers 2–5
 
