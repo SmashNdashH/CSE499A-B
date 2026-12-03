@@ -1,0 +1,184 @@
+{
+ "task": "Layer 3 step 3a, generation",
+ "smoke_test": false,
+ "status": "done",
+ "minutes": 176.3,
+ "device": "Tesla T4",
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "diffusers": "0.43.0",
+  "numpy": "2.1.3",
+  "opencv": "4.14.0",
+  "pandas": "2.3.3",
+  "scikit-image": "0.25.2",
+  "lpips": "0.1.4",
+  "matplotlib": "3.10.0"
+ },
+ "step3a": {
+  "unet_dir": "/kaggle/input/notebooks/riditaafrin/layer3-step3a-ip2p-train/layer3-step3a/unet_final",
+  "unet_sha256": "92a6c4d03e007a86a9a77978fa25d9e2b03ac9a02544af4bbd57e7a9b8be46ac",
+  "pairs_done": 57980,
+  "config": {
+   "smoke_test": false,
+   "train_pairs": 57980,
+   "chunk": 1000,
+   "model": "timbrooks/instruct-pix2pix",
+   "revision": "31519b5cb02a7fd89b906d88731cd4d6a7bbf88d",
+   "prompt": "turn it into the same place before the disaster",
+   "crop": 512,
+   "batch_size": 1,
+   "grad_accum": 4,
+   "lr": 5e-05,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "weight_decay": 0.01,
+   "adam_eps": 1e-08,
+   "max_grad_norm": 1.0,
+   "amp": true,
+   "gradient_checkpointing": true,
+   "cond_dropout": 0.0,
+   "seed": 42,
+   "pairs_in_data": 5798,
+   "train_names_sha256": "c0d98652d814a1fb1f49624f4bdc704fd00a3baa07c71df8bc4fb2ad2c9d7517"
+  }
+ },
+ "model_files_sha256": {
+  "text_encoder/model.safetensors": "7b3a12df205cb3c74dd4eae4354d93f606ae6b3bc29d5d06fd97921cb9ad8a81",
+  "vae/diffusion_pytorch_model.safetensors": "a2b5134f4dbc140d9c11f11cba3233099e00af40f262f136c691fb7d38d2194c"
+ },
+ "prompt": "turn it into the same place before the disaster",
+ "gen_steps": 20,
+ "seed": 42,
+ "generation": {
+  "minutes_generating": 171.1,
+  "seconds_per_picture": 14.01,
+  "zip_test": null,
+  "zip_sha256": "cb5959ae75d129e312d117011de804a8fa4944cb9fe9555b80d8f14b60b64b33",
+  "zip_mb": 1118.2,
+  "pictures": 645,
+  "mode": "Euler, deterministic, no guidance, full size; noise seeded 42 + pair_index; UNet under fp16 autocast, VAE fp16"
+ },
+ "copy_expected_from_pc": {
+  "605": {
+   "psnr": 18.243759,
+   "ssim": 0.458838,
+   "lpips": 0.461989
+  },
+  "12": {
+   "psnr": 16.788675,
+   "ssim": 0.377303,
+   "lpips": 0.469525
+  }
+ },
+ "step0_pairs_csv": "/kaggle/input/notebooks/riditaafrin/layer3-step0-pairs-and-checks/layer3-step0/pairs.csv",
+ "similarity_clean": [
+  {
+   "pairs": "clean",
+   "group": "all",
+   "n_pairs": 605,
+   "generated_psnr": 15.684322,
+   "generated_ssim": 0.402958,
+   "generated_lpips": 0.577313,
+   "copy_psnr": 18.243759,
+   "copy_ssim": 0.458838,
+   "copy_lpips": 0.46199
+  },
+  {
+   "pairs": "clean",
+   "group": "Turkey",
+   "n_pairs": 64,
+   "generated_psnr": 11.096225,
+   "generated_ssim": 0.149149,
+   "generated_lpips": 0.650734,
+   "copy_psnr": 10.158447,
+   "copy_ssim": 0.162478,
+   "copy_lpips": 0.586247
+  },
+  {
+   "pairs": "clean",
+   "group": "not Turkey",
+   "n_pairs": 541,
+   "generated_psnr": 16.227091,
+   "generated_ssim": 0.432983,
+   "generated_lpips": 0.568627,
+   "copy_psnr": 19.200247,
+   "copy_ssim": 0.493897,
+   "copy_lpips": 0.44729
+  }
+ ],
+ "sample_pairs": [
+  {
+   "pair_index": 4657,
+   "after_image": "turkey_earthquake4_post_727.png",
+   "event": "turkey_earthquake"
+  },
+  {
+   "pair_index": 4694,
+   "after_image": "turkey_earthquake4_post_764.png",
+   "event": "turkey_earthquake"
+  },
+  {
+   "pair_index": 31,
+   "after_image": "beriut_explosion_post_32.png",
+   "event": "beriut_explosion"
+  },
+  {
+   "pair_index": 65,
+   "after_image": "hawaii_wildfire_post_995.png",
+   "event": "hawaii_wildfire"
+  },
+  {
+   "pair_index": 6197,
+   "after_image": "hurricane_harvey_00000298_post_disaster.png",
+   "event": "hurricane_harvey"
+  },
+  {
+   "pair_index": 1193,
+   "after_image": "kalehe_flooding_post_1008.png",
+   "event": "kalehe_flooding"
+  },
+  {
+   "pair_index": 6227,
+   "after_image": "midwest_flooding_00000287_post_disaster.png",
+   "event": "midwest_flooding"
+  },
+  {
+   "pair_index": 1737,
+   "after_image": "moore_tornado_00000129_post_disaster.png",
+   "event": "moore_tornado"
+  },
+  {
+   "pair_index": 2227,
+   "after_image": "palu_tsunami_00000059_post_disaster.png",
+   "event": "palu_tsunami"
+  },
+  {
+   "pair_index": 3422,
+   "after_image": "portugal_wildfire_00001782_post_disaster.png",
+   "event": "portugal_wildfire"
+  },
+  {
+   "pair_index": 3692,
+   "after_image": "santa_rosa_wildfire_00000361_post_disaster.png",
+   "event": "santa_rosa_wildfire"
+  },
+  {
+   "pair_index": 4060,
+   "after_image": "socal_fire_00000912_post_disaster.png",
+   "event": "socal_fire"
+  }
+ ],
+ "label": "Every generated picture is generated, not a photo.",
+ "checks": {
+  "1. Step 0's pairs.csv: its full run; 6,443 pairs, 5,798 / 645, 605 clean; 1024 x 1024": "passed",
+  "2. The fine-tuned UNet is step 3a's: its finished full run, the SHA-256 in its summary, the same model and instruction": "passed",
+  "3. The frozen parts are the pinned InstructPix2Pix's: weight files as recorded": "passed",
+  "4. All 645 pictures in the zip: 1024 x 1024 RGB PNG, named like the after-photos, reading back exactly": "passed",
+  "5. The sample sheet: 12 clean validation pairs from 11 events, 2 of them Turkey": "passed",
+  "6. PSNR, SSIM and LPIPS finite; copy matches the PC on the 605 clean pairs": "passed"
+ }
+}

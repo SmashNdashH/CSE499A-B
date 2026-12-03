@@ -223,16 +223,23 @@ Abrar's [Final_Deliverables_Plan.md](../Final_Deliverables_Plan.md) (30 Nov) and
 - The rule stays as fixed before any run: R11 with the generated before-photos runs once over the 645 validation pairs, and the rule is read on the 605 clean ones (bar 0.5604), as in steps 1, 2b and 2c.
 - 3b: its compressor check runs first, and Abrar gets the expected cost before any paid run.
 
-**3b's go or no-go:** its full run starts only if, by the smoke test's estimate, it ends by Sat 5 Dec noon, so that 3c can score it that day. If not, its training is cut to fit; if even that doesn't fit, 3b becomes future work.
+**Abrar's decision of 1 Dec, night: 3b is on hold.** No CraftX spending for now. Step 2c showed that even before-photos perfect everywhere except at the damage stay below the bar, so 3a's result and 2c make the write-up. If 3a passes 0.5604, Abrar is told at once and funds 3b then. Until then:
+- neither 3b's compressor check (on Kaggle) nor CraftX's access test is run;
+- step 3b's script (`layer3_step3b_flux3_klein.py`, tested on the PC) and its compressor-check notebook stay ready;
+- the write-up names 3b as built but not run, future work unless 3a passes.
+
+**3 Dec: 3a's numbers slipped by a day.** Its training ended on 2 Dec at 06:00, and its 645 pictures on 3 Dec at about 12:00 (Dhaka), all checks passed. Its R11 scoring (step 3c) runs on 3 Dec, so its numbers come on 3 Dec instead of 2 Dec. Abrar was told the same day. The write-up stays planned for Fri 4 Dec.
+
+**3b's go or no-go (if it is funded):** its full run starts only if, by the smoke test's estimate, it ends by Sat 5 Dec noon, so that 3c can score it that day. If not, its training is cut to fit; if even that doesn't fit, 3b becomes future work.
 
 | When | What |
 |---|---|
 | 1 Dec | 3a's smoke test (passed) and session 1; the smoke test pushed; CraftX's 10-minute access test |
 | 1–2 Dec night | 3a's session 2, after session 1 is pushed |
-| Wed 2 Dec | 3a's 645 pictures, then 3c for 3a (R11 and step 2d's scores): **3a's numbers by Wed 2 Dec**; 3b's compressor check on Kaggle |
-| 2–4 Dec | 3b on CraftX (smoke test, training, generation), if its compressor check passes and Abrar has the expected cost; its training is cut if it must end sooner |
+| Wed 2 Dec | 3a's 645 pictures, then 3c for 3a (R11 and step 2d's scores): **3a's numbers by Wed 2 Dec** |
+| 2–4 Dec | 3b on CraftX: **on hold** (Abrar, 1 Dec night); only if 3a passes 0.5604 and Abrar funds it |
 | Fri 4 Dec | **The write-up** (Abrar: "Sat 4 Dec"; asked which day) |
-| By Sat 5 Dec noon | 3b's end, if it runs; then 3c for 3b; A5 (SAM 3), if access is approved and there is time |
+| By Sat 5 Dec noon | 3b's end, only if it was funded; A5 (SAM 3), if access is approved and there is time |
 | Sun 6 Dec | The paper takes its numbers |
 | Tue 8 Dec | Every final deliverable final |
 
