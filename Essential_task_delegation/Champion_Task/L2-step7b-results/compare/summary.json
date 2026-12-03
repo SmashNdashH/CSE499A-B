@@ -1,0 +1,16 @@
+{
+ "verdict": "THE MULTIPLE-CHOICE EXAMPLES TAUGHT IT: (c) without photos beats all three without photos on fair counting, and (b) does not beat the blind rule",
+ "alpha": 0.016666666666666666,
+ "fair_building_counting_%": {
+  "c_no_photo": 64.04,
+  "b_no_photo": 30.22,
+  "untrained_no_photo": 34.67,
+  "7b_no_photo": 48.55,
+  "blind_rule": 40.91
+ },
+ "hours": {
+  "A": 1.09,
+  "B": 0.86,
+  "7": 0.79
+ }
+}

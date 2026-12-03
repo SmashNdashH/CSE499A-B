@@ -86,7 +86,7 @@
       </ol>
       <!-- E7 step 2c; L2 step 4 comparison and the paper's Table 2; T2 step 5 run 4 -->
       <div class="facts">
-        <div><b>0.43</b><span>destroyed-building IoU on 2,007 unseen test pairs; the goal was 0.30</span></div>
+        <div><b>0.438</b><span>destroyed-building IoU on 2,007 unseen test pairs; the goal was 0.30</span></div>
         <div><b>44.5%</b><span>our 3B on the benchmark's six tasks, above every model in the DisasterM3 paper</span></div>
         <div><b>0</b><span>wrong numbers in 12 reports written offline, each number checked against the map</span></div>
       </div>
@@ -176,11 +176,11 @@ const NS = 'http://www.w3.org/2000/svg';
 const add = (svg, tag, a, t) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.appendChild(e); return e; };
 const C = { ink: '#14232b', slate: '#4c5c63', other: '#b9c4c3', paper: '#7f9092', faint: '#d5dddb' };
 
-// Destroyed IoU on 2,007 test pairs (E7 step 2 / 2c). In the panel's 1000-unit width, 32 units ~ 25 pt.
+// Destroyed IoU on 2,007 test pairs (E7 step 2 / 2c; the mix with three graders averaged: E8). In the panel's 1000-unit width, 32 units ~ 25 pt.
 (() => {
   const s = document.getElementById('maps');
-  const groups = [['All pairs', [0.3984, 0.3898, 0.4296]], ['Turkey', [0.0867, 0.3231, 0.3231]], ['Other events', [0.4672, 0.4105, 0.4610]]];
-  const fills = [C.other, C.paper, C.ink], names = ['U-Net, before and after', 'Find-then-grade', 'The mix (ours)'];
+  const groups = [['All pairs', [0.3984, 0.3898, 0.4379]], ['Turkey', [0.0867, 0.3231, 0.3554]], ['Other events', [0.4672, 0.4105, 0.4609]]];
+  const fills = [C.other, C.paper, C.ink], names = ['U-Net, before and after', 'Find-then-grade', 'The mix, 3 graders (ours)'];
   const x0 = 20, y0 = 440, h = 360, max = 0.5, gw = 330, bw = 92;
   const goal = y0 - h * 0.30 / max;
   groups.forEach(([g, v], i) => {

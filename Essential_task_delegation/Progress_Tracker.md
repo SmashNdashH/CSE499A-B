@@ -1,6 +1,25 @@
 # CSE499B progress tracker
 
 **Last updated:** 2 Dec 2026.
+- **2 Dec, 15:30: E8 confirmed, with no training: one ensemble of the three graders lifts C4 to 0.4379 on the unseen test pairs (from 0.4296)** ([results](Champion_Task/E8-results/README.md), [notebook](Champion_Task/e8-building-level-grading.ipynb), run on the PC from saved files).
+  - **What changed:** each building's damage is taken from the three graders' averaged probabilities, instead of reporting the mean of three separate maps.
+  - **Validation (605 clean pairs):** 0.3501 → **0.3626** destroyed IoU (+0.0125); mIoU 0.5881 → 0.5938.
+  - **Test (2,007 pairs, scored once):** 0.4296 → **0.4379** (+0.0084; middle 95% of 10,000 redraws 0.0047 to 0.0124, all above 0); mIoU 0.5555 → 0.5603; Turkey 0.3231 → 0.3554.
+  - **Also tried:**
+    - the U-Net's vote inside each outline (F) added nothing beyond E, and with more weight fell sharply;
+    - leaning on neighbouring buildings (N) gained at most 0.001 over E. The rule picks the candidate with fewer parts when two are within 0.002.
+  - **Expectation:** 3 of 6 met. E gained more than expected, and the pick was E, not E + F.
+  - **Waiting on you:** whether 0.4379 replaces 0.4296 in the README, the website's facts, the paper's table, the slides and the poster.
+- **2 Dec, 15:20–15:26: L2 step 7b (why only the 3B (c) reads the options) runs:** run A (the 3B (b) and the untrained 3B, account 5, since 15:20) and run B (our 7B, account 3, re-pushed at 15:26 after a 3-minute queue). Both smoke tests passed ([notebook](Champion_Task/l2-step7b-no-photo-why.ipynb)).
+- **2 Dec, 12:27: the seed-7 3B's benchmark scoring runs on account 5** ([notebook](Champion_Task/l2-step4-winner-benchmark-cs7.ipynb)).
+  - **Training:** finished at 12:01 with session 6 (211 of 211 steps; the adapter is `c-s7/final`).
+  - **The copy:** L2 step 4's notebook with the adapter changed and no runner-up.
+  - **A first smoke test failed:** the private adapter couldn't be downloaded, because my copy lacked the runner's two token lines. They were added, and the second smoke test passed.
+- **2 Dec, 09:50: the "no photo" check (L2 step 7) is done: vision stays** ([comparison](Champion_Task/L2-step7-results/compare/README.md)).
+  - **Scores:** our 3B without its photos scores 26.44 (with them: 43.74), and the text-only 3B given C4's facts 14.76.
+  - **The finding:** the two counting tasks don't need the photo. Building counting is 51.88 without against 49.79 with, and fair counting 64.04 against 57.39, because the options give the answer away. When 0 is an option it is never right, and the second-smallest option is right 41% of the time.
+  - **On the four photo tasks** the 3B scores 41.51, behind GPT-4.1 (50.80) and the paper's fine-tuned models.
+  - **Recorded:** the README caveat, a new step row and the comparison report §4.11.
 - **2 Dec, 08:59: the "no photo" check (L2 step 7) runs on account 5** ([notebook](Champion_Task/l2-step7-no-photo-check.ipynb), `torshaalam/l2-step7-no-photo-check`, version 2).
   - **Smoke test passed (08:53–08:56)** ([saved](Champion_Task/L2-step7-results/smoke/L2S7/README.md)): both models loaded on their own T4 (8.5 and 6.2 GB), every answer came back as option letters, with 0 empty and no errors, at about 0.3 s per question. So the full run should take under an hour.
   - **The question:** how much of our 3B's 43.74 (mean of six) comes from seeing the photo, and can text alone match it?

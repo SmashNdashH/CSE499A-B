@@ -1,0 +1,36 @@
+{
+ "run": "B",
+ "models": {
+  "7b_no_photo": [
+   "AbrarAlam/disasterm3-qwen2.5vl7b-l0s2-mergedFP",
+   null
+  ]
+ },
+ "hours": 0.86,
+ "seconds": {
+  "7b_no_photo": 3088.6
+ },
+ "peak_gpu_gb": {
+  "gpu0": 8.56,
+  "gpu1": 8.14
+ },
+ "errors": {},
+ "empty_answers": {
+  "7b_no_photo": 0
+ },
+ "complete": true,
+ "smoke_test": false,
+ "mean_of_six": {
+  "7b_no_photo": 17.62
+ },
+ "fair_building_counting": {
+  "7b_no_photo": 48.55,
+  "blind rule": 40.91
+ },
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.22.0",
+  "bitsandbytes": "0.50.2"
+ }
+}

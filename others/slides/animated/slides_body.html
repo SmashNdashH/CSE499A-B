@@ -100,7 +100,7 @@
             <div class="step reveal" style="--d:1"><div class="num stat" style="color:var(--muted-light)">0.166</div><div class="h3 mt-sm">CSE499A baseline</div><p class="mt-sm mut big">An after-photo U-Net</p></div>
             <div class="step reveal" style="--d:2"><div class="num stat" style="color:var(--muted-light)">0.297</div><div class="h3 mt-sm">15 recipes, two seeds</div><p class="mt-sm mut big">The tuning ceiling, below 0.30</p></div>
             <div class="step reveal" style="--d:3"><div class="num stat" style="color:var(--muted-light)">0.307</div><div class="h3 mt-sm">Find-then-grade</div><p class="mt-sm mut big">SAM 3 outlines, graded by our network</p></div>
-            <div class="step reveal" style="--d:4"><div class="num stat">0.350</div><div class="h3 mt-sm">The mix (C4)</div><p class="mt-sm mut big">Chosen on validation, before the test</p></div>
+            <div class="step reveal" style="--d:4"><div class="num stat">0.363</div><div class="h3 mt-sm">The mix (C4)</div><p class="mt-sm mut big">Chosen on validation, before the test</p></div>
         </div>
         <div class="cols c2 divided push">
             <div class="reveal" style="--d:5"><div class="label">What moved it</div><p class="mt-sm" style="font-size:21px">The before-photo cut the worst misses: <span class="num">28%</span> of missed destroyed pixels called background, against <span class="num">58%</span>. Find-then-grade grades each building with a 45 MB network.</p></div>
@@ -111,31 +111,31 @@
 </section>
 
 <!-- === 8 · UNSEEN TEST PAIRS === -->
-<section class="slide dark layout" data-title="Unseen test pairs" data-notes="Test pairs used once. The U-Net fails on Turkey's oblique photos; find-then-grade holds there; the mix uses each where it works. Both gains are beyond chance.">
+<section class="slide dark layout" data-title="Unseen test pairs" data-notes="Test pairs used once. The U-Net fails on Turkey's oblique photos; find-then-grade holds there; the mix uses each where it works. Both gains are beyond chance. Since 2 Dec each building is graded by three graders averaged, which adds 0.008 more, also beyond chance; that is why the mix now beats find-then-grade on Turkey too.">
     <div class="chrome"><span>Damage maps · 2,007 unseen test pairs</span><span>08 / 19</span></div>
     <div class="body">
-        <h2 class="reveal">On unseen pairs the mix reaches <em>0.43</em>, above the goal of 0.30</h2>
+        <h2 class="reveal">On unseen pairs the mix reaches <em>0.438</em>, above the goal of 0.30</h2>
         <div class="cols mt-md" style="grid-template-columns:1.25fr 1fr;align-items:start">
             <div class="reveal" style="--d:1">
                 <div class="bars" style="--max:.55;grid-template-columns:300px 1fr;row-gap:8px">
                     <div class="label" style="grid-column:1/-1;color:var(--gold)">All 2,007 pairs</div>
                     <div>U-Net, before and after</div><div class="plot"><div class="bar" style="--v:.3984"><span>0.398</span></div></div>
                     <div>Find-then-grade</div><div class="plot"><div class="bar" style="--v:.3898"><span>0.390</span></div></div>
-                    <div>The mix (ours)</div><div class="plot"><div class="bar hi" style="--v:.4296"><span><b>0.430</b></span></div></div>
+                    <div>The mix, 3 graders (ours)</div><div class="plot"><div class="bar hi" style="--v:.4379"><span><b>0.438</b></span></div></div>
                     <div class="label" style="grid-column:1/-1;color:var(--gold);margin-top:10px">Turkey earthquake, oblique photos</div>
                     <div>U-Net, before and after</div><div class="plot"><div class="bar" style="--v:.0867"><span>0.087</span></div></div>
                     <div>Find-then-grade</div><div class="plot"><div class="bar" style="--v:.3231"><span>0.323</span></div></div>
-                    <div>The mix (ours)</div><div class="plot"><div class="bar hi" style="--v:.3231"><span><b>0.323</b></span></div></div>
+                    <div>The mix, 3 graders (ours)</div><div class="plot"><div class="bar hi" style="--v:.3554"><span><b>0.355</b></span></div></div>
                     <div class="label" style="grid-column:1/-1;color:var(--gold);margin-top:10px">Every other event</div>
                     <div>U-Net, before and after</div><div class="plot"><div class="bar" style="--v:.4672"><span>0.467</span></div></div>
                     <div>Find-then-grade</div><div class="plot"><div class="bar" style="--v:.4105"><span>0.411</span></div></div>
-                    <div>The mix (ours)</div><div class="plot"><div class="bar hi" style="--v:.4610"><span><b>0.461</b></span></div></div>
+                    <div>The mix, 3 graders (ours)</div><div class="plot"><div class="bar hi" style="--v:.4609"><span><b>0.461</b></span></div></div>
                 </div>
             </div>
             <div class="reveal" style="--d:2">
                 <img class="pic" src="../../poster/assets/turkey_earthquake0_post_380_map.jpg" alt="Turkey earthquake: our find-then-grade map over the after-photo" style="height:430px">
                 <p class="mt-sm" style="font-size:19px">Turkey: the U-Net finds no destroyed building on this pair; find-then-grade outlines and grades each one (IoU <span class="num">0.46</span>).</p>
-                <p class="mt-sm mut" style="font-size:19px">The mix beats the U-Net by <span class="num">0.031</span> and find-then-grade by <span class="num">0.040</span>, beyond chance (10,000 resamples).</p>
+                <p class="mt-sm mut" style="font-size:19px">With one grader the mix beat the U-Net by <span class="num">0.031</span> and find-then-grade by <span class="num">0.040</span>; three graders averaged add <span class="num">0.008</span> more. All beyond chance (10,000 resamples).</p>
             </div>
         </div>
     </div>
@@ -343,7 +343,7 @@
     <div class="body">
         <h2 class="reveal">Two satellite photos in; a map, counts and reports out, <em>offline</em></h2>
         <div class="cols c3 mt-lg">
-            <div class="tile reveal" style="--d:1"><div class="num stat">0.43</div><p class="mut mt-sm" style="font-size:20px">destroyed-building IoU on 2,007 unseen test pairs; the goal was 0.30</p></div>
+            <div class="tile reveal" style="--d:1"><div class="num stat">0.438</div><p class="mut mt-sm" style="font-size:20px">destroyed-building IoU on 2,007 unseen test pairs; the goal was 0.30</p></div>
             <div class="tile reveal" style="--d:2"><div class="num stat">44.5%</div><p class="mut mt-sm" style="font-size:20px">our 3B on the benchmark, above every model in the DisasterM3 paper</p></div>
             <div class="tile reveal" style="--d:3"><div class="num stat">0</div><p class="mut mt-sm" style="font-size:20px">wrong numbers in 12 reports written offline, each checked against the map</p></div>
         </div>

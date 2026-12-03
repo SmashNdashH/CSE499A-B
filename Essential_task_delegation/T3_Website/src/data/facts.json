@@ -285,10 +285,10 @@
     "source": "Essential_task_delegation/Champion_Task/E7-results/step2/README.md", "find": ["median_error_%", "|             40   |", "|             38   |"], "public_from": "2026-11-18"
   },
   {
-    "id": "test_c4_destroyed_iou", "value": 0.4296, "display": "0.430",
-    "measures": "Overlap between predicted and true destroyed-building pixels (IoU) of the system's damage map, C4: the before-and-after U-Net on xBD-style photos and find-then-grade on the others, a mix chosen on validation before the test",
-    "image_set": "2,007 unseen test pairs", "model": "C4: the before-and-after U-Net with test-time augmentation on xBD images; find-then-grade on the others",
-    "source": "Essential_task_delegation/Champion_Task/E7-results/step2c/README.md", "find": ["0.4296", "C4, R11 on xBD images, find-then-grade on the others"], "public_from": "2026-11-19"
+    "id": "test_c4_destroyed_iou", "value": 0.4379, "display": "0.438",
+    "measures": "Overlap between predicted and true destroyed-building pixels (IoU) of the system's damage map, C4: the before-and-after U-Net on xBD-style photos and find-then-grade on the others, each building graded by the average of three graders (E8, adopted 2 Dec); chosen on validation before the test",
+    "image_set": "2,007 unseen test pairs", "model": "C4: the before-and-after U-Net with test-time augmentation on xBD images; find-then-grade with the three graders averaged on the others",
+    "source": "Essential_task_delegation/Champion_Task/E8-results/README.md", "find": ["0.4379", "E replaces today's grading in C4"], "public_from": "2026-12-02"
   },
   {
     "id": "report_number_check", "value": 0, "display": "0",

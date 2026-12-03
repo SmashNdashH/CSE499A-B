@@ -1,0 +1,7 @@
+map,graders,destroyed_iou,miou,building_iou,sharper_photos_destroyed_iou,gain_over_E
+new grader seed 42 alone (reported only),1,0.3747,0.5961,0.6814,0.3177,0.0121
+new grader seed 43 alone (reported only),1,0.368,0.5948,0.6827,0.3017,0.0054
+new grader seed 44 alone (reported only),1,0.3722,0.5964,0.6824,0.308,0.0096
+E,3,0.3626,0.5938,0.6826,0.283,0.0
+E9,3,0.3905,0.6008,0.6829,0.3449,0.0279
+E6,6,0.3819,0.5995,0.6833,0.3216,0.0194

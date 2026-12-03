@@ -669,6 +669,31 @@ Sources: [the comparison](Champion_Task/L2-step6-results/compare/README.md) ([no
 | C4 on a laptop CPU | 163 s per photo (SAM 3), grader 0.54 s, peak 6.85 GB; 7 of 8 outline sets match the GPU's | C4 runs with no GPU, slowly | [L3 step 8](Champion_Task/L3-results/step8/README.md) |
 | Reinforcement learning (GRPO) on counting with no options | Exact counts 22.6% → 13.7%; mean error 4.20 → 3.54 buildings; snapped 34.2% against the blind rule's 40.9% | Fails: it learned to guess toward the middle; the 3B (c) stays as trained | [L2 step 5b](Champion_Task/L2-step5-results/b-full/L2S5B/README.md) |
 
+### 4.11 Added 2 Dec: does our 3B need the photo? (L2 step 7)
+
+Our 3B (c) with its photos taken out of the prompt, and Qwen2.5-3B-Instruct (text only) given C4's facts for each photo (building counts by class, the share of the image they cover, hot spots), on the same 10,675 questions, prompts and scorer ([comparison](Champion_Task/L2-step7-results/compare/README.md), [notebook](Champion_Task/l2-step7-no-photo-check.ipynb)).
+
+| Task | With photos | No photo | Text-only 3B with C4's facts |
+|---|---|---|---|
+| Disaster type | 62.04 | 22.38 | 27.76 |
+| Damaged objects | 16.65 | 7.88 | 0.00 |
+| Building counting | 49.79 | **51.88** | 28.89 |
+| Road damage | 46.63 | **46.79** | 22.06 |
+| Scene | 35.38 | 9.77 | 6.23 |
+| Relations | 51.98 | 19.93 | 3.61 |
+| **Mean of six** | **43.74** | 26.44 | 14.76 |
+
+- **The rule, fixed before the run:** a text-only run replaces the 3B only if level with it on the paired test. Neither is (p < 10⁻¹⁰⁰ over all questions), so **vision stays**, and both runs are the paper's "no photo" baselines.
+- **The finding: the counting tasks don't need the photo.**
+  - Without its photos the 3B counts buildings slightly better (51.88 against 49.79, beyond chance). On the 2,002 fair counting questions it scores 64.04% against 57.39% with photos (p = 8 × 10⁻¹⁷); roads don't change.
+  - The options carry a second pattern: when 0 is one of them (440 fair questions) it is never right, and the second-smallest option is right 41% of the time.
+- **What this changes in the comparison with the paper:**
+  - On the four tasks that need the photo, our 3B scores 41.51, behind GPT-4.1 (50.80), the paper's fine-tuned InternVL3-8B (49.10) and 7B (44.75), and our own 7B (42.96).
+  - Its lead in the mean of six comes from the two counting tasks (48.21 against 25–32).
+  - Counting is judged instead by the error of an exact number (L2 step 4d) and by the table's count error.
+- **Expectation against result:** 5 of 7 met. Road damage did not fall to chance without the photo, and the text-only model given the facts counted below the table itself (28.89% against 33–35%).
+- **Next (running 2 Dec):** L2 step 7b scores the 3B (b), our 7B and the untrained 3B without photos. If only (c) reads the options, its 806 multiple-choice training examples taught it.
+
 ## 5. What the system uses now
 
 | Job | Model | Format | Where it runs | Its score |

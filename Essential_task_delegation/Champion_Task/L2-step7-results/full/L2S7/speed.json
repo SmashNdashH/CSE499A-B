@@ -1,0 +1,36 @@
+{
+ "runs": {
+  "ours_3b_no_photo": "our 3B (c), its photos taken out",
+  "text3b_with_facts": "Qwen2.5-3B-Instruct (text only) with C4's facts"
+ },
+ "hours": 0.79,
+ "seconds": {
+  "text3b_with_facts": 2510.9,
+  "ours_3b_no_photo": 2846.0
+ },
+ "peak_gpu_gb": {
+  "ours_3b_no_photo": 8.47,
+  "text3b_with_facts": 6.23
+ },
+ "errors": {},
+ "empty_answers": {
+  "ours_3b_no_photo": 0,
+  "text3b_with_facts": 0
+ },
+ "complete": true,
+ "smoke_test": false,
+ "mean_of_six": {
+  "ours_3b_no_photo": 26.44,
+  "text3b_with_facts": 14.76
+ },
+ "mean_of_six_with_facts": {
+  "ours_3b_no_photo": 26.77,
+  "text3b_with_facts": 14.69
+ },
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.22.0",
+  "bitsandbytes": "0.50.2"
+ }
+}

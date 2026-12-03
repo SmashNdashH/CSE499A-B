@@ -1,0 +1,7 @@
+expectation (fixed before scoring),met,result
+cell 2 reproduces every published score; every outline's position is found,True,checked in cells 2 and 3
+E gains 0.002 to 0.01 on validation,False,+0.0125
+"E + F gains 0.005 to 0.02, with w between 0.25 and 0.5",True,best +0.0115 at w = 0.25
+F_all scores below C4,True,best F_all 0.3269
+N moves destroyed IoU by less than 0.005 either way,False,largest change from E: 0.0122
+the pick is E + F,False,E

@@ -1,0 +1,11 @@
+map,scope,pairs,destroyed_iou,miou,building_iou,destroyed_precision,destroyed_recall
+today's C4 (mean of three graders),all,2007,0.4296,0.5555,0.6221,0.5859,0.6181
+today's C4 (mean of three graders),Turkey,414,0.3231,0.457,0.5977,0.4853,0.5035
+today's C4 (mean of three graders),without Turkey,1593,0.461,0.5817,0.6345,0.6152,0.648
+today's C4 (mean of three graders),xBD photos,1268,0.5789,0.6462,0.7056,0.681,0.7944
+today's C4 (mean of three graders),sharper photos,739,0.2397,0.4403,0.5453,0.4154,0.3674
+E,all,2007,0.4379,0.5603,0.6233,0.5951,0.6239
+E,Turkey,414,0.3554,0.464,0.6004,0.5188,0.5301
+E,without Turkey,1593,0.4609,0.5838,0.635,0.6144,0.6484
+E,xBD photos,1268,0.5789,0.6462,0.7056,0.681,0.7944
+E,sharper photos,739,0.2545,0.446,0.5477,0.4333,0.3815

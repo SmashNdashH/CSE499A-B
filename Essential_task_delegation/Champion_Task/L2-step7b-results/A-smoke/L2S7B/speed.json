@@ -1,0 +1,44 @@
+{
+ "run": "A",
+ "models": {
+  "3b_b_no_photo": [
+   "Qwen/Qwen2.5-VL-3B-Instruct",
+   "b"
+  ],
+  "3b_untrained_no_photo": [
+   "Qwen/Qwen2.5-VL-3B-Instruct",
+   null
+  ]
+ },
+ "hours": 0.0,
+ "seconds": {
+  "3b_b_no_photo": 12.0,
+  "3b_untrained_no_photo": 13.9
+ },
+ "peak_gpu_gb": {
+  "gpu0": 8.47,
+  "gpu1": 7.55
+ },
+ "errors": {},
+ "empty_answers": {
+  "3b_b_no_photo": 0,
+  "3b_untrained_no_photo": 0
+ },
+ "complete": true,
+ "smoke_test": true,
+ "mean_of_six": {
+  "3b_b_no_photo": 5.16,
+  "3b_untrained_no_photo": 7.54
+ },
+ "fair_building_counting": {
+  "3b_b_no_photo": 33.33,
+  "3b_untrained_no_photo": 66.67,
+  "blind rule": 33.33
+ },
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.22.0",
+  "bitsandbytes": "0.50.2"
+ }
+}

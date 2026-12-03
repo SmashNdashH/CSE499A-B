@@ -1,0 +1,30 @@
+{
+ "42": [
+  {
+   "epoch": 1,
+   "loss": 1.13124423793384,
+   "balanced_train_accuracy": 0.5334821428571429,
+   "held_out_grade_iou": 0.3037,
+   "held_out_grade_iou_real_shares": 0.3085,
+   "bias": [
+    0.0,
+    0.5,
+    -0.5,
+    -4.0
+   ]
+  },
+  {
+   "epoch": 2,
+   "loss": 0.8748694658279419,
+   "balanced_train_accuracy": 0.640625,
+   "held_out_grade_iou": 0.3203,
+   "held_out_grade_iou_real_shares": 0.3085,
+   "bias": [
+    0.0,
+    -4.0,
+    -2.75,
+    -4.0
+   ]
+  }
+ ]
+}

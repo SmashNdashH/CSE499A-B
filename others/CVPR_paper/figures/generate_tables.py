@@ -43,6 +43,11 @@ def build_tab1_damage_maps() -> str:
     s2 = {(r["scope"], r["method"]): r for r in read_csv_rows(src_step2)}
     s2c_test = {r["method"]: r for r in read_csv_rows(src_step2c_test)}
     s2c_res = {r["comparison"]: r for r in read_csv_rows(src_step2c_res)}
+    # E8 (2 Dec): the same C4 with each building graded by the three graders' averaged probabilities
+    src_e8 = "Essential_task_delegation/Champion_Task/E8-results/breakdown_test.csv"
+    src_e8_res = "Essential_task_delegation/Champion_Task/E8-results/resampling.csv"
+    e8 = {(r["map"], r["scope"]): r for r in read_csv_rows(src_e8)}
+    res_e8 = {r["comparison"]: r for r in read_csv_rows(src_e8_res)}["E minus today's C4"]
 
     c4_key = "C4, R11 on xBD images, find-then-grade on the others"
     res_r11 = s2c_res[f"{c4_key} minus R11 alone"]
@@ -58,8 +63,10 @@ def build_tab1_damage_maps() -> str:
         f"Across 10,000 pair resamples, C4 leads R11 by $+{fmt_dec(res_r11['observed'], 4)}$ "
         f"(95\\% CI $[+{fmt_dec(res_r11['low_2.5%'], 4)}, +{fmt_dec(res_r11['high_97.5%'], 4)}]$) "
         f"and find-then-grade by $+{fmt_dec(res_ftg['observed'], 4)}$ "
-        f"(95\\% CI $[+{fmt_dec(res_ftg['low_2.5%'], 4)}, +{fmt_dec(res_ftg['high_97.5%'], 4)}]$).}}",
-        f"% bootstrap CIs from {src_step2c_res}",
+        f"(95\\% CI $[+{fmt_dec(res_ftg['low_2.5%'], 4)}, +{fmt_dec(res_ftg['high_97.5%'], 4)}]$). "
+        f"Averaging the three graders' probabilities for each building adds $+{fmt_dec(res_e8['observed'], 4)}$ "
+        f"(95\\% CI $[+{fmt_dec(res_e8['low_2.5%'], 4)}, +{fmt_dec(res_e8['high_97.5%'], 4)}]$), chosen on validation before the test.}}",
+        f"% bootstrap CIs from {src_step2c_res} and {src_e8_res}",
         "\\label{tab:damage_maps_test}",
         "\\begin{tabular}{@{}lcccccc@{}}",
         "\\toprule",
@@ -91,15 +98,24 @@ def build_tab1_damage_maps() -> str:
         ])
 
     c4_r = s2c_test[c4_key]
+    c4_today = "today's C4 (mean of three graders)"
     lines.extend([
         "\\midrule",
-        "\\textbf{C4 (R11 on xBD, find-then-grade elsewhere)}",
+        "C4 (R11 on xBD, find-then-grade elsewhere)",
         cell(fmt_dec(c4_r["miou"], 4), src_step2c_test),
-        cell(fmt_dec(c4_r["destroyed_iou (all)"], 4), src_step2c_test, bold=True),
+        cell(fmt_dec(c4_r["destroyed_iou (all)"], 4), src_step2c_test),
         cell(fmt_dec(c4_r["building_iou"], 4), src_step2c_test),
-        "  & n/a % not reported in test_confirmation.csv",
-        cell(fmt_dec(c4_r["destroyed_iou (Turkey)"], 4), src_step2c_test, bold=True),
+        cell(fmt_dec(e8[(c4_today, "all")]["destroyed_recall"], 4), src_e8),
+        cell(fmt_dec(c4_r["destroyed_iou (Turkey)"], 4), src_step2c_test),
         cell(fmt_dec(c4_r["destroyed_iou (without Turkey)"], 4), src_step2c_test),
+        "  \\\\",
+        "\\textbf{C4, three graders averaged (final)}",
+        cell(fmt_dec(e8[("E", "all")]["miou"], 4), src_e8),
+        cell(fmt_dec(e8[("E", "all")]["destroyed_iou"], 4), src_e8, bold=True),
+        cell(fmt_dec(e8[("E", "all")]["building_iou"], 4), src_e8),
+        cell(fmt_dec(e8[("E", "all")]["destroyed_recall"], 4), src_e8),
+        cell(fmt_dec(e8[("E", "Turkey")]["destroyed_iou"], 4), src_e8, bold=True),
+        cell(fmt_dec(e8[("E", "without Turkey")]["destroyed_iou"], 4), src_e8),
         "  \\\\",
         "\\midrule",
     ])

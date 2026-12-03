@@ -1,0 +1,73 @@
+{
+ "verdict": "VISION STAYS: neither run is level with our 3B; both go into the paper's ablation table as the \"no photo\" baselines",
+ "level": {
+  "run 1: our 3B, no photo": false,
+  "run 2: text-only 3B with C4's facts": false
+ },
+ "means_of_six": {
+  "our 3B (c), with photos": {
+   "all": 43.74,
+   "clean": 43.43,
+   "with_facts": 44.3
+  },
+  "run 1: our 3B, no photo": {
+   "all": 26.44,
+   "clean": 26.16,
+   "with_facts": 26.77
+  },
+  "run 2: text-only 3B with C4's facts": {
+   "all": 14.76,
+   "clean": 14.68,
+   "with_facts": 14.69
+  }
+ },
+ "per_task": {
+  "with_photos": {
+   "DTR": 62.04,
+   "BBR": 16.65,
+   "BDC": 49.79,
+   "DRE": 46.63,
+   "DSR": 35.38,
+   "ORR": 51.98
+  },
+  "no_photo": {
+   "DTR": 22.38,
+   "BBR": 7.88,
+   "BDC": 51.88,
+   "DRE": 46.79,
+   "DSR": 9.77,
+   "ORR": 19.93
+  },
+  "text_facts": {
+   "DTR": 27.76,
+   "BBR": 0.0,
+   "BDC": 28.89,
+   "DRE": 22.06,
+   "DSR": 6.23,
+   "ORR": 3.61
+  }
+ },
+ "bonferroni_tests": 14,
+ "fair_building_counting": {
+  "with photos vs no photo": {
+   "only_first_right": 65,
+   "only_second_right": 198,
+   "p": 8.407519878507482e-17
+  },
+  "no photo vs blind rule": {
+   "only_first_right": 644,
+   "only_second_right": 181,
+   "p": 1.3542293946014246e-61
+  },
+  "with photos vs blind rule": {
+   "only_first_right": 616,
+   "only_second_right": 286,
+   "p": 1.549158283071222e-28
+  }
+ },
+ "hours": 0.79,
+ "peak_gpu_gb": {
+  "ours_3b_no_photo": 8.47,
+  "text3b_with_facts": 6.23
+ }
+}

@@ -1,0 +1,8 @@
+expectation (fixed before the run),met,result
+run 1: mean of six well below 43.74,True,26.44
+run 1: disaster type near chance (20%),True,22.38%
+run 1: relations near chance (20%),True,19.93%
+run 1: road damage near chance (20%),False,"46.79%, with photos 46.63%"
+run 1: scene and damaged objects far below with photos,True,"scene 9.77%, damaged objects 7.88%"
+run 2: mean of six well below 43.74,True,14.76
+run 2: building counting rises toward the table's 33-35%,False,28.89%

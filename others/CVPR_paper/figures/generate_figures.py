@@ -84,7 +84,6 @@ def plot_fig1_damage_maps() -> None:
     res = {r["comparison"]: r for r in read_csv_rows("E7-results/step2c/resampling.csv")}
 
     c4_key = "C4, R11 on xBD images, find-then-grade on the others"
-    c4 = s2c[c4_key]
     r11 = s2c["R11 alone"]
     ftg = s2c["Find-then-grade alone"]
 
@@ -96,7 +95,10 @@ def plot_fig1_damage_maps() -> None:
     groups = ["All 2,007\nclean test pairs", "Non-Turkey\n(1,593 pairs)", "Turkey earthquake\n(414 pairs)"]
     r11_vals = [float(r11["destroyed_iou (all)"]), float(r11["destroyed_iou (without Turkey)"]), float(r11["destroyed_iou (Turkey)"])]
     ftg_vals = [float(ftg["destroyed_iou (all)"]), float(ftg["destroyed_iou (without Turkey)"]), float(ftg["destroyed_iou (Turkey)"])]
-    c4_vals = [float(c4["destroyed_iou (all)"]), float(c4["destroyed_iou (without Turkey)"]), float(c4["destroyed_iou (Turkey)"])]
+    # The C4 bar is the final map: C4 with the three graders' probabilities averaged per building (E8, 2 Dec)
+    e8 = {(r["map"], r["scope"]): r for r in read_csv_rows("E8-results/breakdown_test.csv")}
+    e8_res = {r["comparison"]: r for r in read_csv_rows("E8-results/resampling.csv")}["E minus today's C4"]
+    c4_vals = [float(e8[("E", s)]["destroyed_iou"]) for s in ("all", "without Turkey", "Turkey")]
     ceil_vals = [
         float(s2[("clean pairs", "ceiling_sam3")]["destroyed_iou"]),
         float(s2[("clean pairs, without Turkey", "ceiling_sam3")]["destroyed_iou"]),
@@ -109,7 +111,7 @@ def plot_fig1_damage_maps() -> None:
     fig, ax = plt.subplots(figsize=(8.8, 5.2))
     b1 = ax.bar(x - w, r11_vals, width=w, color=C_SLATE, label="R11 alone (6-ch U-Net, TTA)")
     b2 = ax.bar(x, ftg_vals, width=w, color=C_GOLD, label="Find-then-grade (SAM 3 + 3-seed grader)")
-    b3 = ax.bar(x + w, c4_vals, width=w, color=C_NAVY, label="C4 hybrid (R11 on xBD, FTG elsewhere)")
+    b3 = ax.bar(x + w, c4_vals, width=w, color=C_NAVY, label="C4 hybrid (R11 on xBD, FTG with 3 graders averaged elsewhere)")
 
     # Show individual grader seed dots on FTG bars
     seed_groups = [ftg_seeds_all, ftg_seeds_non, ftg_seeds_tur]
@@ -133,8 +135,9 @@ def plot_fig1_damage_maps() -> None:
     ci_r11 = res[f"{c4_key} minus R11 alone"]
     ci_ftg = res[f"{c4_key} minus Find-then-grade alone"]
     ax.annotate(
-        f"C4 vs. R11: +{float(ci_r11['observed']):.4f} (95% CI [+{float(ci_r11['low_2.5%']):.4f}, +{float(ci_r11['high_97.5%']):.4f}])\n"
-        f"C4 vs. FTG: +{float(ci_ftg['observed']):.4f} (95% CI [+{float(ci_ftg['low_2.5%']):.4f}, +{float(ci_ftg['high_97.5%']):.4f}])",
+        f"C4 (one grader) vs. R11: +{float(ci_r11['observed']):.4f} (95% CI [+{float(ci_r11['low_2.5%']):.4f}, +{float(ci_r11['high_97.5%']):.4f}])\n"
+        f"C4 (one grader) vs. FTG: +{float(ci_ftg['observed']):.4f} (95% CI [+{float(ci_ftg['low_2.5%']):.4f}, +{float(ci_ftg['high_97.5%']):.4f}])\n"
+        f"Three graders vs. one: +{float(e8_res['observed']):.4f} (95% CI [+{float(e8_res['low_2.5%']):.4f}, +{float(e8_res['high_97.5%']):.4f}])",
         xy=(0 + w, c4_vals[0] + 0.03), xytext=(-0.48, 0.72),
         fontsize=8.5, bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8FAFC", edgecolor=C_NAVY, lw=0.9),
         arrowprops=dict(arrowstyle="->", color=C_NAVY, lw=1.1, connectionstyle="arc3,rad=-0.12"),
@@ -145,7 +148,7 @@ def plot_fig1_damage_maps() -> None:
     ax.set_ylabel("Destroyed-Building IoU")
     ax.set_ylim(0, 0.85)
     ax.set_xlim(-0.55, 2.75)
-    ax.set_title("Damage-Map Destroyed IoU on 2,007 Unseen Clean Test Pairs (E7 Step 2 & 2c)", pad=58)
+    ax.set_title("Damage-Map Destroyed IoU on 2,007 Unseen Clean Test Pairs (E7 Step 2 & 2c, E8)", pad=58)
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.2, frameon=True)
     ax.set_axisbelow(True)
     save_fig(fig, "fig1_damage_maps_test")

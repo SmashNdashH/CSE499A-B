@@ -1,0 +1,62 @@
+[{"stream_name":"stderr","time":6.954797999,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.954841583,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.878671541,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.878717791,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.878723932,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.878728908,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.545522514,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.545557499,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.545563761,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.545568865,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":27.860282911,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'peft': '0.22.0', 'bitsandbytes': '0.50.2'}, python 3.13.16; torchao: not installed\n"}
+,{"stream_name":"stdout","time":27.864277332,"data":"  GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":53.184797025,"data":"✓ L2 step 7: ['ours_3b_no_photo', 'text3b_with_facts']; facts for 2,065 after-photos\n"}
+,{"stream_name":"stdout","time":54.513864252,"data":"✓ 10,675 optical questions {'BDC': 3583, 'DSR': 2007, 'BBR': 2006, 'DRE': 1868, 'ORR': 858, 'DTR': 353}; 0 with an image missing (counted wrong)\n"}
+,{"stream_name":"stdout","time":54.513906952,"data":"  C4's facts for 9,962 of 10,675 questions\n"}
+,{"stream_name":"stdout","time":55.118464735,"data":"{'ours_3b_no_photo': '0 already answered', 'text3b_with_facts': '0 already answered'}\n"}
+,{"stream_name":"stdout","time":55.118507605,"data":"Run 1's prompt for one counting question:\n"}
+,{"stream_name":"stdout","time":55.118514884,"data":"Analyze both the pre-disaster and post-disaster images to answer the following question. Choose the best option from the candidate options provided.\n"}
+,{"stream_name":"stdout","time":55.118520829,"data":"\n"}
+,{"stream_name":"stdout","time":55.118525811,"data":"pre-disaster image:\n"}
+,{"stream_name":"stdout","time":55.118530436,"data":"\n"}
+,{"stream_name":"stdout","time":55.118535214,"data":"post-disaster image:\n"}
+,{"stream_name":"stdout","time":55.118540179,"data":"\n"}
+,{"stream_name":"stdout","time":55.118545222,"data":"Question: What is the total number of undamaged buildings following the disaster?\n"}
+,{"stream_name":"stdout","time":55.118550299,"data":"Options: A. 232, B. 324, C. 278, D. 140, E. 186.\n"}
+,{"stream_name":"stdout","time":55.118555483,"data":"\n"}
+,{"stream_name":"stdout","time":55.118560158,"data":"Your task is to respond with ONLY the capital letter of the correct option (e.g., C). Do not include any explanation or other text.\n"}
+,{"stream_name":"stdout","time":55.118565676,"data":"\n"}
+,{"stream_name":"stdout","time":55.118570455,"data":"Run 2's prompt for the same question:\n"}
+,{"stream_name":"stdout","time":55.118595935,"data":"Analyze both the pre-disaster and post-disaster images to answer the following question. Choose the best option from the candidate options provided.\n"}
+,{"stream_name":"stdout","time":55.118600597,"data":"\n"}
+,{"stream_name":"stdout","time":55.118604319,"data":"pre-disaster image:\n"}
+,{"stream_name":"stdout","time":55.118608224,"data":"(not given)\n"}
+,{"stream_name":"stdout","time":55.118612077,"data":"\n"}
+,{"stream_name":"stdout","time":55.118615857,"data":"post-disaster image:\n"}
+,{"stream_name":"stdout","time":55.118620484,"data":"Our damage map of the post-disaster image (1024 x 1024 pixels) found 215 buildings: 190 intact, 25 damaged and 0 destroyed. Buildings cover 12.9% of the image; damaged buildings cover 2.4% and destroyed buildings 0.0%. Areas of dense damage marked: 3; open safe areas marked: 3.\n"}
+,{"stream_name":"stdout","time":55.118626382,"data":"\n"}
+,{"stream_name":"stdout","time":55.118630289,"data":"Question: What is the total number of undamaged buildings following the disaster?\n"}
+,{"stream_name":"stdout","time":55.118634543,"data":"Options: A. 232, B. 324, C. 278, D. 140, E. 186.\n"}
+,{"stream_name":"stdout","time":55.118638647,"data":"\n"}
+,{"stream_name":"stdout","time":55.118642519,"data":"Your task is to respond with ONLY the capital letter of the correct option (e.g., C). Do not include any explanation or other text.\n"}
+,{"stream_name":"stdout","time":55.118647001,"data":"\n"}
+,{"stream_name":"stdout","time":3000.529670687,"data":"All answered after 0.79 h; seconds: {'text3b_with_facts': 2510.9, 'ours_3b_no_photo': 2846.0}; peak GPU memory: {'ours_3b_no_photo': 8.47, 'text3b_with_facts': 6.23}; errors: none\n"}
+,{"stream_name":"stdout","time":3000.731390043,"data":"task  questions  with_facts  ours_3b_no_photo_%  ours_3b_no_photo_with_facts_%  text3b_with_facts_%  text3b_with_facts_with_facts_%  ours_3b_c_with_photos_%\n"}
+,{"stream_name":"stdout","time":3000.731418741,"data":" DTR        353         353               22.38                          22.38                27.76                           27.76                    62.04\n"}
+,{"stream_name":"stdout","time":3000.731425006,"data":" BBR       2006        1904                7.88                           8.14                 0.00                            0.00                    16.65\n"}
+,{"stream_name":"stdout","time":3000.731430504,"data":" BDC       3583        3580               51.88                          51.84                28.89                           28.91                    49.79\n"}
+,{"stream_name":"stdout","time":3000.731435966,"data":" DRE       1868        1818               46.79                          46.64                22.06                           21.89                    46.63\n"}
+,{"stream_name":"stdout","time":3000.731441365,"data":" DSR       2007        1905                9.77                           8.98                 6.23                            6.09                    35.38\n"}
+,{"stream_name":"stdout","time":3000.731446711,"data":" ORR        858         402               19.93                          22.64                 3.61                            3.48                    51.98\n"}
+,{"stream_name":"stdout","time":3000.731452116,"data":"\n"}
+,{"stream_name":"stdout","time":3000.731457819,"data":"Mean of six, all questions: {'ours_3b_no_photo': 26.44, 'text3b_with_facts': 14.76} (our 3B (c) with photos: 43.74); on the questions with C4's facts: {'ours_3b_no_photo': 26.77, 'text3b_with_facts': 14.69}; empty answers: {'ours_3b_no_photo': 0, 'text3b_with_facts': 0}; complete: True\n"}
+,{"stream_name":"stdout","time":3000.896864882,"data":"✓ Wrote /kaggle/working/L2S7\n"}
+,{"stream_name":"stderr","time":3007.276990295,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3007.277058753,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3007.453696937,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3007.453729423,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3008.316973732,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3008.448381243,"data":"[NbConvertApp] Writing 377862 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3011.455123488,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3012.193754083,"data":"[NbConvertApp] Writing 674645 bytes to __results__.html\n"}
+]

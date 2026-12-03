@@ -1,0 +1,63 @@
+[{"stream_name":"stderr","time":5.990839776,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.990887275,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.784286525,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.784307082,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.784310307,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.784313199,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.414531689,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.414556865,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.414561502,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.414565217,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.677796156,"data":"⏳ Installing pinned versions:\n"}
+,{"stream_name":"stdout","time":8.677829359,"data":"   segmentation-models-pytorch: not installed → 0.3.4\n"}
+,{"stream_name":"stdout","time":21.392346173,"data":"✓ Dependencies installed (background run) — continuing without restart.\n"}
+,{"stream_name":"stdout","time":24.783586705,"data":"  torch 2.11.0+cu130, python 3.13.16\n"}
+,{"stream_name":"stdout","time":65.456842861,"data":"✓ R16c step 9, grader trained on SAM 3 outlines  [SMOKE TEST]: labels ['Intact', 'Damaged', 'Destroyed', 'None']; 160 px crops, 96 px margin; 2 epochs; seeds (42,)\n"}
+,{"stream_name":"stdout","time":65.456879331,"data":"  Finding (SAM 3): /kaggle/input/notebooks/abrarmohammedtanzim/e3-sam3-building-finding/E3/masks/pre_grid2 (645 maps)\n"}
+,{"stream_name":"stdout","time":65.45688584,"data":"  SAM 3 on the training images: /kaggle/input/notebooks/abrarmohammedtanzim/r16c-step4-sam3-training-images/step4/masks/pre_grid2_train (5,798 maps)\n"}
+,{"stream_name":"stdout","time":65.45689071,"data":"  U-Net R11: /root/.cache/huggingface/hub/models--AbrarAlam--disasterm3-d4-R11/snapshots/50d091f39d4d4c465b970d8d32832e9c566efab4/final_model.pth\n"}
+,{"stream_name":"stdout","time":65.45689544,"data":"  Device: Tesla T4; outputs: /kaggle/working/step9\n"}
+,{"stream_name":"stdout","time":67.703551353,"data":"Loaded 92,968 entries from manifest\n"}
+,{"stream_name":"stdout","time":67.703583595,"data":"Building Damage Assessment entries: 14,531\n"}
+,{"stream_name":"stdout","time":192.63496494,"data":"Unique images with at least one mask: 6,443\n"}
+,{"stream_name":"stdout","time":1086.564372317,"data":"\n"}
+,{"stream_name":"stdout","time":1086.564430144,"data":"✓ Built 6,443 valid (image, mask) pairs\n"}
+,{"stream_name":"stdout","time":1086.564435732,"data":"  Skipped (image not found): 0\n"}
+,{"stream_name":"stdout","time":1086.564438809,"data":"  Before-image not found: 0 (must be 0 for R11)\n"}
+,{"stream_name":"stdout","time":1086.564441767,"data":"\n"}
+,{"stream_name":"stdout","time":1086.564444635,"data":"  Sample: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":1086.564456089,"data":"  Before: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_pre_0.png\n"}
+,{"stream_name":"stdout","time":1086.56445878,"data":"  Mask saved at: /tmp/combined_masks/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":1093.946171431,"data":"✓ Grader training images: 20; held out: 4; validation: 8 (6 xBD, 2 other). Expected 5,218, 580 and 645 (560 xBD, 85 other) for the full run.\n"}
+,{"stream_name":"stderr","time":1097.386200764,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1097.386870358,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1097.386884403,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":1097.386890769,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1097.386893621,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":1097.386896232,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":1097.386898992,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1097.386914277,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":1097.386918752,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":1097.386922541,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":1097.386926421,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":1097.38693007,"data":"Exception encountered at \"In [5]\":\n"}
+,{"stream_name":"stderr","time":1097.386934009,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":1097.386937805,"data":"AssertionError                            Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":1097.386941182,"data":"/tmp/ipykernel_23/2208694402.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":1097.386944672,"data":"     81 _lab[0:10, 0:20] = 1\n"}
+,{"stream_name":"stderr","time":1097.386947942,"data":"     82 _lab[100:150, 200:260] = 2\n"}
+,{"stream_name":"stderr","time":1097.386951406,"data":"---\u003e 83 assert square_box(ndimage.find_objects(_lab)[0], 200, 300) == (0, 0, 20 + 2 * MARGIN)\n"}
+,{"stream_name":"stderr","time":1097.386959968,"data":"     84 _crops = building_crops(np.zeros((200, 300, 3), np.uint8), np.zeros((200, 300, 3), np.uint8), _lab, [1, 2])\n"}
+,{"stream_name":"stderr","time":1097.386962464,"data":"     85 assert _crops.shape == (2, 7, CROP, CROP) and _crops[1, 6].max() == 255 and _crops[0, 6].mean() \u003c 255\n"}
+,{"stream_name":"stderr","time":1097.386964901,"data":"\n"}
+,{"stream_name":"stderr","time":1097.386967024,"data":"AssertionError: \n"}
+,{"stream_name":"stderr","time":1097.386969261,"data":"\n"}
+,{"stream_name":"stderr","time":1099.470346723,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1099.470385672,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1099.598753457,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1099.598779288,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1100.306556692,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1100.387091967,"data":"[NbConvertApp] Writing 88076 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1102.870015793,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1103.529360178,"data":"[NbConvertApp] Writing 518112 bytes to __results__.html\n"}
+]

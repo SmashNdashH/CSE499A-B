@@ -1,0 +1,7 @@
+test,first_%,second_%,only_first_right,only_second_right,p,first_beats_second_beyond_chance
+"(c) no photo vs our 3B (b), no photo",64.04,30.22,894,217,5.4645499917090745e-98,True
+"(c) no photo vs untrained Qwen2.5-VL-3B, no photo",64.04,34.67,693,105,5.2009815569051824e-107,True
+"(c) no photo vs our 7B, no photo",64.04,48.55,348,38,8.076727167975544e-64,True
+"our 3B (b), no photo vs the blind rule",30.22,40.91,385,599,9.32336240327178e-12,False
+"untrained Qwen2.5-VL-3B, no photo vs the blind rule (reported only)",34.67,40.91,313,438,5.76855281028369e-06,False
+"our 7B, no photo vs the blind rule (reported only)",48.55,40.91,536,383,5.031622733096653e-07,True

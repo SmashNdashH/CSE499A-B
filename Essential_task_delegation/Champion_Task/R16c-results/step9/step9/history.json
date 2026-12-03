@@ -1,0 +1,398 @@
+{
+ "42": [
+  {
+   "epoch": 1,
+   "loss": 0.682624899065015,
+   "balanced_train_accuracy": 0.7205010775862069,
+   "held_out_grade_iou": 0.6171,
+   "held_out_grade_iou_real_shares": 0.5622,
+   "bias": [
+    0.0,
+    -2.25,
+    -4.0,
+    -2.75
+   ]
+  },
+  {
+   "epoch": 2,
+   "loss": 0.5217236293715307,
+   "balanced_train_accuracy": 0.7946637033045977,
+   "held_out_grade_iou": 0.6189,
+   "held_out_grade_iou_real_shares": 0.5797,
+   "bias": [
+    0.0,
+    -2.25,
+    -4.0,
+    -3.5
+   ]
+  },
+  {
+   "epoch": 3,
+   "loss": 0.4522782414295207,
+   "balanced_train_accuracy": 0.8231074892241379,
+   "held_out_grade_iou": 0.6188,
+   "held_out_grade_iou_real_shares": 0.5925,
+   "bias": [
+    0.0,
+    -1.75,
+    -4.0,
+    -2.75
+   ]
+  },
+  {
+   "epoch": 4,
+   "loss": 0.37389076212099914,
+   "balanced_train_accuracy": 0.8556707974137931,
+   "held_out_grade_iou": 0.6229,
+   "held_out_grade_iou_real_shares": 0.5827,
+   "bias": [
+    0.0,
+    -1.75,
+    -4.0,
+    -3.0
+   ]
+  },
+  {
+   "epoch": 5,
+   "loss": 0.30337853654790886,
+   "balanced_train_accuracy": 0.8856636135057471,
+   "held_out_grade_iou": 0.6312,
+   "held_out_grade_iou_real_shares": 0.5891,
+   "bias": [
+    0.0,
+    -2.25,
+    -4.0,
+    -2.5
+   ]
+  },
+  {
+   "epoch": 6,
+   "loss": 0.23804791861524185,
+   "balanced_train_accuracy": 0.9106838182471264,
+   "held_out_grade_iou": 0.6272,
+   "held_out_grade_iou_real_shares": 0.5996,
+   "bias": [
+    0.0,
+    -1.75,
+    -4.0,
+    -4.0
+   ]
+  },
+  {
+   "epoch": 7,
+   "loss": 0.1836918788458938,
+   "balanced_train_accuracy": 0.9328641343390804,
+   "held_out_grade_iou": 0.627,
+   "held_out_grade_iou_real_shares": 0.5942,
+   "bias": [
+    0.0,
+    -2.25,
+    -4.0,
+    -3.75
+   ]
+  },
+  {
+   "epoch": 8,
+   "loss": 0.1412362057298165,
+   "balanced_train_accuracy": 0.9495779454022989,
+   "held_out_grade_iou": 0.6253,
+   "held_out_grade_iou_real_shares": 0.5935,
+   "bias": [
+    0.0,
+    -3.0,
+    -4.0,
+    -4.0
+   ]
+  },
+  {
+   "epoch": 9,
+   "loss": 0.11443029939271938,
+   "balanced_train_accuracy": 0.9594109195402298,
+   "held_out_grade_iou": 0.6223,
+   "held_out_grade_iou_real_shares": 0.5925,
+   "bias": [
+    0.0,
+    -2.75,
+    -4.0,
+    -3.5
+   ]
+  },
+  {
+   "epoch": 10,
+   "loss": 0.10560164876796048,
+   "balanced_train_accuracy": 0.9630365481321839,
+   "held_out_grade_iou": 0.6218,
+   "held_out_grade_iou_real_shares": 0.5939,
+   "bias": [
+    0.0,
+    -2.75,
+    -4.0,
+    -4.0
+   ]
+  }
+ ],
+ "43": [
+  {
+   "epoch": 1,
+   "loss": 0.6861537630273693,
+   "balanced_train_accuracy": 0.7187051005747126,
+   "held_out_grade_iou": 0.6056,
+   "held_out_grade_iou_real_shares": 0.5738,
+   "bias": [
+    0.0,
+    -1.75,
+    -4.0,
+    -2.5
+   ]
+  },
+  {
+   "epoch": 2,
+   "loss": 0.5287884071298029,
+   "balanced_train_accuracy": 0.7903645833333334,
+   "held_out_grade_iou": 0.569,
+   "held_out_grade_iou_real_shares": 0.4875,
+   "bias": [
+    0.0,
+    -2.5,
+    -4.0,
+    -3.0
+   ]
+  },
+  {
+   "epoch": 3,
+   "loss": 0.4522869347155779,
+   "balanced_train_accuracy": 0.823309536637931,
+   "held_out_grade_iou": 0.5954,
+   "held_out_grade_iou_real_shares": 0.5488,
+   "bias": [
+    0.0,
+    -1.75,
+    -4.0,
+    -3.5
+   ]
+  },
+  {
+   "epoch": 4,
+   "loss": 0.37971727475095757,
+   "balanced_train_accuracy": 0.8537737966954023,
+   "held_out_grade_iou": 0.6144,
+   "held_out_grade_iou_real_shares": 0.5679,
+   "bias": [
+    0.0,
+    -2.0,
+    -4.0,
+    -2.75
+   ]
+  },
+  {
+   "epoch": 5,
+   "loss": 0.30992847640367077,
+   "balanced_train_accuracy": 0.8827900502873564,
+   "held_out_grade_iou": 0.6258,
+   "held_out_grade_iou_real_shares": 0.5799,
+   "bias": [
+    0.0,
+    -2.75,
+    -4.0,
+    -4.0
+   ]
+  },
+  {
+   "epoch": 6,
+   "loss": 0.23613674583277483,
+   "balanced_train_accuracy": 0.9127828663793104,
+   "held_out_grade_iou": 0.6244,
+   "held_out_grade_iou_real_shares": 0.5887,
+   "bias": [
+    0.0,
+    -2.0,
+    -4.0,
+    -2.0
+   ]
+  },
+  {
+   "epoch": 7,
+   "loss": 0.18329947977059188,
+   "balanced_train_accuracy": 0.9334815014367817,
+   "held_out_grade_iou": 0.5996,
+   "held_out_grade_iou_real_shares": 0.5546,
+   "bias": [
+    0.0,
+    -2.75,
+    -4.0,
+    -4.0
+   ]
+  },
+  {
+   "epoch": 8,
+   "loss": 0.14079588009900917,
+   "balanced_train_accuracy": 0.9493534482758621,
+   "held_out_grade_iou": 0.6137,
+   "held_out_grade_iou_real_shares": 0.5788,
+   "bias": [
+    0.0,
+    -2.5,
+    -4.0,
+    -2.5
+   ]
+  },
+  {
+   "epoch": 9,
+   "loss": 0.11583996337742128,
+   "balanced_train_accuracy": 0.9593996946839081,
+   "held_out_grade_iou": 0.6137,
+   "held_out_grade_iou_real_shares": 0.5766,
+   "bias": [
+    0.0,
+    -2.5,
+    -4.0,
+    -2.0
+   ]
+  },
+  {
+   "epoch": 10,
+   "loss": 0.10717791486959691,
+   "balanced_train_accuracy": 0.9633396192528736,
+   "held_out_grade_iou": 0.6199,
+   "held_out_grade_iou_real_shares": 0.5838,
+   "bias": [
+    0.0,
+    -2.25,
+    -4.0,
+    -3.75
+   ]
+  }
+ ],
+ "44": [
+  {
+   "epoch": 1,
+   "loss": 0.6893813512020412,
+   "balanced_train_accuracy": 0.7169091235632183,
+   "held_out_grade_iou": 0.5952,
+   "held_out_grade_iou_real_shares": 0.5485,
+   "bias": [
+    0.0,
+    -1.75,
+    -4.0,
+    -3.25
+   ]
+  },
+  {
+   "epoch": 2,
+   "loss": 0.5380381122659678,
+   "balanced_train_accuracy": 0.7858072916666666,
+   "held_out_grade_iou": 0.6035,
+   "held_out_grade_iou_real_shares": 0.5366,
+   "bias": [
+    0.0,
+    -1.5,
+    -4.0,
+    -3.25
+   ]
+  },
+  {
+   "epoch": 3,
+   "loss": 0.4487654124868327,
+   "balanced_train_accuracy": 0.8250718390804598,
+   "held_out_grade_iou": 0.6214,
+   "held_out_grade_iou_real_shares": 0.5969,
+   "bias": [
+    0.0,
+    -2.5,
+    -3.25,
+    -2.25
+   ]
+  },
+  {
+   "epoch": 4,
+   "loss": 0.38178462171177757,
+   "balanced_train_accuracy": 0.8530666307471264,
+   "held_out_grade_iou": 0.6024,
+   "held_out_grade_iou_real_shares": 0.5558,
+   "bias": [
+    0.0,
+    -2.5,
+    -4.0,
+    -4.0
+   ]
+  },
+  {
+   "epoch": 5,
+   "loss": 0.3062546145085288,
+   "balanced_train_accuracy": 0.8832614942528736,
+   "held_out_grade_iou": 0.6203,
+   "held_out_grade_iou_real_shares": 0.5914,
+   "bias": [
+    0.0,
+    -2.25,
+    -4.0,
+    -3.0
+   ]
+  },
+  {
+   "epoch": 6,
+   "loss": 0.2385596367584049,
+   "balanced_train_accuracy": 0.9109419899425287,
+   "held_out_grade_iou": 0.6188,
+   "held_out_grade_iou_real_shares": 0.5786,
+   "bias": [
+    0.0,
+    -2.5,
+    -4.0,
+    -2.75
+   ]
+  },
+  {
+   "epoch": 7,
+   "loss": 0.18617143599723263,
+   "balanced_train_accuracy": 0.9318314475574713,
+   "held_out_grade_iou": 0.6101,
+   "held_out_grade_iou_real_shares": 0.5636,
+   "bias": [
+    0.0,
+    -3.25,
+    -4.0,
+    -4.0
+   ]
+  },
+  {
+   "epoch": 8,
+   "loss": 0.14395944773080363,
+   "balanced_train_accuracy": 0.9481411637931034,
+   "held_out_grade_iou": 0.6282,
+   "held_out_grade_iou_real_shares": 0.577,
+   "bias": [
+    0.0,
+    -2.75,
+    -4.0,
+    -3.0
+   ]
+  },
+  {
+   "epoch": 9,
+   "loss": 0.11935384087692733,
+   "balanced_train_accuracy": 0.9583894576149425,
+   "held_out_grade_iou": 0.621,
+   "held_out_grade_iou_real_shares": 0.5778,
+   "bias": [
+    0.0,
+    -3.0,
+    -4.0,
+    -4.0
+   ]
+  },
+  {
+   "epoch": 10,
+   "loss": 0.1099300525236832,
+   "balanced_train_accuracy": 0.9618354885057471,
+   "held_out_grade_iou": 0.6172,
+   "held_out_grade_iou_real_shares": 0.5747,
+   "bias": [
+    0.0,
+    -3.0,
+    -4.0,
+    -3.75
+   ]
+  }
+ ]
+}

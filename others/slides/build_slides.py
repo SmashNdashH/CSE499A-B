@@ -172,7 +172,7 @@ text(s, Inches(6.9), Inches(5.45), Inches(5.7), Inches(0.8), "All of it runs off
 s = sheet([[("Changing what the model sees beat tuning how it learns", {})]],
           notes="Destroyed-building IoU on validation. Tuning stalled below 0.30 on two seeds; the before-photo and find-then-grade moved it; the mix C4 was chosen before the test.")
 steps = [("0.166", "CSE499A baseline", "after-photo U-Net"), ("0.297", "15 recipes, two seeds", "the tuning ceiling"),
-         ("0.307", "Find-then-grade", "SAM 3 outlines, our grader"), ("0.350", "The mix (C4)", "chosen on validation")]
+         ("0.307", "Find-then-grade", "SAM 3 outlines, our grader"), ("0.363", "The mix (C4)", "chosen on validation")]
 sw = Inches(2.9)
 for i, (v, h, b) in enumerate(steps):
     x = L + i * (sw + Inches(0.12))
@@ -186,10 +186,10 @@ block(s, Inches(6.85), Inches(4.35), Inches(5.75), "What didn't",
       "Extra xBD tiles, majority voting, aligned crops, super-resolution (0.3025 and 0.3006 against 0.3066) and small EfficientSAM3 finders all failed their tests.", size=16)
 
 # 4. Unseen test pairs
-s = sheet([[("On 2,007 unseen pairs the mix reaches 0.43, above the goal of 0.30", {})]],
-          notes="Test pairs used once. The U-Net fails on Turkey's oblique photos; find-then-grade holds there; the mix uses each where it works. Both gains are beyond chance.")
+s = sheet([[("On 2,007 unseen pairs the mix reaches 0.438, above the goal of 0.30", {})]],
+          notes="Test pairs used once. The U-Net fails on Turkey's oblique photos; find-then-grade holds there; the mix uses each where it works. Both gains are beyond chance. Since 2 Dec each building is graded by three graders averaged, which adds 0.008 more, also beyond chance; that is why the mix now beats find-then-grade on Turkey too.")
 cd = CategoryChartData(); cd.categories = ["All pairs", "Turkey", "Other events"]
-cd.add_series("U-Net, before and after", (0.3984, 0.0867, 0.4672)); cd.add_series("Find-then-grade", (0.3898, 0.3231, 0.4105)); cd.add_series("The mix (ours)", (0.4296, 0.3231, 0.4610))
+cd.add_series("U-Net, before and after", (0.3984, 0.0867, 0.4672)); cd.add_series("Find-then-grade", (0.3898, 0.3231, 0.4105)); cd.add_series("The mix, 3 graders (ours)", (0.4379, 0.3554, 0.4609))
 ch = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, L - Inches(0.1), Inches(1.85), Inches(7.3), Inches(4.7), cd).chart
 ch.has_legend = True; ch.legend.position = XL_LEGEND_POSITION.BOTTOM; ch.legend.include_in_layout = False
 ch.legend.font.size = Pt(14); ch.legend.font.name = BODY
@@ -291,7 +291,7 @@ block(s, Inches(6.85), Inches(1.95), Inches(5.75), "Still to come, before 8 Dec"
 
 # 12. Conclusion
 s = sheet([[("Two satellite photos in; a map, counts and reports out, offline", {})]], notes="Close on the three results.")
-fact(s, L, Inches(2.2), Inches(3.8), "0.43", "destroyed-building IoU on 2,007 unseen test pairs; the goal was 0.30", size=72)
+fact(s, L, Inches(2.2), Inches(3.8), "0.438", "destroyed-building IoU on 2,007 unseen test pairs; the goal was 0.30", size=72)
 fact(s, Inches(4.85), Inches(2.2), Inches(3.8), "44.5%", "our 3B on the benchmark, above every model in the DisasterM3 paper", size=72)
 fact(s, Inches(8.95), Inches(2.2), Inches(3.7), "0", "wrong numbers in 12 reports written offline, each checked against the map", size=72)
 text(s, L, Inches(5.3), Inches(11.9), Inches(0.8), "Questions?", size=40, font=HEAD)

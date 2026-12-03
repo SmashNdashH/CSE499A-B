@@ -1,0 +1,79 @@
+{
+ "task": "R16c step 9: a grader that sees more",
+ "smoke_test": false,
+ "labels": [
+  "Intact",
+  "Damaged",
+  "Destroyed",
+  "None"
+ ],
+ "crop": 160,
+ "margin": 96,
+ "encoder": "ResNet-50 (ImageNet, IMAGENET1K_V2)",
+ "epochs": 10,
+ "batch": 128,
+ "lr": 0.0003,
+ "weight_decay": 0.0001,
+ "seeds": [
+  42,
+  43,
+  44
+ ],
+ "max_per_image": {
+  "Intact": 12,
+  "None": 4
+ },
+ "min_area": 20,
+ "fit_images": 5218,
+ "held_out_images": 580,
+ "val_images": 645,
+ "fit_buildings": {
+  "Intact": 35259,
+  "Damaged": 32847,
+  "Destroyed": 11725,
+  "None": 9286
+ },
+ "held_out_buildings": {
+  "Intact": 16514,
+  "Damaged": 3475,
+  "Destroyed": 1420,
+  "None": 1750
+ },
+ "chosen": {
+  "42": {
+   "epoch": 5,
+   "held_out_grade_iou": 0.6312,
+   "bias": {
+    "Intact": 0.0,
+    "Damaged": -2.25,
+    "Destroyed": -4.0,
+    "None": -2.5
+   }
+  },
+  "43": {
+   "epoch": 5,
+   "held_out_grade_iou": 0.6258,
+   "bias": {
+    "Intact": 0.0,
+    "Damaged": -2.75,
+    "Destroyed": -4.0,
+    "None": -4.0
+   }
+  },
+  "44": {
+   "epoch": 8,
+   "held_out_grade_iou": 0.6282,
+   "bias": {
+    "Intact": 0.0,
+    "Damaged": -2.75,
+    "Destroyed": -4.0,
+    "None": -3.0
+   }
+  }
+ },
+ "grader_minutes": 235.8,
+ "val_outlines": 26834,
+ "test_outlines": 137760,
+ "val_images_skipped": [],
+ "test_pairs_skipped": []
+}

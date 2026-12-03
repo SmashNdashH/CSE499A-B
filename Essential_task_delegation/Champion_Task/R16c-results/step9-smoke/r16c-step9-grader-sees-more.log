@@ -1,0 +1,53 @@
+[{"stream_name":"stderr","time":7.968914164,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.968956512,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.972760083,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.972797353,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.972801941,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.972818543,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.693245051,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.693278393,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.693284507,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.693288865,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.120940691,"data":"⏳ Installing pinned versions:\n"}
+,{"stream_name":"stdout","time":11.120975072,"data":"   segmentation-models-pytorch: not installed → 0.3.4\n"}
+,{"stream_name":"stdout","time":24.996647639,"data":"✓ Dependencies installed (background run) — continuing without restart.\n"}
+,{"stream_name":"stdout","time":29.733770944,"data":"  torch 2.11.0+cu130, python 3.13.16\n"}
+,{"stream_name":"stderr","time":57.285911805,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":57.286613299,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":57.286634061,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":57.286642054,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":57.286647952,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":57.286653544,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":57.286658494,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":57.286663341,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":57.286668452,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":57.286673502,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":57.286678332,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":57.286683426,"data":"Exception encountered at \"In [2]\":\n"}
+,{"stream_name":"stderr","time":57.286700264,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":57.286704631,"data":"FileNotFoundError                         Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":57.286709024,"data":"/tmp/ipykernel_23/3478550938.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":57.286713752,"data":"     96     return Path(hits[0])\n"}
+,{"stream_name":"stderr","time":57.286726382,"data":"     97 \n"}
+,{"stream_name":"stderr","time":57.286730578,"data":"---\u003e 98 TEST_ZIP = found_file(\"sam3_pre_grid2.zip\", \"attach the private dataset r16c-step9-test-outlines\")\n"}
+,{"stream_name":"stderr","time":57.286735833,"data":"     99 TEST_PAIRS_CSV = found_file(\"test_pairs.csv\", \"attach the private dataset r16c-step9-test-outlines\")\n"}
+,{"stream_name":"stderr","time":57.286739849,"data":"    100 BENCH_INDEX = {}\n"}
+,{"stream_name":"stderr","time":57.286743876,"data":"\n"}
+,{"stream_name":"stderr","time":57.28674776,"data":"/tmp/ipykernel_23/3478550938.py in found_file(name, why)\n"}
+,{"stream_name":"stderr","time":57.286751728,"data":"     93     hits = sorted(glob.glob(f\"/kaggle/input/**/{name}\", recursive=True))\n"}
+,{"stream_name":"stderr","time":57.286755916,"data":"     94     if not hits:\n"}
+,{"stream_name":"stderr","time":57.286759981,"data":"---\u003e 95         raise FileNotFoundError(f\"No {name} under /kaggle/input: {why}\")\n"}
+,{"stream_name":"stderr","time":57.286764294,"data":"     96     return Path(hits[0])\n"}
+,{"stream_name":"stderr","time":57.286768118,"data":"     97 \n"}
+,{"stream_name":"stderr","time":57.286771973,"data":"\n"}
+,{"stream_name":"stderr","time":57.286775891,"data":"FileNotFoundError: No sam3_pre_grid2.zip under /kaggle/input: attach the private dataset r16c-step9-test-outlines\n"}
+,{"stream_name":"stderr","time":57.286780102,"data":"\n"}
+,{"stream_name":"stderr","time":59.64868354,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":59.648729156,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":59.809437223,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":59.809459027,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":60.57123683,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":60.654080711,"data":"[NbConvertApp] Writing 83530 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":63.317225415,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":64.00857546,"data":"[NbConvertApp] Writing 511255 bytes to __results__.html\n"}
+]

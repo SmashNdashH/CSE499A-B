@@ -1,0 +1,35 @@
+[{"stream_name":"stderr","time":8.591415239,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.591473281,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.591480972,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.591485665,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.205702728,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.2057617,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.205770713,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.205775421,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":22.932894654000002,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'peft': '0.22.0'}, python 3.13.16; torchao: not installed\n"}
+,{"stream_name":"stdout","time":22.936531586,"data":"  GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":50.475303655,"data":"✓ L2 step 4: the winner is (c-s7): primary accuracy 35.95% (b) against 45.12% (c), exact McNemar p = 0.0000\n"}
+,{"stream_name":"stdout","time":50.499766995,"data":"✓ The fix: visual.blocks.31.mlp.down_proj in fp32, the vision part under fp16 autocast; answering ['c-s7'], one per GPU\n"}
+,{"stream_name":"stdout","time":51.893344469,"data":"✓ 10,675 optical questions {'BDC': 3583, 'DSR': 2007, 'BBR': 2006, 'DRE': 1868, 'ORR': 858, 'DTR': 353}; 0 with an image missing (counted wrong)\n"}
+,{"stream_name":"stdout","time":52.475120988,"data":"{'c-s7': '0 already answered'}\n"}
+,{"stream_name":"stdout","time":14875.759408039,"data":"All answered after 4.10 h; seconds per 3B: {'c-s7': 14774.1}\n"}
+,{"stream_name":"stdout","time":14875.974550087,"data":"task  questions  3B_c-s7_%  new_7B_full_%  base_7B_paper_%\n"}
+,{"stream_name":"stdout","time":14875.974577374,"data":" DTR        353      63.17          76.77             66.6\n"}
+,{"stream_name":"stdout","time":14875.974582612,"data":" BBR       2006      16.90          19.99              4.7\n"}
+,{"stream_name":"stdout","time":14875.974587031,"data":" BDC       3583      54.12          30.31             34.2\n"}
+,{"stream_name":"stdout","time":14875.974591687,"data":" DRE       1868      48.82          33.03             29.3\n"}
+,{"stream_name":"stdout","time":14875.974596068,"data":" DSR       2007      35.28          40.46             28.3\n"}
+,{"stream_name":"stdout","time":14875.974600411,"data":" ORR        858      62.59          34.62             23.9\n"}
+,{"stream_name":"stdout","time":14875.974604759,"data":"\n"}
+,{"stream_name":"stdout","time":14875.974609055,"data":"Building counting: {'c-s7': {'accuracy_%': 54.12, 'median_count_error_%': 0.0, 'answered_with_one_option_%': 99.9, 'no_image_rule_%': 66.98}}\n"}
+,{"stream_name":"stdout","time":14875.974613803,"data":"Overflowed answers (only exclamation marks): {'c-s7': 0}\n"}
+,{"stream_name":"stdout","time":14876.035462565,"data":"✓ Wrote /kaggle/working/L2S4: results.csv, per_question.csv, answers.jsonl, README.md, config.json\n"}
+,{"stream_name":"stderr","time":14882.056528127,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":14882.056561416,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":14882.231998387,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":14882.232037761,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":14883.018137827,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":14883.116861716,"data":"[NbConvertApp] Writing 245176 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":14885.568037771,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":14886.212848851,"data":"[NbConvertApp] Writing 586755 bytes to __results__.html\n"}
+]

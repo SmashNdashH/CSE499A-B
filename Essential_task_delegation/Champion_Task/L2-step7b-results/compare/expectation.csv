@@ -1,0 +1,7 @@
+expectation (words fixed before the run; thresholds set at comparison),met,result
+"our 3B (b), no photo: well below (c)'s 64.04% (more than 10 points below)",True,30.22%
+"untrained Qwen2.5-VL-3B, no photo: well below (c)'s 64.04% (more than 10 points below)",True,34.67%
+"our 7B, no photo: well below (c)'s 64.04% (more than 10 points below)",True,48.55%
+"our 3B (b), no photo: near or below the blind rule's 40.91% (at most 5 points above)",True,30.22%
+"untrained Qwen2.5-VL-3B, no photo: near or below the blind rule's 40.91% (at most 5 points above)",True,34.67%
+"our 7B, no photo: near or below the blind rule's 40.91% (at most 5 points above)",False,48.55%

@@ -1,0 +1,32 @@
+{
+ "42": {
+  "epoch": 5,
+  "held_out_grade_iou": 0.6312,
+  "bias": {
+   "Intact": 0.0,
+   "Damaged": -2.25,
+   "Destroyed": -4.0,
+   "None": -2.5
+  }
+ },
+ "43": {
+  "epoch": 5,
+  "held_out_grade_iou": 0.6258,
+  "bias": {
+   "Intact": 0.0,
+   "Damaged": -2.75,
+   "Destroyed": -4.0,
+   "None": -4.0
+  }
+ },
+ "44": {
+  "epoch": 8,
+  "held_out_grade_iou": 0.6282,
+  "bias": {
+   "Intact": 0.0,
+   "Damaged": -2.75,
+   "Destroyed": -4.0,
+   "None": -3.0
+  }
+ }
+}

@@ -1,0 +1,6 @@
+expectation (fixed before the run; thresholds for its words set at comparison),met,result
+cell 2 reproduces every published score; E rebuilds to 0.3626,True,checked in cells 2 and 4
+each new grader's held-out grade IoU 0.63 to 0.66 (step 5: 0.61-0.62),False,"0.6312, 0.6258, 0.6282"
+E9 beats E by 0.005 to 0.02 on validation,False,+0.0279
+E6 beats E9 slightly (by less than 0.01),False,E6 - E9 = -0.0086
+on the test pairs a gain of similar size (0.005 to 0.02),True,+0.0098

@@ -44,7 +44,7 @@
  {
   "slide": 8,
   "title": "Unseen test pairs",
-  "notes": "Test pairs used once. The U-Net fails on Turkey's oblique photos; find-then-grade holds there; the mix uses each where it works. Both gains are beyond chance.",
+  "notes": "Test pairs used once. The U-Net fails on Turkey's oblique photos; find-then-grade holds there; the mix uses each where it works. Both gains are beyond chance. Since 2 Dec each building is graded by three graders averaged, which adds 0.008 more, also beyond chance; that is why the mix now beats find-then-grade on Turkey too.",
   "issues": []
  },
  {

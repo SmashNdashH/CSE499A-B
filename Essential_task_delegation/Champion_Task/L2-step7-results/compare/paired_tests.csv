@@ -1,0 +1,15 @@
+run,task,questions,with_photos_%,run_%,with_photos_minus_run,only_with_photos_right,only_run_right,p,beyond_chance
+"run 1: our 3B, no photo",DTR,353,62.04,22.38,39.66,147,7,3.2616556432290254e-35,True
+"run 1: our 3B, no photo",BBR,2006,16.65,7.88,8.77,291,115,1.0693048015228064e-18,True
+"run 1: our 3B, no photo",BDC,3583,49.79,51.88,-2.09,154,229,0.00014925028672905193,True
+"run 1: our 3B, no photo",DRE,1868,46.63,46.79,-0.16,75,78,0.8716178400407867,False
+"run 1: our 3B, no photo",DSR,2007,35.38,9.77,25.61,597,83,7.951909723565555e-97,True
+"run 1: our 3B, no photo",ORR,858,51.98,19.93,32.05,311,36,9.143739386402175e-56,True
+"run 1: our 3B, no photo",all questions (pooled),10675,40.88,31.26,9.62,1575,548,1.746246475060022e-114,True
+run 2: text-only 3B with C4's facts,DTR,353,62.04,27.76,34.28,158,37,5.258683396651357e-19,True
+run 2: text-only 3B with C4's facts,BBR,2006,16.65,0.0,16.65,334,0,5.714936956411375e-101,True
+run 2: text-only 3B with C4's facts,BDC,3583,49.79,28.89,20.9,1102,353,9.415934823728336e-90,True
+run 2: text-only 3B with C4's facts,DRE,1868,46.63,22.06,24.57,649,190,2.1374813396065667e-59,True
+run 2: text-only 3B with C4's facts,DSR,2007,35.38,6.23,29.15,640,55,2.378728681023006e-127,True
+run 2: text-only 3B with C4's facts,ORR,858,51.98,3.61,48.37,421,6,4.757057386540495e-116,True
+run 2: text-only 3B with C4's facts,all questions (pooled),10675,40.88,15.93,24.95,3304,641,0.0,True

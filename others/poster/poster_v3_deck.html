@@ -89,7 +89,7 @@
     <p class="lead">From two satellite photos to a damage map, exact counts and rescue reports: <em>no internet, no cloud API, no GPU needed.</em></p>
     <!-- E7 step 2c; L2 step 4 comparison; T2 step 5 run 4 -->
     <div class="facts">
-      <div><b>0.43</b><span>destroyed-building IoU, 2,007 unseen test pairs</span></div>
+      <div><b>0.438</b><span>destroyed-building IoU, 2,007 unseen test pairs</span></div>
       <div><b>44.5%</b><span>our 3B, above every model in the paper</span></div>
       <div><b>0</b><span>wrong numbers in 12 offline reports</span></div>
     </div>
@@ -112,19 +112,19 @@
   <!-- E7 step 2 and 2c; the Turkey pair from the website gallery (find-then-grade, IoU 0.4596) -->
   <section class="col">
     <div class="kicker">Damage maps</div>
-    <h2>The mix reaches <em>0.43</em> on 2,007 unseen pairs</h2>
+    <h2>The mix reaches <em>0.438</em> on 2,007 unseen pairs</h2>
     <div class="bars" style="--max:.55">
       <div class="grp">All pairs</div>
       <div>U-Net, before and after</div><div><div class="bar" style="--v:.3984"><span>0.398</span></div></div>
       <div>Find-then-grade</div><div><div class="bar" style="--v:.3898"><span>0.390</span></div></div>
-      <div>The mix (ours)</div><div><div class="bar hi" style="--v:.4296"><span>0.430</span></div></div>
+      <div>The mix, 3 graders (ours)</div><div><div class="bar hi" style="--v:.4379"><span>0.438</span></div></div>
       <div class="grp">Turkey, oblique photos</div>
       <div>U-Net, before and after</div><div><div class="bar" style="--v:.0867"><span>0.087</span></div></div>
       <div>Find-then-grade</div><div><div class="bar" style="--v:.3231"><span>0.323</span></div></div>
-      <div>The mix (ours)</div><div><div class="bar hi" style="--v:.3231"><span>0.323</span></div></div>
+      <div>The mix, 3 graders (ours)</div><div><div class="bar hi" style="--v:.3554"><span>0.355</span></div></div>
     </div>
     <img class="wide" src="assets/turkey_earthquake0_post_380_map.jpg" alt="Turkey earthquake: our find-then-grade map over the after-photo">
-    <p class="small mut">Turkey: the U-Net finds no destroyed building on this pair; find-then-grade outlines and grades each one (IoU 0.46). The mix beats each method alone beyond chance.</p>
+    <p class="small mut">Turkey: the U-Net finds no destroyed building on this pair; find-then-grade outlines and grades each one (IoU 0.46). The mix beats each method alone beyond chance, and averaging three graders adds 0.008 more.</p>
   </section>
 
   <!-- Model_Comparison_Report §4.3, §4.10; L2 step 6 compare; L2 step 6b (26.55) -->

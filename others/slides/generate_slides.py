@@ -315,7 +315,7 @@ def main() -> None:
         ("[Placeholder: Motivation]", "Rescue coordinators need building-level damage maps, counts, and cited field guidance immediately after earthquakes, floods, and fires using free satellite before-and-after imagery."),
         ("Operational Constraint:", "Cloud VLM APIs (GPT-4o / GPT-4.1) fail when telecom infrastructure is down, and multi-GPU servers are unavailable at field command posts."),
         ("Hardware Target:", "End-to-end execution offline on a CPU-only laptop (no GPU) or a single entry-level T4 GPU."),
-        ("Core Contributions:", "C4 hybrid damage map (0.4296 test Destroyed IoU), distilled 3B (c) VLM (44.49% NF4 mean-of-six), rigorous counting audit, 8-bit/4-bit laptop formats, and a deterministic offline RAG report chain."),
+        ("Core Contributions:", "C4 hybrid damage map (0.4379 test Destroyed IoU, three graders averaged), distilled 3B (c) VLM (44.49% NF4 mean-of-six), rigorous counting audit, 8-bit/4-bit laptop formats, and a deterministic offline RAG report chain."),
     ], font_size=15.5)
     add_footer(sl, 2, TOTAL)
 
@@ -376,7 +376,7 @@ def main() -> None:
     ]
     add_styled_table(sl, 0.6, 1.4, 12.13, 3.6, t1_headers, t1_rows, highlight_rows={3}, font_size=13.5)
     add_bullets(sl, 0.6, 5.25, 12.1, 1.4, [
-        ("Trade-off:", f"R11 retains highest mIoU ({fmt_dec(r11['miou'], 4)}) and Building IoU ({fmt_dec(r11['building_iou'], 4)}); C4 trades some mIoU ({fmt_dec(c4['miou'], 4)}) to gain +0.0312 Destroyed IoU across all events."),
+        ("Trade-off:", f"R11 retains highest mIoU ({fmt_dec(r11['miou'], 4)}) and Building IoU ({fmt_dec(r11['building_iou'], 4)}); C4 trades some mIoU ({fmt_dec(c4['miou'], 4)}) to gain +0.0312 Destroyed IoU across all events; averaging three graders (E8) adds +0.0084 more, to 0.4379."),
         ("Headroom:", f"SAM 3 perfect-grader ceiling ({fmt_dec(s2[('clean pairs', 'ceiling_sam3')]['destroyed_iou'], 4)}) shows grading, not building detection, is the primary remaining bottleneck."),
     ], font_size=13.5)
     add_footer(sl, 6, TOTAL)

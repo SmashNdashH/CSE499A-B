@@ -1,0 +1,7 @@
+task,questions,n,blind_rule_%,with_photos_%,no_photo_%,text_facts_%
+BDC,fair (largest option 20 or less),2002,40.91,57.39,64.04,32.47
+BDC,pattern (largest above 20),1581,100.0,40.16,36.5,24.35
+BDC,all,3583,66.98,49.79,51.88,28.89
+DRE,fair (largest option 20 or less),1560,30.06,48.14,48.72,23.46
+DRE,pattern (largest above 20),308,100.0,38.96,37.01,14.94
+DRE,all,1868,41.6,46.63,46.79,22.06
