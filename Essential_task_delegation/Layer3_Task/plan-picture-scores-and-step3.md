@@ -228,7 +228,7 @@ Abrar's [Final_Deliverables_Plan.md](../Final_Deliverables_Plan.md) (30 Nov) and
 - step 3b's script (`layer3_step3b_flux3_klein.py`, tested on the PC) and its compressor-check notebook stay ready;
 - the write-up names 3b as built but not run, future work unless 3a passes.
 
-**3 Dec: 3a's numbers slipped by a day.** Its training ended on 2 Dec at 06:00, and its 645 pictures on 3 Dec at about 12:00 (Dhaka), all checks passed. Its R11 scoring (step 3c) runs on 3 Dec, so its numbers come on 3 Dec instead of 2 Dec. Abrar was told the same day. The write-up stays planned for Fri 4 Dec.
+**3a's numbers slipped by about a day.** Its training ended on 1 Dec at 21:09 UTC and its 645 pictures on 2 Dec at 03:33 UTC (09:33 in Dhaka), all checks passed (the run notebooks' own times). Its R11 scoring (step 3c) then ran only on 3 Dec, 19:14 to 20:06 UTC, so the numbers came on 4 Dec (Dhaka) instead of 2 Dec. Abrar was told on 3 Dec. The write-up stays planned for Fri 4 Dec. *(Corrected on 4 Dec: the note of 3 Dec gave the pictures' end as 3 Dec; that was when they were downloaded.)*
 
 **3b's go or no-go (if it is funded):** its full run starts only if, by the smoke test's estimate, it ends by Sat 5 Dec noon, so that 3c can score it that day. If not, its training is cut to fit; if even that doesn't fit, 3b becomes future work.
 
