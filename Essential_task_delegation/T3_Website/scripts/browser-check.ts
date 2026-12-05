@@ -274,11 +274,22 @@ for (const route of PAGES) {
 
         // The 3D view from the keyboard alone: the list selects a block, the slider turns the view,
         // and the inspector's switch hides and shows the selected block without losing the focus.
+        // A non-empty class list can be folded; open one with its summary before focusing a row.
+        for (const list of await page.$$('.ws-left .ws-blist:not([open])')) {
+          if (!(await list.$('li button:not(.ws-eye)'))) continue;
+          const summary = await list.$('summary');
+          await summary?.focus();
+          await page.keyboard.press('Enter');
+          if (!(await list.evaluate((el) => (el as HTMLDetailsElement).open)))
+            problems.push(`${route}: Enter on a building-list heading didn't open the list`);
+          break;
+        }
         const row = await page.$('.ws-left .ws-blist li button:not(.ws-eye):not([aria-pressed="true"])');
         if (!row) problems.push(`${route}: no building in the list to choose from the keyboard`);
         else {
           const id = await row.evaluate((el) => (el.querySelector('span')?.textContent ?? '').replace(/\D/g, ''));
           await row.focus();
+          if (!(await row.evaluate((el) => el === document.activeElement))) problems.push(`${route}: Building ${id} in the list couldn't receive keyboard focus`);
           await page.keyboard.press('Enter');
           const said = await page.$eval('.city .oc-readout', (el) => el.textContent ?? '');
           const marked = await page.$$eval('.city .city-b.is-sel', (els) => els.length);
