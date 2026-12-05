@@ -1,0 +1,75 @@
+[   0.3 min] llama-server ready
+
+[   0.3 min] ===== santa_rosa_wildfire_00000155_post_disaster.png (wildfire, rows: patch)
+[   0.4 min] Local model: disasterm3-7b at http://127.0.0.1:8095/v1 (hosted_vllm)
+[   0.4 min] DisasTeller mode: offline
+[   0.4 min] Local information (1_before_santa_rosa_wildfire_00000155_pre_disaster.png): describe the disaster in detail in this image, in about 200 words. If the image has a sticker or sign with a place name, sta
+[   1.6 min] Local information (2_after_santa_rosa_wildfire_00000155_post_disaster.png): describe the disaster in detail in this image, in about 200 words. If the image has a sticker or sign with a place name, sta
+[   2.8 min] Guideline index loaded in 17.4 s (numpy + torch), once per run
+[   2.8 min] Section written: Expert_team_report.txt / Disaster grade of each location: by the code from the counts
+[   4.2 min] Section asked again: Expert_team_report.txt / Overview: number_wrong: 96%
+[   4.6 min] Number guard: Expert_team_report.txt / Overview: replaced 96%
+[   4.6 min] Section written: Expert_team_report.txt / Overview: 82 words in 107.1 s
+[   5.2 min] Section written: Expert_team_report.txt / Description of the photos and the estimated damage: 83 words in 35.6 s
+[   5.8 min] Section written: Expert_team_report.txt / Conclusion: 93 words in 39.1 s
+[   5.8 min] Report finished: Expert_team_report.txt after 5.4 min
+[   7.1 min] Section asked again: Alerts_team_report_for_social_media.txt / Danger area alert: number_wrong: 96%
+[   7.6 min] Number guard: Alerts_team_report_for_social_media.txt / Danger area alert: replaced 96%
+[   7.6 min] Section written: Alerts_team_report_for_social_media.txt / Danger area alert: 96 words in 106.3 s
+[   8.1 min] Section asked again: Alerts_team_report_for_social_media.txt / Social media news: number_wrong: 96%
+[   8.5 min] Number guard: Alerts_team_report_for_social_media.txt / Social media news: replaced 96%
+[   8.5 min] Section written: Alerts_team_report_for_social_media.txt / Social media news: 80 words in 52.3 s
+[   8.5 min] Report finished: Alerts_team_report_for_social_media.txt after 2.6 min
+[  13.0 min] Section written: Emergency_team_report.txt / Emergency shelters: 133 words in 273.8 s
+[  13.8 min] Section written: Emergency_team_report.txt / Hospitals: 95 words in 46.4 s
+[  14.4 min] Section written: Emergency_team_report.txt / Immediate transportation recovery: 79 words in 33.8 s
+[  14.4 min] Report finished: Emergency_team_report.txt after 5.9 min
+[  18.7 min] Section written: Emergency_service_human_resource_allocation.txt / Introduction: 92 words in 261.8 s
+[  19.4 min] Section asked again: Emergency_service_human_resource_allocation.txt / Current Situation: number_wrong: 96%
+[  20.0 min] Section written: Emergency_service_human_resource_allocation.txt / Current Situation: 95 words in 77.5 s
+[  20.9 min] Section written: Emergency_service_human_resource_allocation.txt / Human Resource Requirements: 117 words in 54.2 s
+[  22.2 min] Section asked again: Emergency_service_human_resource_allocation.txt / Allocation Plan: number_unsourced: 2018
+[  23.2 min] Number guard: Emergency_service_human_resource_allocation.txt / Allocation Plan: replaced 2018
+[  23.2 min] Section written: Emergency_service_human_resource_allocation.txt / Allocation Plan: 149 words in 135.7 s
+[  23.9 min] Section written: Emergency_service_human_resource_allocation.txt / Challenges and Considerations: 75 words in 39.7 s
+[  24.4 min] Section written: Emergency_service_human_resource_allocation.txt / Recommendations: 75 words in 30.3 s
+[  25.4 min] Section written: Emergency_service_human_resource_allocation.txt / Conclusion: 153 words in 61.8 s
+[  25.4 min] Report finished: Emergency_service_human_resource_allocation.txt after 11.0 min
+[  29.5 min] Section asked again: Public_community_report.txt / Introduction: number_wrong: 96%
+[  30.2 min] Section written: Public_community_report.txt / Introduction: 112 words in 289.3 s
+[  31.0 min] Section written: Public_community_report.txt / Current Situation: 113 words in 48.9 s
+[  31.9 min] Section written: Public_community_report.txt / Resource Allocation: 104 words in 49.8 s
+[  32.8 min] Section written: Public_community_report.txt / Public Advisory: 124 words in 55.8 s
+[  33.3 min] Section written: Public_community_report.txt / Organizational Operation: 46 words in 27.9 s
+[  33.7 min] Section written: Public_community_report.txt / Conclusion: 56 words in 25.1 s
+[  33.7 min] Report finished: Public_community_report.txt after 8.3 min
+[  37.8 min] Section asked again: Reconstruction_plan.txt / Executive Summary: number_wrong: 96%
+[  38.5 min] Section written: Reconstruction_plan.txt / Executive Summary: 99 words in 286.7 s
+[  39.8 min] Section written: Reconstruction_plan.txt / Assessment of Damage: 168 words in 79.3 s
+[  40.7 min] Section asked again: Reconstruction_plan.txt / Reconstruction Needs: no_citation
+[  41.5 min] Section written: Reconstruction_plan.txt / Reconstruction Needs: 130 words in 102.7 s
+[  42.5 min] Section asked again: Reconstruction_plan.txt / Plan of Action: no_citation
+[  43.5 min] Section written: Reconstruction_plan.txt / Plan of Action: 167 words in 121.6 s
+[  44.3 min] Section written: Reconstruction_plan.txt / Recommendations: 109 words in 46.3 s
+[  45.1 min] Section written: Reconstruction_plan.txt / Appendices: 47 words in 47.3 s
+[  45.1 min] Report finished: Reconstruction_plan.txt after 11.4 min
+[  45.1 min] Fixed flow finished: 6 reports in reports\offline, scene santa_rosa_wildfire_00000155_post_disaster.png, grades by the code
+[  45.1 min] Network log: 4 lookups and connections; on this computer: ['127.0.0.1']
+[  45.1 min] Outside this computer: none
+[  45.1 min] Main script finished: True. Wrote netlog.json and run_log.txt in D:\CSE499_laptop_test\laptop_reports\run_santa_rosa_wildfire_00000155_post_disaster
+[  45.1 min] santa_rosa_wildfire_00000155_post_disaster.png: flow exit 0 after 44.8 min; pass rules exit 0
+ Reconstruction Needs": ["no_citation"]}, "search_index_load_seconds": 17.4, "search_backend": "numpy + torch", "searches_timed": 18, "search_ms_median": 22.9, "search_ms_p90": 29.7, "search_ms_max": 113.5, "agent_call_seconds_median": null, "agent_call_seconds_p90": null, "agent_call_seconds_max": null, "image_call_seconds_median": 61.6, "image_call_seconds_p90": 66.4, "image_call_seconds_max": 66.4, "section_call_seconds_median": 46.8, "section_call_seconds_p90": 249.2, "section_call_seconds_max": 273.8, "answer_tokens_per_second_median": 2.9, "report_minutes": {"Expert_team_report.txt": 5.4, "Alerts_team_report_for_social_media.txt": 2.6, "Emergency_team_report.txt": 5.9, "Emergency_service_human_resource_allocation.txt": 11.0, "Public_community_report.txt": 8.3, "Reconstruction_plan.txt": 11.4}}
+
+Latency (median / p90 / slowest):
+  guideline search:  22.9 / 29.7 / 113.5 ms, 18 searches (loading the index once: 17.4 s, numpy + torch)
+  section model call: 46.8 / 249.2 / 273.8 s, 36 calls
+  image model call:  61.6 / 66.4 / 66.4 s, 2 calls
+  answer speed:      2.9 tokens/s (median)
+  time per report:   
+    Expert_team_report.txt                             5.4 min
+    Alerts_team_report_for_social_media.txt            2.6 min
+    Emergency_team_report.txt                          5.9 min
+    Emergency_service_human_resource_allocation.txt    11 min
+    Public_community_report.txt                        8.3 min
+    Reconstruction_plan.txt                            11.4 min
+

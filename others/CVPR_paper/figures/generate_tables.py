@@ -48,6 +48,11 @@ def build_tab1_damage_maps() -> str:
     src_e8_res = "Essential_task_delegation/Champion_Task/E8-results/resampling.csv"
     e8 = {(r["map"], r["scope"]): r for r in read_csv_rows(src_e8)}
     res_e8 = {r["comparison"]: r for r in read_csv_rows(src_e8_res)}["E minus today's C4"]
+    # R16c step 9 (2 Dec): three graders that see 96 px of each building's surroundings (ResNet-50, 160 px crops), averaged
+    src_e9 = "Essential_task_delegation/Champion_Task/R16c-results/step9/compare/breakdown_test.csv"
+    src_e9_res = "Essential_task_delegation/Champion_Task/R16c-results/step9/compare/resampling.csv"
+    e9 = {(r["map"], r["scope"]): r for r in read_csv_rows(src_e9)}
+    res_e9 = {r["comparison"]: r for r in read_csv_rows(src_e9_res)}["E9 minus E"]
 
     c4_key = "C4, R11 on xBD images, find-then-grade on the others"
     res_r11 = s2c_res[f"{c4_key} minus R11 alone"]
@@ -65,8 +70,10 @@ def build_tab1_damage_maps() -> str:
         f"and find-then-grade by $+{fmt_dec(res_ftg['observed'], 4)}$ "
         f"(95\\% CI $[+{fmt_dec(res_ftg['low_2.5%'], 4)}, +{fmt_dec(res_ftg['high_97.5%'], 4)}]$). "
         f"Averaging the three graders' probabilities for each building adds $+{fmt_dec(res_e8['observed'], 4)}$ "
-        f"(95\\% CI $[+{fmt_dec(res_e8['low_2.5%'], 4)}, +{fmt_dec(res_e8['high_97.5%'], 4)}]$), chosen on validation before the test.}}",
-        f"% bootstrap CIs from {src_step2c_res} and {src_e8_res}",
+        f"(95\\% CI $[+{fmt_dec(res_e8['low_2.5%'], 4)}, +{fmt_dec(res_e8['high_97.5%'], 4)}]$), and three graders that see 96~px of each building's surroundings "
+        f"(ResNet-50, 160~px crops) a further $+{fmt_dec(res_e9['observed'], 4)}$ "
+        f"(95\\% CI $[+{fmt_dec(res_e9['low_2.5%'], 4)}, +{fmt_dec(res_e9['high_97.5%'], 4)}]$); each was chosen on validation before the test.}}",
+        f"% bootstrap CIs from {src_step2c_res}, {src_e8_res} and {src_e9_res}",
         "\\label{tab:damage_maps_test}",
         "\\begin{tabular}{@{}lcccccc@{}}",
         "\\toprule",
@@ -109,13 +116,21 @@ def build_tab1_damage_maps() -> str:
         cell(fmt_dec(c4_r["destroyed_iou (Turkey)"], 4), src_step2c_test),
         cell(fmt_dec(c4_r["destroyed_iou (without Turkey)"], 4), src_step2c_test),
         "  \\\\",
-        "\\textbf{C4, three graders averaged (final)}",
+        "C4, three graders averaged",
         cell(fmt_dec(e8[("E", "all")]["miou"], 4), src_e8),
-        cell(fmt_dec(e8[("E", "all")]["destroyed_iou"], 4), src_e8, bold=True),
+        cell(fmt_dec(e8[("E", "all")]["destroyed_iou"], 4), src_e8),
         cell(fmt_dec(e8[("E", "all")]["building_iou"], 4), src_e8),
         cell(fmt_dec(e8[("E", "all")]["destroyed_recall"], 4), src_e8),
-        cell(fmt_dec(e8[("E", "Turkey")]["destroyed_iou"], 4), src_e8, bold=True),
+        cell(fmt_dec(e8[("E", "Turkey")]["destroyed_iou"], 4), src_e8),
         cell(fmt_dec(e8[("E", "without Turkey")]["destroyed_iou"], 4), src_e8),
+        "  \\\\",
+        "\\textbf{C4, three context graders averaged (final)}",
+        cell(fmt_dec(e9[("E9", "all")]["miou"], 4), src_e9),
+        cell(fmt_dec(e9[("E9", "all")]["destroyed_iou"], 4), src_e9, bold=True),
+        cell(fmt_dec(e9[("E9", "all")]["building_iou"], 4), src_e9),
+        cell(fmt_dec(e9[("E9", "all")]["destroyed_recall"], 4), src_e9),
+        cell(fmt_dec(e9[("E9", "Turkey")]["destroyed_iou"], 4), src_e9, bold=True),
+        cell(fmt_dec(e9[("E9", "without Turkey")]["destroyed_iou"], 4), src_e9),
         "  \\\\",
         "\\midrule",
     ])
@@ -503,6 +518,9 @@ def build_tab5_negative_results() -> str:
     src_l3s7 = "Essential_task_delegation/Champion_Task/L3-results/step7/full/summary.json"
     src_rl = "Essential_task_delegation/Champion_Task/L2-step5-results/b-full/L2S5B/summary.json"
     src_rn = "Essential_task_delegation/Tamanna_task_2/Plan_4/results/TaskA-RescueNet/scores.csv"
+    src_l3_2b = "Essential_task_delegation/Layer3_Task/results/step2b/rule_tests.csv"
+    src_l3_2c = "Essential_task_delegation/Layer3_Task/results/step2c/rule_tests.csv"
+    src_l3_3c = "Essential_task_delegation/Layer3_Task/results/step3c-ip2p/rule_tests.csv"
 
     s6 = {(r["variant"], r["pairs"]): r for r in read_csv_rows(src_s6)}
     s6r = read_csv_rows(src_s6r)[0]
@@ -511,6 +529,9 @@ def build_tab5_negative_results() -> str:
     l3s7 = read_json(src_l3s7)
     rl = read_json(src_rl)
     rn = {(r["scored_at"], r["mode"]): r for r in read_csv_rows(src_rn)}
+    l3_2b = {r["run"]: r for r in read_csv_rows(src_l3_2b)}["R11 folder:/tmp/pix2pix"]
+    l3_2c = {r["run"]: r for r in read_csv_rows(src_l3_2c)}["R11 folder:/tmp/edited"]
+    l3_3c = {r["run"]: r for r in read_csv_rows(src_l3_3c)}["R11 folder:/tmp/ip2p"]
 
     sr_s1 = s7r["S1 minus V0|destroyed IoU"]
     sr_s2 = s7r["S2 minus V0|destroyed IoU"]
@@ -521,8 +542,7 @@ def build_tab5_negative_results() -> str:
         "\\begin{table*}[t]",
         "\\centering",
         "\\small",
-        "\\caption{Summary of negative results and domain-transfer checks under pre-registered decision rules (Sections~5--6). "
-        "Layer~3 InstructPix2Pix diffusion fine-tuning remains ongoing until 6~Dec.}",
+        "\\caption{Summary of negative results and domain-transfer checks under pre-registered decision rules (Sections~5--6).}",
         "\\label{tab:negative_results}",
         "\\begin{tabular}{@{}llll@{}}",
         "\\toprule",
@@ -540,6 +560,18 @@ def build_tab5_negative_results() -> str:
         cell(f"V0 Dest.\\ IoU {fmt_dec(s7[('V0', 'all')]['destroyed_iou'], 4)}", src_s7),
         cell(f"S2 {fmt_dec(s7[('S2', 'all')]['destroyed_iou'], 4)} ($\\Delta={fmt_dec(sr_s2['observed'], 4)}$, 95\\% CI $[{fmt_dec(sr_s2['low_2.5%'], 4)}, {fmt_dec(sr_s2['high_97.5%'], 4)}]$)", f"{src_s7} and {src_s7r}"),
         "  & Rejected \\\\",
+        "Synthetic before-photos: pix2pix (Layer~3, step~2b)",
+        cell(f"Bar mIoU {fmt_dec(l3_2b['bar'], 4)} (R9 0.5402)", src_l3_2b),
+        cell(f"mIoU {fmt_dec(l3_2b['miou'], 4)} ($\\Delta$ vs.\\ R9 ${fmt_dec(l3_2b['minus_r9'], 4)}$, vs.\\ copy $+{fmt_dec(l3_2b['minus_copy'], 4)}$)", src_l3_2b),
+        "  & Rejected (keep R9) \\\\",
+        "Synthetic before-photos: edited ceiling (Layer~3, step~2c)",
+        cell(f"Bar mIoU {fmt_dec(l3_2c['bar'], 4)} (R9 0.5402)", src_l3_2c),
+        cell(f"mIoU {fmt_dec(l3_2c['miou'], 4)} ($\\Delta$ vs.\\ R9 ${fmt_dec(l3_2c['minus_r9'], 4)}$, 95\\% CI $[{fmt_dec(l3_2c['minus_r9_ci95_low'], 4)}, +{fmt_dec(l3_2c['minus_r9_ci95_high'], 4)}]$)", src_l3_2c),
+        "  & Ceiling below R9 \\\\",
+        "Synthetic before-photos: InstructPix2Pix (Layer~3, step~3a/3c)",
+        cell(f"Bar mIoU {fmt_dec(l3_3c['bar'], 4)} (R9 0.5402)", src_l3_3c),
+        cell(f"mIoU {fmt_dec(l3_3c['miou'], 4)} ($\\Delta$ vs.\\ R9 ${fmt_dec(l3_3c['minus_r9'], 4)}$, vs.\\ copy ${fmt_dec(l3_3c['minus_copy'], 4)}$)", src_l3_3c),
+        "  & Rejected (keep R9) \\\\",
         "4-bit NF4 quantization of 7B (L3 step~7)",
         cell(f"fp16 mean {fmt_dec(l3s7['fp16_mean_of_six'], 2)}\\%", src_l3s7),
         cell(f"NF4 mean {fmt_dec(l3s7['nf4_mean_of_six'], 2)}\\% ($\\Delta={fmt_dec(l3s7['change'], 2)}$, $p<10^{{-11}}$)", src_l3s7),

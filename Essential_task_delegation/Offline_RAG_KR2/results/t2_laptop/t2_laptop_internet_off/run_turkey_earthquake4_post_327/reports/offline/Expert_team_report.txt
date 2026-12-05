@@ -1,0 +1,20 @@
+Mode: offline, fixed flow, with C4's damage facts
+
+# Expert Team Report: Post-Disaster Satellite Photos, Estimated Damage and Disaster Grades
+
+## Overview
+The earthquake caused severe destruction to the built environment, with 33% of buildings completely destroyed (EMS-98 Grade 5) and another 11% damaged (Grades 2 to 4). The disaster also left roads obstructed by fallen structures and debris, severely disrupting access. No visible signs of vegetation loss or other environmental impacts were observed in the images.
+
+## Description of the photos and the estimated damage
+The earthquake caused severe destruction to the built environment, with 33% of buildings completely destroyed (EMS-98 Grade 5) and another 11% damaged (Grades 2 to 4). The disaster also left roads obstructed by fallen structures and debris, severely disrupting access. No visible signs of vegetation loss or other environmental impacts were observed in the images.
+
+The estimated damage facts indicate that 32 buildings were completely destroyed, 11 buildings were damaged, and 54 buildings remained intact. Hot spots of dense damage are located around (320, 32) in the north-west of the photo, covering 403997 pixels; around (48, 593) in the west of the photo, covering 22107 pixels; and around (991, 32) in the north-east of the photo, covering 28381 pixels. Safe areas are located around (917, 923) in the south-east of the photo, 412 pixels from the nearest estimated damage; around (821, 807) in the south-east of the photo, 311 pixels from the nearest estimated damage; and around (722, 694) in the south-east of the photo, 254 pixels from the nearest estimated damage.
+
+## Disaster grade of each location
+The disaster grades of the estimated buildings, written from the damage model's table by the code, not by the language model:
+- Buildings estimated destroyed: 32: EMS-98 Grade 5, destruction [EMS98-masonry-grade-5]
+- Buildings estimated damaged: 11: EMS-98 Grades 2 to 4, moderate to very heavy damage [EMS98-masonry-grade-2] [EMS98-masonry-grade-3] [EMS98-masonry-grade-4]
+- Buildings estimated intact: 54: no visible damage, at most EMS-98 Grade 1, negligible to slight damage [EMS98-masonry-grade-1]
+
+## Conclusion
+The estimated damage indicates that the earthquake caused severe destruction to the built environment, with 32 buildings completely destroyed and 11 buildings damaged. The hot spots of dense damage in the north-west and west of the photo require immediate attention due to their high concentration of destruction. The affected area is characterized by total or near-total collapse of structures, severely obstructing roads and access. Emergency response efforts should prioritize clearing debris and stabilizing partially collapsed buildings to prevent further risks.

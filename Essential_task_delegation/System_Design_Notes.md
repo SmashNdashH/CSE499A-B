@@ -379,7 +379,7 @@ Both can live in one Next.js project, with a story page and a demo page: one des
   - Our U-Nets and VLMs were trained and tested only on satellite images. On phone photos they're untested, and the U-Net would fail.
   - A phone photo can give a description. DisasTeller's original reports came from six ground photos with a general model (Gemini); our 7B's quality on such photos is unmeasured.
 - **Drones are the middle ground.** Many search-and-rescue teams fly them, and a photo taken straight down is close to what our models read, at far finer detail: a few centimetres per pixel, against roughly 0.5–3 m in our satellite photos (xBD's label files list 1.25–2.82 m). It needs resizing to satellite scale, or training on drone data. RescueNet and FloodNet have building-damage labels from drones; both are listed in the CSE499A README.
-- **No before-photo:** R9, the after-only U-Net, covers it today, and Layer 3 tests generated before-photos.
+- **No before-photo:** R9, the after-only U-Net, covers it today. Layer 3 tested generated before-photos and closed as a negative result (verified 6 Dec): neither pix2pix (0.4216) nor an InstructPix2Pix-style diffusion model (0.3816) lets R11 beat R9 (0.5402) or clear the 0.5604 bar, so the system stays on R9 or says no before-photo exists ([Layer3_Task/README.md](Layer3_Task/README.md)).
 - **Options, cheapest first (Abrar's call):**
   1. **State the scope plainly** in the final report and on the website: the planning level, satellite or straight-down aerial images, not ground photos. Worth doing whatever else is chosen.
   2. **Let "Try it" take an after-photo alone,** with R9. The site's code already has that variant.
@@ -397,6 +397,7 @@ Both can live in one Next.js project, with a story page and a demo page: one des
     - The licence pages disagree (CC0 against CC BY-NC-ND), so only numbers are shared.
   - *(1 Dec) Result: R9 fails both bars:* building IoU 0.318 and destroyed IoU 0.099, mostly background called destroyed ([results](Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md)). So the scope stays satellite or straight-down aerial before-and-after photos at satellite scale. Drone photos need a fine-tune first (A2, pending Abrar's go).
   - *(2 Dec) A2's result: the fine-tune passes both bars.* R9 fine-tuned on RescueNet's 3,595 training photos at 0.5 m scores building IoU 0.738 and destroyed IoU 0.559 on the 450 test photos ([results](Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md)). The train and test photos come from the same storm and drone flights, so this shows the map can be adapted to straight-down drone photos at 0.5 m, not that it works on a new event without training. It falls to 0.32 and 0.11 at 1.25 m, so drone photos must be brought to 0.5 m first.
+  - *(3 Dec) Her GPS overlap check (A2-3):* 449 of the 450 test photos show ground that training or validation photos also show, 421 of them completely. So A2 shows adaptation to a drone camera and scale on seen ground, not unseen ground. A split by area of the town (Task A3) is the test of that: A3-0 finished on 3 Dec (19/19 checks, 0 overlaps, `rescuenet-area` ready), and on 6 Dec A3-1 passed its 1-epoch smoke test on Kaggle `acc4` (5/5 checks, `1.01` min/epoch on Tesla T4) and is running the full 40-epoch run (~41 min) on her behalf, followed by A3-2 once on CPU. The drone mode stays out of the app until it passes.
 
 ## 5. Beyond Layer 1: the day-1 Layers 2–5
 
@@ -443,6 +444,7 @@ Real collapse trajectories (how each building fell) need structural data and sim
     - **The question:** can a before-photo generated from the after-photo let R11 beat R9 when the real one is missing?
     - **The rule, fixed before any training:** on the 605 clean pairs, R11 with the generated before-photo must reach R9's mIoU plus half the gap to R11 with the real one (0.5604), above noise, and beat the after-photo copied in its place.
     - **The steps:** pix2pix first, a diffusion model only on Abrar's go, and one confirmation on the test pairs.
+    - **Done 4-5 Dec (verified 6 Dec): answer is no.** Both generators fail the bar on the 605 clean pairs: pix2pix scores **0.4216** (step 2b) and the InstructPix2Pix-style diffusion fine-tune scores **0.3816** (step 3c, below `copy`'s 0.4046 and R9's 0.5402; fails all three rule tests), even though real before-photos rebuilt through its VAE pass at 0.5755 (step 3.0). Step 2c's edited ceiling scores 0.5334, and step 2d picture scores place step 3a below pix2pix on every score (L1 away `-0.4526`, L1 at damage `-0.0332`, LPIPS `-0.1879`, AUC `0.5076`, KID `0.0373`). Step 3b (CraftX) stays on hold, no test pairs are used, and the system stays on R9 / "no before-photo" ([Layer3_Task/README.md](Layer3_Task/README.md)).
 - **Recommended, not yet decided:** Layer 4 and real 3D reconstruction stay as future work.
 
 ## 6. The one chain, and who writes the report
@@ -456,6 +458,7 @@ Real collapse trajectories (how each building fell) need structural data and sim
 → one building table → fixed queries + hot spots + guideline search → the report.
 
 - **Why C4.** It's the only option ahead on destroyed buildings on both the validation pairs (0.3501) and the unseen test pairs (0.4296), by more than chance. Each method is used where it's strong: R11 outside Turkey, find-then-grade on Turkey.
+  - *(2 Dec) Its grading improved twice, each step picked on validation and confirmed once on the test pairs:* the three graders' probabilities averaged per building (E8: 0.4379), then three graders that see 96 px of each building's surroundings, averaged (R16c step 9: **0.3905** on validation, **0.4477** on the test pairs). The system's find-then-grade now carries SAM 3 and those three graders (100 MB each); the local helper uses them ([step 9](Champion_Task/R16c-results/step9/compare/README.md), [Aryan's brief](Aryan_Task/T3_App_Brief.md)).
 - **What C4 asks of the system:**
   - It must know which kind of photo it has. A real system reads the ground resolution (metres per pixel) that satellite photos come labelled with. E7 step 2c used the file name.
   - It must carry all three models: R11, SAM 3 and the grader. SAM 3 needs a graphics card. The website's "Try it" page keeps running R11 alone in the browser.

@@ -1,0 +1,14 @@
+{
+ "model": "7b-l0s2-Q4_K_M.gguf + mmproj-7b-l0s2-f16.gguf",
+ "context": 16384,
+ "llama_cpp": "b12237",
+ "scenes": {
+  "turkey_earthquake4_post_327.png": {
+   "flow_exit_code": 0,
+   "minutes": 49.8,
+   "check_exit_code": 0,
+   "peak_server_rss_gb": 6.83
+  }
+ },
+ "total_minutes": 50.1
+}

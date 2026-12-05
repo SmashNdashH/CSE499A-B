@@ -10,7 +10,7 @@ Every number is copied from a results file, linked under its table. Nothing new 
 **In short**
 
 - **Damage maps.** The best map is C4: our before-and-after U-Net on xBD photos, and find-then-grade on the photos from other sources.
-  - On the 2,007 unseen test pairs it scores a destroyed-building IoU of 0.4296. The U-Net alone scores 0.3984 and find-then-grade alone 0.3898.
+  - On the 2,007 unseen test pairs it scores a destroyed-building IoU of **0.4477** since 2 Dec (first version 0.4296), with each building graded by three graders that see its surroundings, averaged. The U-Net alone scores 0.3984 and find-then-grade alone 0.3898.
   - Both leads hold beyond chance.
   - Its U-Net half also runs as a 33.2 MB 8-bit file on a processor with no GPU, for a loss of 0.0014 destroyed IoU.
 - **Language models.** Our distilled 3B (c) has the highest mean over the six benchmark tasks of any model listed here, ours or the paper's.
@@ -286,10 +286,13 @@ How it got there (validation):
 | Find-then-grade, seed 43 | 0.5121 | 0.4778 | 0.2460 | 0.3983 | 0.5405 | 0.6416 | 0.5123 | 0.3299 | 0.4189 |
 | Find-then-grade, seed 44 | 0.5087 | 0.4908 | 0.2516 | 0.3657 | 0.5447 | 0.5091 | 0.5650 | 0.2954 | 0.3896 |
 | Find-then-grade, mean of three | 0.5129 | 0.4858 | 0.2496 | 0.3898 | 0.5416 | 0.5965 | 0.5345 | 0.3231 | 0.4105 |
-| **C4** | 0.5555 | n/a | n/a | **0.4296** | 0.6221 | n/a | n/a | 0.3231 | 0.4610 |
+| C4 (first version, 19 Nov) | 0.5555 | n/a | n/a | 0.4296 | 0.6221 | 0.5859 | 0.6181 | 0.3231 | 0.4610 |
+| C4, three graders averaged (E8, 2 Dec) | 0.5603 | n/a | n/a | 0.4379 | 0.6233 | 0.5951 | 0.6239 | 0.3554 | 0.4609 |
+| **C4, three graders that see more, averaged** (R16c step 9, since 2 Dec) | 0.5657 | n/a | n/a | **0.4477** | 0.6237 | 0.6029 | 0.6350 | 0.3760 | 0.4686 |
 | A perfect grader on SAM 3's outlines (the ceiling) | 0.6648 | 0.5341 | 0.6092 | 0.5898 | 0.5457 | 0.8556 | 0.6550 | 0.6965 | 0.5626 |
 
 - **C4 against R11:** +0.0312 destroyed IoU. In 10,000 redraws of the test pairs, the middle 95% of the gain runs from +0.0075 to +0.0569, and 99.4% of redraws show a gain.
+- **The grading, improved twice on 2 Dec, each step picked on validation and confirmed once on the test pairs:** the three graders averaged per building (E8) add +0.0084 (middle 95% of redraws +0.0047 to +0.0124); three graders that see 96 px of each building's surroundings (ResNet-50, 160 px crops) add +0.0098 more (+0.0013 to +0.0195). Sources: [E8](Champion_Task/E8-results/README.md), [R16c step 9](Champion_Task/R16c-results/step9/compare/README.md).
 - **C4 against find-then-grade:** +0.0397, with a middle 95% of +0.0265 to +0.0545, and 100% of redraws show a gain.
 - **R11 is still best at finding buildings** (building IoU 0.6944) and has the highest mIoU. C4 gives up some of both to find more destroyed buildings outside xBD.
 - Step 2c reports only the four columns shown for C4.
@@ -692,13 +695,52 @@ Our 3B (c) with its photos taken out of the prompt, and Qwen2.5-3B-Instruct (tex
   - Its lead in the mean of six comes from the two counting tasks (48.21 against 25–32).
   - Counting is judged instead by the error of an exact number (L2 step 4d) and by the table's count error.
 - **Expectation against result:** 5 of 7 met. Road damage did not fall to chance without the photo, and the text-only model given the facts counted below the table itself (28.89% against 33–35%).
-- **Next (running 2 Dec):** L2 step 7b scores the 3B (b), our 7B and the untrained 3B without photos. If only (c) reads the options, its 806 multiple-choice training examples taught it.
+- **L2 step 7b (2 Dec): the 806 multiple-choice training examples taught it** ([comparison](Champion_Task/L2-step7b-results/compare/README.md)). Without photos, on the 2,002 fair counting questions:
+
+  | Model, photos taken out | Fair counting | Mean of six |
+  |---|---|---|
+  | Our 3B (c) | **64.04%** | 26.44 |
+  | Our 7B (the teacher) | 48.55% | 17.62 |
+  | The untrained Qwen2.5-VL-3B | 34.67% | 13.55 |
+  | Our 3B (b) (no multiple-choice examples) | 30.22% | 15.27 |
+  | The blind rule | 40.91% | n/a |
+
+  (c) beats all three beyond chance (exact McNemar, p < 0.05/3) and (b) doesn't beat the blind rule, so the reading rule fixed before the runs gives "the multiple-choice examples taught it". Our 7B reads the options a little too (48.55% against 40.91%, beyond chance). Expectation: 5 of 6 met.
+
+### 4.12 A second training seed for the 3B (c) (2 Dec)
+
+- **The run:** the same recipe, seed 7, 211 steps over 6 sessions ([results](Champion_Task/L2-step4-results/cs7-full/L2S4/README.md)).
+- **Result:** mean of six **46.81** (seed 42: 43.74): disaster type 63.17, damaged objects 16.90, building counting 54.12, road damage 48.82, scene 35.28, relations 62.59. Fair counting 63.49% against the blind rule's 40.91% (p ≈ 10⁻⁵⁴).
+- **By the rule fixed on 30 Nov, the result holds:** both conditions are met (above 40.45 and 39.20; fair counting beats the blind rule).
+- **Seed noise: +3.07 points,** all in building counting (+4.33), road damage (+2.19) and relations (+10.61), the tasks where the options help (beyond chance; disaster type, damaged objects and scene don't move).
+- **Decided 3 Dec:** seed 42 stays the system's model, since every other test used it; the paper reports both seeds and their mean, 45.28.
+- **Expectation:** 1 of 3 met (the loss as expected; the mean and fair counting came in above their ranges).
+
+### 4.13 Generated before-photos when none exist (Layer 3, closed 6 Dec)
+
+- **Question:** when no pre-disaster photo exists, can a generator synthesize a before-photo so R11 (6-channel before+after U-Net) beats R9 (after-only U-Net, 0.5402 mIoU on the 605 clean pairs)?
+- **Pre-registered three-part rule (605 clean validation pairs, R11 with 8-view TTA):** (1) mIoU at least 0.5604 (halfway between R9 at 0.5402 and R11 real at 0.5805), (2) beats R9 beyond chance (95% CI > 0), and (3) beats copying the after-photo in as the before-photo (`copy`, 0.4046) beyond chance.
+- **Results** ([step 2b](Layer3_Task/results/step2b/rule_tests.csv), [step 2c](Layer3_Task/results/step2c/rule_tests.csv), [step 3c](Layer3_Task/results/step3c-ip2p/rule_tests.csv), [picture scores](Layer3_Task/results/step3c-scores/set_scores.csv)):
+
+  | Before-photo source | R11 mIoU (clean 605, TTA) | vs R9 (0.5402) | vs copy (0.4046) | Rule verdict |
+  |---|---:|---:|---:|---|
+  | Real before-photo | 0.5805 | +0.0403 | +0.1760 | Reference |
+  | Real before-photo via InstructPix2Pix VAE (step 3.0) | 0.5755 | +0.0353 | +0.1709 | Check passed (> 0.5604) |
+  | R9 (no before-photo) | 0.5402 | 0.0000 | +0.1356 | Fallback baseline |
+  | Real everywhere except damaged/destroyed buildings (step 2c ceiling) | 0.5334 | -0.0068 | +0.1289 | Below R9 |
+  | pix2pix generated (step 2b) | 0.4216 | -0.1186 | +0.0170 | Fails tests 1 & 2 |
+  | After-photo copied in (`copy`) | 0.4046 | -0.1356 | 0.0000 | Baseline |
+  | Fine-tuned InstructPix2Pix (step 3a / 3c, 10 epochs / 57,980 pairs) | **0.3816** | **-0.1586** | **-0.0230** | **Fails all 3 tests** |
+  | Flat gray image | 0.2464 | -0.2938 | -0.1582 | Baseline |
+
+- **Diagnostics (step 3c):** InstructPix2Pix scored Destroyed IoU 0.0927, Building IoU 0.3316, and Turkey mIoU 0.2221 (vs copy 0.2729, R9 0.3860). Image scores on the 605 clean pairs confirmed distortion across intact areas: L1 share recovered `-0.4526` away from damage (`-0.0332` at damage), LPIPS `-0.1879` at damage (`-0.2027` away), AUC `0.5076`, KID `0.0373` (FID `86.7`, worse than pix2pix `0.0258` / `62.6` and `copy` `0.0030` / `32.5`), and fine-detail log2 ratio `+1.5934`.
+- **Decision (6 Dec):** Layer 3 closes as a negative result; step 3b (paid CraftX GPU) is closed; when no before-photo exists, the system stays on R9.
 
 ## 5. What the system uses now
 
 | Job | Model | Format | Where it runs | Its score |
 |---|---|---|---|---|
-| Damage map, full system | **C4**: R11 with TTA on xBD photos, find-then-grade (SAM 3 + the three graders) on the others | R11 in FP32; SAM 3 in fp16 | A GPU (SAM 3 needs about 4 GB of a T4) | Test destroyed IoU **0.4296**, mIoU 0.5555 |
+| Damage map, full system | **C4**: R11 with TTA on xBD photos, find-then-grade (SAM 3 + three step-9 graders, averaged) on the others | R11 in FP32; SAM 3 in fp16 | A GPU (SAM 3 needs about 4 GB of a T4), or a laptop processor at about 164 s per photo (L3 step 8) | Test destroyed IoU **0.4477**, mIoU 0.5657 (since 2 Dec; first version 0.4296) |
 | Damage map, no GPU | **R11 alone** | ONNX INT8, keep 1+3 (33.2 MB) | A processor with no GPU (1.75 s per pair on 4 threads of Kaggle's Xeon), or a browser | Validation destroyed IoU 0.2897 without TTA (FP32: 0.2911) |
 | Answers to questions about the photos | **Our 3B (c)** | NF4 4-bit (2.40 GB) | One T4: 3.03 GB peak, 1.72 s per question | Mean of six **44.49%** |
 | The same, no GPU | **Our 3B (c)** | Q4_K_M + f16 vision (3.27 GB) | A laptop CPU: 4.67 GB, 84 s per question | 39.72% on 360 questions, level with the T4 |
@@ -734,7 +776,8 @@ All under `Essential_task_delegation/`, except the paper, the first 7B's trainin
 - [E7 step 2](Champion_Task/E7-results/step2/README.md), [E7 step 2c](Champion_Task/E7-results/step2c/README.md);
 - R16c [step 5](Champion_Task/R16c-results/step5/README.md), [step 5b](Champion_Task/R16c-results/step5b/README.md), [step 7](Champion_Task/R16c-results/step7/README.md), [step 8](Champion_Task/R16c-results/step8/README.md);
 - [L0b](Champion_Task/L0b-results/L0b/README.md), [L0b step 2](Champion_Task/L0b-results/step2/README.md);
-- [L4](Champion_Task/L4-results/L4/README.md), [L4b](Champion_Task/L4b-results/L4b/README.md).
+- [L4](Champion_Task/L4-results/L4/README.md), [L4b](Champion_Task/L4b-results/L4b/README.md);
+- [Layer 3 step 2b](Layer3_Task/results/step2b/rule_tests.csv), [step 2c](Layer3_Task/results/step2c/rule_tests.csv), [step 3c](Layer3_Task/results/step3c-ip2p/rule_tests.csv), [step 3c picture scores](Layer3_Task/results/step3c-scores/set_scores.csv).
 
 **Smaller formats:**
 - [L1](Champion_Task/L1-results/L1/README.md), [L1b](Champion_Task/L1B-results/L1b/README.md), [L1c](Champion_Task/L1C-results/L1c/README.md);

@@ -56,9 +56,12 @@ Each point below is new against the DisasterM3 paper (the NeurIPS 2025 benchmark
   - At just 3 billion parameters it scores **43.74** on the benchmark's six tasks.
   - That beats GPT-4.1 (42.28), the paper's fine-tuned 7B (40.45) and 8B (41.73), and its own 7B teacher (39.20).
   - In 4 bits, small enough for a laptop, it scores **44.49**.
-  - **Where the lead comes from:** our "no photo" check (L2 step 7) shows the lead is in the two counting tasks. The 3B answers those as well with its photos taken away, because the options give the answer away (see the benchmark's flaws below). On the four tasks that need the photo it scores 41.51, behind GPT-4.1 (50.80) and the paper's fine-tuned 8B (49.10) and 7B (44.75).
+  - **Not one lucky run:** trained a second time with another seed, it scores **46.81**. The first seed stays the system's model, since every other test used it; across the two seeds the mean is 45.28.
+  - **Where the lead comes from:** our "no photo" check (L2 step 7) shows the lead is in the two counting tasks. The 3B answers those as well with its photos taken away, because the options give the answer away (see the benchmark's flaws below).
+    - The 806 multiple-choice examples in its training taught it to read them (L2 step 7b). Without photos, on the 2,002 fair counting questions it scores 64.04%. The same recipe without those examples scores 30.22%, the untrained 3B 34.67% and our 7B 48.55%.
+    - On the four tasks that need the photo it scores 41.51, behind GPT-4.1 (50.80) and the paper's fine-tuned 8B (49.10) and 7B (44.75).
 
-  Sources: [comparison](Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/README.md), ["no photo" check](Essential_task_delegation/Champion_Task/L2-step7-results/compare/README.md).
+  Sources: [comparison](Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/README.md), [second seed](Essential_task_delegation/Champion_Task/L2-step4-results/cs7-full/L2S4/README.md), ["no photo" check](Essential_task_delegation/Champion_Task/L2-step7-results/compare/README.md), [why it reads the options](Essential_task_delegation/Champion_Task/L2-step7b-results/compare/README.md).
 - **A student that surpasses its teacher.** Our distillation recipe trains the small model only on the teacher's answers that are verified correct, plus 806 multiple-choice examples. So it inherits the teacher's knowledge without its mistakes. It beat the classic recipe (copying the teacher's probabilities) by **45.12 to 35.95** on held-out questions (p < 0.0001). Source: [L2 step 3](Essential_task_delegation/Champion_Task/L2-step3-results/full/L2S3/README.md).
 - **Our training, not model size, makes the difference.** Four open models, untrained for disasters, score 26.5 to 33.4 with the same prompts. They include the newer Qwen3-VL at 2B and at 4B. Our 3B is ahead of all four beyond chance. Source: [L2 step 6](Essential_task_delegation/Champion_Task/L2-step6-results/compare/README.md).
 - **A one-layer fix that rescues 16-bit Qwen2.5-VL on free GPUs.**
@@ -70,25 +73,25 @@ Each point below is new against the DisasterM3 paper (the NeurIPS 2025 benchmark
 - **From satellite to drone photos in under one GPU hour.**
   - Fine-tuned for 0.8 GPU hours at 0.5 m per pixel, our satellite U-Net passes both bars on RescueNet's drone photos.
   - Building IoU is **0.738** and destroyed-building IoU **0.559**, up from 0.318 and 0.099.
-  - The test photos come from the same storm as its training photos.
+  - **What it shows, and what it doesn't:** RescueNet's official test photos come from the same storm and drone flights as its training photos. A GPS check found that 449 of the 450 show ground the training or validation photos also show. So this shows the map adapts to a drone camera and scale, not that it works on unseen ground; a split by area of the town tests that next.
 
-  Source: [A2](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md).
+  Source: [A2, with the GPS check (A2-3)](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md).
 
 ### Model design
 
 - **Buildings found with zero training.**
   - SAM 3, Meta's foundation segmentation model, outlines every building on the before-photo from the single word "building": no labels, no clicks, no fine-tuning.
-  - A 45 MB Siamese grader then rates each building's damage from its before and after crops.
+  - Siamese graders then rate each building's damage from its before and after crops. Since 2 Dec, three of them, each seeing 96 px of the building's surroundings, and their judgements are averaged.
   - The closest published system, BDAChat, needs a SAM fine-tuned on labelled buildings and a 7B language model for every building.
 
   Sources: [step 5b](Essential_task_delegation/Champion_Task/R16c-results/step5b/README.md), [how we compare](Essential_task_delegation/Research_Directions_Beyond_Finetuning.md#84-what-we-can-and-cannot-claim).
 - **C4: a hybrid damage map that beats both of its parts.**
   - **How it works:** C4 sends each photo to the method that handles it best: the before-and-after U-Net for xBD-style photos, and find-then-grade for the rest.
-  - **One grader made of three (since 2 Dec):** each building's damage is the average of three graders' judgements, which added 0.008 with no training at all.
-  - **How it was chosen:** on validation, then scored once on 2,007 unseen test pairs.
-  - **The result:** destroyed-building IoU **0.438**, above both parts alone (0.398 and 0.390) and 46% above our 0.30 goal.
+  - **Graders that see more, averaged (since 2 Dec):** each building is graded by three networks that see 96 px of its surroundings, and their judgements are averaged. Averaging alone added 0.008 with no training; the graders that see more added 0.010 on top.
+  - **How it was chosen:** each step on validation, then scored once on 2,007 unseen test pairs.
+  - **The result:** destroyed-building IoU **0.448**, above both parts alone (0.398 and 0.390) and 49% above our 0.30 goal.
 
-  Sources: [E7 step 2c](Essential_task_delegation/Champion_Task/E7-results/step2c/README.md), [E8](Essential_task_delegation/Champion_Task/E8-results/README.md).
+  Sources: [E7 step 2c](Essential_task_delegation/Champion_Task/E7-results/step2c/README.md), [E8](Essential_task_delegation/Champion_Task/E8-results/README.md), [R16c step 9](Essential_task_delegation/Champion_Task/R16c-results/step9/compare/README.md).
 - **Counts that never come from a language model.**
   - Every building becomes a row in a table: its class, area, position, and distance to the nearest destroyed building. Every count is an exact query on that table.
   - Language models guess numbers: passing the counts through our 7B cut accuracy from 37.0% to 27.0%. So no count ever goes through one.
@@ -102,11 +105,11 @@ Each point below is new against the DisasterM3 paper (the NeurIPS 2025 benchmark
   - **The result:** **0** bad numbers in 12 reports. The cloud system we started from, DisasTeller on Google's Gemini, had 0 citations and 33 invented plan numbers.
 
   Sources: [run 4](Essential_task_delegation/Offline_RAG_KR2/results/t2_step5_c4_fix3/README.md), [number check](Essential_task_delegation/Offline_RAG_KR2/results/t2_step7/README.md).
-- **Before-photos generated when none exist (training now, due 6 Dec).**
-  - **Why:** our best maps compare a before-photo with an after-photo. For places that have no before-photo, a generator is being trained to make one.
-  - **A first check passed:** a before-photo is generated through an image compressor, so we tested whether the U-Net still works when its before-photos have passed through that compressor and back. It scores 0.5755 mIoU that way, above the bar of 0.5604.
+- **Generated before-photos tested and rejected (closed 6 Dec, negative result).**
+  - **Why we tested it:** our best maps compare a before-photo with an after-photo. For places with no before-photo, we tested whether pix2pix or a fine-tuned InstructPix2Pix diffusion model (10 epochs, 57,980 pairs, 12.9 h on T4) can synthesize a usable before-photo for R11.
+  - **The result:** although real before-photos passed through InstructPix2Pix's VAE scored 0.5755 mIoU (above the 0.5604 bar), both generators failed our pre-registered decision rule on the 605 clean validation pairs: pix2pix scored **0.4216** mIoU and fine-tuned InstructPix2Pix scored **0.3816** mIoU (below copying the after-photo at 0.4046 and far below our after-only U-Net R9 at 0.5402). When no before-photo exists, the system stays on R9.
 
-  Source: [Layer 3](Essential_task_delegation/Layer3_Task/Layer3_Task_Brief.md).
+  Source: [Layer 3 results](Essential_task_delegation/Layer3_Task/results/step3c-ip2p/rule_tests.csv).
 
 ### Testing the benchmark itself
 
@@ -169,7 +172,7 @@ Below is the step-by-step flow as shown on the **How it works** page of our show
 | Step 1: Two Satellite Photos | Step 2: Every Building Gets a Grade |
 |---|---|
 | ![Step 1: Before and after photos](Essential_task_delegation/Wireframes/02_how-it-works_step1_two-photos.jpg) | ![Step 2: Building damage map](Essential_task_delegation/Wireframes/03_how-it-works_step2_every-building-gets-a-class.jpg) |
-| **Input:** A $1024 \times 1024$ before-disaster photo and after-disaster photo of the same location from the [DisasterM3](others/lit%20review_research%20papers/) dataset. | **Segmentation & Grading:** Each building is classified as **Intact** (green), **Damaged** (yellow), or **Destroyed** (red, hatched). The system's map, **C4**, uses the before-and-after U-Net on xBD-style photos and find-then-grade on the others: destroyed IoU **0.438** on 2,007 unseen test pairs, against 0.398 and 0.390 for each alone. |
+| **Input:** A $1024 \times 1024$ before-disaster photo and after-disaster photo of the same location from the [DisasterM3](others/lit%20review_research%20papers/) dataset. | **Segmentation & Grading:** Each building is classified as **Intact** (green), **Damaged** (yellow), or **Destroyed** (red, hatched). The system's map, **C4**, uses the before-and-after U-Net on xBD-style photos and find-then-grade on the others: destroyed IoU **0.448** on 2,007 unseen test pairs, against 0.398 and 0.390 for each alone. |
 
 | Step 3: Each Building Becomes a Table Row | Step 4: Counts Come From the Table |
 |---|---|
@@ -250,11 +253,11 @@ This section is the consolidated record: every step we took, what it scored, wha
 
 ### 4.2 The four goals: where we stand
 
-| Goal | Target | Where we stand (1 Dec 2026) | Status |
+| Goal | Target | Where we stand (3 Dec 2026) | Status |
 |---|---|---|---|
-| **O1. Building damage map** | Destroyed IoU above 0.30 and mIoU above 0.52 | **C4, the system's map** (the before-and-after U-Net on xBD-style photos, find-then-grade on the sharper ones, each building graded by the average of three graders since 2 Dec): **0.3626** destroyed IoU and 0.5938 mIoU on clean validation; **0.4379** and 0.5603 once on the 2,007 unseen test pairs ([E7 step 2c](Essential_task_delegation/Champion_Task/E7-results/step2c/README.md), [E8](Essential_task_delegation/Champion_Task/E8-results/README.md)) | **Met** on validation and test |
-| **O2. Questions and counting** | Beat the base model's 34.2% on counting; re-score all six tasks | **Our distilled 3B scores 43.74 on the mean of six** (44.49 in 4 bits): above its teacher, our 7B (39.20), the paper's fine-tuned 7B (40.45) and GPT-4.1 (42.28) ([comparison](Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/README.md)). Counting: 49.79% on all counting questions, **57.45% on the fair ones** against the blind rule's 40.9%; but with its photos taken away it scores 64.04% on the fair ones, so these numbers show the options, not counting from the photo ([L2 step 7](Essential_task_delegation/Champion_Task/L2-step7-results/compare/README.md)). Asked for a plain number with no options, it is right on only 35.6% once snapped to the nearest option ([L2 step 4d](Essential_task_delegation/Champion_Task/L2-step4-results/full/no-options/README.md)), so the counts the system reports come from the damage map, with a likely range ([H5](Essential_task_delegation/Tamanna_task_2/Plan_3/README.md)) | **Met**, with the counting caveat stated |
-| **O3. Offline reports** | Reports written offline by our own model, from our map, counts, heatmap and guidelines, with real citations | The whole chain ran with the internet off: **0 wrong, unsourced or misused numbers in the 12 reports** on two test pairs ([T2 step 5](Essential_task_delegation/Offline_RAG_KR2/results/t2_step5_c4/README.md)). Our 7B stays the writer: 3 wrong numbers against 15 for a small text-only model ([T2b](Essential_task_delegation/Offline_RAG_KR2/results/t2b/README.md)) | **Met** on two test pairs |
+| **O1. Building damage map** | Destroyed IoU above 0.30 and mIoU above 0.52 | **C4, the system's map** (the before-and-after U-Net on xBD-style photos, find-then-grade on the sharper ones; since 2 Dec each building is graded by three graders that see its surroundings, averaged): **0.3905** destroyed IoU and 0.6008 mIoU on clean validation; **0.4477** and 0.5657 once on the 2,007 unseen test pairs ([E7 step 2c](Essential_task_delegation/Champion_Task/E7-results/step2c/README.md), [E8](Essential_task_delegation/Champion_Task/E8-results/README.md), [R16c step 9](Essential_task_delegation/Champion_Task/R16c-results/step9/compare/README.md)) | **Met** on validation and test |
+| **O2. Questions and counting** | Beat the base model's 34.2% on counting; re-score all six tasks | **Our distilled 3B scores 43.74 on the mean of six** (44.49 in 4 bits; 46.81 for a second training seed): above its teacher, our 7B (39.20), the paper's fine-tuned 7B (40.45) and GPT-4.1 (42.28) ([comparison](Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/README.md), [second seed](Essential_task_delegation/Champion_Task/L2-step4-results/cs7-full/L2S4/README.md)). Its 806 multiple-choice training examples taught it to read the counting options ([L2 step 7b](Essential_task_delegation/Champion_Task/L2-step7b-results/compare/README.md)). Counting: 49.79% on all counting questions, **57.45% on the fair ones** against the blind rule's 40.9%; but with its photos taken away it scores 64.04% on the fair ones, so these numbers show the options, not counting from the photo ([L2 step 7](Essential_task_delegation/Champion_Task/L2-step7-results/compare/README.md)). Asked for a plain number with no options, it is right on only 35.6% once snapped to the nearest option ([L2 step 4d](Essential_task_delegation/Champion_Task/L2-step4-results/full/no-options/README.md)), so the counts the system reports come from the damage map, with a likely range ([H5](Essential_task_delegation/Tamanna_task_2/Plan_3/README.md)) | **Met**, with the counting caveat stated |
+| **O3. Offline reports** | Reports written offline by our own model, from our map, counts, heatmap and guidelines, with real citations | The whole chain ran with the internet off: **0 wrong, unsourced or misused numbers in the 12 reports** on two test pairs ([T2 step 5](Essential_task_delegation/Offline_RAG_KR2/results/t2_step5_c4/README.md)). Our 7B stays the writer: 3 wrong numbers against 15 for a small text-only model ([T2b](Essential_task_delegation/Offline_RAG_KR2/results/t2b/README.md)). **On a laptop with no GPU (3 Dec):** the same flow with our 7B in 4 bits wrote both pairs' 12 reports in 45–50 min per pair, with **244 numbers, 0 wrong, unsourced or misused** ([laptop run](Essential_task_delegation/Offline_RAG_KR2/results/t2_laptop/t2_laptop/README.md)) | **Met** on two test pairs, on GPUs and on a laptop processor |
 | **O4. Field-ready models** | A compact segmenter and a 3B distilled from our 7B | **33 MB 8-bit U-Net**, 1.6–1.8 s per photo on a 4-thread CPU, within 0.0014 destroyed IoU of full precision, 3–5 s in a browser ([L1b](Essential_task_delegation/Champion_Task/L1B-results/L1b/README.md), [L1c](Essential_task_delegation/Champion_Task/L1C-results/L1c/README.md)). **The 3B in 4 bits peaks at 3.03 GB** on a T4; on a laptop CPU with no GPU it needs 4.67 GB and answers as on the T4, at 84 s per question ([laptop](Essential_task_delegation/Champion_Task/L3-results/laptop/README.md)). C4's full map also runs on a laptop CPU: 164 s per photo ([L3 step 8](Essential_task_delegation/Champion_Task/L3-results/step8/README.md)) | **Met** |
 
 ---
@@ -276,18 +279,20 @@ This section is the consolidated record: every step we took, what it scored, wha
 | 11 | Mixing the two maps (E7, 19 Nov) | Five ways to combine the U-Net and find-then-grade, chosen on validation before the test | **C4 (U-Net on xBD-style photos, find-then-grade on the others): 0.3501** validation, **0.4296** on the 2,007 unseen test pairs | U-Net alone 0.3984, find-then-grade alone 0.3898 (test) | **C4 is the system's damage map** (table below) |
 | 12 | Field formats (L1, L1b, L1c) | ONNX, 8-bit with the first and last layers kept full precision | 33 MB, 1.6–1.8 s per photo on a CPU, loss ≤ 0.0014 destroyed IoU; 100% pixel match in a browser | Full precision | **The 8-bit U-Net is the field and browser model** |
 | 13 | A laptop with no GPU (L3 step 8, 30 Nov) | C4's full map (SAM 3 + grader) on a laptop CPU | 163.7 s per photo, 6.85 GB at peak; 7 of 8 outline sets match the GPU's | n/a | C4 can run with no GPU, slowly; the 8-bit U-Net stays the fast map |
-| 14 | Drone photos (Task A, 1–2 Dec) | The after-only U-Net (R9) on RescueNet's 450 drone test photos, shrunk to 0.5 m per pixel (A1); then R9 fine-tuned on RescueNet's 3,595 training photos at 0.5 m (A2) | A1: building IoU **0.318**, destroyed **0.099**. A2: **0.738** and **0.559** | Bars fixed before the run: 0.47 and 0.23 | **R9 doesn't transfer as it is, but a 0.8 GPU-hour fine-tune passes both bars** on RescueNet's official split: the same storm and drone flights, with overlap between neighbouring frames still being checked ([A1](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md), [A2](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md)) |
-| 15 | Generated before-photos (Layer 3) | When no before-photo exists, generate one | Compressor check passed: 0.5755 mIoU with rebuilt before-photos, above the bar of 0.5604 | n/a | The fine-tune (step 3) is running; due 6 Dec ([Layer 3](Essential_task_delegation/Layer3_Task/Layer3_Task_Brief.md)) |
-| 16 | One grader made of three (E8, 2 Dec) | Each building graded by the average of the three graders' probabilities, instead of three separate maps. Also tried: the U-Net's vote inside each outline, and leaning on neighbouring buildings | **0.3626** on validation, **0.4379** on the 2,007 unseen test pairs (+0.0084; 95% of 10,000 redraws +0.005 to +0.012); Turkey 0.323 → 0.355 | C4 as before: 0.3501 and 0.4296 | **Adopted: C4's grading since 2 Dec**, with no training. The U-Net's vote and the neighbours added nothing beyond it ([E8](Essential_task_delegation/Champion_Task/E8-results/README.md)) |
+| 14 | Drone photos (Task A, 1–2 Dec) | The after-only U-Net (R9) on RescueNet's 450 drone test photos, shrunk to 0.5 m per pixel (A1); then R9 fine-tuned on RescueNet's 3,595 training photos at 0.5 m (A2) | A1: building IoU **0.318**, destroyed **0.099**. A2: **0.738** and **0.559** | Bars fixed before the run: 0.47 and 0.23 | **R9 doesn't transfer as it is, but a 0.8 GPU-hour fine-tune passes both bars** on RescueNet's official split: the same storm and drone flights. A GPS check (A2-3) found 449 of the 450 test photos show ground the training or validation photos also show, so it shows adaptation to the drone camera and scale on seen ground, not unseen ground; a split by area is next ([A1](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md), [A2](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md)) |
+| 15 | Generated before-photos (Layer 3, closed 6 Dec) | When no before-photo exists, generate one with pix2pix (step 2b) or fine-tuned InstructPix2Pix (step 3a, 10 epochs / 57,980 pairs); also tested VAE round-trip (3.0) and real-except-damage ceiling (2c) | VAE check: 0.5755 mIoU; edited ceiling: 0.5334; pix2pix: **0.4216**; fine-tuned InstructPix2Pix: **0.3816** mIoU, **0.0927** destroyed IoU (fails all three tests: -0.1586 vs R9, -0.0230 vs copy) | Bar 0.5604; R9 (no before-photo) 0.5402; copy 0.4046 | **Closed (negative result):** system stays on R9 when no before-photo exists; paid CraftX run (step 3b) cancelled ([step 3c](Essential_task_delegation/Layer3_Task/results/step3c-ip2p/rule_tests.csv), [scores](Essential_task_delegation/Layer3_Task/results/step3c-scores/set_scores.csv)) |
+| 16 | One grader made of three (E8, 2 Dec) | Each building graded by the average of the three graders' probabilities, instead of three separate maps. Also tried: the U-Net's vote inside each outline, and leaning on neighbouring buildings | **0.3626** on validation, **0.4379** on the 2,007 unseen test pairs (+0.0084; 95% of 10,000 redraws +0.005 to +0.012); Turkey 0.323 → 0.355 | C4 as before: 0.3501 and 0.4296 | **Adopted on 2 Dec**, with no training; replaced the same evening by step 17. The U-Net's vote and the neighbours added nothing beyond it ([E8](Essential_task_delegation/Champion_Task/E8-results/README.md)) |
+| 17 | Graders that see more (R16c step 9, 2 Dec) | Three new graders: a Siamese ResNet-50 (instead of ResNet-18) on 160 px crops with 96 px of each building's surroundings (instead of 128 and 32), averaged; also all six graders averaged | **0.3905** on validation, **0.4477** on the 2,007 unseen test pairs (+0.0098; 95% of 10,000 redraws +0.001 to +0.020); Turkey 0.355 → 0.376; all six averaged 0.3819 on validation | Step 16: 0.3626 and 0.4379 | **Adopted: C4's grading since 2 Dec**, 3.9 GPU h of training ([step 9](Essential_task_delegation/Champion_Task/R16c-results/step9/compare/README.md)) |
 
 **Why C4 works** ([E7](Essential_task_delegation/Champion_Task/E7-results/step2/README.md)): on the 2,007 unseen test pairs, the two methods score almost the same overall, but they fail in different places:
 
-| Method on 2,007 Unseen Test Pairs | Destroyed IoU (All 2,007 Pairs) | Destroyed IoU (Turkey Earthquake, 414 Pairs) | Destroyed IoU (All Other Events, 1,653 Pairs) | Mean IoU | Building Footprint IoU |
+| Method on 2,007 Unseen Test Pairs | Destroyed IoU (All 2,007 Pairs) | Destroyed IoU (Turkey Earthquake, 414 Pairs) | Destroyed IoU (All Other Events, 1,593 Pairs) | Mean IoU | Building Footprint IoU |
 |---|---:|---:|---:|---:|---:|
 | **Before-and-After U-Net** (ResNet-50, 8-view TTA) | 0.3984 | 0.0867 | **0.4672** | **0.5721** | **0.6944** |
 | **Find-then-Grade** (SAM 3 outlines + Siamese ResNet-18 grader) | 0.3898 | **0.3233** | 0.4105 | 0.5129 | 0.5416 |
 | **Combined Mix (C4)** (U-Net on xBD imagery, Find-then-Grade on others) | 0.4296 | 0.3231 | 0.4610 | 0.5555 | 0.6221 |
-| **C4 with one grader made of three** (E8, since 2 Dec) | **0.4379** | **0.3554** | 0.4609 | 0.5603 | 0.6233 |
+| C4 with one grader made of three (E8, 2 Dec) | 0.4379 | 0.3554 | 0.4609 | 0.5603 | 0.6233 |
+| **C4 with three graders that see more** (R16c step 9, since 2 Dec) | **0.4477** | **0.3760** | 0.4686 | 0.5657 | 0.6237 |
 
 - **Why they complement each other:** The Before-and-After U-Net is stronger on standard overhead xBD satellite imagery (`0.4672`), but almost completely misses destroyed buildings in the off-nadir Turkey earthquake imagery (`0.0867`). Find-then-grade outlines buildings one by one with SAM 3 and grades each crop, achieving **`0.3233`** on Turkey.
 - **Confirmed beyond noise:** Across 10,000 bootstrap redraws of the 2,007 test pairs ([E7 step 2c](Essential_task_delegation/Champion_Task/E7-results/step2c/README.md)), the Combined Mix leads the U-Net alone by **+0.031** (`95% CI: +0.008 to +0.057`) and leads Find-then-grade alone by **+0.040** (`95% CI: +0.027 to +0.055`).
@@ -448,7 +453,8 @@ Chosen on the 605 clean validation pairs by a rule fixed before the run; destroy
 | C2: the grader decides building or not, R11 the class | 0.5307 | 0.2125 | 0.6307 |
 | C3: blend of the two maps, weight 0.25 / 0.5 / 0.75 | 0.5314 / 0.5410 / 0.5559 | 0.2135 / 0.2391 / 0.3097 | 0.6293 / 0.6314 / 0.6321 |
 | **C4: R11 on xBD photos, find-then-grade on the others** | 0.5881 | 0.3501 | 0.6822 |
-| **C4 with one grader made of three** (E8, since 2 Dec) | **0.5938** | **0.3626** | 0.6826 |
+| C4 with one grader made of three (E8, 2 Dec) | 0.5938 | 0.3626 | 0.6826 |
+| **C4 with three graders that see more** (R16c step 9, since 2 Dec) | **0.6008** | **0.3905** | 0.6829 |
 
 **Once on the 2,007 unseen test pairs:**
 
@@ -457,10 +463,11 @@ Chosen on the 605 clean validation pairs by a rule fixed before the run; destroy
 | R11, TTA | **0.5721** | 0.3984 | **0.6944** | 0.5631 | 0.5766 | 0.0867 | **0.4672** |
 | Find-then-grade, seed 42 / 43 / 44 | 0.5179 / 0.5121 / 0.5087 | 0.4055 / 0.3983 / 0.3657 | 0.5395 / 0.5405 / 0.5447 | 0.6387 / 0.6416 / 0.5091 | 0.5262 / 0.5123 / 0.5650 | 0.3446 / 0.3299 / 0.2954 | 0.4230 / 0.4189 / 0.3896 |
 | **C4** | 0.5555 | 0.4296 | 0.6221 | 0.5859 | 0.6181 | 0.3231 | 0.4610 |
-| **C4 with one grader made of three** (E8, since 2 Dec) | 0.5603 | **0.4379** | 0.6233 | 0.5951 | 0.6239 | 0.3554 | 0.4609 |
+| C4 with one grader made of three (E8, 2 Dec) | 0.5603 | 0.4379 | 0.6233 | 0.5951 | 0.6239 | 0.3554 | 0.4609 |
+| **C4 with three graders that see more** (R16c step 9, since 2 Dec) | 0.5657 | **0.4477** | 0.6237 | 0.6029 | 0.6350 | 0.3760 | 0.4686 |
 | A perfect grader on SAM 3's outlines (ceiling) | 0.6648 | 0.5898 | 0.5457 | 0.8556 | 0.6550 | 0.6965 | 0.5626 |
 
-C4 beats R11 by +0.031 (95% of 10,000 redraws: +0.008 to +0.057) and find-then-grade by +0.040 (+0.027 to +0.055). E8's grader made of three adds +0.0084 on top (+0.005 to +0.012), confirmed once on these pairs after it was picked on validation ([E8](Essential_task_delegation/Champion_Task/E8-results/README.md)). Sources: [E7 step 2](Essential_task_delegation/Champion_Task/E7-results/step2/README.md), [step 2c](Essential_task_delegation/Champion_Task/E7-results/step2c/README.md).
+C4 beats R11 by +0.031 (95% of 10,000 redraws: +0.008 to +0.057) and find-then-grade by +0.040 (+0.027 to +0.055). E8's grader made of three adds +0.0084 on top (+0.005 to +0.012), and R16c step 9's graders that see more another +0.0098 (+0.001 to +0.020), each confirmed once on these pairs after it was picked on validation ([E8](Essential_task_delegation/Champion_Task/E8-results/README.md), [step 9](Essential_task_delegation/Champion_Task/R16c-results/step9/compare/README.md)). Sources: [E7 step 2](Essential_task_delegation/Champion_Task/E7-results/step2/README.md), [step 2c](Essential_task_delegation/Champion_Task/E7-results/step2c/README.md).
 </details>
 
 <details>
@@ -503,7 +510,7 @@ On a 4-thread CPU with no GPU, 645 validation pairs without TTA; time is the med
 - **Duplicates:** no photo is pixel-identical across or within the splits.
 - **The damage grades:** all three score about the same (intact 0.554, damaged 0.563, destroyed 0.559). The main error is intact called damaged, on 24% of intact pixels.
 - **Cost:** 0.8 GPU hours on a T4.
-- **The caveat:** train and test come from the same storm and the same drone flights, and overlap between neighbouring frames isn't measured yet. A check using each photo's GPS position is due 4 Dec. Until then this shows the same storm seen by the same drone, not new drone photos.
+- **The caveat (checked by A2-3, 3 Dec):** train and test come from the same storm and the same drone flights. A GPS overlap check (A2-3) found that 449 of the 450 test photos overlap ground seen in training or validation (421 completely), so A2 measures adaptation to the drone camera and scale on seen ground, not unseen ground. A split by area of the town (A3) was built in A3-0 (3 Dec, 0 overlaps across zones) and A3-1 is running on Kaggle (6 Dec).
 
 Source: [Task A2 results](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md).
 </details>
@@ -519,11 +526,12 @@ R11 on the 605 clean pairs with 8-view TTA. The bar is halfway between R9 (no be
 | **The real before-photo after passing through InstructPix2Pix's VAE (step 3.0)** | **0.5755** | **above: the fine-tune (step 3) may start** |
 | Real, except edited at the damaged and destroyed buildings (step 2c) | 0.5334 | below |
 | R9, which reads no before-photo | 0.5402 | (the bar's lower end) |
-| Generated by pix2pix from the after-photo (step 2b) | 0.4216 | below |
+| Generated by pix2pix from the after-photo (step 2b) | 0.4216 | below (fails tests 1 and 2; +0.0170 vs copy) |
 | The after-photo copied in | 0.4046 | below |
+| **Generated by fine-tuned InstructPix2Pix (step 3a / 3c)** | **0.3816** | **below (fails all three tests: -0.1586 vs R9, -0.0230 vs copy)** |
 | A flat gray picture | 0.2464 | below |
 
-A before-photo that carries no information is worse than none. Source: [Layer 3 results](Essential_task_delegation/Layer3_Task/results/).
+A before-photo that carries no information or adds synthetic distortion is worse than none; even editing only damaged/destroyed buildings while keeping every intact pixel real (step 2c, 0.5334) stays below R9 (0.5402). Sources: [step 2b](Essential_task_delegation/Layer3_Task/results/step2b/rule_tests.csv), [step 2c](Essential_task_delegation/Layer3_Task/results/step2c/rule_tests.csv), [step 3c](Essential_task_delegation/Layer3_Task/results/step3c-ip2p/rule_tests.csv), [step 3c image scores](Essential_task_delegation/Layer3_Task/results/step3c-scores/set_scores.csv).
 </details>
 
 ### 4.4 Vision-language models: every step, its result and the decision
@@ -549,6 +557,8 @@ All our language models are Qwen2.5-VL models (Alibaba's Qwen team), trained wit
 | 15 | Reinforcement learning for counting (L2 step 5 and 5b, 30 Nov – 1 Dec) | GRPO training on counting questions with no options | Mean error 4.20 → 3.54 buildings, but exact counts 22.6% → 13.7%; snapped 34.2% | Blind rule: 40.9% | **Failed twice: the 3B stays as trained** ([5b](Essential_task_delegation/Champion_Task/L2-step5-results/b-full/L2S5B/README.md)) |
 | 16 | Who writes the reports (T2b) | Our 7B against Qwen2.5-3B-Instruct, 60 reports each | 3 wrong numbers against 15; 6.2 against 18.0 minutes per scene | n/a | **Our 7B stays the writer** ([T2b](Essential_task_delegation/Offline_RAG_KR2/results/t2b/README.md)) |
 | 17 | The "no photo" check (L2 step 7, 2 Dec) | Our 3B with its photos taken out of the prompt; and Qwen2.5-3B-Instruct (text only) given C4's facts for each photo | 26.44 and 14.76. Without the photo the 3B's disaster type falls from 62.04 to 22.38, scene from 35.38 to 9.77 and relations from 51.98 to 19.93, but building counting stays (51.88 against 49.79) and so does road damage (46.79 against 46.63) | Our 3B with photos: 43.74 | **Vision stays** (rule fixed before the run): the four recognition tasks need the photo. The two counting tasks are answered from the options, which give the answer away ([L2 step 7](Essential_task_delegation/Champion_Task/L2-step7-results/compare/README.md)) |
+| 18 | Why the 3B reads the options (L2 step 7b, 2 Dec) | The same "no photo" check on three models that never saw the 806 multiple-choice examples: the 3B (b), the untrained 3B and our 7B | Fair counting without photos: 30.22%, 34.67% and 48.55% | The 3B (c) without photos: 64.04%; blind rule 40.91% | **The multiple-choice examples taught it**, by the rule fixed before the runs; the paper says so ([step 7b](Essential_task_delegation/Champion_Task/L2-step7b-results/compare/README.md)) |
+| 19 | A second training seed (L2s7, 30 Nov – 2 Dec) | The 3B (c) trained again with seed 7 (211 steps, 6 sessions), same recipe | **46.81**; fair counting 63.49% | Seed 42: 43.74 and 57.39% | **The result holds by its rule** (above 40.45 and 39.20; fair counting beats the blind rule, p ≈ 10⁻⁵⁴). Seed noise: +3.07, all in counting, road damage and relations. Seed 42 stays the system's model; the paper reports both and their mean, 45.28 ([seed 7](Essential_task_delegation/Champion_Task/L2-step4-results/cs7-full/L2S4/README.md)) |
 
 #### The benchmark: every model, ranked (10,675 colour-photo questions, accuracy in %)
 
@@ -556,6 +566,7 @@ All our language models are Qwen2.5-VL models (Alibaba's Qwen team), trained wit
 
 | # | Model | Source | DTR | BBR | BDC | DRE | DSR | ORR | **Mean of six** |
 |---|---|---|---|---|---|---|---|---|---|
+| – | Our 3B (c), fp16, second training seed (7); reported for seed noise, not ranked | ours | 63.17 | 16.90 | 54.12 | 48.82 | 35.28 | 62.59 | 46.81 |
 | 1 | **Our 3B (c), 4 bits** | ours | 63.17 | 16.55 | 48.17 | **48.72** | 34.63 | 55.71 | **44.49** |
 | 2 | **Our 3B (c), fp16** | ours | 62.04 | 16.65 | **49.79** | 46.63 | 35.38 | 51.98 | **43.74** |
 | 3 | GPT-4.1 | paper | 79.6 | 7.2 | 25.5 | 25.0 | **52.4** | **64.0** | 42.28 |
@@ -976,18 +987,18 @@ The five events the segmenter never saw: 0.869 overall, 0.756 on photos with des
 - **Drone photos:** the satellite U-Net doesn't transfer to them as it is. Fine-tuned on RescueNet's drone photos it passes both bars, within the same storm (step 14).
   - Because it had only ever seen satellite photos: on drone photos it called large areas of background destroyed, 4.5 times the truly destroyed area.
   - 0.8 GPU hours of training on drone photos then taught it the difference.
+- **Generated before-photos when none exist (Layer 3):** both pix2pix (`0.4216` mIoU) and fine-tuned InstructPix2Pix (`0.3816` mIoU, `0.0927` destroyed IoU) failed all pre-registered decision tests against the `0.5604` bar and our after-only U-Net R9 (`0.5402` mIoU).
+  - Because the diffusion model smeared intact areas as well as damaged ones (L1 share recovered `-0.4526` away from damage, KID `0.0373` vs `0.0030` for simply copying the after-photo), so InstructPix2Pix actually scored `-0.0230` mIoU below copying the after-photo (`0.4046`, 95% CI `-0.0422` to `-0.0009`).
+  - Even an edited ceiling that kept every intact pixel real (step 2c, `0.5334`) stayed below R9, so when no before-photo exists the system uses R9 directly ([step 3c](Essential_task_delegation/Layer3_Task/results/step3c-ip2p/rule_tests.csv), [image scores](Essential_task_delegation/Layer3_Task/results/step3c-scores/set_scores.csv)).
 - **The benchmark's counting options:** a blind rule scores 66.98%. We report fair counting and count error beside accuracy.
   - Because whenever the largest option is above 20, the right answer is always the middle of the five values, on all 1,580 such questions. So the option list gives the answer away ([E7 step 3c](Essential_task_delegation/Champion_Task/E7-results/step3c/README.md)).
 
-### 4.7 Still running (2 Dec, afternoon)
+### 4.7 In progress (6 Dec)
 
-- **The 3B's seed-7 repeat:** trained in full (211 of 211 steps, 2 Dec); its benchmark scoring runs now, to measure seed noise.
-- **Why the 3B reads the options** (L2 step 7b): the same "no photo" check on the 3B (b), our 7B and the untrained 3B, none of which saw the 806 multiple-choice examples.
-- **A grader that sees more** (R16c step 9): a ResNet-50 that sees 96 pixels of each building's surroundings, three seeds, to be compared with E8's grader made of three (adopted 2 Dec: C4 0.4379 on the test pairs).
-- **Generated before-photos** (Layer 3 step 3), by 6 Dec.
-- **The overlap check on RescueNet** (A2's caveat): test photos whose ground overlaps a training photo's, found from their GPS positions, by 4 Dec.
-- **The app's local helper**, by 6 Dec.
-- **The CVPR-style paper, slides, A0 poster, website and app:** due 8 Dec.
+- **The system on a laptop:** the 4-bit 7B report chain is proved on a laptop CPU (45-50 min per pair, 244 numbers with 0 wrong, unsourced or misused; [t2_laptop](Essential_task_delegation/Offline_RAG_KR2/results/t2_laptop/t2_laptop/README.md)), and the local helper's `/status`, `/map` and `/ask` endpoints work (`249/249` exact grades). Remaining: `/report` background job and the "Try it" switches.
+- **The website's second version:** home page rebuilt with three candidate looks awaiting design pick, plus the helper's switches on "Try it", large photos cut into tiles, and our own 12 reports on the Reports page. The first version stays as it is.
+- **Drone photos on unseen ground (Task A3):** RescueNet split by area of the town (A3-0 done 3 Dec, 19/19 checks, 0 overlaps across zones); A3-1 1-epoch smoke test passed 6 Dec on Kaggle `acc4` (5/5 checks, `1.01` min/epoch on Tesla T4) and full 40-epoch run (~41 min) is running, followed by A3-2 once on the 436 held-out photos.
+- **The CVPR-style paper, slides, A0 poster, website and app:** paper numbers close 6 Dec; all final deliverables due 8 Dec.
 
 ---
 
@@ -1038,7 +1049,9 @@ The system has four parts, listed here in the order data flows through them. The
 | Train the grader | [r16c-step5-grader-on-sam3-outlines.ipynb](Essential_task_delegation/Champion_Task/r16c-step5-grader-on-sam3-outlines.ipynb) | Trains the grader, a small network (45 MB) that looks at each outlined building in both photos and rates its damage. |
 | Run both maps on the test pairs | [e7-step2-chain-on-test-pairs.ipynb](Essential_task_delegation/Champion_Task/e7-step2-chain-on-test-pairs.ipynb) | Makes both maps for the 2,007 unseen test pairs. |
 | Choose the mix, then test it once | [e7-step2c-mix-choice.ipynb](Essential_task_delegation/Champion_Task/e7-step2c-mix-choice.ipynb) | Picks C4 from five ways of combining the two maps, using validation data only. It then scores C4 once on the test pairs: destroyed IoU 0.4296. |
-| Grade with all three graders at once | [e8-building-level-grading.ipynb](Essential_task_delegation/Champion_Task/e8-building-level-grading.ipynb) | Averages the three graders' judgement of each building, picked on validation, then scored once on the test pairs: destroyed IoU **0.4379**, today's C4. Runs on a PC from saved files, with no GPU. |
+| Grade with all three graders at once | [e8-building-level-grading.ipynb](Essential_task_delegation/Champion_Task/e8-building-level-grading.ipynb) | Averages the three graders' judgement of each building, picked on validation, then scored once on the test pairs: destroyed IoU 0.4379. Runs on a PC from saved files, with no GPU. |
+| Train graders that see more | [r16c-step9-grader-sees-more.ipynb](Essential_task_delegation/Champion_Task/r16c-step9-grader-sees-more.ipynb) | Trains three graders (ResNet-50, 160 px crops with 96 px of surroundings) on a Kaggle T4 and grades every outline of the validation and test photos. |
+| Choose and test the new grading | [r16c-step9-compare.ipynb](Essential_task_delegation/Champion_Task/r16c-step9-compare.ipynb) | Picks the three new graders averaged on validation, then scores them once on the test pairs: destroyed IoU **0.4477**, today's C4. Runs on a PC from saved files. |
 | Building table and hot spots | [e7-step3-c4-table-and-hot-spots.ipynb](Essential_task_delegation/Champion_Task/e7-step3-c4-table-and-hot-spots.ipynb) | Turns the map into a table with one row per building, which the counts come from, and makes the rescue-priority heatmap. |
 
 **2. The field model.** [l1c-r11-int8.ipynb](Essential_task_delegation/Champion_Task/l1c-r11-int8.ipynb) converts the trained U-Net to an 8-bit ONNX file of 33 MB. It takes 1.6–1.8 s per photo on a 4-thread processor, runs inside the website, and loses at most 0.0014 destroyed IoU.

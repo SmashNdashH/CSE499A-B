@@ -1,0 +1,18 @@
+Mode: offline, fixed flow, with C4's damage facts
+
+# Expert Team Report: Post-Disaster Satellite Photos, Estimated Damage and Disaster Grades
+
+## Overview
+The wildfire caused significant destruction to the built environment, with (number not available offline) of the affected area estimated as completely destroyed (EMS-98 Grade 5). The remaining 3% of the damaged area shows moderate to very heavy damage (EMS-98 Grades 2 to 4), primarily to masonry buildings. No intact structures were identified in the post-disaster image. Roads remain intact, but debris from collapsed structures surrounds them. The natural environment appears unaffected, with no visible signs of vegetation loss or other environmental impacts.
+
+## Description of the photos and the estimated damage
+The wildfire caused significant destruction to the built environment, with 96 of the affected area estimated as completely destroyed (EMS-98 Grade 5), primarily to masonry buildings. The remaining 3% of the damaged area shows moderate to very heavy damage (EMS-98 Grades 2 to 4) to masonry structures. No intact structures were identified in the post-disaster image. Roads remain intact but are surrounded by debris from collapsed structures. The natural environment appears unaffected, with no visible signs of vegetation loss or other environmental impacts.
+
+## Disaster grade of each location
+The disaster grades of the estimated damage patches, written from the damage model's table by the code, not by the language model:
+- Damage patches estimated destroyed: 96: EMS-98 Grade 5, destruction [EMS98-masonry-grade-5]
+- Damage patches estimated damaged: 3: EMS-98 Grades 2 to 4, moderate to very heavy damage [EMS98-masonry-grade-2] [EMS98-masonry-grade-3] [EMS98-masonry-grade-4]
+- Damage patches estimated intact: 45: no visible damage, at most EMS-98 Grade 1, negligible to slight damage [EMS98-masonry-grade-1]
+
+## Conclusion
+The wildfire caused significant destruction to the built environment, with 96 of the affected area estimated as completely destroyed (EMS-98 Grade 5) and 3% showing moderate to very heavy damage (EMS-98 Grades 2 to 4). The hot spot in the south-east of the photo is the most affected area, where 684,835 pixels show the highest concentration of destruction. Emergency response should prioritize clearing debris from collapsed structures in this zone to prevent further hazards and facilitate rescue operations. Additionally, efforts must focus on stabilizing the damaged roads to ensure access for recovery teams.

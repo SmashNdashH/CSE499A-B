@@ -1,0 +1,66 @@
+[   0.3 min] llama-server ready
+
+[   0.3 min] ===== turkey_earthquake4_post_327.png (earthquake, rows: outline)
+[   0.4 min] Local model: disasterm3-7b at http://127.0.0.1:8095/v1 (hosted_vllm)
+[   0.4 min] DisasTeller mode: offline
+[   0.4 min] Local information (1_before_turkey_earthquake4_pre_327.png): describe the disaster in detail in this image, in about 200 words. If the image has a sticker or sign with a place name, start with that pl
+[   1.6 min] Local information (2_after_turkey_earthquake4_post_327.png): describe the disaster in detail in this image, in about 200 words. If the image has a sticker or sign with a place name, start with that pl
+[   2.8 min] Guideline index loaded in 13.1 s (numpy + torch), once per run
+[   2.8 min] Section written: Expert_team_report.txt / Disaster grade of each location: by the code from the counts
+[   4.1 min] Section written: Expert_team_report.txt / Overview: 55 words in 78.5 s
+[   5.3 min] Section written: Expert_team_report.txt / Description of the photos and the estimated damage: 172 words in 72.6 s
+[   6.0 min] Section written: Expert_team_report.txt / Conclusion: 80 words in 41.1 s
+[   6.0 min] Report finished: Expert_team_report.txt after 5.6 min
+[   7.7 min] Section written: Alerts_team_report_for_social_media.txt / Danger area alert: 102 words in 99.1 s
+[   8.3 min] Section written: Alerts_team_report_for_social_media.txt / Social media news: 102 words in 37.7 s
+[   8.3 min] Report finished: Alerts_team_report_for_social_media.txt after 2.3 min
+[  13.2 min] Section written: Emergency_team_report.txt / Emergency shelters: 105 words in 295.5 s
+[  14.3 min] Section written: Emergency_team_report.txt / Hospitals: 109 words in 62.2 s
+[  15.0 min] Section written: Emergency_team_report.txt / Immediate transportation recovery: 71 words in 43.5 s
+[  15.0 min] Report finished: Emergency_team_report.txt after 6.7 min
+[  19.5 min] Section written: Emergency_service_human_resource_allocation.txt / Introduction: 104 words in 273.5 s
+[  20.2 min] Section written: Emergency_service_human_resource_allocation.txt / Current Situation: 87 words in 39.4 s
+[  21.7 min] Section written: Emergency_service_human_resource_allocation.txt / Human Resource Requirements: 203 words in 87.5 s
+[  22.7 min] Section written: Emergency_service_human_resource_allocation.txt / Allocation Plan: 111 words in 64.2 s
+[  23.4 min] Section written: Emergency_service_human_resource_allocation.txt / Challenges and Considerations: 91 words in 37.8 s
+[  24.1 min] Section written: Emergency_service_human_resource_allocation.txt / Recommendations: 99 words in 47.0 s
+[  24.8 min] Section written: Emergency_service_human_resource_allocation.txt / Conclusion: 86 words in 39.2 s
+[  24.8 min] Report finished: Emergency_service_human_resource_allocation.txt after 9.8 min
+[  29.3 min] Section written: Public_community_report.txt / Introduction: 101 words in 268.4 s
+[  30.0 min] Section written: Public_community_report.txt / Current Situation: 102 words in 45.1 s
+[  30.9 min] Section asked again: Public_community_report.txt / Resource Allocation: no_citation
+[  31.6 min] Section written: Public_community_report.txt / Resource Allocation: 102 words in 94.2 s
+[  34.4 min] Section asked again: Public_community_report.txt / Public Advisory: no_citation
+[  37.2 min] Section written: Public_community_report.txt / Public Advisory: 451 words in 336.4 s
+[  38.1 min] Section written: Public_community_report.txt / Organizational Operation: 53 words in 51.2 s
+[  40.0 min] Section written: Public_community_report.txt / Conclusion: 305 words in 116.0 s
+[  40.0 min] Report finished: Public_community_report.txt after 15.2 min
+[  44.1 min] Section written: Reconstruction_plan.txt / Executive Summary: 106 words in 246.0 s
+[  45.1 min] Section asked again: Reconstruction_plan.txt / Assessment of Damage: no_citation
+[  46.2 min] Section written: Reconstruction_plan.txt / Assessment of Damage: 155 words in 124.2 s
+[  47.1 min] Section written: Reconstruction_plan.txt / Reconstruction Needs: 110 words in 58.2 s
+[  47.9 min] Section asked again: Reconstruction_plan.txt / Plan of Action: no_citation
+[  48.7 min] Section written: Reconstruction_plan.txt / Plan of Action: 130 words in 96.0 s
+[  49.2 min] Section written: Reconstruction_plan.txt / Recommendations: 63 words in 29.7 s
+[  50.0 min] Section written: Reconstruction_plan.txt / Appendices: 61 words in 48.9 s
+[  50.0 min] Report finished: Reconstruction_plan.txt after 10.1 min
+[  50.0 min] Fixed flow finished: 6 reports in reports\offline, scene turkey_earthquake4_post_327.png, grades by the code
+[  50.0 min] Network log: 4 lookups and connections; on this computer: ['127.0.0.1']
+[  50.0 min] Outside this computer: none
+[  50.0 min] Main script finished: True. Wrote netlog.json and run_log.txt in D:\CSE499_laptop_test\laptop_reports\run_turkey_earthquake4_post_327
+[  50.1 min] turkey_earthquake4_post_327.png: flow exit 0 after 49.8 min; pass rules exit 0
+t.txt / Public Advisory": ["no_citation"]}, "search_index_load_seconds": 13.1, "search_backend": "numpy + torch", "searches_timed": 18, "search_ms_median": 26.0, "search_ms_p90": 226.5, "search_ms_max": 273.1, "agent_call_seconds_median": null, "agent_call_seconds_p90": null, "agent_call_seconds_max": null, "image_call_seconds_median": 64.3, "image_call_seconds_p90": 69.0, "image_call_seconds_max": 69.0, "section_call_seconds_median": 58.1, "section_call_seconds_p90": 245.9, "section_call_seconds_max": 295.4, "answer_tokens_per_second_median": 2.6, "report_minutes": {"Expert_team_report.txt": 5.6, "Alerts_team_report_for_social_media.txt": 2.3, "Emergency_team_report.txt": 6.7, "Emergency_service_human_resource_allocation.txt": 9.8, "Public_community_report.txt": 15.2, "Reconstruction_plan.txt": 10.1}}
+
+Latency (median / p90 / slowest):
+  guideline search:  26 / 226.5 / 273.1 ms, 18 searches (loading the index once: 13.1 s, numpy + torch)
+  section model call: 58.1 / 245.9 / 295.4 s, 31 calls
+  image model call:  64.3 / 69 / 69 s, 2 calls
+  answer speed:      2.6 tokens/s (median)
+  time per report:   
+    Expert_team_report.txt                             5.6 min
+    Alerts_team_report_for_social_media.txt            2.3 min
+    Emergency_team_report.txt                          6.7 min
+    Emergency_service_human_resource_allocation.txt    9.8 min
+    Public_community_report.txt                        15.2 min
+    Reconstruction_plan.txt                            10.1 min
+

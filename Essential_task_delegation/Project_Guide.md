@@ -402,9 +402,9 @@ Three methods were built. The system uses a mix of two.
 | Item | What it is |
 |---|---|
 | The question | When a disaster has no before-photo, can a picture generated from the after-photo stand in for it? Both damage-map methods need a before-photo |
-| The plan | Six steps: the pairs and checks; baselines; a pix2pix generator; an optional diffusion model; an optional SAM 3 test; once on the test pairs. The rule is fixed before training, and judged on mIoU against R11 with the real before-photo (0.5805) and R9 with none (0.5402) |
-| Status | Step 0 passed all seven checks (18 Nov). Step 1 is Ridita's next |
-| Files | [Layer3_Task_Brief.md](Layer3_Task/Layer3_Task_Brief.md), `Layer3_Task/results/step0/` |
+| The plan | Six steps: the pairs and checks; baselines; a pix2pix generator; an InstructPix2Pix-style diffusion model (after its VAE check); an optional SAM 3 test; once on the test pairs. The rule is fixed before training, and judged on mIoU against R11 with the real before-photo (0.5805) and R9 with none (0.5402); the bar is 0.5604 |
+| Status | **Done (4-5 Dec, verified 6 Dec): answer is no.** Both generators fail the bar on the 605 clean pairs: pix2pix scores **0.4216** (step 2b) and InstructPix2Pix-style diffusion scores **0.3816** (step 3c, below `copy`'s 0.4046 and R9's 0.5402; fails all three rule tests). Even a real before-photo edited only at damaged/destroyed buildings scores 0.5334 (step 2c), while the VAE compressor check passes (0.5755, step 3.0). Step 3b (CraftX) stays on hold, no test pairs are used, and the system stays as it is |
+| Files | [Layer3_Task/README.md](Layer3_Task/README.md), [step 2b](Layer3_Task/results/step2b/README.md), [step 3c](Layer3_Task/results/step3c-ip2p/README.md), [picture scores](Layer3_Task/results/step3c-scores/README.md) |
 
 ---
 
@@ -532,7 +532,8 @@ mIoU / destroyed IoU; with TTA in brackets. Source: [Task_Ledger.md §3](Task_Le
 | After-only U-Net (R9, TTA) | 0.2874 / 0.5402 | — | — | — |
 | Before-and-after U-Net (R11, TTA) | 0.2692 / 0.5805 | 0.3984 / 0.5721 | 0.0867 | 0.6944 |
 | Find-then-grade (3-seed mean) | 0.3065 / 0.5473 | 0.3898 / 0.5129 | 0.3233 | 0.5416 |
-| **C4 (the mix)** | **0.3501 / 0.5881** | **0.4296 / 0.5555** | 0.3231 | 0.6221 |
+| C4 (the mix, first version, 19 Nov) | 0.3501 / 0.5881 | 0.4296 / 0.5555 | 0.3231 | 0.6221 |
+| **C4 with three graders that see more, averaged (since 2 Dec)** | **0.3905 / 0.6008** | **0.4477 / 0.5657** | 0.3760 | 0.6237 |
 
 Sources: [E5](Champion_Task/E5-results/E5/README.md), [E7 step 2](Champion_Task/E7-results/step2/README.md), [E7 step 2c](Champion_Task/E7-results/step2c/README.md).
 
@@ -674,7 +675,7 @@ The two reruns with the overflow fix finished at 03:39 and 03:40. They're saved 
 | L3 step 6 | Memory and speed of the 3B (and the chain) on a laptop with no GPU | Abrar | **The 3B done 25 Nov:** 4.67 GB, the same accuracy as on the T4, 84 s per question ([results](Champion_Task/L3-results/laptop/README.md)). Open: whether to speed it up, and the whole chain's speed on the laptop |
 | Blind reading (T2b) | Abrar fills `reading_sheet.md`; then the writers are revealed beside Gemini's verdict | Abrar | In progress |
 | Report quality beyond numbers | From the blind reading | Abrar, Ridita | Next |
-| Layer 3 steps 2–6 | pix2pix, optional diffusion, test pairs (step 1, the baselines, done 23 Nov) | Ridita | Step 2a waits for Abrar's go |
+| Layer 3 steps 2-6 | pix2pix, diffusion fine-tune (step 3a), scoring and write-up | Ridita | **Done 4-5 Dec (verified 6 Dec): both generators fail** (pix2pix 0.4216, InstructPix2Pix 0.3816 vs 0.5604 bar and R9 0.5402). Step 3b on hold; no test pairs used ([README](Layer3_Task/README.md)) |
 | H5 | A likely range for every count (Tamanna's Plan 3): validation checks, the frozen ranges, then one test run | Tamanna | Approved 24 Nov; her pilot reproduced on the PC |
 | T3 website | The real gallery export wired in, deploy to Vercel, phone and booth-laptop tests | Aryan | Open |
 | Booth live mode | A small local API (FastAPI) for the models that can't run in a browser | — | Not started |

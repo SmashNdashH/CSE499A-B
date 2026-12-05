@@ -1,6 +1,97 @@
 # CSE499B progress tracker
 
-**Last updated:** 2 Dec 2026.
+**Last updated:** 6 Dec 2026.
+- **6 Dec: Tamanna's Task A3 (area split) launched on Kaggle `acc4` on her behalf** ([Plan](Tamanna_task_2/Plan_4/TaskA3_AreaSplit_Plan.md), [A3-1 notebook](Tamanna_task_2/Plan_4/taska-a3-1-finetune-r9-area.ipynb)).
+  - **A3-0 already done (3 Dec, 17.4 min CPU):** `tamannamou123/rescuenet-area` is ready on Kaggle and passed all 19 checks (`3,513` train, `425` val, `436` test with `174` holding a destroyed building, `120` gap photos dropped; `0` of `436` test photos overlap train or val; `0` of `425` val photos overlap train; `4,044/4,044` train/val arrays match A2-0).
+  - **A3-1 running on `acc4` (`tamannamou123/taska-a3-1-finetune-r9-area`, Tesla T4):** only `acc4` has read access to the private `rescuenet-area` dataset (30.00 h fresh weekly GPU quota after the Sat 5 Dec reset; all five accounts reset). **1-epoch smoke test passed (6 Dec, `2.0` min total, `1.01` min/epoch on Tesla T4):** all 5 checks passed (`train_data` 3,513, `val_data` 425, `area_split_checked` 19/19, `r9_checkpoint` MD5 exact, `r9_loads` exact); val TTA rose from epoch 0 (`0.4057` building IoU, `0.0302` destroyed IoU, `0.4045` mIoU) to epoch 1 (`0.6053`, `0.1043`, `0.4672`; train loss `0.3407`). **Full 40-epoch run (`SMOKE_TEST = False`, ~41 min) now launched on `acc4`**, followed by A3-2 once on CPU (~15 min).
+- **6 Dec: Ridita's Layer 3 (step 3a + step 3c) verified; closes cleanly as a negative result** ([README](Layer3_Task/README.md), [step 3c rule tests](Layer3_Task/results/step3c-ip2p/rule_tests.csv), [picture scores](Layer3_Task/results/step3c-scores/set_scores.csv); commits `08b436def` and `5c94f8783`).
+  - **Training (`step3a`) and generation (`step3a-generate`):** `timbrooks/instruct-pix2pix` (UNet 859.5M params) trained 10 epochs (`57,980` pairs, 58 chunks) in `772.2` min across 2 T4 sessions (`10.12` GB peak, all losses finite, 6/6 checks passed). Generated `645` PNGs in `176.3` min (`14.01` s/pic, zip `1,118.2` MB, 6/6 checks passed; PSNR `15.68` vs copy `18.24`, SSIM `0.4030` vs `0.4588`, LPIPS `0.5773` vs `0.4620`).
+  - **R11 scoring (`step3c-ip2p`):** zip SHA-256 matches generation identically; 5/5 checks passed; `R11 real`, `R11 copy` and `R9` match `step2b/per_pair.csv` identically on `1,290/1,290` rows each. On the 605 clean pairs (TTA): mIoU **`0.3816`**, Destroyed IoU **`0.0927`**, Building IoU `0.3316`, Turkey mIoU `0.2221` (copy `0.2729`, R9 `0.3860`). **Fails all three tests:** Test 1 `0.3816 < 0.5604`; Test 2 minus R9 `-0.1586` (95% CI `-0.1773` to `-0.1386`); Test 3 minus `copy` `-0.0230` (95% CI `-0.0422` to `-0.0009`).
+  - **Picture diagnostics (`step3c-scores`):** 7/7 checks passed; worse than pix2pix on every score (L1 share recovered `-0.4526` away from damage and `-0.0332` at damage; LPIPS `-0.1879` at damage; AUC `0.5076`; KID `0.0373` / FID `86.7` vs pix2pix `0.0258` / `62.6` and copy `0.0030` / `32.5`; fine-detail log2 ratio `+1.5934`).
+  - **Decision and docs updated:** step 3b (CraftX paid GPU) is closed; system stays on R9 (`0.5402`) when no before-photo exists; updated `README.md`, `Task_Ledger.md`, `Model_Comparison_Report.md`, `Final_Deliverables_Plan.md`, `Team_Status.md`, `Project_Guide.md`, `System_Architecture_Plan.md`, `System_Design_Notes.md`, `Next_Steps_Roadmap.md`, `Handoff_Plan_4Dec.md`, and the paper's `tab5_negative_results.tex` + `main.tex`.
+- **4 Dec: work paused at the weekly limit; everything to continue is in [Handoff_Plan_4Dec.md](Handoff_Plan_4Dec.md).**
+  - **Website prototype 2:** Abrar didn't like the first home page (too sober, bland colours and type, no wow factor, the contour background cut off at the top). The home is rebuilt as a hero in three candidate looks (`?look=a` night operations, `b` signal, `c` field report), with the audience tabs and a "new" badge in it and the contour background removed from home; typecheck and lint pass; **not yet shown**: screenshots of all three come first next session, and he picks.
+  - **His new rule:** for design work, show options and in-between screenshots to choose from, not only the finished build.
+  - **Kaggle:** all five accounts idle. **Tamanna's A3 plan:** approved by Abrar with a 1-epoch smoke test first.
+  - **The keep-warm timer is stopped** to save the last of the weekly limit.
+- **3 Dec, 16:45: the local helper works: status, the full map and questions** ([helper/README.md](T3_Website_v2/helper/README.md)).
+  - **The grading check, exact:** fed the GPU's outlines of the laptop test's 8 pairs, the helper's averaged step-9 graders give all **249 of 249** outlines the reference grade (63 s on the processor).
+  - **`/map` on the Turkey pair 357:** 26 outlines, 25 intact, 1 not a building, as the reference; 254 s on the processor (SAM 3 204 s).
+  - **`/ask`:** the 3B answered a destroyed-count question with options in 105 s ("0", which the graders agree with).
+  - **Safety:** 127.0.0.1 only; another website's request is refused (403); PNG and JPEG only, up to 20 MB; one heavy model at a time.
+  - **Next:** the reports as a background job, then the switches on "Try it" that call it.
+- **3 Dec, 15:45: run 4 is replicated in full on a laptop processor: both pairs pass, 244 numbers with 0 wrong, 0 unsourced, 0 misused** ([number check](Offline_RAG_KR2/results/t2_laptop/t2_laptop/README.md)).
+  - **Santa Rosa:** six reports in 44.8 min, run 4's pass rules pass, network to 127.0.0.1 only, server peak 6.70 GB. **Turkey:** 49.8 min, the same (above).
+  - **Both pairs, number check (run 4's rule, both versions):** 244 numbers, 0 wrong, 0 unsourced, 0 misused (run 4 on GPUs: 178 numbers, the same zeros).
+  - **For the helper:** "Write the six reports" is a background job of about 45–50 min per pair on a laptop, with a progress bar; the laptop setup is the 4-bit 7B and its image part in llama-server, and the flow in its own environment (CrewAI 1.15.2).
+- **3 Dec, 14:55: the reports run on a laptop processor and pass the number check: the Turkey pair** ([number check](Offline_RAG_KR2/results/t2_laptop/t2_laptop/README.md), [notebook](Offline_RAG_KR2/t2_laptop_number_check.ipynb), [the run](Offline_RAG_KR2/results/t2_laptop/t2_laptop_internet_off/)).
+  - **Six reports in 49.8 min** (run 4 on two T4s: about 5.5 min), with our 7B in 4 bits and its image part through llama-server on this PC's processor; the server peaked at 6.83 GB. Per report: 2.3 to 15.2 min; median section call 58 s.
+  - **Run 4's pass rules: pass** (`check_run.py`, exit 0). **Network:** 4 lookups and connections, all to 127.0.0.1; nothing outside the PC.
+  - **T2 step 7's number check, run 4's rule: 167 numbers, 0 wrong, 0 unsourced, 0 misused: passes both rule versions.** The notebook is T2 step 7's, with only the runs and the output folder changed.
+  - **So:** the whole report chain works on a laptop with no GPU, in about 50 min per pair. The Santa Rosa pair runs now, to replicate run 4 in full.
+- **3 Dec, 13:55: run 4's reports, written again on this PC's processor (the laptop test of the report chain), run now on the Turkey pair.**
+  - **What's the same as run 4:** the flow's files (copied from `Offline_RAG_KR2/disasteller_offline/` unchanged), the scene and its C4 facts, the photos (downloaded from the benchmark mirror), the guideline index, internet off for the flow. **What's different:** our 7B in 4 bits with its image part, through llama.cpp's `llama-server` (context 16,384; run 4's largest call was 6,723 tokens), instead of vLLM at 16 bits on two T4s.
+  - **Made for it:** the 7B's image part, `mmproj-7b-l0s2-f16.gguf` (1.35 GB), from only the 390 image tensors of the 16.6 GB file, fetched by byte range; it described a Turkey photo sensibly in 120 s at 5.7 GB. And the flow's own Python environment (`D:\CSE499_laptop_test\flow-venv`: CrewAI 1.15.2 as in run 4, PyTorch 2.15 CPU), kept apart from `cse499`.
+  - **Judged by:** run 4's pass rules (`check_run.py`) and T2 step 7's number check, which must find 0 wrong, unsourced or misused numbers. Expected: about an hour for the pair.
+- **3 Dec, 13:15: the laptop 7B is timed; the reports on a laptop use the 4-bit version.** One report section (a 4,323-token prompt from our guideline passages, about 75 tokens back), on this PC's processor with the editor still running:
+
+  | Version | Reading | Writing | Peak memory | One section |
+  |---|---|---|---|---|
+  | 4-bit (`7b-l0s2-Q4_K_M.gguf`, 4.68 GB) | 23.9 tokens/s | 4.26 tokens/s | 5.71 GB | 199 s |
+  | 8-bit (`7b-l0s2-Q8_0.gguf`, 8.10 GB) | 14.0 tokens/s | 3.17 tokens/s | 8.03 GB | 333 s |
+
+  - Both wrote the same sensible text. The 4-bit is 1.7 times faster and leaves room on a 16 GB laptop, so it replaces the 8-bit plan. The number check still runs on every report.
+  - **Per pair:** run 4 sent about 157,000 prompt tokens, but within a report every section repeats the same opening (task, rules, facts, passages) and llama-server reuses a repeated opening, so about 50,000 are read: roughly an hour per pair in 4 bits. That's background work, with a progress bar, not a live answer. To be measured on one full pair, with the number check.
+  - **The image part:** the report flow's first calls describe the after-photo. The 390 image tensors (1.35 GB of the 16.6 GB file) are being fetched by byte range and converted to `mmproj-7b-l0s2-f16.gguf`.
+  - Files: `D:\CSE499_laptop_test\time_7b.json`; the script is kept with the helper's build notes.
+- **3 Dec, 12:30: prototype 2 gets our own reports and a written summary; the laptop 7B is being timed.**
+  - **Reports page:** run 4's 12 reports (20 Nov: two unseen test pairs, our 7B, internet off, 0 wrong numbers) now come first, word for word (byte copies of the run's files), by pair and by report, with their caveats and links to the run. The 11 Nov proof run on DisasTeller's sample photos follows, as before.
+  - **Written summary under every map (Explore and Try it):** sentences made by code from the map's table (counts, the destroyed buildings near each hot spot, the safe areas and their distances, the limits), labelled "not written by an AI model". Four self-checks added; typecheck, lint and self-checks pass.
+  - **The laptop 7B:** the 4-bit version is made (`7b-l0s2-Q4_K_M.gguf`, 4.68 GB). Edge's background processes (5.9 GB) and the prototype's dev server were stopped to free memory; both versions are being timed on one report section (a 5,000-token prompt, 150 tokens back).
+  - **Found:** run 4's report flow also asks the 7B to describe the after-photo (2 calls per pair), so the laptop 7B needs its image part too. The repository holds one 16.6 GB file; only the image part (about 1.3 GB) would be fetched, by byte range. Per pair, run 4 sent about 157,000 prompt tokens in 31 section calls and got about 4,500 tokens back.
+- **3 Dec, 11:50: the 7B report writer is in the laptop format, but its first timing isn't usable.**
+  - **Made:** `D:\CSE499_laptop_test\gguf\7b-l0s2-Q8_0.gguf` (8.10 GB, SHA-256 in `7b-l0s2-Q8_0.json`), the language part of `disasterm3-qwen2.5vl7b-l0s2-mergedFP` in 8 bits, converted in 10.2 min; the 15.5 GB download is deleted.
+  - **First test in `llama-server` on this PC:** it loads and answers sensibly, but at 0.1–0.3 tokens per second. This PC had 37 GB of memory committed against 15.6 GB of RAM (about 90 Edge processes, the editor, a dozen Node processes), with 0.09 GB available, so the model was read from disk on every step. The timing says nothing about a laptop where the helper runs alone. The server is stopped.
+  - **Next:** a 4-bit version (`7b-l0s2-Q4_K_M.gguf`, about 4.7 GB) is being made, so both can be timed under the same conditions once memory is freed. Then the report chain runs through the faster one that passes the number check (0 wrong numbers).
+- **3 Dec, 11:30: prototype 2's home page is built** ([T3_Website_v2/README.md](T3_Website_v2/README.md); prototype 1 untouched).
+  - **The opening:** a 3D night scene of the Santa Rosa pair (three.js, bundled, offline): the after-photo as the ground, the 144 mapped buildings as blocks in their damage colours (100 intact, 5 damaged, 39 destroyed), a searchlight beam moving between the 3 hot spots, beacons on the 3 safe areas, and the note that heights show the class only. Reduced motion stops it; no WebGL falls back to the slider.
+  - **Under it:** four numbers from the facts file (0.448, 0, 33 MB, 2.1 to 5.5 s), each linked to its source; "Who it is for" tabs marking each feature "Works today" or "In progress"; "Where it runs" with screenshots of the site.
+  - **Checks:** typecheck, lint, facts (48), palette and self-checks pass; screenshots at 1440 px and 390 px show no console errors (one first-frame bug found and fixed).
+  - **Running:** the 7B report writer's download (13 of 15.5 GB at 11:20), then its conversion to the laptop format.
+- **3 Dec, 10:00: the docs carry 0.4477 and 2 Dec's results, and the plan is saved (your go on all four).**
+  - **Updated:** the README (front-page claims, goals table, step tables 17–19, result tables, "How to run", "In progress"); the website's facts in both prototypes (`npm run facts`: 48 facts pass) and "How it works" step 2; the paper's Table 1 and Figure 1, regenerated from step 9's files; the ledger, the model comparison report (§4.11–4.12, §5), the design notes, the deliverables plan, team status, the roadmap, the project guide and the paper audit. The slides and posters wait until next week.
+  - **Your four answers:** phones over the laptop's Wi-Fi, yes (after the helper); the plan saved as [System_Architecture_Plan.md](System_Architecture_Plan.md); seed 42 stays the system's model and the paper reports both seeds; prototype 2's look first. The drone mode stays out until Tamanna's split by area.
+- **3 Dec, morning: section 4 of the system plan runs (your go): the website's second prototype and the local helper.** Prototype 1 (`T3_Website/`) stays as it is; everything new goes into a copy.
+  - **Now:** prototype 2's look (a 3D night scene of Santa Rosa from our real building table, audience tabs, a device showcase, a band of numbers), then the helper and "Try it"'s new switches (full map, ask a question, write the six reports), tiling of large photos, our own 12 reports on the Reports page and a written summary from code.
+  - **Running on the PC:** the 7B report writer (`disasterm3-qwen2.5vl7b-l0s2-mergedFP`) is being downloaded and converted to one 8-bit GGUF of its language part (`D:\CSE499_laptop_test\gguf\7b-l0s2-Q8_0.gguf`, about 8 GB). The download (15.5 GB) is deleted afterwards: D: has 34 GB free, C: 9 GB.
+  - **Taken as decided with the go:** you build the helper (Aryan's part 2 is on hold; note in his brief), and the reports on a laptop use the 7B at 8 bits.
+- **3 Dec, 08:45: Aryan's brief brought up to date for the new graders (your go), and his model dataset is at version 2** ([brief](Aryan_Task/T3_App_Brief.md)).
+  - The brief now describes find-then-grade with the three step-9 graders averaged, names the notebook each piece of code comes from, and warns against the old crop sizes. Its check is exact: every one of 249 outlines on the laptop test's 8 pairs must get the grade in [the reference](Champion_Task/R16c-results/step9/helper_check/README.md).
+  - A note at the top says part 2 is now built on your side.
+  - `abrarmohammedtanzim/t3-helper-models` version 2 is ready on Kaggle: the three graders (100.7 MB each, SHA-256 in its README), their calibration and settings, and `helper_check_8_photos.zip`.
+- **3 Dec, 08:07: weekly update 7 written** (`others/CSE499B_update_7.tex` and `.pdf`, 2 pages, the Group 5 footer, every number linked; kept local like update 6). Noman's section is marked "To fill".
+- **3 Dec: the push of `88b808d03` was refused,** because GitHub has Tamanna's two A2-3 commits. They touch only her folder, so `git pull --rebase --autostash` then `git push` applies both cleanly.
+- **3 Dec: Tamanna's A2-3, the GPS overlap check, is done and checked on GitHub** (`a1ea67c97`; the expectation `ed4ae4197` went up 40 min before the run; [README](Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md)).
+  - 449 of RescueNet's 450 test photos show ground that training or validation photos also show, 421 of them completely. So A2's 0.738 and 0.559 show adaptation to a drone camera and scale on seen ground, not unseen ground.
+  - **Recommended:** a split by area of the town (about 1 GPU h), planned and fixed before the run, result by Fri 4 Dec night. The message for her is drafted; sending it is yours.
+- **2 Dec, 22:21–22:40: R16c step 9 is done, and by its rule the new graders replace E8's** ([comparison](Champion_Task/R16c-results/step9/compare/README.md), [notebook](Champion_Task/r16c-step9-compare.ipynb), run on the PC).
+  - **What changed:** three Siamese ResNet-50 graders that see each building in a 160 px crop with 96 px of surroundings (step 5: ResNet-18, 128 px, 32 px), averaged. Training took 235.8 min on account 5; held-out grade IoU 0.6312, 0.6258 and 0.6282.
+  - **Validation (605 clean pairs):** 0.3626 → **0.3905** destroyed IoU; mIoU 0.5938 → 0.6008. All six graders averaged scored 0.3819, so the three new ones are picked.
+  - **Test (2,007 pairs, scored once):** 0.4379 → **0.4477** (+0.0098; middle 95% of 10,000 redraws 0.0013 to 0.0195); mIoU 0.5603 → 0.5657; Turkey 0.3554 → 0.3760; sharper photos 0.2545 → 0.2752.
+  - **Expectation:** 2 of 5 met (the validation gain was larger than expected; six graders didn't beat three).
+  - The three graders are on Hugging Face (`AbrarAlam/disasterm3-qwen25vl3b-l2`, `r16c-step9/`), and the local copies are deleted.
+  - **Waiting on you:** 0.4477 into the README, the website's facts, the paper and the core docs (the slides and posters wait until next week).
+- **2 Dec, 16:31–17:09: R16c step 9's runs.** Smoke test v2 (account 2) failed on a self-check written for step 5's 32 px margin, not on the training code; the check was fixed and tested on the PC. Smoke test v3 passed on account 5 (16:33–16:54). The full run sat in Kaggle's queue and was re-pushed 4 times, then started at 17:09.
+- **2 Dec, 16:30: the seed-7 3B is scored, and by the rule fixed on 30 Nov the 3B's result is robust** ([results](Champion_Task/L2-step4-results/cs7-full/L2S4/README.md), with its executed notebook).
+  - **Mean of six: 46.81** (seed 42: 43.74), above the paper's fine-tuned 7B (40.45) and our 7B (39.20). **Fair counting: 63.49%** against the blind rule's 40.91% (p ≈ 10⁻⁵⁴).
+  - **Seed noise: +3.07 points,** all on building counting (+4.33), road damage (+2.19) and relations (+10.61), the tasks where the options help; disaster type, damaged objects and scene don't move.
+  - **Expectation:** 1 of 3 met (the loss as expected; the mean and fair counting came in above their ranges).
+  - **Waiting on you:** the paper's choice. Recommended: seed 42 stays the system's model (its laptop file and every test use it), and the paper reports both seeds and their mean (45.28).
+- **2 Dec, 16:24–16:31: L2 step 7b is done: the 806 multiple-choice training examples taught the 3B to read the counting options** ([comparison](Champion_Task/L2-step7b-results/compare/README.md), [notebook](Champion_Task/l2-step7b-compare.ipynb); run A on account 5, 1.09 h; run B on account 3, 0.86 h).
+  - **Fair counting without photos:** our 3B (c) 64.04%; the 3B trained with no multiple-choice examples 30.22%; the untrained 3B 34.67%; our 7B 48.55%. (c) beats each beyond chance, and (b) doesn't beat the blind rule (40.91%), so the rule reads "the multiple-choice examples taught it".
+  - **Expectation:** 5 of 6 met; the miss is our 7B, which beats the blind rule without photos a little.
+  - Run B's log shows no upload to Hugging Face; the downloaded copy is the only one outside Kaggle.
+- **1 Dec, 23:06 (logged 3 Dec): Ridita's step 3b is on hold, your message to her:** no CraftX spending unless step 3a passes 0.5604. Step 3a's numbers were due Wed 2 Dec night; as of 3 Dec morning they aren't on GitHub.
 - **2 Dec, 15:30: E8 confirmed, with no training: one ensemble of the three graders lifts C4 to 0.4379 on the unseen test pairs (from 0.4296)** ([results](Champion_Task/E8-results/README.md), [notebook](Champion_Task/e8-building-level-grading.ipynb), run on the PC from saved files).
   - **What changed:** each building's damage is taken from the three graders' averaged probabilities, instead of reporting the mean of three separate maps.
   - **Validation (605 clean pairs):** 0.3501 → **0.3626** destroyed IoU (+0.0125); mIoU 0.5881 → 0.5938.
@@ -1213,7 +1304,11 @@ At the measured rate that's about a week of GPU time, and up to 120 hours a week
 
 Every notebook run so far, on Kaggle or on your PC, and every planned run. Updated with each change; details under "Needs you now" and in the task tables.
 
-**Running now** (24 Nov): nothing on Kaggle.
+**Running now** (6 Dec): `tamannamou123/taska-a3-1-finetune-r9-area` full 40-epoch run on Kaggle `acc4` (Tesla T4) on Tamanna's behalf (1-epoch smoke test passed: 5/5 checks, `1.01` min/epoch, ~41 min projected), followed by A3-2 on CPU. Weekly GPU quotas reset Sat 5 Dec (acc1 45.00 h; acc2-acc5 30.00 h each).
+
+**Done on Kaggle (teammates, verified 6 Dec):**
+- Ridita's Layer 3 step 3a (`riditaafrin/layer3-step3a-ip2p-train`, 2 T4 sessions, 772.2 min), generation (176.3 min), step 3c scoring (51.3 min) and picture diagnostics (38.7 min): mIoU `0.3816`, fails all three tests; Layer 3 closed.
+- Tamanna's Task A3-0 (`tamannamou123/taska-a3-0-area-split`, 3 Dec, 17.4 min CPU): `tamannamou123/rescuenet-area` ready, 19/19 checks passed, 0 overlaps across zones.
 
 **Done on Kaggle, 23–24 Nov, with the overflow fix** (both smoke tests sat queued 15:12–23:15: Kaggle had no T4s on any account)
 
@@ -1337,6 +1432,19 @@ Every notebook run so far, on Kaggle or on your PC, and every planned run. Updat
 Read-only checks also ran on your PC: the Turkey and counting breakdowns, dry runs of the new notebooks, the folder audit, and L0 step 2's verdict (28 Oct, from both models' per-question answers). They read the results and write nothing into the project (only to a temporary folder).
 
 ## Needs you now
+
+- **9. Open on 6 Dec.**
+  - **Tamanna's Task A3:** A3-1 launched on `acc4` on her behalf (smoke test -> full 40-epoch run -> A3-2 CPU test). Send her the status message so she does not start a duplicate run; once A3-2 finishes, log final unseen-ground numbers before today's paper freeze.
+  - **Website prototype 2 & helper `/report`:** pick among the three home-page looks (`?look=a/b/c` in `T3_Website_v2/`) and finish `/report` + "Try it" switches (per [Handoff_Plan_4Dec.md](Handoff_Plan_4Dec.md)).
+  - **Paper freeze (Sun 6 Dec) & final deliverables (Tue 8 Dec):** Ridita's Layer 3 negative results are already synced into all docs and `tab5_negative_results.tex`; finalize prose, slides and A0 poster once A3-2 finishes.
+  - **Git push:** commit and push the 6 Dec doc/paper updates once reviewed.
+
+- **8. Open on 3 Dec.** *(Closed 3-6 Dec: 0.4477 docs update pushed; plan saved; seed 42 kept; Ridita's Layer 3 finished and verified 6 Dec; Tamanna's A3 running on `acc4` 6 Dec.)*
+  - **The docs update** with 0.4477 and 2 Dec's results (step 7b, seed 7, A2's caveat): README, the website's facts, the paper's Table 1 and Figure 1, and the core docs. The slides and posters wait until next week.
+  - **Plan questions 3–5:** phones over the laptop's Wi-Fi (recommended: yes, after the helper); the drone mode (recommended: wait for Tamanna's split by area); the plan saved as `System_Architecture_Plan.md` (recommended: yes).
+  - **The paper's seed choice** (recommended: seed 42 as the system's model, both seeds and their mean reported).
+  - **Messages to send:** Tamanna (the split by area), Aryan (part 2 is now yours), Ridita (step 3a's numbers, overdue).
+  - **The push:** `git pull --rebase --autostash`, then `git push`.
 
 - **7. Project demonstration from 2 Dec: no `main.py` at the root (1 Dec).** *(Decided 2 Dec: no `main.py`, because the rule is only about layout and the system isn't one program. Instead, the README has a new "How to run each part" section: every notebook in order, the guideline search, the report run and the website's commands. It's written and waits for your review and push.)*
   - **The rule:** the course manual asks for a main code file named `main` at the root, and the code is worth 8% of the course. Our repository has none.
