@@ -88,14 +88,14 @@ Checked on the PC after the run:
 
 ## Problems and anything surprising
 
-- **The guess was wrong, and on the low side of pix2pix.** The expectation said about 0.48, above pix2pix, because a diffusion model draws more photo-like detail. Instead, step 3a's pictures are faded and blurred (its [sample sheet](../step3a/samples.jpg)), and further from the real before-photos than the after-photos are: PSNR 15.68 against `copy`'s 18.24 ([its generation](../step3a-generate/similarity.csv)).
+- **The guess was wrong, and on the low side of pix2pix.** The expectation said about 0.48, above pix2pix, because a diffusion model draws more photo-like detail. Instead, step 3a's pictures are washed out and smeared (its [sample sheet](../step3a/samples.jpg)), and further from the real before-photos than the after-photos are: PSNR 15.68 against `copy`'s 18.24 ([its generation](../step3a-generate/similarity.csv)).
 - **R11 finds far fewer buildings with them:** intact IoU 0.3046 against `copy`'s 0.4674, building IoU 0.3316 against 0.5040. Its destroyed IoU (0.0927) is above `copy`'s (0.0431) but below pix2pix's (0.1029).
 - **No smoke-test files:** they were not downloaded, so its numbers are not given.
 
 ## Next
 
 - **Step 3b stays on hold.** Abrar (1 Dec) would fund it only if step 3a passed 0.5604; it did not.
-- **Step 2d's four scores** for these pictures, beside pix2pix's: [`layer3-step3c-picture-scores.ipynb`](../../layer3-step3c-picture-scores.ipynb).
+- **Step 2d's four scores** for these pictures, beside pix2pix's: [step 3c's picture scores](../step3c-scores/README.md). The pictures are further from the real before-photos than the after-photos are, almost everywhere, and they change damaged buildings no more than intact ones (AUC 0.51).
 - **The write-up:** [Layer3_Task/README.md](../../README.md).
 
 ## Files

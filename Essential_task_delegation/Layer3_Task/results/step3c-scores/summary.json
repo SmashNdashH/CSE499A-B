@@ -1,0 +1,362 @@
+{
+ "task": "Layer 3 step 3c, step 2d's scores",
+ "smoke_test": false,
+ "minutes": 38.7,
+ "minutes_pairs": 17.1,
+ "device": "Tesla T4",
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.1.3",
+  "opencv": "4.14.0",
+  "pandas": "2.3.3",
+  "lpips": "0.1.4",
+  "torch-fidelity": "0.4.0"
+ },
+ "pictures": [
+  "copy",
+  "blur",
+  "pix2pix",
+  "edited",
+  "ip2p"
+ ],
+ "labels": {
+  "pix2pix": "generated, not photos",
+  "edited": "edited, not real photos",
+  "blur": "the after-photo blurred: a control, not a generator",
+  "ip2p": "generated, not photos"
+ },
+ "settings": {
+  "blur_sigma_px": 2.0,
+  "max_shift_px": 64,
+  "r_min": 0.05,
+  "min_building_px": 20,
+  "crop": 256,
+  "crop_corners": [
+   [
+    128,
+    128
+   ],
+   [
+    128,
+    640
+   ],
+   [
+    640,
+    128
+   ],
+   [
+    640,
+    640
+   ]
+  ],
+  "kid_subsets": 100,
+  "kid_subset_size": 1000,
+  "fid_min_crops": 2048,
+  "fine_detail_from_cycles_per_px": 0.25,
+  "seed": 42,
+  "resamples": 10000,
+  "region_sets": {
+   "background": [
+    "Background"
+   ],
+   "intact": [
+    "Intact"
+   ],
+   "damaged": [
+    "Damaged"
+   ],
+   "destroyed": [
+    "Destroyed"
+   ],
+   "damaged + destroyed": [
+    "Damaged",
+    "Destroyed"
+   ],
+   "background + intact": [
+    "Background",
+    "Intact"
+   ]
+  }
+ },
+ "step0_pairs_csv": "/kaggle/input/notebooks/riditaafrin/layer3-step0-pairs-and-checks/layer3-step0/pairs.csv",
+ "step2a_pictures": {
+  "from": "/kaggle/input/notebooks/riditaafrin/layer3-step2a-pix2pix-train/layer3-step2a/generated_before_photos.zip",
+  "zip_sha256": "8a75762301a4fc0ee85fb62db1c6b591a6c5ebcbc56d64590b3bd2173a6c6137",
+  "pngs": 645,
+  "folder": "/tmp/pix2pix"
+ },
+ "new_generators": {
+  "ip2p": {
+   "from": "/kaggle/input/notebooks/riditaafrin/layer3-step3a-ip2p-generate/layer3-step3a-generate/generated_before_photos.zip",
+   "zip_sha256": "cb5959ae75d129e312d117011de804a8fa4944cb9fe9555b80d8f14b60b64b33",
+   "pngs": 645,
+   "folder": "/tmp/ip2p"
+  }
+ },
+ "step2a_similarity": "/kaggle/input/notebooks/riditaafrin/layer3-step2a-pix2pix-train/layer3-step2a/similarity_per_pair.csv",
+ "validation_pairs": 645,
+ "judged_pairs": 605,
+ "buildings": 24974,
+ "step2a_reproduction_max_difference": {
+  "copy_psnr": 3.552713678800501e-15,
+  "copy_lpips": 5.960464483090178e-08,
+  "pix2pix_psnr": 3.552713678800501e-15,
+  "pix2pix_lpips": 5.960464483090178e-08
+ },
+ "headlines": {
+  "A1 L1 share recovered, damaged + destroyed": {
+   "copy": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "blur": {
+    "value": 0.0517,
+    "ci95": [
+     0.0451,
+     0.0581
+    ]
+   },
+   "pix2pix": {
+    "value": 0.0624,
+    "ci95": [
+     0.0269,
+     0.0949
+    ]
+   },
+   "edited": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "ip2p": {
+    "value": -0.0332,
+    "ci95": [
+     -0.0983,
+     0.0235
+    ]
+   }
+  },
+  "A1 L1 share recovered, background + intact": {
+   "copy": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "blur": {
+    "value": 0.0306,
+    "ci95": [
+     0.0286,
+     0.0327
+    ]
+   },
+   "pix2pix": {
+    "value": 0.1614,
+    "ci95": [
+     0.1407,
+     0.1821
+    ]
+   },
+   "edited": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "ip2p": {
+    "value": -0.4526,
+    "ci95": [
+     -0.5282,
+     -0.3849
+    ]
+   }
+  },
+  "A1 LPIPS share recovered, damaged + destroyed": {
+   "copy": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "blur": {
+    "value": -0.486,
+    "ci95": [
+     -0.5234,
+     -0.4497
+    ]
+   },
+   "pix2pix": {
+    "value": -0.0444,
+    "ci95": [
+     -0.0755,
+     -0.0167
+    ]
+   },
+   "edited": {
+    "value": 0.273,
+    "ci95": [
+     0.2485,
+     0.2986
+    ]
+   },
+   "ip2p": {
+    "value": -0.1879,
+    "ci95": [
+     -0.2339,
+     -0.1472
+    ]
+   }
+  },
+  "A1 LPIPS share recovered, background + intact": {
+   "copy": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "blur": {
+    "value": -0.4504,
+    "ci95": [
+     -0.4704,
+     -0.4304
+    ]
+   },
+   "pix2pix": {
+    "value": -0.0133,
+    "ci95": [
+     -0.0272,
+     -0.0001
+    ]
+   },
+   "edited": {
+    "value": 0.9854,
+    "ci95": [
+     0.9827,
+     0.9878
+    ]
+   },
+   "ip2p": {
+    "value": -0.2027,
+    "ci95": [
+     -0.2321,
+     -0.1752
+    ]
+   }
+  },
+  "A2 AUC, damaged or destroyed vs intact": {
+   "real": {
+    "value": 0.6159,
+    "ci95": [
+     0.556,
+     0.6792
+    ]
+   },
+   "copy": {
+    "value": 0.5,
+    "ci95": [
+     0.5,
+     0.5
+    ]
+   },
+   "blur": {
+    "value": 0.615,
+    "ci95": [
+     0.559,
+     0.6703
+    ]
+   },
+   "pix2pix": {
+    "value": 0.6082,
+    "ci95": [
+     0.5522,
+     0.6661
+    ]
+   },
+   "edited": {
+    "value": 0.0004,
+    "ci95": [
+     0.0001,
+     0.0007
+    ]
+   },
+   "ip2p": {
+    "value": 0.5076,
+    "ci95": [
+     0.4583,
+     0.5565
+    ]
+   }
+  },
+  "A3 KID against the real before-photos": {
+   "copy": 0.00304,
+   "blur": 0.04756,
+   "pix2pix": 0.02578,
+   "edited": -0.00032,
+   "ip2p": 0.03725,
+   "real before-photos, half of the pairs": 0.00079
+  },
+  "A4 fine detail, log2 of the ratio": {
+   "real": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "copy": {
+    "value": 0.0655,
+    "ci95": [
+     -0.0618,
+     0.1906
+    ]
+   },
+   "blur": {
+    "value": -6.9674,
+    "ci95": [
+     -7.0807,
+     -6.8524
+    ]
+   },
+   "pix2pix": {
+    "value": 0.0342,
+    "ci95": [
+     -0.0273,
+     0.0956
+    ]
+   },
+   "edited": {
+    "value": 0.0389,
+    "ci95": [
+     0.0299,
+     0.0486
+    ]
+   },
+   "ip2p": {
+    "value": 1.5934,
+    "ci95": [
+     1.5192,
+     1.6678
+    ]
+   }
+  }
+ },
+ "checks": {
+  "1. Step 0's pairs.csv: its full run, the same split, 605 clean": "passed",
+  "2. Every generator's pictures (step 2a's and the new ones'): its full run's zip, 645 PNGs, one for each validation pair, 1024 x 1024": "passed",
+  "3. Step 2a's whole-picture PSNR and LPIPS again, for copy and pix2pix, within 0.0001": "passed",
+  "4. Edited's L1: exactly 0 outside the damaged and destroyed pixels, exactly copy's inside them": "passed",
+  "5. Copy differs from the lined-up after-photo by exactly 0 at every building; its AUC is exactly 0.5": "passed",
+  "6. Every picture of every scored pair scored": "passed",
+  "7. Every number finite: distances, KIDs, FIDs where given, fine-detail shares (0 to 1), Inception features": "passed"
+ }
+}

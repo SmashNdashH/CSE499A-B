@@ -1,6 +1,6 @@
 # Layer 3: can a generated before-photo stand in for a missing one?
 
-*Write-up of 4 Dec 2026. Done: steps 0 to 2c, step 2d (the pictures scored without R11), step 3's compressor check, and step 3a (an InstructPix2Pix-style diffusion model: training, its 645 pictures and their scoring by the rule). Step 2d's scores for step 3a's pictures are added when their run ends. Step 3b, a second diffusion model on a rented GPU, stays on hold (Abrar, 1 Dec): it was to run only if step 3a passed.*
+*Write-up of 4 Dec 2026, with step 2d's scores for step 3a's pictures added on 5 Dec. Done: steps 0 to 2c, step 2d (the pictures scored without R11), step 3's compressor check, and step 3a (an InstructPix2Pix-style diffusion model: training, its 645 pictures, their scoring by the rule and step 2d's scores). Step 3b, a second diffusion model on a rented GPU, stays on hold (Abrar, 1 Dec): it was to run only if step 3a passed.*
 
 **The answer: no.**
 - We trained two generators on our 5,798 training pairs. Neither one's before-photos let R11 beat R9.
@@ -8,7 +8,7 @@
   - An InstructPix2Pix-style diffusion model, fine-tuned for 10 epochs: R11 scores **0.3816**, even below `copy`, the after-photo itself (0.4046) ([step 3c](results/step3c-ip2p/README.md)).
   - R9, which reads no before-photo at all, scores 0.5402. The bar was 0.5604.
 - Even a before-photo that is perfect except at the damaged and destroyed buildings isn't enough. In step 2c, such an edited picture, which is edited, not a real photo, gets R11 0.5334: below the bar, and no better than R9 ([step 2c](results/step2c/README.md)). To pass, a generator would have to draw what those buildings looked like before, and the after-photo doesn't show that.
-- The compressor of a diffusion model is not what stands in the way. Real before-photos sent once through the compressor (VAE) of step 3a's model still give R11 0.5755, above the bar ([step 3.0](results/step3-vae/README.md)). Step 3a's own pictures are faded and blurred instead: further from the real before-photos than the after-photos are ([its generation](results/step3a-generate/README.md)).
+- The compressor of a diffusion model is not what stands in the way. Real before-photos sent once through the compressor (VAE) of step 3a's model still give R11 0.5755, above the bar ([step 3.0](results/step3-vae/README.md)). Step 3a's own pictures are washed out and smeared instead: further from the real before-photos than the after-photos are, almost everywhere ([its generation](results/step3a-generate/README.md), [its picture scores](results/step3c-scores/README.md)).
 - **So the system should stay as it is.** When the before-photo is missing, it runs R9 or says that no before-photo exists. It should never put a generated picture in R11's before-photo slot.
 
 ![Step 2a's sample sheet: 12 clean validation pairs. In each group of three: the after-photo, the generated picture (generated, not a photo) and the real before-photo](results/step2a/samples.jpg)
@@ -78,7 +78,12 @@ Abrar asked on 29 Nov how the pictures could be scored without our own model. St
 - **By LPIPS, which compares how pictures look,** pix2pix is slightly worse than the after-photo itself at the damage (share recovered −0.044).
 - **As a set, its pictures look less like real photos than the after-photos do:** KID 0.026 against 0.003. Yet they have the real photos' amount of fine detail, so it is a different texture, not more of it.
 - **One of the four scores can't tell restoring from blurring:** at the damaged buildings, a blur changes the after-photo as much as the real before-photo does (an AUC of 0.615 against 0.616).
-- Step 3a's pictures get the same four scores beside pix2pix's in step 3c's second notebook ([`layer3-step3c-picture-scores.ipynb`](layer3-step3c-picture-scores.ipynb)); they are added here when its run ends.
+- **Step 3a's pictures, scored the same way, are worse than pix2pix's on every score** ([step 3c's picture scores](results/step3c-scores/README.md)):
+  - by L1, away from the damage they are much further from the real before-photo than the after-photo is (share recovered −0.45), and at the damage about as far (−0.03);
+  - by LPIPS, they are worse than the after-photo everywhere (−0.19 at the damage);
+  - they change damaged buildings no more than intact ones: AUC 0.51, against 0.61 to 0.62 for the real photo, the blur and pix2pix;
+  - as a set, they look less like real photos than pix2pix's pictures: KID 0.037 against 0.026;
+  - they are not blurred: A4 gives them about three times the real photo's share of fine detail. They are washed out, with their shapes smeared.
 
 ## Each step
 
@@ -91,9 +96,10 @@ Abrar asked on 29 Nov how the pictures could be scored without our own model. St
 | 2c. The ceiling test (extra, deciding nothing) | Step 2b's notebook, with an edited before-photo (edited, not a real photo): the real one, except that the truly damaged and destroyed pixels come from the lined-up after-photo | R11 0.5334: 0.0270 below the bar, and no better than R9. Real, `copy` and R9 reproduce step 2b to the pixel. All nine checks passed | [step 2c](results/step2c/README.md) |
 | 2d. The pictures scored without R11 (extra, deciding nothing) | Four scores of each picture against the real before-photo: closeness per region, change at the right buildings, realism as a set (KID) and fine detail | pix2pix recovers colour mostly away from the damage, and looks less photo-like than the after-photos. All seven checks passed | [step 2d](results/step2d/README.md) |
 | 3.0. The compressor check (a stop rule for step 3) | R11 with the real before-photos after one round trip through the VAE of `timbrooks/instruct-pix2pix`. Below 0.5604, step 3 would have stopped | R11 0.5755, above the bar: the VAE costs only 0.0050, so step 3a could start. All nine checks passed | [step 3.0](results/step3-vae/README.md) |
-| 3a. An InstructPix2Pix-style diffusion model | Fine-tuned from `timbrooks/instruct-pix2pix` on the 5,798 training pairs only, 512-px crops, one fixed instruction, 10 epochs (57,980 pairs) in two Kaggle sessions (772 minutes of training); then the 645 validation before-photos, 20 steps without guidance | Every check passed in every run. The pictures are faded and blurred: PSNR 15.68 against `copy`'s 18.24 | [step 3a](results/step3a/README.md), [its generation](results/step3a-generate/README.md) |
+| 3a. An InstructPix2Pix-style diffusion model | Fine-tuned from `timbrooks/instruct-pix2pix` on the 5,798 training pairs only, 512-px crops, one fixed instruction, 10 epochs (57,980 pairs) in two Kaggle sessions (772 minutes of training); then the 645 validation before-photos, 20 steps without guidance | Every check passed in every run. The pictures are washed out and smeared: PSNR 15.68 against `copy`'s 18.24 | [step 3a](results/step3a/README.md), [its generation](results/step3a-generate/README.md) |
 | 3b. A second diffusion model, on a rented GPU | FLUX 3 Image Klein Base (released 15 Oct 2026) with a LoRA, planned for a rented 48 GB GPU (CraftX), with its own compressor check first | **On hold** (Abrar, 1 Dec): it was to run only if step 3a passed. Its script is built and tested on the PC | [plan, section 6](plan-picture-scores-and-step3.md) |
 | 3c. The rule for step 3a | Step 2b's notebook, with step 3a's pictures in R11's before-photo slot | R11 0.3816: fails all three tests, even the one against `copy`. Real, `copy` and R9 reproduce step 2b to the pixel. All five checks passed | [step 3c](results/step3c-ip2p/README.md) |
+| 3c, picture scores (extra, deciding nothing) | Step 2d's notebook, with step 3a's pictures as a fifth picture | Further from the real before-photo than `copy` almost everywhere; no more change at damaged than at intact buildings (AUC 0.51); less photo-like than pix2pix (KID 0.037). Step 2d's numbers came back exactly. All seven checks passed | [step 3c, picture scores](results/step3c-scores/README.md) |
 | 4. SAM 3 on generated before-photos | A stretch | Not run | |
 | 5. Once on the 2,007 test pairs | Only for a generator that passes on validation | Not run: no generator passed on validation | |
 
@@ -115,11 +121,11 @@ This is the outcome the brief describes as evidence for the current design (sect
   - R11 then scored 0.5334: 0.0270 below the bar, and no better than R9 (−0.0068, middle 95% −0.0282 to +0.0137).
   - So R11's lead over R9 comes from seeing those buildings as they were before the disaster. The whole loss is in the damaged and destroyed classes: IoU 0.3362 and 0.1440, against 0.3963 and 0.2692 with the real before-photo.
 - pix2pix mostly changes colour, and mostly where nothing changed (step 2d). R11 even finds fewer buildings with its pictures than with `copy`: building IoU 0.4343 against 0.5040 ([step 2b](results/step2b/README.md)).
-- It is not the diffusion model's compressor: the real before-photos, compressed and rebuilt by its VAE, still give R11 0.5755 (step 3.0). The diffusion model's own pictures lost the scene instead: faded colours, blurred buildings, water turned beige ([step 3a](results/step3a/README.md)). With them R11 finds even fewer buildings than with the after-photo (building IoU 0.3316 against 0.5040).
+- It is not the diffusion model's compressor: the real before-photos, compressed and rebuilt by its VAE, still give R11 0.5755 (step 3.0). The diffusion model's own pictures lost the scene instead: washed-out colours, smeared buildings, water turned beige ([step 3a](results/step3a/README.md)). They change damaged buildings no more than intact ones (AUC 0.51; [step 3c's picture scores](results/step3c-scores/README.md)). With them R11 finds even fewer buildings than with the after-photo (building IoU 0.3316 against 0.5040).
 
 **What it doesn't rule out:**
 - **Two generators were tried:** pix2pix (125 epochs) and an InstructPix2Pix-style diffusion model (10 epochs). A newer and larger editing model (step 3b, FLUX 3 Image Klein) is built but on hold, and DiffusionSat, a diffusion model trained on satellite photos, was not tried (it needs several A100 GPUs).
-- **The diffusion model's pictures were made one way only:** 20 Euler steps, no guidance, as fixed before the run. More steps or guidance might give sharper pictures; that was not tested, because the rule allows one judged run per generator.
+- **The diffusion model's pictures were made one way only:** 20 Euler steps, no guidance, as fixed before the run. More steps or guidance might give more photo-like pictures; that was not tested, because the rule allows one judged run per generator.
 - **pix2pix's length:** with the true time per epoch, the brief's rule would have allowed about 200 epochs. But its L1 loss had nearly stopped falling (0.1678 at epoch 100, 0.1649 at 125; [step 2a](results/step2a/README.md)).
 - **The pairs weren't aligned first.** 52% of our pairs are shifted by more than 2 px between the two photos, which blurs an L1-trained output ([step 2a](results/step2a/README.md)).
 - **The test pairs weren't used,** by the rule: they are only for a generator that passes on validation.
@@ -129,11 +135,11 @@ This is the outcome the brief describes as evidence for the current design (sect
 - Each generator trained only on step 0's training pairs, checked by name, by path and by pixel hash ([step 2a](results/step2a/README.md), check 2; step 3a's check 2).
 - No test pair was used, and nothing was tuned on them.
 - The rule was fixed in the brief before any training. Each run's expectation was written in its notebook's first cell before the run, and is quoted in its README. Step 3's stop rule was fixed in the [plan](plan-picture-scores-and-step3.md) before its compressor check was built.
-- One evaluation throughout: step 1 reproduced E5 step 2, and steps 2b, 2c, 3.0 and 3c reproduced step 1 to the pixel.
+- One evaluation throughout: step 1 reproduced E5 step 2, and steps 2b, 2c, 3.0 and 3c reproduced step 1 to the pixel. Step 3c's picture scores gave step 2d's numbers again, exactly.
 - Every generated picture is labelled "generated, not a photo", every edited picture of step 2c "edited, not a real photo", and every picture of step 3.0 "rebuilt by the VAE, not a real photo".
 - Seed 42 everywhere, and the library versions are in each README.
 - Step 3a's smoke test and session 1 were pushed to GitHub (executed notebooks and logs, no weights) before session 2 started, as Abrar asked on 1 Dec. Each generator was saved, and its pictures made, before a separate notebook scored them.
-- **GPU time,** on Ridita's Kaggle account, counted from each notebook's configuration cell on: about 37.2 hours, against the brief's estimate of 30–50. Three smoke tests' times were not recorded (steps 2d, 3a's generation and 3c); the others took 8 to 27 minutes each.
+- **GPU time,** on Ridita's Kaggle account, counted from each notebook's configuration cell on: about 37.9 hours, against the brief's estimate of 30–50. Four smoke tests' times were not recorded (steps 2d, 3a's generation, 3c and 3c's picture scores); the others took 8 to 27 minutes each.
   - Step 0 ran on the CPU only.
   - Step 1: 23.6 + 51.9 min ([smoke test](results/step1/smoke-test/summary.json), [full run](results/step1/summary.json)).
   - Step 2a: 7.9 + 642.4 + 137.3 min ([smoke test](results/step2a/smoke-test/summary.json), [session 1](results/step2a/session-1/summary.json), [session 2](results/step2a/summary.json)).
@@ -143,6 +149,7 @@ This is the outcome the brief describes as evidence for the current design (sect
   - Step 3.0: 27.2 min (the smoke run's printout) + 122.5 min ([full run](results/step3-vae/summary.json)).
   - Step 3a: 12.0 + 635.9 + 160.2 min ([smoke test](results/step3a/smoke-test/summary.json), [session 1](results/step3a/session-1/summary.json), [session 2](results/step3a/summary.json)), then 176.3 min for its 645 pictures ([generation](results/step3a-generate/summary.json)).
   - Step 3c: 51.3 min for the full run ([summary](results/step3c-ip2p/summary.json)).
+  - Step 3c's picture scores: 38.7 min for the full run ([summary](results/step3c-scores/summary.json)).
 
 ## Notebooks and results
 
@@ -158,6 +165,7 @@ This is the outcome the brief describes as evidence for the current design (sect
 | 3a | [`layer3-step3a-ip2p-train.ipynb`](layer3-step3a-ip2p-train.ipynb) (the smoke test's and session 1's runs are in their results folders) | [`results/step3a/`](results/step3a/) |
 | 3a, generation | [`layer3-step3a-ip2p-generate.ipynb`](layer3-step3a-ip2p-generate.ipynb) | [`results/step3a-generate/`](results/step3a-generate/) |
 | 3c | [`layer3-step3c-r11-scores.ipynb`](layer3-step3c-r11-scores.ipynb) | [`results/step3c-ip2p/`](results/step3c-ip2p/) |
+| 3c, picture scores | [`layer3-step3c-picture-scores.ipynb`](layer3-step3c-picture-scores.ipynb) | [`results/step3c-scores/`](results/step3c-scores/) |
 | 3b (built, not run) | [`layer3_step3b_flux3_klein.py`](layer3_step3b_flux3_klein.py), [`layer3-step3b-compressor-check.ipynb`](layer3-step3b-compressor-check.ipynb) | |
 
 The 645 pictures of each generator and its checkpoints stay on Kaggle, in the outputs of its notebooks ([step 2a](results/step2a/README.md), "Files"). Step 2c's edited pictures and step 3.0's VAE pictures were not kept: their notebooks make them again from the dataset.
