@@ -1,0 +1,78 @@
+{
+ "train_photos_and_masks": {
+  "passed": true,
+  "detail": "3595 photos and their masks, paired by name (folder)"
+ },
+ "val_photos_and_masks": {
+  "passed": true,
+  "detail": "449 photos and their masks, paired by name (folder)"
+ },
+ "test_photos_and_masks": {
+  "passed": true,
+  "detail": "450 photos and their masks, paired by name (folder)"
+ },
+ "flight_data": {
+  "passed": true,
+  "detail": "flight height and full-frame focal length in 4494 of 4494 headers"
+ },
+ "upright": {
+  "passed": true,
+  "detail": "every photo is stored upright (EXIF orientation 1)"
+ },
+ "mask_size": {
+  "passed": true,
+  "detail": "each mask is the same size as its photo"
+ },
+ "mask_values": {
+  "passed": true,
+  "detail": "every mask has one channel and values 0 to 10"
+ },
+ "gsd_range": {
+  "passed": true,
+  "detail": "GSD 1.94 to 2.51 cm per pixel, median 2.03"
+ },
+ "gps_and_heading": {
+  "passed": true,
+  "detail": "GPS position and camera heading in 4494 of 4494 headers"
+ },
+ "gps_region": {
+  "passed": true,
+  "detail": "4494 of 4494 positions in Florida's panhandle"
+ },
+ "no_pixel_duplicates": {
+  "passed": true,
+  "detail": "0 photos share their pixels with another (A2-0 found 0)"
+ },
+ "arrays_match_a2_0": {
+  "passed": true,
+  "detail": "4044 of 4044 training and validation photos give A2-0's arrays exactly"
+ },
+ "val_far_from_test": {
+  "passed": true,
+  "detail": "0 validation photos' ground meets a test photo's"
+ },
+ "zero_overlap_test": {
+  "passed": true,
+  "detail": "0 of 436 test photos overlap a training or validation photo (A2-3's overlap code)"
+ },
+ "zero_overlap_val": {
+  "passed": true,
+  "detail": "0 of 425 validation photos overlap a training photo (A2-3's overlap code)"
+ },
+ "test_size": {
+  "passed": true,
+  "detail": "436 test photos (plan: 431 to 441)"
+ },
+ "val_size": {
+  "passed": true,
+  "detail": "425 val photos (plan: 420 to 430)"
+ },
+ "train_size": {
+  "passed": true,
+  "detail": "3513 train photos (plan: 3508 to 3518)"
+ },
+ "test_holds_destroyed": {
+  "passed": true,
+  "detail": "174 test photos hold a destroyed building (plan: at least 150)"
+ }
+}

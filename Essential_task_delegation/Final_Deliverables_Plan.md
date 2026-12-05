@@ -46,7 +46,7 @@ The paper reports what has finished by 6 Dec. Anything still running then is sta
 | Layer 3's write-up | Ridita | The paper's Layer 3 paragraph | **6 Dec** (was 12 Dec) | **Done 4-5 Dec (verified 6 Dec)** ([Layer3_Task/README.md](Layer3_Task/README.md)) |
 | A second diffusion model on a rented GPU | Ridita | None (closed) | Only if it fits before 6 Dec; otherwise future work | **Not run (closed):** on hold unless step 3a passed 0.5604 (Abrar, 1 Dec); step 3a failed at 0.3816 |
 | H5 step 3 (the frozen count ranges) and the test | Tamanna | The paper's counting section | **4 Dec** | **Done 1 Dec** (`f43434c8b`): destroyed 0.891 / 0.811, damaged 0.888 / 0.839 (width 8), 2.23× narrower than blind; Noto fails |
-| Task A: R9 on RescueNet's drone photos | Tamanna | The paper's limits and scope | **5 Dec** | **A1 done 1 Dec:** doesn't transfer (building IoU 0.318, destroyed 0.099; bars 0.47 and 0.23). **A2 done 2 Dec:** fine-tune passes (0.738 and 0.559), but **A2-3 (3 Dec)** found 449 of 450 test photos overlap train or val (seen ground only). **A3 (area split):** A3-0 done 3 Dec (19/19 checks, 0 overlaps, `rescuenet-area` ready); A3-1 1-epoch smoke test passed 6 Dec on Kaggle `acc4` (5/5 checks, `1.01` min/epoch on Tesla T4) and full 40-epoch run (~41 min) launched on her behalf, followed by A3-2 once on CPU |
+| Task A: R9 on RescueNet's drone photos | Tamanna | The paper's limits and scope | **5 Dec** | **Done 1-6 Dec (all parts complete):** **A1 (1 Dec)** zero-shot fails (`0.318` / `0.099` vs bars `0.47` / `0.23`). **A2 (2 Dec)** fine-tune passes (`0.738` / `0.559`), but **A2-3 (3 Dec)** found 449/450 overlap (seen ground only). **A3 (area split, 3-6 Dec, 0 overlap, 436 held-out photos) PASSES both bars on unseen ground:** TTA building IoU **`0.5343`**, destroyed IoU **`0.4115`**, mIoU **`0.5246`** (vs R9 `0.2401` / `0.1481`, A2 `0.6546` / `0.5400`, 0.73 GPU h; [A3 README](Tamanna_task_2/Plan_4/TaskA3_AreaSplit_README.md)) |
 | Task B: the after-photo-only mode on "Try it" | Tamanna | The website | **7 Dec** (was 9 Dec) | After Aryan's push |
 | Task C: her website ideas 2, 4, 5 (and 1 after the freeze) | Tamanna | The website | **7 Dec** (was 11 Dec) | Build in new files now; wire in on 6–7 Dec |
 | Task D: a ground-photo plan | Tamanna | Future work | Only a short note in the paper; no run before 8 Dec | — |
@@ -71,6 +71,6 @@ Every number comes from a results file in this repository, as in [Model_Comparis
 | Mon 30 Nov | This plan; teammates told their new dates |
 | Tue 1 – Wed 2 Dec | The paper's skeleton in the CVPR template; method and the finished experiments written |
 | Thu 3 – Fri 4 Dec | The seed-7, RL and H5 results in; the slides and the poster drafted |
-| Sat 5 – Sun 6 Dec | The last results in (RescueNet, Layer 3); the website and app checked |
+| Sat 5 – Sun 6 Dec | The last results in (RescueNet A3 and Layer 3 both done and verified 6 Dec); the website and app checked |
 | Mon 7 Dec | Full read-through, figures, references; print test |
 | Tue 8 Dec | Final: the PDF and the PPTX on GitHub, the printed report, the poster |

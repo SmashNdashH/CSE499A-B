@@ -1,9 +1,13 @@
 # CSE499B progress tracker
 
 **Last updated:** 6 Dec 2026.
-- **6 Dec: Tamanna's Task A3 (area split) launched on Kaggle `acc4` on her behalf** ([Plan](Tamanna_task_2/Plan_4/TaskA3_AreaSplit_Plan.md), [A3-1 notebook](Tamanna_task_2/Plan_4/taska-a3-1-finetune-r9-area.ipynb)).
-  - **A3-0 already done (3 Dec, 17.4 min CPU):** `tamannamou123/rescuenet-area` is ready on Kaggle and passed all 19 checks (`3,513` train, `425` val, `436` test with `174` holding a destroyed building, `120` gap photos dropped; `0` of `436` test photos overlap train or val; `0` of `425` val photos overlap train; `4,044/4,044` train/val arrays match A2-0).
-  - **A3-1 running on `acc4` (`tamannamou123/taska-a3-1-finetune-r9-area`, Tesla T4):** only `acc4` has read access to the private `rescuenet-area` dataset (30.00 h fresh weekly GPU quota after the Sat 5 Dec reset; all five accounts reset). **1-epoch smoke test passed (6 Dec, `2.0` min total, `1.01` min/epoch on Tesla T4):** all 5 checks passed (`train_data` 3,513, `val_data` 425, `area_split_checked` 19/19, `r9_checkpoint` MD5 exact, `r9_loads` exact); val TTA rose from epoch 0 (`0.4057` building IoU, `0.0302` destroyed IoU, `0.4045` mIoU) to epoch 1 (`0.6053`, `0.1043`, `0.4672`; train loss `0.3407`). **Full 40-epoch run (`SMOKE_TEST = False`, ~41 min) now launched on `acc4`**, followed by A3-2 once on CPU (~15 min).
+- **6 Dec: Tamanna's Task A3 (area split) COMPLETED and verified on Kaggle `acc4` on her behalf: A3 PASSES both bars on unseen ground** ([README](Tamanna_task_2/Plan_4/TaskA3_AreaSplit_README.md), [Plan](Tamanna_task_2/Plan_4/TaskA3_AreaSplit_Plan.md), [scores.csv](Tamanna_task_2/Plan_4/results/TaskA3-RescueNet-area/scores.csv)).
+  - **A3-0 (3 Dec, 17.4 min CPU, 19/19 checks):** `tamannamou123/rescuenet-area` built and verified (`3,513` train, `425` val, `436` test with `174` holding a destroyed building, `120` gap photos dropped; `0` of `436` test photos overlap train or val; `0` of `425` val photos overlap train; `4,044/4,044` train/val arrays match A2-0).
+  - **A3-1 (6 Dec, Kaggle `acc4` Tesla T4, 5/5 checks):** 1-epoch smoke test passed (`2.0` min, `1.01` min/epoch), followed by the full 40-epoch run (`42.0` min, `0.97` min/epoch; total `~0.73` GPU h). Chosen epoch **31 of 40** (`a3_chosen.pth`, MD5 `d7682e66df1b4ef5b2cd209dab269989`; val TTA building IoU `0.6477`, destroyed IoU `0.0750`, mIoU `0.4713`, score `0.3263` on the low-destruction south-east validation zone).
+  - **A3-2 (6 Dec, Kaggle `acc4` CPU, 22.3 min, 9/9 checks including `0.00000%` pixel diff against A2-2 on the 46 shared test photos):** scored once on the 436 held-out north-west Mexico Beach photos (0.5 m, 8-view TTA):
+    - **A3 (unseen ground, decides):** Building IoU **`0.5343`** (bar `>= 0.47`, **met**), Destroyed IoU **`0.4115`** (bar `>= 0.23`, **met**), mIoU **`0.5246`**, Intact `0.2925`, Damaged `0.4521`, Destroyed recall `0.5742`, precision `0.5923` (std: building `0.5064`, destroyed `0.3923`, mIoU `0.4975`).
+    - **References on the exact same 436 photos (TTA):** R9 zero-shot `0.2401` building / `0.1481` destroyed / `0.3500` mIoU (A3 gains `+0.2942` / `+0.2634` / `+0.1746`); A2 seen ground `0.6546` building / `0.5400` destroyed / `0.6642` mIoU (seen-ground overlap worth `+0.1203` / `+0.1284` IoU).
+    - **Honest check vs pre-run expectation:** passes both bars; destroyed IoU (`0.4115`) landed inside `[0.30, 0.55]`; building IoU (`0.5343`) landed `0.0157` below `[0.55, 0.72]` and `-0.1203` below A2 (wider than `0.02-0.10`). Caveat stays explicit: same storm (Hurricane Michael, hardest-hit end of town), not a new event. Numbers-only CSVs/JSONs saved in `Plan_4/results/TaskA3-*` (zero RescueNet photos/masks) and synced across all trackers, docs, and CVPR paper Table 5 + `main.tex`.
 - **6 Dec: Ridita's Layer 3 (step 3a + step 3c) verified; closes cleanly as a negative result** ([README](Layer3_Task/README.md), [step 3c rule tests](Layer3_Task/results/step3c-ip2p/rule_tests.csv), [picture scores](Layer3_Task/results/step3c-scores/set_scores.csv); commits `08b436def` and `5c94f8783`).
   - **Training (`step3a`) and generation (`step3a-generate`):** `timbrooks/instruct-pix2pix` (UNet 859.5M params) trained 10 epochs (`57,980` pairs, 58 chunks) in `772.2` min across 2 T4 sessions (`10.12` GB peak, all losses finite, 6/6 checks passed). Generated `645` PNGs in `176.3` min (`14.01` s/pic, zip `1,118.2` MB, 6/6 checks passed; PSNR `15.68` vs copy `18.24`, SSIM `0.4030` vs `0.4588`, LPIPS `0.5773` vs `0.4620`).
   - **R11 scoring (`step3c-ip2p`):** zip SHA-256 matches generation identically; 5/5 checks passed; `R11 real`, `R11 copy` and `R9` match `step2b/per_pair.csv` identically on `1,290/1,290` rows each. On the 605 clean pairs (TTA): mIoU **`0.3816`**, Destroyed IoU **`0.0927`**, Building IoU `0.3316`, Turkey mIoU `0.2221` (copy `0.2729`, R9 `0.3860`). **Fails all three tests:** Test 1 `0.3816 < 0.5604`; Test 2 minus R9 `-0.1586` (95% CI `-0.1773` to `-0.1386`); Test 3 minus `copy` `-0.0230` (95% CI `-0.0422` to `-0.0009`).
@@ -1304,11 +1308,11 @@ At the measured rate that's about a week of GPU time, and up to 120 hours a week
 
 Every notebook run so far, on Kaggle or on your PC, and every planned run. Updated with each change; details under "Needs you now" and in the task tables.
 
-**Running now** (6 Dec): `tamannamou123/taska-a3-1-finetune-r9-area` full 40-epoch run on Kaggle `acc4` (Tesla T4) on Tamanna's behalf (1-epoch smoke test passed: 5/5 checks, `1.01` min/epoch, ~41 min projected), followed by A3-2 on CPU. Weekly GPU quotas reset Sat 5 Dec (acc1 45.00 h; acc2-acc5 30.00 h each).
+**Running now** (6 Dec): none (all five Kaggle accounts idle; weekly GPU quotas reset Sat 5 Dec: acc1 45.00 h, acc2/acc3/acc5 30.00 h, acc4 ~29.2 h left after A3-1).
 
 **Done on Kaggle (teammates, verified 6 Dec):**
+- Tamanna's Task A3 (`tamannamou123/taska-a3-0-area-split` 17.4 min CPU, 19/19 checks; `taska-a3-1-finetune-r9-area` 2.0 min smoke + 42.0 min full T4, 5/5 checks, epoch 31; `taska-a3-2-test-area-once` 22.3 min CPU, 9/9 checks): **A3 PASSES both bars on unseen ground** (436 held-out photos, 0 overlap: TTA building IoU `0.5343` vs `0.47`, destroyed IoU `0.4115` vs `0.23`, mIoU `0.5246`; vs R9 `0.2401`/`0.1481`, A2 `0.6546`/`0.5400`). [README](Tamanna_task_2/Plan_4/TaskA3_AreaSplit_README.md).
 - Ridita's Layer 3 step 3a (`riditaafrin/layer3-step3a-ip2p-train`, 2 T4 sessions, 772.2 min), generation (176.3 min), step 3c scoring (51.3 min) and picture diagnostics (38.7 min): mIoU `0.3816`, fails all three tests; Layer 3 closed.
-- Tamanna's Task A3-0 (`tamannamou123/taska-a3-0-area-split`, 3 Dec, 17.4 min CPU): `tamannamou123/rescuenet-area` ready, 19/19 checks passed, 0 overlaps across zones.
 
 **Done on Kaggle, 23–24 Nov, with the overflow fix** (both smoke tests sat queued 15:12–23:15: Kaggle had no T4s on any account)
 
@@ -1434,12 +1438,12 @@ Read-only checks also ran on your PC: the Turkey and counting breakdowns, dry ru
 ## Needs you now
 
 - **9. Open on 6 Dec.**
-  - **Tamanna's Task A3:** A3-1 launched on `acc4` on her behalf (smoke test -> full 40-epoch run -> A3-2 CPU test). Send her the status message so she does not start a duplicate run; once A3-2 finishes, log final unseen-ground numbers before today's paper freeze.
-  - **Website prototype 2 & helper `/report`:** pick among the three home-page looks (`?look=a/b/c` in `T3_Website_v2/`) and finish `/report` + "Try it" switches (per [Handoff_Plan_4Dec.md](Handoff_Plan_4Dec.md)).
-  - **Paper freeze (Sun 6 Dec) & final deliverables (Tue 8 Dec):** Ridita's Layer 3 negative results are already synced into all docs and `tab5_negative_results.tex`; finalize prose, slides and A0 poster once A3-2 finishes.
-  - **Git push:** commit and push the 6 Dec doc/paper updates once reviewed.
+  - **Tamanna's Task A3 (CLOSED 6 Dec):** A3-1 (42.0 min T4, epoch 31) and A3-2 (22.3 min CPU, 9/9 checks) completed on `acc4`: **A3 PASSES both bars on unseen ground** (`0.5343` building IoU, `0.4115` destroyed IoU, `0.5246` mIoU). Numbers-only outputs, README, trackers, docs and `tab5_negative_results.tex` are updated; send Tamanna her completion note.
+  - **Website prototype 2 & helper `/report`:** pick visual direction for `T3_Website_v2/` and finish `/report` + "Try it" switches (per [Handoff_Plan_4Dec.md](Handoff_Plan_4Dec.md)).
+  - **Paper freeze (Sun 6 Dec) & final deliverables (Tue 8 Dec):** ALL experimental numbers (including Ridita's Layer 3 negative result and Tamanna's A3 unseen-ground pass) are now finalized and synced into docs and paper tables; finish paper prose, slides and A0 poster.
+  - **Git push:** commit and push the 6 Dec Task A3 outputs and doc/paper updates once reviewed.
 
-- **8. Open on 3 Dec.** *(Closed 3-6 Dec: 0.4477 docs update pushed; plan saved; seed 42 kept; Ridita's Layer 3 finished and verified 6 Dec; Tamanna's A3 running on `acc4` 6 Dec.)*
+- **8. Open on 3 Dec.** *(Closed 3-6 Dec: 0.4477 docs update pushed; plan saved; seed 42 kept; Ridita's Layer 3 closed 6 Dec; Tamanna's A3 completed and passed 6 Dec.)*
   - **The docs update** with 0.4477 and 2 Dec's results (step 7b, seed 7, A2's caveat): README, the website's facts, the paper's Table 1 and Figure 1, and the core docs. The slides and posters wait until next week.
   - **Plan questions 3–5:** phones over the laptop's Wi-Fi (recommended: yes, after the helper); the drone mode (recommended: wait for Tamanna's split by area); the plan saved as `System_Architecture_Plan.md` (recommended: yes).
   - **The paper's seed choice** (recommended: seed 42 as the system's model, both seeds and their mean reported).

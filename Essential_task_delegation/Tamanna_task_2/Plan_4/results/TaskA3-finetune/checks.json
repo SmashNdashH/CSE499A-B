@@ -1,0 +1,22 @@
+{
+ "train_data": {
+  "passed": true,
+  "detail": "3513 photos at 0.5 m, the train zone of zones.csv, each mask its photo's size, classes 0-3"
+ },
+ "val_data": {
+  "passed": true,
+  "detail": "425 photos at 0.5 m, the val zone of zones.csv, each mask its photo's size, classes 0-3"
+ },
+ "area_split_checked": {
+  "passed": true,
+  "detail": "all 19 of A3-0's checks passed, including zero overlap between the zones"
+ },
+ "r9_checkpoint": {
+  "passed": true,
+  "detail": "/kaggle/input/datasets/abrarmohammedtanzim/disasterm3-r11-r9-checkpoints/R9/final_model.pth: 130,440,207 bytes, MD5 06222115c3a7c1a819295b6b20031a69 (the file A1 scored)"
+ },
+ "r9_loads": {
+  "passed": true,
+  "detail": "R9's weights load into a 3-channel U-Net with every key matched"
+ }
+}

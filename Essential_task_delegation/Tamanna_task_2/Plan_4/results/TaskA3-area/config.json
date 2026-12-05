@@ -1,0 +1,104 @@
+{
+ "task": "Plan 4, Task A3, step A3-0 (the split by area)",
+ "area_rule": {
+  "origin_lat": 29.9457,
+  "origin_lon": -85.4126,
+  "axis_bearing_deg": 302.0,
+  "test_from_m": 1394.0,
+  "val_to_m": -1180.0,
+  "gap_margin_m": 10.0,
+  "expected_photos": {
+   "test": [
+    431,
+    441
+   ],
+   "val": [
+    420,
+    430
+   ],
+   "train": [
+    3508,
+    3518
+   ]
+  },
+  "min_test_destroyed_photos": 150
+ },
+ "zones": {
+  "train": {
+   "photos": 3513,
+   "from_rescuenet_split": {
+    "train": 2807,
+    "val": 359,
+    "test": 347
+   },
+   "photos_holding": {
+    "no damage": 1514,
+    "minor damage": 1317,
+    "major damage": 937,
+    "total destruction": 672
+   }
+  },
+  "val": {
+   "photos": 425,
+   "from_rescuenet_split": {
+    "train": 348,
+    "val": 36,
+    "test": 41
+   },
+   "photos_holding": {
+    "no damage": 246,
+    "minor damage": 238,
+    "major damage": 140,
+    "total destruction": 44
+   }
+  },
+  "test": {
+   "photos": 436,
+   "from_rescuenet_split": {
+    "train": 347,
+    "val": 43,
+    "test": 46
+   },
+   "photos_holding": {
+    "no damage": 102,
+    "minor damage": 118,
+    "major damage": 76,
+    "total destruction": 174
+   }
+  },
+  "gap_test": {
+   "photos": 45,
+   "from_rescuenet_split": {
+    "train": 34,
+    "val": 4,
+    "test": 7
+   },
+   "photos_holding": {
+    "no damage": 20,
+    "minor damage": 16,
+    "major damage": 8,
+    "total destruction": 5
+   }
+  },
+  "gap_val": {
+   "photos": 75,
+   "from_rescuenet_split": {
+    "train": 59,
+    "val": 7,
+    "test": 9
+   },
+   "photos_holding": {
+    "no damage": 20,
+    "minor damage": 22,
+    "major damage": 27,
+    "total destruction": 10
+   }
+  }
+ },
+ "overlap_check": {
+  "test_photos_overlapping_train_or_val": 0,
+  "val_photos_overlapping_train": 0,
+  "code": "A2-3's overlap(): share of a photo's 0.5 m grid inside another photo's ground"
+ },
+ "minutes": 17.4
+}

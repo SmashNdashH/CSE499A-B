@@ -1,0 +1,148 @@
+{
+ "task": "Plan 4, Task A3, step A3-1 (split by area)",
+ "smoke_test": true,
+ "gpu": "Tesla T4",
+ "epochs_run": 1,
+ "epochs_planned": 1,
+ "training_complete": true,
+ "minutes_per_epoch": 1.01,
+ "notebook_minutes": 2.0,
+ "rule_for_the_choice": "highest min(building IoU / 0.47, destroyed IoU / 0.23) on validation at 0.5 m with TTA; ties to the higher mIoU; epoch 0 (R9 unchanged) is reference only",
+ "chosen_epoch": 1,
+ "chosen_val": {
+  "std_miou": 0.42432966892718366,
+  "std_building_iou": 0.5484201320401437,
+  "std_intact_iou": 0.33271891038381446,
+  "std_damaged_iou": 0.33737579093309455,
+  "std_destroyed_iou": 0.08665125046744003,
+  "std_destroyed_recall": 0.3049936873773592,
+  "tta_miou": 0.467205417888289,
+  "tta_building_iou": 0.6053320663763881,
+  "tta_intact_iou": 0.4337928153717517,
+  "tta_damaged_iou": 0.37779731443968256,
+  "tta_destroyed_iou": 0.10433853153176892,
+  "tta_destroyed_recall": 0.30679345636223526,
+  "score": 0.4536457892685605
+ },
+ "chosen_val_confusion_tta": [
+  [
+   7359895,
+   44511,
+   104225,
+   53482
+  ],
+  [
+   40674,
+   170314,
+   77526,
+   2469
+  ],
+  [
+   100001,
+   56879,
+   218303,
+   16283
+  ],
+  [
+   20949,
+   243,
+   4614,
+   11421
+  ]
+ ],
+ "r9_unchanged_val": {
+  "epoch": 0,
+  "lr": null,
+  "train_loss": null,
+  "train_min": null,
+  "val_min": 0.6,
+  "std_miou": 0.3870979176910362,
+  "std_building_iou": 0.36431024125696565,
+  "std_intact_iou": 0.384478144513819,
+  "std_damaged_iou": 0.2518610231308139,
+  "std_destroyed_iou": 0.023668817862289037,
+  "std_destroyed_recall": 0.33663738684279243,
+  "tta_miou": 0.4045027508605995,
+  "tta_building_iou": 0.405674246469135,
+  "tta_intact_iou": 0.40851645421958815,
+  "tta_damaged_iou": 0.27321867123863924,
+  "tta_destroyed_iou": 0.03024468328378618,
+  "tta_destroyed_recall": 0.3552797700592701,
+  "score": 0.1314986229729834
+ },
+ "checkpoint": "/kaggle/working/TaskA3-finetune/a3_chosen.pth",
+ "checkpoint_bytes": 130439435,
+ "checkpoint_md5": "aca4a17dddab991b54b183103a771d66",
+ "zones": {
+  "train": {
+   "photos": 3513,
+   "from_rescuenet_split": {
+    "train": 2807,
+    "val": 359,
+    "test": 347
+   },
+   "photos_holding": {
+    "no damage": 1514,
+    "minor damage": 1317,
+    "major damage": 937,
+    "total destruction": 672
+   }
+  },
+  "val": {
+   "photos": 425,
+   "from_rescuenet_split": {
+    "train": 348,
+    "val": 36,
+    "test": 41
+   },
+   "photos_holding": {
+    "no damage": 246,
+    "minor damage": 238,
+    "major damage": 140,
+    "total destruction": 44
+   }
+  },
+  "test": {
+   "photos": 436,
+   "from_rescuenet_split": {
+    "train": 347,
+    "val": 43,
+    "test": 46
+   },
+   "photos_holding": {
+    "no damage": 102,
+    "minor damage": 118,
+    "major damage": 76,
+    "total destruction": 174
+   }
+  },
+  "gap_test": {
+   "photos": 45,
+   "from_rescuenet_split": {
+    "train": 34,
+    "val": 4,
+    "test": 7
+   },
+   "photos_holding": {
+    "no damage": 20,
+    "minor damage": 16,
+    "major damage": 8,
+    "total destruction": 5
+   }
+  },
+  "gap_val": {
+   "photos": 75,
+   "from_rescuenet_split": {
+    "train": 59,
+    "val": 7,
+    "test": 9
+   },
+   "photos_holding": {
+    "no damage": 20,
+    "minor damage": 22,
+    "major damage": 27,
+    "total destruction": 10
+   }
+  }
+ }
+}

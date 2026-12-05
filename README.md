@@ -70,12 +70,12 @@ Each point below is new against the DisasterM3 paper (the NeurIPS 2025 benchmark
   - **The check:** our rerun of the untrained model reproduces the paper's score (26.55 against 26.25).
 
   Sources: [diagnosis](Essential_task_delegation/Champion_Task/L2-step2-results/fp16-diagnostic/L2S2b/README.md), [rerun](Essential_task_delegation/Champion_Task/L2-step6-results/full-B-fix/L2S6B/README.md).
-- **From satellite to drone photos in under one GPU hour.**
-  - Fine-tuned for 0.8 GPU hours at 0.5 m per pixel, our satellite U-Net passes both bars on RescueNet's drone photos.
-  - Building IoU is **0.738** and destroyed-building IoU **0.559**, up from 0.318 and 0.099.
-  - **What it shows, and what it doesn't:** RescueNet's official test photos come from the same storm and drone flights as its training photos. A GPS check found that 449 of the 450 show ground the training or validation photos also show. So this shows the map adapts to a drone camera and scale, not that it works on unseen ground; a split by area of the town tests that next.
+- **From satellite to drone photos on unseen ground in under one GPU hour.**
+  - Fine-tuned for 0.73 GPU hours at 0.5 m per pixel on a geographic split of Mexico Beach (**Task A3**, 0 overlapping photos across train, validation and test), our satellite U-Net passes both bars on **unseen ground** (436 held-out north-west photos): building IoU **0.534** (bar 0.47; up from 0.240 zero-shot R9) and destroyed-building IoU **0.412** (bar 0.23; up from 0.148), mIoU **0.525**.
+  - On RescueNet's official split (**A2**, where a GPS check A2-3 found 449 of 450 test photos overlap seen training or validation ground), the same fine-tune scores **0.738** building IoU and **0.559** destroyed IoU (and **0.655** / **0.540** on A3's exact 436 photos), quantifying the seen-ground overlap lift at roughly 0.12 IoU.
+  - **What remains out of scope:** A3 tests unseen streets within the same storm (Hurricane Michael, hardest-hit part of town, 40% holding destroyed buildings), not a new storm or city.
 
-  Source: [A2, with the GPS check (A2-3)](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md).
+  Sources: [A3 unseen-ground results](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA3_AreaSplit_README.md), [A2 with GPS overlap check (A2-3)](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md).
 
 ### Model design
 
@@ -279,7 +279,7 @@ This section is the consolidated record: every step we took, what it scored, wha
 | 11 | Mixing the two maps (E7, 19 Nov) | Five ways to combine the U-Net and find-then-grade, chosen on validation before the test | **C4 (U-Net on xBD-style photos, find-then-grade on the others): 0.3501** validation, **0.4296** on the 2,007 unseen test pairs | U-Net alone 0.3984, find-then-grade alone 0.3898 (test) | **C4 is the system's damage map** (table below) |
 | 12 | Field formats (L1, L1b, L1c) | ONNX, 8-bit with the first and last layers kept full precision | 33 MB, 1.6–1.8 s per photo on a CPU, loss ≤ 0.0014 destroyed IoU; 100% pixel match in a browser | Full precision | **The 8-bit U-Net is the field and browser model** |
 | 13 | A laptop with no GPU (L3 step 8, 30 Nov) | C4's full map (SAM 3 + grader) on a laptop CPU | 163.7 s per photo, 6.85 GB at peak; 7 of 8 outline sets match the GPU's | n/a | C4 can run with no GPU, slowly; the 8-bit U-Net stays the fast map |
-| 14 | Drone photos (Task A, 1–2 Dec) | The after-only U-Net (R9) on RescueNet's 450 drone test photos, shrunk to 0.5 m per pixel (A1); then R9 fine-tuned on RescueNet's 3,595 training photos at 0.5 m (A2) | A1: building IoU **0.318**, destroyed **0.099**. A2: **0.738** and **0.559** | Bars fixed before the run: 0.47 and 0.23 | **R9 doesn't transfer as it is, but a 0.8 GPU-hour fine-tune passes both bars** on RescueNet's official split: the same storm and drone flights. A GPS check (A2-3) found 449 of the 450 test photos show ground the training or validation photos also show, so it shows adaptation to the drone camera and scale on seen ground, not unseen ground; a split by area is next ([A1](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md), [A2](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md)) |
+| 14 | Drone photos (Task A, 1-6 Dec) | The after-only U-Net (R9) on RescueNet's drone photos at 0.5 m: zero-shot (A1), fine-tuned on RescueNet's official split (A2), GPS overlap check (A2-3), and fine-tuned on a strict geographic area split with 10 m gap and 0 overlap (A3, 436 held-out north-west photos) | A1: building IoU **0.318**, destroyed **0.099**. A2 (official split, seen ground): **0.738** and **0.559**. **A3 (unseen ground, 436 photos): building IoU 0.5343, destroyed IoU 0.4115, mIoU 0.5246** (vs R9 0.2401 / 0.1481 and A2 0.6546 / 0.5400 on the same 436 photos) | Bars fixed before A1: 0.47 and 0.23 | **A3 passes both bars on unseen ground** (0.73 GPU h on a T4, epoch 31 of 40, 0 overlapping test photos). Shows adaptation to straight-down drone imagery on unseen streets within the same storm; seen-ground overlap in A2 added ~0.12 IoU ([A1](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md), [A2/A2-3](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md), [A3](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA3_AreaSplit_README.md)) |
 | 15 | Generated before-photos (Layer 3, closed 6 Dec) | When no before-photo exists, generate one with pix2pix (step 2b) or fine-tuned InstructPix2Pix (step 3a, 10 epochs / 57,980 pairs); also tested VAE round-trip (3.0) and real-except-damage ceiling (2c) | VAE check: 0.5755 mIoU; edited ceiling: 0.5334; pix2pix: **0.4216**; fine-tuned InstructPix2Pix: **0.3816** mIoU, **0.0927** destroyed IoU (fails all three tests: -0.1586 vs R9, -0.0230 vs copy) | Bar 0.5604; R9 (no before-photo) 0.5402; copy 0.4046 | **Closed (negative result):** system stays on R9 when no before-photo exists; paid CraftX run (step 3b) cancelled ([step 3c](Essential_task_delegation/Layer3_Task/results/step3c-ip2p/rule_tests.csv), [scores](Essential_task_delegation/Layer3_Task/results/step3c-scores/set_scores.csv)) |
 | 16 | One grader made of three (E8, 2 Dec) | Each building graded by the average of the three graders' probabilities, instead of three separate maps. Also tried: the U-Net's vote inside each outline, and leaning on neighbouring buildings | **0.3626** on validation, **0.4379** on the 2,007 unseen test pairs (+0.0084; 95% of 10,000 redraws +0.005 to +0.012); Turkey 0.323 → 0.355 | C4 as before: 0.3501 and 0.4296 | **Adopted on 2 Dec**, with no training; replaced the same evening by step 17. The U-Net's vote and the neighbours added nothing beyond it ([E8](Essential_task_delegation/Champion_Task/E8-results/README.md)) |
 | 17 | Graders that see more (R16c step 9, 2 Dec) | Three new graders: a Siamese ResNet-50 (instead of ResNet-18) on 160 px crops with 96 px of each building's surroundings (instead of 128 and 32), averaged; also all six graders averaged | **0.3905** on validation, **0.4477** on the 2,007 unseen test pairs (+0.0098; 95% of 10,000 redraws +0.001 to +0.020); Turkey 0.355 → 0.376; all six averaged 0.3819 on validation | Step 16: 0.3626 and 0.4379 | **Adopted: C4's grading since 2 Dec**, 3.9 GPU h of training ([step 9](Essential_task_delegation/Champion_Task/R16c-results/step9/compare/README.md)) |
@@ -489,30 +489,35 @@ On a 4-thread CPU with no GPU, 645 validation pairs without TTA; time is the med
 </details>
 
 <details>
-<summary><b>Step 14 · Drone photos: R9 on RescueNet's 450 test photos, as it is (A1, 1 Dec) and fine-tuned (A2, 2 Dec)</b></summary>
+<summary><b>Step 14 · Drone photos: R9 on RescueNet zero-shot (A1, 1 Dec), fine-tuned on seen ground (A2/A2-3, 2-3 Dec), and fine-tuned on unseen ground (A3, 3-6 Dec)</b></summary>
 
-| Scale | Building IoU | Destroyed IoU | mIoU | Destroyed recall |
+| Run and test set (0.5 m per pixel, 8-view TTA unless noted) | Building IoU | Destroyed IoU | mIoU | Destroyed recall |
 |---|---|---|---|---|
-| **A2, R9 fine-tuned on RescueNet: 0.5 m per pixel, TTA** | **0.7382** | **0.5594** | 0.6626 | 0.7185 |
+| **A3, R9 fine-tuned on area split: 436 held-out unseen-ground photos (decides)** | **0.5343** | **0.4115** | **0.5246** | **0.5742** |
+| A3 on same 436 photos (standard, no TTA) | 0.5064 | 0.3923 | 0.4975 | 0.5904 |
+| A2 on same 436 photos (seen-ground reference) | 0.6546 | 0.5400 | 0.6642 | 0.7256 |
+| R9 zero-shot on same 436 photos (reference) | 0.2401 | 0.1481 | 0.3500 | 0.6729 |
+| **A2, R9 fine-tuned on RescueNet official split: 450 test photos (449 overlap)** | **0.7382** | **0.5594** | 0.6626 | 0.7185 |
 | A2, the same predictions scored at the masks' full size | 0.7430 | 0.5622 | n/a | n/a |
 | A2 at 1.25 m per pixel (decides nothing) | 0.3233 | 0.1102 | n/a | n/a |
-| **A1, R9 as it is: 0.5 m per pixel, TTA (the rule)** | **0.3182** | **0.0994** | 0.3649 | 0.5773 |
+| **A1, R9 as it is: 450 test photos (zero-shot rule)** | **0.3182** | **0.0994** | 0.3649 | 0.5773 |
 | Same predictions scored at the masks' full size | 0.3152 | 0.1000 | n/a | n/a |
 | 1.25 m per pixel (decides nothing) | 0.1147 | 0.0518 | n/a | n/a |
-| **Bars, fixed before the run** (80% of clean validation) | 0.47 | 0.23 | n/a | n/a |
+| **Bars, fixed before A1** (80% of clean validation) | 0.47 | 0.23 | n/a | n/a |
 | R9 on clean validation, for scale | 0.5905 | 0.2874 | 0.5402 | n/a |
 
 **A1:** the main error is background called destroyed, on 4.5 times the truly destroyed area (precision 0.11). Source: [Task A results](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md).
 
-**A2:**
-- **The recipe:** R9's recipe, started from R9's own weights, on RescueNet's 3,595 training photos at 0.5 m per pixel, with 128 px crops.
-- **The epoch:** chosen on the 449 validation photos by a rule fixed before the run: epoch 38 of 40, with building IoU 0.7321 and destroyed IoU 0.4702. The test was then scored once.
-- **Duplicates:** no photo is pixel-identical across or within the splits.
-- **The damage grades:** all three score about the same (intact 0.554, damaged 0.563, destroyed 0.559). The main error is intact called damaged, on 24% of intact pixels.
-- **Cost:** 0.8 GPU hours on a T4.
-- **The caveat (checked by A2-3, 3 Dec):** train and test come from the same storm and the same drone flights. A GPS overlap check (A2-3) found that 449 of the 450 test photos overlap ground seen in training or validation (421 completely), so A2 measures adaptation to the drone camera and scale on seen ground, not unseen ground. A split by area of the town (A3) was built in A3-0 (3 Dec, 0 overlaps across zones) and A3-1 is running on Kaggle (6 Dec).
+**A2 & A2-3 (official split, seen ground):**
+- **The recipe:** R9's recipe, started from R9's own weights, on RescueNet's 3,595 training photos at 0.5 m per pixel, with 128 px crops (0.8 GPU hours on a T4, epoch 38 of 40, 0 pixel-identical duplicates).
+- **The caveat (checked by A2-3, 3 Dec):** train and test come from the same storm and drone flights; a GPS overlap check found 449 of 450 test photos overlap ground seen in training or validation (421 completely), so A2 measures adaptation on seen ground, not unseen ground. Source: [Task A2 results](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md).
 
-Source: [Task A2 results](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md).
+**A3 (geographic area split, unseen ground, completed 6 Dec):**
+- **The split (A3-0, 3 Dec, 19/19 checks):** north-west end of Mexico Beach held out as test (436 photos, 174 holding a destroyed building), south-east end as validation (425 photos), middle as train (3,513 photos), with 10 m safety buffers dropping 120 photos so **0 of 436 test photos overlap train or validation** and 0 of 425 validation photos overlap train.
+- **Training & test (A3-1 & A3-2, 6 Dec, 0.73 GPU h T4 + 22.3 min CPU, all checks passed):** same recipe as A2; chosen epoch **31 of 40** on validation (`0.6477` building IoU, `0.0750` destroyed IoU on the low-destruction south-east zone). Scored once on the 436 held-out photos: **passes both bars** (`0.5343 >= 0.47` building IoU, `0.4115 >= 0.23` destroyed IoU, `0.5246` mIoU), gaining `+0.294` building and `+0.263` destroyed IoU over zero-shot R9 (`0.2401` / `0.1481`), while trailing seen-ground A2 (`0.6546` / `0.5400`) by `0.120` / `0.128` IoU.
+- **Pre-run check & remaining scope:** destroyed IoU (`0.4115`) landed inside the pre-run `0.30-0.55` expectation; building IoU (`0.5343`) landed `0.0157` below `0.55-0.72` (45.3% of true intact pixels were graded damaged). Tests unseen streets within the same storm (hardest-hit end of town, 40% holding destroyed buildings), not a new storm.
+
+Source: [Task A3 results](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA3_AreaSplit_README.md).
 </details>
 
 <details>
@@ -984,9 +989,9 @@ The five events the segmenter never saw: 0.869 overall, 0.756 on photos with des
 - **Reinforcement learning for counting:** two runs; the model learned to guess toward the middle.
   - Because the reward gave partial credit for near misses, so shifting answers toward typical values paid off: the mean error fell from 4.20 to 3.54, even as exact counts fell from 22.6% to 13.7%.
   - And 501 of 935 question groups taught it nothing, because all eight answers in each scored the same ([L2 step 5b](Essential_task_delegation/Champion_Task/L2-step5-results/b-full/L2S5B/README.md)).
-- **Drone photos:** the satellite U-Net doesn't transfer to them as it is. Fine-tuned on RescueNet's drone photos it passes both bars, within the same storm (step 14).
-  - Because it had only ever seen satellite photos: on drone photos it called large areas of background destroyed, 4.5 times the truly destroyed area.
-  - 0.8 GPU hours of training on drone photos then taught it the difference.
+- **Drone photos:** the satellite U-Net doesn't transfer to them as it is (A1: `0.318` building / `0.099` destroyed IoU). Fine-tuned on RescueNet's drone photos it passes both bars on both RescueNet's official split (A2: `0.738` / `0.559`, seen ground) and a strict zero-overlap geographic split (A3: `0.5343` / `0.4115`, unseen ground, step 14).
+  - Zero-shot, it called large areas of drone background destroyed (4.5x truly destroyed area in A1; 3.4x on A3's held-out zone).
+  - Under 0.8 GPU hours of fine-tuning reduced false destroyed background by 9.5x on unseen streets (`1.24M -> 130k` px) and raised unseen-ground building/destroyed IoU by `+0.294` / `+0.263`, while showing seen-ground overlap accounts for ~`0.12` IoU.
 - **Generated before-photos when none exist (Layer 3):** both pix2pix (`0.4216` mIoU) and fine-tuned InstructPix2Pix (`0.3816` mIoU, `0.0927` destroyed IoU) failed all pre-registered decision tests against the `0.5604` bar and our after-only U-Net R9 (`0.5402` mIoU).
   - Because the diffusion model smeared intact areas as well as damaged ones (L1 share recovered `-0.4526` away from damage, KID `0.0373` vs `0.0030` for simply copying the after-photo), so InstructPix2Pix actually scored `-0.0230` mIoU below copying the after-photo (`0.4046`, 95% CI `-0.0422` to `-0.0009`).
   - Even an edited ceiling that kept every intact pixel real (step 2c, `0.5334`) stayed below R9, so when no before-photo exists the system uses R9 directly ([step 3c](Essential_task_delegation/Layer3_Task/results/step3c-ip2p/rule_tests.csv), [image scores](Essential_task_delegation/Layer3_Task/results/step3c-scores/set_scores.csv)).
@@ -997,7 +1002,7 @@ The five events the segmenter never saw: 0.869 overall, 0.756 on photos with des
 
 - **The system on a laptop:** the 4-bit 7B report chain is proved on a laptop CPU (45-50 min per pair, 244 numbers with 0 wrong, unsourced or misused; [t2_laptop](Essential_task_delegation/Offline_RAG_KR2/results/t2_laptop/t2_laptop/README.md)), and the local helper's `/status`, `/map` and `/ask` endpoints work (`249/249` exact grades). Remaining: `/report` background job and the "Try it" switches.
 - **The website's second version:** home page rebuilt with three candidate looks awaiting design pick, plus the helper's switches on "Try it", large photos cut into tiles, and our own 12 reports on the Reports page. The first version stays as it is.
-- **Drone photos on unseen ground (Task A3):** RescueNet split by area of the town (A3-0 done 3 Dec, 19/19 checks, 0 overlaps across zones); A3-1 1-epoch smoke test passed 6 Dec on Kaggle `acc4` (5/5 checks, `1.01` min/epoch on Tesla T4) and full 40-epoch run (~41 min) is running, followed by A3-2 once on the 436 held-out photos.
+- **Drone photos on unseen ground (Task A3, DONE 6 Dec):** passed both pre-registered bars on the 436 held-out north-west Mexico Beach photos (0 overlap with train/val): TTA building IoU `0.5343` (bar `0.47`), destroyed IoU `0.4115` (bar `0.23`), mIoU `0.5246` ([TaskA3_AreaSplit_README.md](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA3_AreaSplit_README.md)). All Kaggle experimental runs for the paper freeze are now complete.
 - **The CVPR-style paper, slides, A0 poster, website and app:** paper numbers close 6 Dec; all final deliverables due 8 Dec.
 
 ---
