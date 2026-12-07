@@ -114,6 +114,59 @@ Total GPU notebook time: **44.0 min (~0.73 GPU hours)** against the plan's 0.75 
 
 **Licence and privacy:** numbers only. No RescueNet photo, mask, or derived image is committed to git or placed on the website. The arrays (`tamannamou123/rescuenet-area`) and checkpoint (`a3_chosen.pth`) remain private on Kaggle.
 
+## A3 with seed 7 (7 Dec)
+
+Asked in [Plan 5, task 1](../Plan_5/Plan_5_Brief.md): one seed can be lucky, so A3 ran again with a second seed. Abrar's script started it on 7 Dec, from copies of A3's two notebooks ([training](taska-a3-1s7-finetune-r9-area.ipynb), [test](taska-a3-2s7-test-area-once.ipynb)). I compared every code cell with A3's: only the seed (7 instead of 42), the output names and the expectation differ. Same zones, same recipe, same epoch rule, same bars.
+
+**Result: A3s7 fails.** It misses the building bar and passes the destroyed bar.
+
+**What I checked:**
+- All [5 training checks][s7ftchecks] and all [9 test checks][s7checks] passed, and neither [log][s7log1] ([test log][s7log2]) holds a failed check.
+- [choice.json][s7choice]: all 40 epochs ran ([43.7 min][s7choice] on a T4), and the epoch kept was **epoch [1][s7choice] of 40**. The test run scored that same checkpoint (its MD5 check passed).
+- [scores.csv][s7scores]: I recomputed building, destroyed and mean IoU from [confusion_A3_tta.csv][s7cmA3]. They match to 4 decimals.
+
+**Against the rule and the expectation, both fixed before the run** (in the [training notebook](taska-a3-1s7-finetune-r9-area.ipynb) and the [Plan 5 brief](../Plan_5/Plan_5_Brief.md)):
+
+| Fixed before the run | Result (436 held-out photos, 0.5 m, TTA) | Met? |
+|---|---|---|
+| **Rule:** building IoU at least 0.47 | [0.3851][s7scores] | **no** |
+| **Rule:** destroyed IoU at least 0.23 | [0.3267][s7scores] | yes |
+| Expected building IoU 0.50 to 0.57 | [0.3851][s7scores] | no (0.115 below) |
+| Expected destroyed IoU 0.36 to 0.46 | [0.3267][s7scores] | no (0.033 below) |
+
+**Both seeds and their mean** (the same 436 held-out photos, 0.5 m, TTA):
+
+| | Epoch kept | Building IoU | Destroyed IoU | mIoU |
+|---|---|---|---|---|
+| A3, seed 42 | [31][choice] of 40 | [0.5343][scores] | [0.4115][scores] | [0.5246][scores] |
+| A3s7, seed 7 | [1][s7choice] of 40 | [0.3851][s7scores] | [0.3267][s7scores] | [0.4347][s7scores] |
+| **Mean of the two seeds** | | **0.4597** | **0.3691** | **0.4796** |
+| Bars | | 0.47 | 0.23 | |
+
+- The mean misses the building bar too, by 0.010. Because A3s7 fails, the paper gives both seeds rather than the mean, as the rule fixed before the run said.
+- **Why seed 7 failed: the epoch rule kept a barely trained model.** The rule keeps the epoch with the highest min(building IoU ÷ 0.47, destroyed IoU ÷ 0.23) on the validation zone.
+  - In both seeds, destroyed IoU set that minimum on all 40 epochs ([seed 42][valcsv], [seed 7][s7val]), so building IoU never counted.
+  - The validation zone holds only 44 photos with a destroyed building, so its destroyed IoU stays between about 0.05 and 0.09 and moves by chance from epoch to epoch.
+  - Seed 7's epoch 1 beat epoch 16 by 0.0007 of validation destroyed IoU (0.0905 against 0.0898), while its validation building IoU was 0.3577 against 0.6510 ([val_per_epoch.csv][s7val]).
+  - The plan warned that this validation zone was weak ([section 3](TaskA3_AreaSplit_Plan.md#3-validation-from-the-training-side-only-with-its-own-gap)). This run shows how much that matters.
+- **What epoch 1 gets wrong on the held-out area:** it calls 265,474 background pixels intact buildings, against 11,722 for seed 42's epoch 31 ([seed 7][s7cmA3], [seed 42][cmA3]). That pulls its building precision from 0.685 to 0.492 and its intact IoU from 0.2925 to 0.1122.
+- A2's and R9's rows in the seed-7 run match A3's run to 4 decimals ([seed 7][s7scores], [seed 42][scores]). A2's TTA row differs only from the 6th decimal, from the CPU's arithmetic in the 8-view average.
+
+**What this means:** seed 42 shows that the recipe *can* clear both bars on unseen ground. It isn't reliable yet, because the epoch choice rests on a validation zone with too little destruction to measure. A fairer repeat needs a new rule, fixed before a new run: for example, a validation zone with more destroyed buildings, or keeping the last epoch. The held-out test zone must never be used to choose.
+
+**Files:** [results/TaskA3s7-finetune/](results/TaskA3s7-finetune/) ([choice.json][s7choice], [val_per_epoch.csv][s7val], [checks.json][s7ftchecks], [config.json][s7ftconfig]) and [results/TaskA3s7-RescueNet-area/](results/TaskA3s7-RescueNet-area/) ([scores.csv][s7scores], [confusion_A3_tta.csv][s7cmA3], [checks.json][s7checks], [config.json][s7config], and [Abrar's README][s7readme] with more of the epoch table). The checkpoint `a3s7_chosen.pth` stays private on Kaggle.
+
+[s7choice]: results/TaskA3s7-finetune/choice.json
+[s7val]: results/TaskA3s7-finetune/val_per_epoch.csv
+[s7ftchecks]: results/TaskA3s7-finetune/checks.json
+[s7ftconfig]: results/TaskA3s7-finetune/config.json
+[s7log1]: results/TaskA3s7-finetune/taska-a3-1s7-finetune-r9-area.log
+[s7log2]: results/TaskA3s7-RescueNet-area/taska-a3-2s7-test-area-once.log
+[s7scores]: results/TaskA3s7-RescueNet-area/scores.csv
+[s7cmA3]: results/TaskA3s7-RescueNet-area/confusion_A3_tta.csv
+[s7checks]: results/TaskA3s7-RescueNet-area/checks.json
+[s7config]: results/TaskA3s7-RescueNet-area/config.json
+[s7readme]: results/TaskA3s7-RescueNet-area/README.md
 [achecks]: results/TaskA3-area/checks.json
 [aconfig]: results/TaskA3-area/config.json
 [choice]: results/TaskA3-finetune/choice.json
