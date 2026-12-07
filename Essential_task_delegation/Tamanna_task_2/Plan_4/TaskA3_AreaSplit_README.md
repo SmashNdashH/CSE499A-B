@@ -1,5 +1,7 @@
 # Task A3 results: R9 fine-tuned on RescueNet with a split by area ("unseen ground")
 
+> **7 Dec, second seed:** the same recipe with seed 7 (A3s7) misses the building bar (0.3851 against 0.47; destroyed 0.3267 passes), because the epoch rule kept epoch 1 of 40. So the pass below holds for one of two seeds. See [A3s7 results](results/TaskA3s7-RescueNet-area/README.md).
+
 **Owner:** Tamanna (A3-0 run by Tamanna on 3 Dec; A3-1 smoke test, A3-1 full run and A3-2 test run on 6 Dec on Kaggle account `tamannamou123` on her behalf after Abrar's approval). **Plan:** [TaskA3_AreaSplit_Plan.md](TaskA3_AreaSplit_Plan.md). **Why:** A2 passed both bars on RescueNet's official split, but A2-3 found that 449 of the 450 test photos overlap ground seen in training or validation ([A2 README](TaskA2_FineTune_README.md)). A3 holds out one physical end of Mexico Beach with a 10 m gap so 0 test photos overlap any training or validation photo.
 
 - **A3-0 (area split, CPU):** [17.4 min][aconfig], all [19 checks passed][achecks].

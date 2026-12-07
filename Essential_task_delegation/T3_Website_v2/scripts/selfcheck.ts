@@ -3,11 +3,12 @@
 // so the site's table follows the same rules.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { buildingsFromMask } from '../src/core/buildings.ts';
+import { buildingsFromMask, mistakeKind } from '../src/core/buildings.ts';
 import { countsByClass, largestOfClass, withinOfDestroyed } from '../src/core/queries.ts';
-import { KNOWN_ERRORS, REPORT_NOTES, REPORTS } from '../src/core/reportNotes.ts';
+import { KNOWN_ERRORS, OUR_ERRORS, REPORT_NOTES, REPORTS } from '../src/core/reportNotes.ts';
 import { prettyEvent } from '../src/core/useGallery.ts';
-import { writtenSummary } from '../src/core/summary.ts';
+import { rangeSentence, writtenSummary } from '../src/core/summary.ts';
+import RANGES from '../src/data/count_ranges.json' with { type: 'json' };
 import { FULL_VIEW, MAX_ZOOM, centreOn, clampView, panBy, shows, zoomAt } from '../src/core/view.ts';
 
 const W = 200;
@@ -79,6 +80,17 @@ for (const [f, text] of Object.entries(reportText)) {
   spans.forEach((s, i) => assert.ok(i === 0 || spans[i - 1][1] <= s[0], `${f}: the marks "${spans[i - 1]?.[2]}" and "${s[2]}" overlap`));
 }
 
+// Our own reports' marks: the same two rules, per test pair.
+for (const [pair, errors] of Object.entries(OUR_ERRORS)) {
+  const texts = REPORTS.map(([f]) => fs.readFileSync(new URL(`../public/reports/c4/${pair}/${f}`, import.meta.url), 'utf8'));
+  for (const e of errors) assert.ok(texts.some((t) => t.includes(e.phrase)), `${pair}: the marked phrase "${e.phrase}" is in none of its reports`);
+  for (const text of texts) {
+    const spans = errors.flatMap((e) => [...text.matchAll(new RegExp(e.phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))].map((m) => [m.index, m.index + e.phrase.length, e.phrase] as const))
+      .sort((a, c) => a[0] - c[0]);
+    spans.forEach((s, i) => assert.ok(i === 0 || spans[i - 1][1] <= s[0], `${pair}: the marks "${spans[i - 1]?.[2]}" and "${s[2]}" overlap`));
+  }
+}
+
 // The written summary: its counts are the table's, and each hot spot counts the destroyed buildings near it.
 {
   assert.equal(writtenSummary([], null, true).found, 'The map finds no buildings on this photo.');
@@ -94,4 +106,18 @@ for (const [f, text] of Object.entries(reportText)) {
   assert.equal(writtenSummary(b, hs, true).limits.length, 3);
 }
 
-console.log('self-checks passed: building table, outlines, fixed queries, the map\'s view, event names, the reports\' marked phrases and the written summary');
+// H5's count ranges: count_ranges.sentence()'s wording, and each gallery entry's centres are its table's counts.
+assert.equal(rangeSentence(52, 9, 95, 'our two models disagree here; check this area by eye', 'building', 'destroyed'),
+  'About 52 destroyed buildings (likely 9 to 95). Our two models disagree here; check this area by eye.');
+assert.equal(rangeSentence(0, 0, 0, '', 'area', 'damaged'), 'No damaged areas found.');
+assert.equal(rangeSentence(1, 0, 3, '', 'area', 'destroyed'), 'About 1 destroyed area (likely 0 to 3).');
+for (const [id, r] of Object.entries(RANGES.pairs)) {
+  const c = countsByClass(JSON.parse(fs.readFileSync(new URL(`../public/data/${id}/methods/${RANGES.method}/buildings.json`, import.meta.url), 'utf8')));
+  assert.ok(r.destroyed[0] === c[3] && r.damaged[0] === c[2], `${id}: the range centres must be the table's counts`);
+}
+
+// Where the model was wrong: rows are the model's class 0 to 3, columns the truth's.
+assert.deepEqual([0, 1, 2, 3].map((p) => [0, 1, 2, 3].map((t) => mistakeKind(p, t))),
+  [[0, 3, 3, 3], [4, 1, 2, 2], [4, 2, 1, 2], [4, 2, 2, 1]], 'right grade 1, wrong grade 2, missed 3, false alarm 4');
+
+console.log('self-checks passed: building table, outlines, fixed queries, the map\'s view, event names, the reports\' marked phrases, the written summary, the count ranges and the mistake layer');

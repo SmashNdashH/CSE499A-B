@@ -1,0 +1,13 @@
+{
+  "what": "H5's frozen count ranges for the gallery pairs, copied from the validation run. Centre = R11's count on xBD photos, so they are shown only with the before-and-after map; the Turkey pair is left out because the site's find-then-grade table counts 2 destroyed where H5's grader count is 6.",
+  "source": "Essential_task_delegation/Tamanna_task_2/Plan_3/step3_results/ranges_val_per_photo.csv",
+  "method": "before-after-unet",
+  "unit": "area",
+  "pairs": {
+    "hurricane_harvey_00000472": { "destroyed": [0, 0, 7, ""], "damaged": [52, 0, 113, "our two models disagree here; check this area by eye"] },
+    "midwest_flooding_00000287": { "destroyed": [0, 0, 8, ""], "damaged": [8, 0, 20, "our two models disagree here; check this area by eye"] },
+    "moore_tornado_00000120": { "destroyed": [14, 3, 25, "our two models disagree here; check this area by eye"], "damaged": [7, 0, 15, "our two models disagree here; check this area by eye"] },
+    "palu_tsunami_00000122": { "destroyed": [10, 0, 33, "our two models disagree here; check this area by eye"], "damaged": [13, 9, 17, ""] },
+    "santa_rosa_wildfire_00000058": { "destroyed": [39, 8, 70, "our two models disagree here; check this area by eye"], "damaged": [5, 0, 17, "our two models disagree here; check this area by eye"] }
+  }
+}

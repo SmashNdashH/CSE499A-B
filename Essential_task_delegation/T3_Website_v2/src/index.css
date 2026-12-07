@@ -31,6 +31,11 @@ body { margin: 0; }
 .swatch-heat { --c: var(--heat); }
 .swatch-spot { background: #fff; border: 2px solid var(--ink); border-radius: 50%; }
 .swatch-truth { background: linear-gradient(90deg, var(--intact) 0 33%, var(--damaged) 33% 66%, var(--destroyed) 66%); }
+.swatch-m1 { --c: var(--m1); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45); }
+.swatch-m2 { --c: var(--m2); }
+.swatch-m3 { --c: var(--m3); }
+.swatch-m4 { --c: var(--m4); }
+.swatch-mistakes { background: linear-gradient(90deg, var(--m2) 0 33%, var(--m3) 33% 66%, var(--m4) 66%); }
 
 /* ---------- The pair view ---------- */
 .oc { display: grid; gap: 8px; min-width: 0; }
@@ -54,6 +59,7 @@ body { margin: 0; }
 .oc-b.is-dim path { fill-opacity: 0.04; stroke-opacity: 0.35; }
 .oc-b.is-sel path:first-child { stroke: var(--select); stroke-width: 4; fill-opacity: 0.78; }
 .oc-truth { opacity: 0.95; }
+.oc-mistakes { pointer-events: none; }
 .oc-spot circle, .oc-spot rect { fill: rgba(255, 255, 255, 0.9); stroke: #10151c; stroke-width: 3; vector-effect: non-scaling-stroke; }
 .oc-spot text { fill: #10151c; font-family: var(--font-mono); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
 .oc-divider { stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
@@ -158,6 +164,9 @@ body { margin: 0; }
 .ws-layers label { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
 .ws-layers input { width: 16px; height: 16px; accent-color: var(--accent); flex: none; }
 .ws-layers .swatch { margin-right: 0; }
+.ws-legend { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; }
+.ws-legend li { display: flex; align-items: center; gap: 8px; }
+.ws-legend .swatch { margin-right: 0; }
 .ws-blist { border-top: 1px solid var(--line); }
 .ws-blist summary { display: flex; align-items: center; min-height: 36px; cursor: pointer; font-weight: 600; }
 .ws-count { margin-left: auto; font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--muted); }

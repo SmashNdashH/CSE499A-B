@@ -285,15 +285,33 @@
     "source": "Essential_task_delegation/Champion_Task/E7-results/step2/README.md", "find": ["median_error_%", "|             40   |", "|             38   |"], "public_from": "2026-11-18"
   },
   {
-    "id": "test_c4_destroyed_iou", "value": 0.4379, "display": "0.438",
-    "measures": "Overlap between predicted and true destroyed-building pixels (IoU) of the system's damage map, C4: the before-and-after U-Net on xBD-style photos and find-then-grade on the others, each building graded by the average of three graders (E8, adopted 2 Dec); chosen on validation before the test",
-    "image_set": "2,007 unseen test pairs", "model": "C4: the before-and-after U-Net with test-time augmentation on xBD images; find-then-grade with the three graders averaged on the others",
-    "source": "Essential_task_delegation/Champion_Task/E8-results/README.md", "find": ["0.4379", "E replaces today's grading in C4"], "public_from": "2026-12-02"
+    "id": "test_c4_destroyed_iou", "value": 0.4477, "display": "0.448",
+    "measures": "Overlap between predicted and true destroyed-building pixels (IoU) of the system's damage map, the hybrid map: the before-and-after U-Net on xBD-style photos and find-then-grade on the others, each building graded by three graders that see its surroundings, averaged (adopted 2 Dec); chosen on validation before the test",
+    "image_set": "2,007 unseen test pairs", "model": "The hybrid map: the before-and-after U-Net with test-time augmentation on xBD images; find-then-grade with three ResNet-50 graders averaged on the others",
+    "source": "Essential_task_delegation/Champion_Task/R16c-results/step9/compare/README.md", "find": ["0.4477", "E9 replaces E in C4"], "public_from": "2026-12-02"
   },
   {
     "id": "report_number_check", "value": 0, "display": "0",
     "measures": "Numbers in the reports that are wrong, unsourced, or a building count reused as another quantity, checked against the facts each report was written from",
-    "image_set": "12 reports, six for each of two test pairs (a Turkey earthquake pair and a Santa Rosa wildfire pair)", "model": "Our fine-tuned Qwen2.5-VL-7B in DisasTeller's fixed flow, internet off, from C4's building table, counts and heatmap",
+    "image_set": "12 reports, six for each of two test pairs (a Turkey earthquake pair and a Santa Rosa wildfire pair)", "model": "Our fine-tuned Qwen2.5-VL-7B in DisasTeller's fixed flow, internet off, from the hybrid map's building table, counts and heatmap",
     "source": "Essential_task_delegation/Offline_RAG_KR2/results/t2_step5_c4_fix3/README.md", "find": ["0 wrong, 0 unsourced and 0 misused numbers", "12 reports"], "public_from": "2026-11-20"
+  },
+  {
+    "id": "report_number_check_ten", "value": 0, "display": "0",
+    "measures": "Numbers in the reports that are wrong, unsourced, or a building count reused as another quantity, checked against the facts each report was written from",
+    "image_set": "60 reports, six for each of ten unseen test pairs, one per disaster event; 1,027 numbers checked", "model": "Our fine-tuned Qwen2.5-VL-7B in DisasTeller's fixed flow, internet off, from the hybrid map's building table, counts and heatmap",
+    "source": "Essential_task_delegation/Offline_RAG_KR2/results/t2_step8_ten/README.md", "find": ["0 wrong, 0 unsourced and 0 misused numbers among 1,027 numbers in the 60 reports", "all ten scenes pass the five pass rules"], "public_from": "2026-12-07"
+  },
+  {
+    "id": "count_range_cover_destroyed", "value": 0.891, "display": "89.1%",
+    "measures": "Share of photos whose true count of destroyed buildings (or patches) falls inside the printed range",
+    "image_set": "the 2,007 clean test pairs, tested once after the ranges were frozen on the 605 clean validation pairs", "model": "Split conformal ranges around one count per photo: the before-and-after U-Net's on xBD photos; on the others, the seed-42 grader's top choice for each SAM 3 outline, without the label offsets the hybrid map adds",
+    "source": "Essential_task_delegation/Tamanna_task_2/Plan_3/README.md", "find": ["They cover 0.891 of the 2,007 clean test photos, and 0.811 of the 684 photos with destroyed buildings"], "public_from": "2026-12-01"
+  },
+  {
+    "id": "count_range_cover_damaged", "value": 0.888, "display": "88.8%",
+    "measures": "Share of photos whose true count of damaged buildings (or patches) falls inside the printed range",
+    "image_set": "the 2,007 clean test pairs, tested once after the ranges were frozen on the 605 clean validation pairs", "model": "Split conformal ranges around one count per photo: the before-and-after U-Net's on xBD photos; on the others, the seed-42 grader's top choice for each SAM 3 outline, without the label offsets the hybrid map adds",
+    "source": "Essential_task_delegation/Tamanna_task_2/Plan_3/README.md", "find": ["at 0.888 overall and 0.839 on the 950 photos with damaged buildings"], "public_from": "2026-12-01"
   }
 ]

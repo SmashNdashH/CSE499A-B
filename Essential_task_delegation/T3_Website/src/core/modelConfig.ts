@@ -27,6 +27,22 @@ export const FIELD_MODEL = {
   notebook: 'Essential_task_delegation/Champion_Task/L1C-results/L1c/README.md',
 };
 
+export type ModelConfig = typeof FIELD_MODEL;
+
+/**
+ * Try it's "I have only an after-photo" switch (Plan 4, Task B): the after-photo model in 8 bits
+ * (L1b: R9), for a disaster with no before-photo. Same input and output names as R11 (checked with
+ * onnxruntime-node: `image`, `logits`), one photo, so 3 input channels.
+ */
+export const AFTER_ONLY_MODEL: ModelConfig = {
+  ...FIELD_MODEL,
+  label: 'After-photo-only model, 8-bit',
+  file: '/model/r9_int8_static_keep1_3.onnx',
+  bytes: 33_125_992,
+  images: ['after'],
+  notebook: 'Essential_task_delegation/Champion_Task/L1B-results/L1b/README.md',
+};
+
 /** Where the runtime's own WebAssembly files are served from (our origin, never a CDN). */
 export const RUNTIME_PATH = '/ort/';
 

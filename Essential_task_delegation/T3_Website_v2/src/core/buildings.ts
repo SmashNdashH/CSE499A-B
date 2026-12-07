@@ -152,6 +152,14 @@ export function buildingsFromMask(mask: Uint8Array, width: number, height: numbe
   return out;
 }
 
+/**
+ * Where the model was wrong, for one pixel of the model's mask against the ground truth:
+ * 0 background in both, 1 a building with the right grade, 2 a building with the wrong grade,
+ * 3 missed (a building in the truth, background in the model), 4 false alarm (the other way round).
+ */
+export const mistakeKind = (pred: number, truth: number): number =>
+  !pred && !truth ? 0 : !pred ? 3 : !truth ? 4 : pred === truth ? 1 : 2;
+
 /** IoU per class of a predicted mask against the ground truth; null when a class is in neither. */
 export function iouPerClass(pred: Uint8Array, truth: Uint8Array): (number | null)[] {
   const inter = [0, 0, 0, 0], np = [0, 0, 0, 0], nt = [0, 0, 0, 0];

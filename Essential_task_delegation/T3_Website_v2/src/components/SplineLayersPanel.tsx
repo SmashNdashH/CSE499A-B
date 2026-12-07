@@ -2,6 +2,7 @@
 // keyboard's way to a building, since the outlines on the map are pointer targets.
 import type { Building, ClassId } from '../types/disaster.ts';
 import { CLASS_IDS, CLASS_NAMES } from '../types/disaster.ts';
+import { MISTAKE_NAMES } from '../core/palette.ts';
 import type { Layers } from './OfflineCanvas.tsx';
 
 interface SplineLayersPanelProps {
@@ -34,17 +35,28 @@ export function SplineLayersPanel({ buildings, layers, onLayers, selectedId, onS
       <details open>
         <summary className="ws-fold">Layers and buildings</summary>
         <h3>Layers</h3>
-        <p className="ws-note">Model output: {methodLabel.toLowerCase()}.</p>
+        <p className="ws-note">Model output: {methodLabel.charAt(0).toLowerCase() + methodLabel.slice(1)}.</p>
         <ul className="ws-layers">
           {CLASS_IDS.map((c) => (
             <li key={c}>
-              <label><input type="checkbox" checked={layers.classes[c]} onChange={() => toggleClass(c)} /><span className={`swatch swatch-${c}`} />{cap(CLASS_NAMES[c])} buildings</label>
+              <label><input type="checkbox" checked={layers.classes[c]} disabled={layers.mistakes} onChange={() => toggleClass(c)} /><span className={`swatch swatch-${c}`} />{cap(CLASS_NAMES[c])} buildings</label>
             </li>
           ))}
+          {layers.mistakes && <li className="ws-note">The damage colours are paused while "Where the model was wrong" is on.</li>}
           <li><label><input type="checkbox" checked={layers.spots} onChange={() => onLayers({ ...layers, spots: !layers.spots })} /><span className="swatch swatch-spot" />Hot spots and safe areas</label></li>
           <li><label><input type="checkbox" checked={layers.heat} onChange={() => onLayers({ ...layers, heat: !layers.heat })} /><span className="swatch swatch-heat" />Danger heatmap</label></li>
           {!own && <li><label><input type="checkbox" checked={layers.truth} onChange={() => onLayers({ ...layers, truth: !layers.truth })} /><span className="swatch swatch-truth" />Ground truth (the dataset's own labels)</label></li>}
+          {!own && <li><label><input type="checkbox" checked={layers.mistakes} data-mistakes onChange={() => onLayers({ ...layers, mistakes: !layers.mistakes })} /><span className="swatch swatch-mistakes" />Where the model was wrong</label></li>}
         </ul>
+        {layers.mistakes && !own && (
+          <>
+            <p className="ws-note">Pixel by pixel, the model's map against the dataset's own labels:</p>
+            <ul className="ws-legend">
+              {MISTAKE_NAMES.map((name, i) => <li key={name}><span className={`swatch swatch-m${i + 1}`} />{name}</li>)}
+            </ul>
+            <p className="ws-note">A thin rim around a building means its outline differs slightly from the label; a whole building in one colour is a real miss or false alarm.</p>
+          </>
+        )}
 
         <h3>Buildings</h3>
         {!buildings && <p className="ws-missing">No building table for this image. That is missing data, not zero buildings.</p>}

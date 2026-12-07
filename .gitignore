@@ -193,6 +193,7 @@ CONTEXT.md
 *.pth
 *.safetensors
 *.onnx
+*.gguf
 *.zip
 *.mp4
 !others/CSE499B_1-min_video_demonstration.mp4

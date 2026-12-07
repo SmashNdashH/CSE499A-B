@@ -5,8 +5,11 @@ const BUILD_VERSION = 'dev';
 const PRECACHE_FILES = [];
 
 const CACHE_NAME = 'aftermap-' + BUILD_VERSION;
-const MODEL_PATH = '/model/r11_int8_static_keep1_3.onnx';
-const MODEL_EXPECTED_BYTES = 33163619;
+// Each model file's exact size (src/core/modelConfig.ts): a stored or downloaded copy of any other size is refused.
+const MODEL_BYTES = {
+  '/model/r11_int8_static_keep1_3.onnx': 33163619,
+  '/model/r9_int8_static_keep1_3.onnx': 33125992,
+};
 
 const ISOLATION_HEADERS = {
   'Cross-Origin-Opener-Policy': 'same-origin',
@@ -27,9 +30,9 @@ function withIsolation(response) {
 
 async function isValidForPath(pathname, response) {
   if (!response || !response.ok) return false;
-  if (pathname !== MODEL_PATH) return true;
+  if (!(pathname in MODEL_BYTES)) return true;
   const blob = await response.clone().blob();
-  return blob.size === MODEL_EXPECTED_BYTES;
+  return blob.size === MODEL_BYTES[pathname];
 }
 
 self.addEventListener('install', (event) => {
@@ -75,9 +78,9 @@ self.addEventListener('message', (event) => {
 async function matchValid(cache, requestOrUrl, pathname) {
   const cached = await cache.match(requestOrUrl);
   if (!cached) return null;
-  if (pathname === MODEL_PATH) {
+  if (pathname in MODEL_BYTES) {
     const blob = await cached.clone().blob();
-    if (blob.size !== MODEL_EXPECTED_BYTES) {
+    if (blob.size !== MODEL_BYTES[pathname]) {
       await cache.delete(requestOrUrl);
       return null;
     }
@@ -118,7 +121,7 @@ self.addEventListener('fetch', (event) => {
       const net = await fetch(request);
       if (await isValidForPath(url.pathname, net)) {
         await cache.put(url.pathname, net.clone());
-      } else if (url.pathname === MODEL_PATH) {
+      } else if (url.pathname in MODEL_BYTES) {
         return new Response('Invalid model size', { status: 502, headers: ISOLATION_HEADERS });
       }
       return withIsolation(net);

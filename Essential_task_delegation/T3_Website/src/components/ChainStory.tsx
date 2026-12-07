@@ -10,7 +10,7 @@ import { METHOD_LABELS, prettyEvent, useGalleryIndex, useMethodData } from '../c
 import { DEFAULT_LAYERS, OfflineCanvas, type Layers } from './OfflineCanvas.tsx';
 import { Num, Provenance } from './ResultsTables.tsx';
 
-const NO_LAYERS: Layers = { classes: { 1: false, 2: false, 3: false }, spots: false, heat: false, truth: false };
+const NO_LAYERS: Layers = { classes: { 1: false, 2: false, 3: false }, spots: false, heat: false, truth: false, mistakes: false };
 const HEAT_LAYERS: Layers = { ...DEFAULT_LAYERS, spots: true, heat: true };
 
 interface Step {
@@ -66,9 +66,9 @@ export function ChainStory({ palette }: { palette: PaletteId }) {
     },
     {
       title: 'Every building gets a class',
-      body: <>The damage map marks each building intact, damaged or destroyed. We make it two ways and use each where it does better: the U-Net on xBD-style photos, find-then-grade on the others, where each building is graded by three graders averaged. This mix, called C4, was chosen on the validation pairs before the test pairs were opened. {onThisPair}</>,
+      body: <>The damage map marks each building intact, damaged or destroyed. We make it two ways and use each where it does better: the U-Net on xBD-style photos, find-then-grade on the others, where each building is graded by three graders that see its surroundings, averaged. This mix, the hybrid map, was chosen on the validation pairs before the test pairs were opened. {onThisPair}</>,
       model: 'A U-Net (a network that labels every pixel) that reads both photos together, and find-then-grade: SAM 3, a model that outlines objects, finds each building on the before photo, and our grader compares its before and after crops.',
-      number: <>Overlap with the true destroyed buildings (IoU, from 0 to 1) on unseen test pairs: <Num id="test_c4_destroyed_iou" /> for C4, against <Num id="test_pair_unet_destroyed_iou" /> for the U-Net alone and <Num id="test_ftg_destroyed_iou" /> for find-then-grade alone.{data?.accuracy.iou.destroyed != null && <> The map shown on this image scores {data.accuracy.iou.destroyed.toFixed(3)}.</>} <Provenance id="test_c4_destroyed_iou" /></>,
+      number: <>Overlap with the true destroyed buildings (IoU, from 0 to 1) on unseen test pairs: <Num id="test_c4_destroyed_iou" /> for the hybrid map, against <Num id="test_pair_unet_destroyed_iou" /> for the U-Net alone and <Num id="test_ftg_destroyed_iou" /> for find-then-grade alone.{data?.accuracy.iou.destroyed != null && <> The map shown on this image scores {data.accuracy.iou.destroyed.toFixed(3)}.</>} <Provenance id="test_c4_destroyed_iou" /></>,
     },
     {
       title: 'Each building becomes a row',
@@ -96,9 +96,9 @@ export function ChainStory({ palette }: { palette: PaletteId }) {
     },
     {
       title: 'Six reports, written offline',
-      body: <>Our fine-tuned language model writes six reports for different teams, from C4's building table, the counts, the heatmap and the guideline passages. Every number it writes is checked against those facts while it writes, and a section with a wrong number is asked again.</>,
+      body: <>Our fine-tuned language model writes six reports for different teams, from the hybrid map's building table, the counts, the heatmap and the guideline passages. Every number it writes is checked against those facts while it writes, and a section with a wrong number is asked again.</>,
       model: 'Our fine-tuned Qwen2.5-VL-7B, inside DisasTeller.',
-      number: <><Num id="report_number_check" /> wrong, unsourced or misused numbers in the 12 reports written for two test pairs with the internet off. <Provenance id="report_number_check" /></>,
+      number: <><Num id="report_number_check_ten" /> wrong, unsourced or misused numbers among 1,027 in the 60 reports written for ten unseen disaster events with the internet off. <Provenance id="report_number_check_ten" /></>,
     },
   ];
 

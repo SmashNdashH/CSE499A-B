@@ -1,0 +1,107 @@
+[{"stream_name":"stderr","time":6.934833204,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.934875986,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.872234145,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.872279326,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.872284918,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.872289314,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.568322539,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.56837602,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.568382175,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.568386513,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.932904236,"data":"⏳ Installing pinned versions:\n"}
+,{"stream_name":"stdout","time":9.93293477,"data":"   segmentation-models-pytorch: not installed → 0.3.4\n"}
+,{"stream_name":"stdout","time":23.12825936,"data":"✓ Dependencies installed (background run) — continuing without restart.\n"}
+,{"stream_name":"stdout","time":27.154697593,"data":"  torch 2.11.0+cu130, python 3.13.16\n"}
+,{"stream_name":"stdout","time":45.674214989,"data":"✓ R16c step 10, step 9's graders in 8 views; trained on SAM 3 outlines: labels ['Intact', 'Damaged', 'Destroyed', 'None']; 160 px crops, 96 px margin; 10 epochs; seeds (42, 43, 44)\n"}
+,{"stream_name":"stdout","time":45.674251887,"data":"  Finding (SAM 3): /kaggle/input/notebooks/abrarmohammedtanzim/e3-sam3-building-finding/E3/masks/pre_grid2 (645 maps)\n"}
+,{"stream_name":"stdout","time":45.674267979,"data":"  SAM 3 on the training images: /kaggle/input/notebooks/abrarmohammedtanzim/r16c-step4-sam3-training-images/step4/masks/pre_grid2_train (5,798 maps)\n"}
+,{"stream_name":"stdout","time":45.674273284,"data":"  U-Net R11: /root/.cache/huggingface/hub/models--AbrarAlam--disasterm3-d4-R11/snapshots/50d091f39d4d4c465b970d8d32832e9c566efab4/final_model.pth\n"}
+,{"stream_name":"stdout","time":45.674279091,"data":"  Device: Tesla T4; outputs: /kaggle/working/step10\n"}
+,{"stream_name":"stdout","time":48.072574854,"data":"Loaded 92,968 entries from manifest\n"}
+,{"stream_name":"stdout","time":48.072609145,"data":"Building Damage Assessment entries: 14,531\n"}
+,{"stream_name":"stdout","time":163.232898037,"data":"Unique images with at least one mask: 6,443\n"}
+,{"stream_name":"stdout","time":1158.90193563,"data":"\n"}
+,{"stream_name":"stdout","time":1158.901981486,"data":"✓ Built 6,443 valid (image, mask) pairs\n"}
+,{"stream_name":"stdout","time":1158.901989182,"data":"  Skipped (image not found): 0\n"}
+,{"stream_name":"stdout","time":1158.901993925,"data":"  Before-image not found: 0 (must be 0 for R11)\n"}
+,{"stream_name":"stdout","time":1158.901998262,"data":"\n"}
+,{"stream_name":"stdout","time":1158.902002385,"data":"  Sample: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":1158.902021303,"data":"  Before: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_pre_0.png\n"}
+,{"stream_name":"stdout","time":1158.902024985,"data":"  Mask saved at: /tmp/combined_masks/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":1165.177745962,"data":"✓ Grader training images: 5,218; held out: 580; validation: 645 (560 xBD, 85 other). Expected 5,218, 580 and 645 (560 xBD, 85 other) for the full run.\n"}
+,{"stream_name":"stdout","time":1165.300338693,"data":"✓ Crop helpers ready (self-checks passed)\n"}
+,{"stream_name":"stdout","time":1233.561829337,"data":"✓ 23,159 held-out buildings in 1.1 min (4.2 GB)\n"}
+,{"stream_name":"stdout","time":1233.56186726,"data":"  held out (all): Intact 16,514, Damaged 3,475, Destroyed 1,420, None 1,750\n"}
+,{"stream_name":"stderr","time":1267.354113872,"data":"/tmp/ipykernel_23/1991722801.py:38: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stderr","time":1267.354155424,"data":"  before, after = to_inputs(torch.from_numpy(np.ascontiguousarray(crops[i:i + 512])))\n"}
+,{"stream_name":"stderr","time":1267.354162159,"data":"\n"}
+,{"stream_name":"stderr","time":1267.354167918,"data":"/tmp/ipykernel_23/1991722801.py:38: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stderr","time":1267.354174833,"data":"  before, after = to_inputs(torch.from_numpy(np.ascontiguousarray(crops[i:i + 512])))\n"}
+,{"stream_name":"stdout","time":1449.46269604,"data":"✓ Seed 42: without the views 0.6311 (step 9: 0.6312); one view = plain (max diff 9.5e-07); 8 views 0.6441 with step 9's biases, 0.6442 with the new ones {'Intact': 0.0, 'Damaged': -2.25, 'Destroyed': -4.0, 'None': -2.75}\n"}
+,{"stream_name":"stdout","time":1641.37555332,"data":"✓ Seed 43: without the views 0.6258 (step 9: 0.6258); one view = plain (max diff 9.5e-07); 8 views 0.6338 with step 9's biases, 0.6455 with the new ones {'Intact': 0.0, 'Damaged': -2.25, 'Destroyed': -4.0, 'None': -3.0}\n"}
+,{"stream_name":"stdout","time":1833.655877783,"data":"✓ Seed 44: without the views 0.6281 (step 9: 0.6282); one view = plain (max diff 1.9e-06); 8 views 0.6465 with step 9's biases, 0.6472 with the new ones {'Intact': 0.0, 'Damaged': -2.75, 'Destroyed': -4.0, 'None': -1.0}\n"}
+,{"stream_name":"stdout","time":1833.655922363,"data":"✓ 3 grader(s) loaded and checked; held-out grading in 9.5 min on 2 device(s)\n"}
+,{"stream_name":"stdout","time":3840.268055555,"data":"✓ Validation: 26,834 outlines on 576 images graded by [42, 43, 44] in 33.4 min; 0 images skipped\n"}
+,{"stream_name":"stderr","time":14546.868529766,"data":"Kernel died while waiting for execute reply.\n"}
+,{"stream_name":"stderr","time":14547.985232912,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":14547.986895309,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/client.py\", line 949, in async_execute_cell\n"}
+,{"stream_name":"stderr","time":14547.986922616,"data":"    exec_reply = await self.task_poll_for_reply\n"}
+,{"stream_name":"stderr","time":14547.986926017,"data":"                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14547.986928556,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/client.py\", line 730, in _async_poll_for_reply\n"}
+,{"stream_name":"stderr","time":14547.986931176,"data":"    msg = await ensure_async(self.kc.shell_channel.get_msg(timeout=new_timeout))\n"}
+,{"stream_name":"stderr","time":14547.986933687,"data":"          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14547.986936154,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/util.py\", line 96, in ensure_async\n"}
+,{"stream_name":"stderr","time":14547.986938708,"data":"    result = await obj\n"}
+,{"stream_name":"stderr","time":14547.986941009,"data":"             ^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14547.986943369,"data":"  File \"/usr/local/lib/python3.13/dist-packages/jupyter_client/channels.py\", line 224, in get_msg\n"}
+,{"stream_name":"stderr","time":14547.986945974,"data":"    ready = await self.socket.poll(timeout)\n"}
+,{"stream_name":"stderr","time":14547.986948352,"data":"            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14547.986966072,"data":"asyncio.exceptions.CancelledError\n"}
+,{"stream_name":"stderr","time":14547.987077452,"data":"\n"}
+,{"stream_name":"stderr","time":14547.987084757,"data":"During handling of the above exception, another exception occurred:\n"}
+,{"stream_name":"stderr","time":14547.987088579,"data":"\n"}
+,{"stream_name":"stderr","time":14547.987091978,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":14547.989925443,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":14547.989940094,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":14547.989946741,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14547.989951175,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 116, in execute_notebook\n"}
+,{"stream_name":"stderr","time":14547.98995501,"data":"    nb = papermill_engines.execute_notebook_with_engine(\n"}
+,{"stream_name":"stderr","time":14547.989958888,"data":"        engine_name,\n"}
+,{"stream_name":"stderr","time":14547.989962553,"data":"    ...\u003c9 lines\u003e...\n"}
+,{"stream_name":"stderr","time":14547.989966801,"data":"        **engine_kwargs,\n"}
+,{"stream_name":"stderr","time":14547.989970393,"data":"    )\n"}
+,{"stream_name":"stderr","time":14547.989974199,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/engines.py\", line 49, in execute_notebook_with_engine\n"}
+,{"stream_name":"stderr","time":14547.989978054,"data":"    return self.get_engine(engine_name).execute_notebook(nb, kernel_name, **kwargs)\n"}
+,{"stream_name":"stderr","time":14547.989981556,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14547.989984944,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/engines.py\", line 371, in execute_notebook\n"}
+,{"stream_name":"stderr","time":14547.989988471,"data":"    cls.execute_managed_notebook(nb_man, kernel_name, log_output=log_output, **kwargs)\n"}
+,{"stream_name":"stderr","time":14547.989999548,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14547.990004675,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/engines.py\", line 443, in execute_managed_notebook\n"}
+,{"stream_name":"stderr","time":14547.990012715,"data":"    return PapermillNotebookClient(nb_man, **final_kwargs).execute()\n"}
+,{"stream_name":"stderr","time":14547.990015041,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":14547.990017324,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/clientwrap.py\", line 45, in execute\n"}
+,{"stream_name":"stderr","time":14547.990019695,"data":"    self.papermill_execute_cells()\n"}
+,{"stream_name":"stderr","time":14547.990021927,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":14547.990024221,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/clientwrap.py\", line 72, in papermill_execute_cells\n"}
+,{"stream_name":"stderr","time":14547.99002665,"data":"    self.execute_cell(cell, index)\n"}
+,{"stream_name":"stderr","time":14547.99002885,"data":"    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":14547.990031056,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/util.py\", line 84, in wrapped\n"}
+,{"stream_name":"stderr","time":14547.990033493,"data":"    return just_run(coro(*args, **kwargs))\n"}
+,{"stream_name":"stderr","time":14547.990036424,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/util.py\", line 62, in just_run\n"}
+,{"stream_name":"stderr","time":14547.990038841,"data":"    return loop.run_until_complete(coro)\n"}
+,{"stream_name":"stderr","time":14547.990041101,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n"}
+,{"stream_name":"stderr","time":14547.99004343,"data":"  File \"/usr/lib/python3.13/asyncio/base_events.py\", line 726, in run_until_complete\n"}
+,{"stream_name":"stderr","time":14547.990045776,"data":"    return future.result()\n"}
+,{"stream_name":"stderr","time":14547.990047981,"data":"           ~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":14547.990050206,"data":"  File \"/usr/local/lib/python3.13/dist-packages/nbclient/client.py\", line 953, in async_execute_cell\n"}
+,{"stream_name":"stderr","time":14547.990052647,"data":"    raise DeadKernelError(\"Kernel died\")\n"}
+,{"stream_name":"stderr","time":14547.990054986,"data":"nbclient.exceptions.DeadKernelError: Kernel died\n"}
+,{"stream_name":"stderr","time":14551.473915405,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":14551.47394755,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":14551.764412841,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":14551.764450278,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":14553.654782945,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":14553.791406256,"data":"[NbConvertApp] Writing 577004 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":14556.448166785,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":14557.55548508,"data":"[NbConvertApp] Writing 893122 bytes to __results__.html\n"}
+]

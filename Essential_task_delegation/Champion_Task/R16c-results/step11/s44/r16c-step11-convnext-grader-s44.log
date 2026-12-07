@@ -1,0 +1,76 @@
+[{"stream_name":"stderr","time":6.877546108,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.877587192,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.76236245,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.762394138,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.7623979,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.762400476,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.428174918,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.428207951,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.428220189,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.42822978,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.753330615,"data":"⏳ Installing pinned versions:\n"}
+,{"stream_name":"stdout","time":9.753358838,"data":"   segmentation-models-pytorch: not installed → 0.3.4\n"}
+,{"stream_name":"stdout","time":23.187549088,"data":"✓ Dependencies installed (background run) — continuing without restart.\n"}
+,{"stream_name":"stdout","time":27.17537677,"data":"  torch 2.11.0+cu130, python 3.13.16\n"}
+,{"stream_name":"stdout","time":47.868748211,"data":"✓ R16c step 11, ConvNeXt-Tiny grader trained on SAM 3 outlines: labels ['Intact', 'Damaged', 'Destroyed', 'None']; 160 px crops, 96 px margin; 10 epochs; seeds (44,)\n"}
+,{"stream_name":"stdout","time":47.868781924,"data":"  Finding (SAM 3): /kaggle/input/notebooks/abrarmohammedtanzim/e3-sam3-building-finding/E3/masks/pre_grid2 (645 maps)\n"}
+,{"stream_name":"stdout","time":47.868787822,"data":"  SAM 3 on the training images: /kaggle/input/notebooks/abrarmohammedtanzim/r16c-step4-sam3-training-images/step4/masks/pre_grid2_train (5,798 maps)\n"}
+,{"stream_name":"stdout","time":47.868792789,"data":"  U-Net R11: /root/.cache/huggingface/hub/models--AbrarAlam--disasterm3-d4-R11/snapshots/50d091f39d4d4c465b970d8d32832e9c566efab4/final_model.pth\n"}
+,{"stream_name":"stdout","time":47.868797686,"data":"  Device: Tesla T4; outputs: /kaggle/working/step11\n"}
+,{"stream_name":"stdout","time":50.262420873,"data":"Loaded 92,968 entries from manifest\n"}
+,{"stream_name":"stdout","time":50.262460494,"data":"Building Damage Assessment entries: 14,531\n"}
+,{"stream_name":"stdout","time":205.901711366,"data":"Unique images with at least one mask: 6,443\n"}
+,{"stream_name":"stdout","time":1361.072931854,"data":"\n"}
+,{"stream_name":"stdout","time":1361.072957969,"data":"✓ Built 6,443 valid (image, mask) pairs\n"}
+,{"stream_name":"stdout","time":1361.072963623,"data":"  Skipped (image not found): 0\n"}
+,{"stream_name":"stdout","time":1361.072968028,"data":"  Before-image not found: 0 (must be 0 for R11)\n"}
+,{"stream_name":"stdout","time":1361.072972372,"data":"\n"}
+,{"stream_name":"stdout","time":1361.072976409,"data":"  Sample: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":1361.072988911,"data":"  Before: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_pre_0.png\n"}
+,{"stream_name":"stdout","time":1361.072992752,"data":"  Mask saved at: /tmp/combined_masks/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":1367.193644095,"data":"✓ Grader training images: 5,218; held out: 580; validation: 645 (560 xBD, 85 other). Expected 5,218, 580 and 645 (560 xBD, 85 other) for the full run.\n"}
+,{"stream_name":"stdout","time":1367.31194964,"data":"✓ Crop helpers ready (self-checks passed)\n"}
+,{"stream_name":"stdout","time":2033.590832409,"data":"✓ 89,117 grader-training buildings and 23,159 held-out ones in 11.1 min (20.1 GB)\n"}
+,{"stream_name":"stdout","time":2033.590873524,"data":"  training (capped): Intact 35,259, Damaged 32,847, Destroyed 11,725, None 9,286\n"}
+,{"stream_name":"stdout","time":2033.590879435,"data":"  held out (all):    Intact 16,514 (71.3%), Damaged 3,475 (15.0%), Destroyed 1,420 (6.1%), None 1,750 (7.6%)\n"}
+,{"stream_name":"stdout","time":2080.858490525,"data":"Downloading: \"https://download.pytorch.org/models/convnext_tiny-983f1562.pth\" to /root/.cache/torch/hub/checkpoints/convnext_tiny-983f1562.pth\n"}
+,{"stream_name":"stderr","time":2080.859492759,"data":"\r  0%|          | 0.00/109M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":2080.945168171,"data":"\r  0%|          | 0.00/109M [00:00\u003c?, ?B/s]\r  6%|▋         | 7.00M/109M [00:00\u003c00:01, 72.9MB/s]\n"}
+,{"stream_name":"stderr","time":2081.044728313,"data":"\r  6%|▋         | 7.00M/109M [00:00\u003c00:01, 72.9MB/s]\r 21%|██▏       | 23.4M/109M [00:00\u003c00:00, 131MB/s] \n"}
+,{"stream_name":"stderr","time":2081.145182691,"data":"\r 21%|██▏       | 23.4M/109M [00:00\u003c00:00, 131MB/s] \r 38%|███▊      | 41.8M/109M [00:00\u003c00:00, 159MB/s]\n"}
+,{"stream_name":"stderr","time":2081.245436357,"data":"\r 38%|███▊      | 41.8M/109M [00:00\u003c00:00, 159MB/s]\r 61%|██████    | 66.5M/109M [00:00\u003c00:00, 198MB/s]\n"}
+,{"stream_name":"stderr","time":2081.346005149,"data":"\r 61%|██████    | 66.5M/109M [00:00\u003c00:00, 198MB/s]\r 83%|████████▎ | 90.5M/109M [00:00\u003c00:00, 217MB/s]\n"}
+,{"stream_name":"stderr","time":2081.422340275,"data":"\r 83%|████████▎ | 90.5M/109M [00:00\u003c00:00, 217MB/s]\r100%|██████████| 109M/109M [00:00\u003c00:00, 198MB/s] \n"}
+,{"stream_name":"stderr","time":2081.446333103,"data":"\r100%|██████████| 109M/109M [00:00\u003c00:00, 198MB/s] \n"}
+,{"stream_name":"stderr","time":2081.446357509,"data":"\n"}
+,{"stream_name":"stderr","time":2081.446369244,"data":"\n"}
+,{"stream_name":"stderr","time":2400.911514573,"data":"/tmp/ipykernel_25/4253932582.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stderr","time":2400.911558638,"data":"  before, after = to_inputs(torch.from_numpy(np.ascontiguousarray(crops[i:i + 512])))\n"}
+,{"stream_name":"stderr","time":2400.911570027,"data":"\n"}
+,{"stream_name":"stderr","time":2400.911573425,"data":"/tmp/ipykernel_25/4253932582.py:62: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stderr","time":2400.911584466,"data":"  before, after = to_inputs(torch.from_numpy(np.ascontiguousarray(crops[i:i + 512])))\n"}
+,{"stream_name":"stdout","time":2436.640990895,"data":"Seed 44 | ep  1/10 | loss 0.6802 | held-out mean grade IoU 0.6135 (real shares 0.5922) | 5.9 min\n"}
+,{"stream_name":"stdout","time":2778.861615737,"data":"Seed 44 | ep  2/10 | loss 0.5070 | held-out mean grade IoU 0.6479 (real shares 0.6390) | 11.6 min\n"}
+,{"stream_name":"stdout","time":3117.083391255,"data":"Seed 44 | ep  3/10 | loss 0.4097 | held-out mean grade IoU 0.6490 (real shares 0.6385) | 17.3 min\n"}
+,{"stream_name":"stdout","time":3455.758050412,"data":"Seed 44 | ep  4/10 | loss 0.3397 | held-out mean grade IoU 0.6432 (real shares 0.6377) | 22.9 min\n"}
+,{"stream_name":"stdout","time":3793.468543816,"data":"Seed 44 | ep  5/10 | loss 0.2728 | held-out mean grade IoU 0.6466 (real shares 0.6451) | 28.5 min\n"}
+,{"stream_name":"stdout","time":4131.827190317,"data":"Seed 44 | ep  6/10 | loss 0.2203 | held-out mean grade IoU 0.6426 (real shares 0.6382) | 34.2 min\n"}
+,{"stream_name":"stdout","time":4476.663968035,"data":"Seed 44 | ep  7/10 | loss 0.1844 | held-out mean grade IoU 0.6484 (real shares 0.6441) | 39.9 min\n"}
+,{"stream_name":"stdout","time":4813.70462257,"data":"Seed 44 | ep  8/10 | loss 0.1582 | held-out mean grade IoU 0.6489 (real shares 0.6457) | 45.5 min\n"}
+,{"stream_name":"stdout","time":5156.389317378,"data":"Seed 44 | ep  9/10 | loss 0.1420 | held-out mean grade IoU 0.6507 (real shares 0.6437) | 51.2 min\n"}
+,{"stream_name":"stdout","time":5504.871534546,"data":"Seed 44 | ep 10/10 | loss 0.1370 | held-out mean grade IoU 0.6493 (real shares 0.6452) | 57.1 min\n"}
+,{"stream_name":"stdout","time":5508.412427962,"data":"  pushed grader_seed44.pth to Hugging Face\n"}
+,{"stream_name":"stdout","time":5508.412472278,"data":"✓ Seed 44: kept epoch 9 (held-out mean grade IoU 0.6507), biases {'Intact': 0.0, 'Damaged': -1.75, 'Destroyed': -3.0, 'None': -3.75}\n"}
+,{"stream_name":"stdout","time":5508.412480196,"data":"✓ 1 grader(s) trained in 57.1 min. R16b's fixed rule for reference: {'Intact': 0.0, 'Damaged': -1.56, 'Destroyed': -2.45, 'None': -2.24}\n"}
+,{"stream_name":"stdout","time":5831.208438972,"data":"✓ Validation: 26,834 outlines on 576 images graded by [44] in 5.4 min; 0 images skipped\n"}
+,{"stream_name":"stdout","time":6863.744921284,"data":"✓ Test: 137,760 outlines on 1,887 pairs graded in 17.2 min; 0 pairs skipped\n"}
+,{"stream_name":"stdout","time":6863.85250809,"data":"✓ Wrote /kaggle/working/step11\n"}
+,{"stream_name":"stderr","time":6871.534181764,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6871.534226006,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6871.807689701,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6871.807716605,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6873.389017349,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":6873.504487107,"data":"[NbConvertApp] Writing 292712 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":6875.994580376,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6876.99897113,"data":"[NbConvertApp] Writing 683657 bytes to __results__.html\n"}
+]

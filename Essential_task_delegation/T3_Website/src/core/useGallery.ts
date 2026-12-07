@@ -36,6 +36,8 @@ export const METHOD_LABELS: Record<string, string> = {
   'field-model': 'Field model',
   /** Try it's model since 18 Nov: the before-and-after model in 8 bits (L1c). */
   'pair-model-int8': 'Before-and-after model, 8-bit',
+  /** Try it with "I have only an after-photo" on (Plan 4, Task B): R9 in 8 bits (L1b). */
+  'after-only-int8': 'After-photo-only model, 8-bit',
 };
 
 // An event's name as a reader expects it: place names capitalised, the kind of disaster not

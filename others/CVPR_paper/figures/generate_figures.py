@@ -95,10 +95,11 @@ def plot_fig1_damage_maps() -> None:
     groups = ["All 2,007\nclean test pairs", "Non-Turkey\n(1,593 pairs)", "Turkey earthquake\n(414 pairs)"]
     r11_vals = [float(r11["destroyed_iou (all)"]), float(r11["destroyed_iou (without Turkey)"]), float(r11["destroyed_iou (Turkey)"])]
     ftg_vals = [float(ftg["destroyed_iou (all)"]), float(ftg["destroyed_iou (without Turkey)"]), float(ftg["destroyed_iou (Turkey)"])]
-    # The C4 bar is the final map: C4 with the three graders' probabilities averaged per building (E8, 2 Dec)
-    e8 = {(r["map"], r["scope"]): r for r in read_csv_rows("E8-results/breakdown_test.csv")}
+    # The C4 bar is the final map: C4 with three graders that see each building's surroundings, averaged (R16c step 9, 2 Dec)
     e8_res = {r["comparison"]: r for r in read_csv_rows("E8-results/resampling.csv")}["E minus today's C4"]
-    c4_vals = [float(e8[("E", s)]["destroyed_iou"]) for s in ("all", "without Turkey", "Turkey")]
+    e9 = {(r["map"], r["scope"]): r for r in read_csv_rows("R16c-results/step9/compare/breakdown_test.csv")}
+    e9_res = {r["comparison"]: r for r in read_csv_rows("R16c-results/step9/compare/resampling.csv")}["E9 minus E"]
+    c4_vals = [float(e9[("E9", s)]["destroyed_iou"]) for s in ("all", "without Turkey", "Turkey")]
     ceil_vals = [
         float(s2[("clean pairs", "ceiling_sam3")]["destroyed_iou"]),
         float(s2[("clean pairs, without Turkey", "ceiling_sam3")]["destroyed_iou"]),
@@ -109,15 +110,15 @@ def plot_fig1_damage_maps() -> None:
     w = 0.25
 
     fig, ax = plt.subplots(figsize=(8.8, 5.2))
-    b1 = ax.bar(x - w, r11_vals, width=w, color=C_SLATE, label="R11 alone (6-ch U-Net, TTA)")
+    b1 = ax.bar(x - w, r11_vals, width=w, color=C_SLATE, label="Before-and-after U-Net alone (TTA)")
     b2 = ax.bar(x, ftg_vals, width=w, color=C_GOLD, label="Find-then-grade (SAM 3 + 3-seed grader)")
-    b3 = ax.bar(x + w, c4_vals, width=w, color=C_NAVY, label="C4 hybrid (R11 on xBD, FTG with 3 graders averaged elsewhere)")
+    b3 = ax.bar(x + w, c4_vals, width=w, color=C_NAVY, label="Hybrid map (U-Net on xBD, find-then-grade with 3 context graders elsewhere)")
 
     # Show individual grader seed dots on FTG bars
     seed_groups = [ftg_seeds_all, ftg_seeds_non, ftg_seeds_tur]
     for idx, seed_vals in enumerate(seed_groups):
         ax.scatter([x[idx]] * 3, seed_vals, color="#78350F", s=20, zorder=5,
-                   label="FTG individual seeds (42, 43, 44)" if idx == 0 else None)
+                   label="Find-then-grade, single grader seeds (42, 43, 44)" if idx == 0 else None)
 
     # Mark SAM 3 perfect-grader ceiling as dashed segments per group
     for idx, cv in enumerate(ceil_vals):
@@ -135,9 +136,10 @@ def plot_fig1_damage_maps() -> None:
     ci_r11 = res[f"{c4_key} minus R11 alone"]
     ci_ftg = res[f"{c4_key} minus Find-then-grade alone"]
     ax.annotate(
-        f"C4 (one grader) vs. R11: +{float(ci_r11['observed']):.4f} (95% CI [+{float(ci_r11['low_2.5%']):.4f}, +{float(ci_r11['high_97.5%']):.4f}])\n"
-        f"C4 (one grader) vs. FTG: +{float(ci_ftg['observed']):.4f} (95% CI [+{float(ci_ftg['low_2.5%']):.4f}, +{float(ci_ftg['high_97.5%']):.4f}])\n"
-        f"Three graders vs. one: +{float(e8_res['observed']):.4f} (95% CI [+{float(e8_res['low_2.5%']):.4f}, +{float(e8_res['high_97.5%']):.4f}])",
+        f"Hybrid (one grader) vs. U-Net: +{float(ci_r11['observed']):.4f} (95% CI [+{float(ci_r11['low_2.5%']):.4f}, +{float(ci_r11['high_97.5%']):.4f}])\n"
+        f"Hybrid (one grader) vs. find-then-grade: +{float(ci_ftg['observed']):.4f} (95% CI [+{float(ci_ftg['low_2.5%']):.4f}, +{float(ci_ftg['high_97.5%']):.4f}])\n"
+        f"Three graders vs. one: +{float(e8_res['observed']):.4f} (95% CI [+{float(e8_res['low_2.5%']):.4f}, +{float(e8_res['high_97.5%']):.4f}])\n"
+        f"Context graders vs. those three: +{float(e9_res['observed']):.4f} (95% CI [+{float(e9_res['low_2.5%']):.4f}, +{float(e9_res['high_97.5%']):.4f}])",
         xy=(0 + w, c4_vals[0] + 0.03), xytext=(-0.48, 0.72),
         fontsize=8.5, bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8FAFC", edgecolor=C_NAVY, lw=0.9),
         arrowprops=dict(arrowstyle="->", color=C_NAVY, lw=1.1, connectionstyle="arc3,rad=-0.12"),
@@ -148,7 +150,7 @@ def plot_fig1_damage_maps() -> None:
     ax.set_ylabel("Destroyed-Building IoU")
     ax.set_ylim(0, 0.85)
     ax.set_xlim(-0.55, 2.75)
-    ax.set_title("Damage-Map Destroyed IoU on 2,007 Unseen Clean Test Pairs (E7 Step 2 & 2c, E8)", pad=58)
+    ax.set_title("Damage-Map Destroyed IoU on 2,007 Unseen Clean Test Pairs", pad=58)
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.2, frameon=True)
     ax.set_axisbelow(True)
     save_fig(fig, "fig1_damage_maps_test")
@@ -169,18 +171,18 @@ def plot_fig2_six_tasks() -> None:
 
     # Panel A: Mean of six (ordered top to bottom, reading every local score from CSV/JSON)
     leaderboard = [
-        ("Our 3B (c), 4-bit NF4", float(s4["our 3B (c) in 4 bits"]["mean"]), C_NAVY),
-        ("Our 3B (c), fp16", float(s4["our 3B (c), the 7B's answers"]["mean"]), C_TEAL),
+        ("Our 3B, 4-bit NF4", float(s4["our 3B (c) in 4 bits"]["mean"]), C_NAVY),
+        ("Our 3B, fp16", float(s4["our 3B (c), the 7B's answers"]["mean"]), C_TEAL),
         ("GPT-4.1 (paper)", 42.28, C_SLATE),
         ("InternVL3-8B FT (paper)", 41.73, C_SLATE),
         ("Qwen2.5-VL-72B (paper)", 40.52, C_LIGHT),
         ("Qwen2.5-VL-7B FT (paper)", 40.45, C_SLATE),
-        ("Our 7B, L0s2 (fp16)", float(s4["our 7B (L0 step 2)"]["mean"]), C_GOLD),
+        ("Our 7B, fp16", float(s4["our 7B (L0 step 2)"]["mean"]), C_GOLD),
         ("Our 7B, 4-bit NF4", float(s7_j["nf4_mean_of_six"]), C_RED),
         ("Qwen3-VL-4B (untrained)", float(s6_j["means_of_six"]["Qwen3-VL-4B"]["all"]), C_ORANGE),
-        ("Our 3B (b), soft labels", float(s4["our 3B (b), soft labels"]["mean"]), "#60A5FA"),
+        ("Our 3B, soft-label variant", float(s4["our 3B (b), soft labels"]["mean"]), "#60A5FA"),
         ("InternVL3-2B (untrained)", float(s6_j["means_of_six"]["InternVL3-2B"]["all"]), C_ORANGE),
-        ("Qwen2.5-VL-3B (untr., fix)", float(s6b_j["mean_of_six"]["Qwen2.5-VL-3B-Instruct"]), C_ORANGE),
+        ("Qwen2.5-VL-3B (untrained)", float(s6b_j["mean_of_six"]["Qwen2.5-VL-3B-Instruct"]), C_ORANGE),
         ("Qwen3-VL-2B (untrained)", float(s6_j["means_of_six"]["Qwen3-VL-2B"]["all"]), C_ORANGE),
     ]
 
@@ -206,8 +208,8 @@ def plot_fig2_six_tasks() -> None:
     x2 = np.arange(len(tasks))
     w2 = 0.16
     series = [
-        ("Our 3B (c), fp16", [float(s4["our 3B (c), the 7B's answers"][t]) for t in tasks], C_NAVY),
-        ("Our 7B (L0s2)", [float(s4["our 7B (L0 step 2)"][t]) for t in tasks], C_GOLD),
+        ("Our 3B, fp16", [float(s4["our 3B (c), the 7B's answers"][t]) for t in tasks], C_NAVY),
+        ("Our 7B", [float(s4["our 7B (L0 step 2)"][t]) for t in tasks], C_GOLD),
         ("Qwen3-VL-4B (untr.)", [s6_by_m["Qwen3-VL-4B"][t] for t in tasks], C_ORANGE),
         ("InternVL3-2B (untr.)", [s6_by_m["InternVL3-2B"][t] for t in tasks], C_TEAL),
         ("Qwen3-VL-2B (untr.)", [s6_by_m["Qwen3-VL-2B"][t] for t in tasks], C_SLATE),
@@ -239,11 +241,11 @@ def plot_fig3_counting_audit() -> None:
     # Panel A: All 3,580 vs Fair 2,000 vs Pattern 1,580
     methods = [
         ("Blind rule\n(options only)", "blind rule"),
-        ("Our 3B (c)\nfp16", "3B (c)"),
-        ("Our 3B (c)\n4-bit", "3B (c), 4 bits"),
-        ("C4 map\n(blobs)", "C4 (blobs)"),
-        ("R11\nalone", "R11 alone"),
-        ("Our 7B\n(L0s2)", "our 7B"),
+        ("Our 3B\nfp16", "3B (c)"),
+        ("Our 3B\n4-bit", "3B (c), 4 bits"),
+        ("Hybrid map\n(regions)", "C4 (blobs)"),
+        ("U-Net\nalone", "R11 alone"),
+        ("Our 7B", "our 7B"),
     ]
     x = np.arange(len(methods))
     w = 0.26
@@ -265,17 +267,17 @@ def plot_fig3_counting_audit() -> None:
     ax1.set_xticklabels([m[0] for m in methods], fontsize=8.5)
     ax1.set_ylabel("Multiple-Choice Accuracy (%)")
     ax1.set_ylim(0, 112)
-    ax1.set_title("A. Benchmark Trap: Pattern vs. Fair Questions (E7 Step 3c)")
+    ax1.set_title("A. Benchmark Trap: Pattern vs. Fair Questions")
     ax1.legend(loc="upper right", fontsize=7.8)
     ax1.set_axisbelow(True)
 
     # Panel B: Fair 2,000, the option-free reality check (Snapped Accuracy vs MAE)
     b_labels = [
-        "3B (c)\nwith options",
-        "C4 nearest\noption",
+        "Our 3B\nwith options",
+        "Hybrid map,\nnearest option",
         "Blind rule\n(options only)",
-        "3B (c) no opts\n(snapped)",
-        "3B (c)+GRPO\n(snapped)",
+        "Our 3B, no\noptions (snapped)",
+        "Our 3B + GRPO\n(snapped)",
     ]
     b_acc = [
         float(noopt["3B, with options (its pick)"]["exact_%"]),
@@ -319,7 +321,7 @@ def plot_fig3_counting_audit() -> None:
     ax2_r.set_ylim(0, 5.2)
     ax2_r.grid(False)
 
-    ax2.set_title("B. Removing Options Collapses 3B Below Blind Rule (L2 4d & 5b)")
+    ax2.set_title("B. Removing Options Drops Our 3B Below the Blind Rule")
     h1, l1 = ax2.get_legend_handles_labels()
     h2, l2 = ax2_r.get_legend_handles_labels()
     ax2.legend(h1 + h2, l1 + l2, loc="upper right", fontsize=8)
@@ -341,7 +343,7 @@ def plot_fig4_efficiency() -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.7))
 
     # Panel A: U-Net CPU latency & disk size (R9 & R11 FP32 vs INT8 keep 1+3)
-    u_labels = ["R9\nONNX FP32", "R9 INT8\n(keep 1+3)", "R11\nONNX FP32", "R11 INT8\n(keep 1+3)"]
+    u_labels = ["After-only\nFP32", "After-only\nINT8", "Before-and-after\nFP32", "Before-and-after\nINT8"]
     u_ms = [
         float(l1b["ONNX FP32 (accuracy from L1)"]["ms_per_image"]),
         float(l1b["INT8 static, keep 1+3 FP32"]["ms_per_image"]),
@@ -378,9 +380,9 @@ def plot_fig4_efficiency() -> None:
     pts = [
         ("Our 7B fp16\n(2×T4: 16.6 GB)", 16.6, float(s4["our 7B (L0 step 2)"]["mean"]), C_SLATE, (-12, -12), "right"),
         ("Our 7B NF4\n(1×T4: 8.64 GB)", float(spd["new 7B, 4 bits, full size"]["peak_gpu_gb"]), float(s7["nf4_mean_of_six"]), C_RED, (10, -18), "left"),
-        ("Our 3B (c) fp16\n(1×T4: 8.13 GB)", float(spd["3B (c), fp16"]["peak_gpu_gb"]), float(s4["our 3B (c), the 7B's answers"]["mean"]), C_TEAL, (10, 4), "left"),
-        ("Our 3B (c) NF4\n(1×T4: 3.03 GB)", float(spd["3B (c), 4 bits"]["peak_gpu_gb"]), float(s4["our 3B (c) in 4 bits"]["mean"]), C_NAVY, (10, -6), "left"),
-        ("Our 3B (c) Q4_K_M\n(Laptop CPU: 4.67 GB,\n360-Q sample)", float(lap["memory"]["peak_working_set_gb"]), float(lap["accuracy_pct"]["laptop"]), C_GOLD, (10, -14), "left"),
+        ("Our 3B fp16\n(1×T4: 8.13 GB)", float(spd["3B (c), fp16"]["peak_gpu_gb"]), float(s4["our 3B (c), the 7B's answers"]["mean"]), C_TEAL, (10, 4), "left"),
+        ("Our 3B NF4\n(1×T4: 3.03 GB)", float(spd["3B (c), 4 bits"]["peak_gpu_gb"]), float(s4["our 3B (c) in 4 bits"]["mean"]), C_NAVY, (10, -6), "left"),
+        ("Our 3B Q4_K_M\n(Laptop CPU: 4.67 GB,\n360-Q sample)", float(lap["memory"]["peak_working_set_gb"]), float(lap["accuracy_pct"]["laptop"]), C_GOLD, (10, -14), "left"),
     ]
     for lbl, mem, acc, col, offset, align in pts:
         marker = "s" if "Laptop" in lbl else "o"
@@ -392,7 +394,7 @@ def plot_fig4_efficiency() -> None:
     ax2.set_ylabel("Accuracy (%: Mean of Six, or 360-Q Sample for Laptop)")
     ax2.set_xlim(1.5, 18.2)
     ax2.set_ylim(34.8, 47.2)
-    ax2.set_title("B. VLM Memory vs. Accuracy Across Formats (L3 & Step 7)")
+    ax2.set_title("B. VLM Memory vs. Accuracy Across Formats")
     ax2.set_axisbelow(True)
 
     fig.tight_layout()

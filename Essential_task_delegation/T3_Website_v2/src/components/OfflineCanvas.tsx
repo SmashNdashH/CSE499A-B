@@ -4,8 +4,9 @@
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Maximize, ZoomIn, ZoomOut } from 'lucide-react';
 import type { Building, ClassId, HotSpots, PairEntry } from '../types/disaster.ts';
-import { methodUrl, pairUrl, paintPng } from '../core/gallery.ts';
-import { DAMAGE_COLOURS, HEAT_COLOUR, hexToRgb, type PaletteId } from '../core/palette.ts';
+import { mistakeKind } from '../core/buildings.ts';
+import { methodUrl, pairUrl, paintPng, paintPngPair } from '../core/gallery.ts';
+import { DAMAGE_COLOURS, HEAT_COLOUR, MISTAKE_COLOURS, hexToRgb, type PaletteId } from '../core/palette.ts';
 import { FULL_VIEW, MAX_ZOOM, centreOn, panBy, shows, zoomAt, type View } from '../core/view.ts';
 import Crosshair from '../vendor/react-bits/Crosshair.tsx';
 import { BuildingFacts, useBuildingTip } from './BuildingTip.tsx';
@@ -23,8 +24,10 @@ export interface Layers {
   spots: boolean;
   heat: boolean;
   truth: boolean;
+  /** Gallery pairs only: the model's mask against the ground truth. It replaces the damage fills while on. */
+  mistakes: boolean;
 }
-export const DEFAULT_LAYERS: Layers = { classes: { 1: true, 2: true, 3: true }, spots: false, heat: false, truth: false };
+export const DEFAULT_LAYERS: Layers = { classes: { 1: true, 2: true, 3: true }, spots: false, heat: false, truth: false, mistakes: false };
 
 interface OfflineCanvasProps {
   pair: PairEntry;
@@ -97,11 +100,12 @@ export function OfflineCanvas({ pair, methodId, buildings, hotspots, palette, la
   const mapWanted = wanted.classes[1] || wanted.classes[2] || wanted.classes[3];
   const heatWanted = wanted.heat || wanted.spots;
   const layers = useMemo<Layers>(() => ({
-    classes: mapOff ? { 1: false, 2: false, 3: false } : wanted.classes,
+    classes: mapOff || wanted.mistakes ? { 1: false, 2: false, 3: false } : wanted.classes,
     heat: wanted.heat && !heatOff,
     spots: wanted.spots && !heatOff,
     truth: wanted.truth,
-  }), [wanted, mapOff, heatOff]);
+    mistakes: wanted.mistakes && !urls,
+  }), [wanted, mapOff, heatOff, urls]);
   const uid = useId().replace(/:/g, '');
   const { width: w, height: h } = pair.info;
   const hasPair = pair.has_before && pair.has_after;
@@ -110,6 +114,7 @@ export function OfflineCanvas({ pair, methodId, buildings, hotspots, palette, la
   // Share of the width that shows the before photo. A sweep starts fully on "before".
   const [pos, setPos] = useState(() => (sweep && !reducedMotion() ? 100 : 50));
   const [truthUrl, setTruthUrl] = useState<string | null>(null);
+  const [mistakesUrl, setMistakesUrl] = useState<string | null>(null);
   const [heatUrl, setHeatUrl] = useState<string | null>(null);
   const tip = useBuildingTip(stage);
 
@@ -135,6 +140,16 @@ export function OfflineCanvas({ pair, methodId, buildings, hotspots, palette, la
     paintPng(pairUrl(pair.id, 'gt.png'), (v) => rgba[v] ?? rgba[0]).then((u) => { if (current) setTruthUrl(u); }).catch(() => { if (current) setTruthUrl(null); });
     return () => { current = false; };
   }, [layers.truth, pair.id, palette]);
+
+  useEffect(() => {
+    if (!layers.mistakes) return;
+    let current = true;
+    // Right-grade pixels stay faint, so the three kinds of mistake stand out.
+    const rgba = [[0, 0, 0, 0], ...MISTAKE_COLOURS.map((hex, i) => [...hexToRgb(hex), i === 0 ? 90 : 230])] as [number, number, number, number][];
+    paintPngPair(methodUrl(pair.id, methodId, 'mask.png'), pairUrl(pair.id, 'gt.png'), (p, t) => rgba[mistakeKind(p, t)])
+      .then((u) => { if (current) setMistakesUrl(u); }).catch(() => { if (current) setMistakesUrl(null); });
+    return () => { current = false; };
+  }, [layers.mistakes, pair.id, methodId]);
 
   useEffect(() => {
     if (!layers.heat) return;
@@ -307,6 +322,7 @@ export function OfflineCanvas({ pair, methodId, buildings, hotspots, palette, la
             {pair.has_after && <image href={urls?.after ?? pairUrl(pair.id, 'after.webp')} width={w} height={h} preserveAspectRatio="none" clipPath={hasPair ? `url(#${uid}-after)` : undefined} />}
           </g>
           {layers.truth && truthUrl && <image href={truthUrl} width={w} height={h} preserveAspectRatio="none" className="oc-truth" />}
+          {layers.mistakes && mistakesUrl && <image href={mistakesUrl} width={w} height={h} preserveAspectRatio="none" className="oc-mistakes" />}
           {layers.heat && heatUrl && <image href={heatUrl} width={w} height={h} preserveAspectRatio="none" className="oc-heat" />}
           {buildings && <BuildingLayer buildings={buildings} layers={layers} selectedId={selectedId} highlight={highlight} hatchId={`${uid}-hatch`} onPick={onSelect ? pick : undefined} onHover={tip.setHover} />}
           {layers.spots && hotspots && (

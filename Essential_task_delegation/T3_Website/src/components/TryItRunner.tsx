@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { PairEntry } from '../types/disaster.ts';
 import { pairUrl } from '../core/gallery.ts';
-import { FIELD_MODEL } from '../core/modelConfig.ts';
+import { AFTER_ONLY_MODEL, FIELD_MODEL } from '../core/modelConfig.ts';
 import type { RunMessage, RunRequest } from '../core/segment.worker.ts';
 import { prettyEvent, useGalleryIndex } from '../core/useGallery.ts';
 import { Num, Provenance } from './ResultsTables.tsx';
@@ -15,9 +15,6 @@ type Role = (typeof FIELD_MODEL.images)[number];
 const SIZE = FIELD_MODEL.size;
 const MB = (bytes: number) => (bytes / 1e6).toFixed(1);
 const ROLE_LABEL: Record<Role, string> = { before: 'The photo from before the disaster', after: 'The photo from after the disaster' };
-/** The boxes are shown before-photo first, as people think of the pair; the model's channel order stays FIELD_MODEL.images. */
-const SHOWN: Role[] = (['before', 'after'] as Role[]).filter((r) => FIELD_MODEL.images.includes(r));
-const READS_BEFORE = FIELD_MODEL.images.includes('before');
 
 interface Prepared {
   name: string;
@@ -79,10 +76,16 @@ export function TryItRunner() {
   const index = useGalleryIndex();
   const [pictures, setPictures] = useState<Partial<Record<Role, Prepared>>>({});
   const [run, setRun] = useState<Run>({ status: 'idle' });
+  // "I have only an after-photo" (Plan 4, Task B): R9 in 8 bits instead of R11, one photo.
+  const [afterOnly, setAfterOnly] = useState(false);
+  const model = afterOnly ? AFTER_ONLY_MODEL : FIELD_MODEL;
+  const readsBefore = model.images.includes('before');
+  /** The boxes are shown before-photo first, as people think of the pair; the model's channel order stays model.images. */
+  const shown = (['before', 'after'] as Role[]).filter((r) => model.images.includes(r));
   const worker = useRef<Worker | null>(null);
   useEffect(() => () => worker.current?.terminate(), []);
 
-  const ready = FIELD_MODEL.images.every((role) => pictures[role]);
+  const ready = model.images.every((role) => pictures[role]);
   const busy = run.status === 'busy';
   // The moving background is hidden while the model runs (site.css): drawing it takes processor
   // time the model needs. In our test a run took about 2 s longer with it.
@@ -101,7 +104,7 @@ export function TryItRunner() {
     }
   };
   const chooseSample = async (pair: PairEntry) => {
-    for (const role of FIELD_MODEL.images) {
+    for (const role of model.images) {
       const r = await fetch(pairUrl(pair.id, `${role}.webp`));
       // The pair's name, not pair.info.image: that is the after-photo's file name, and the before-photo isn't named in pair.json.
       if (r.ok) await choose(role, await r.blob(), `${pair.id} (the gallery's ${role} photo)`, pair);
@@ -110,13 +113,13 @@ export function TryItRunner() {
 
   const start = () => {
     const after = pictures.after;
-    const before = READS_BEFORE ? pictures.before : undefined;
+    const before = readsBefore ? pictures.before : undefined;
     if (!ready || !after) return;
     worker.current ??= new Worker(new URL('../core/segment.worker.ts', import.meta.url), { type: 'module' });
     worker.current.onerror = (e) => setRun({ status: 'error', reason: 'failed', detail: e.message });
     worker.current.onmessage = async ({ data: m }: MessageEvent<RunMessage>) => {
       if (m.type === 'download') setRun({ status: 'busy', stage: 'download', loaded: m.loaded });
-      else if (m.type === 'stage') setRun({ status: 'busy', stage: m.stage, loaded: FIELD_MODEL.bytes });
+      else if (m.type === 'stage') setRun({ status: 'busy', stage: m.stage, loaded: model.bytes });
       else if (m.type === 'error') setRun({ status: 'error', reason: m.reason, detail: m.detail });
       else {
         // A gallery photo keeps its own event and origin on every label; only a picture the
@@ -130,12 +133,12 @@ export function TryItRunner() {
             image: after.name, width: SIZE, height: SIZE,
           },
           methods: [{
-            id: READS_BEFORE ? 'pair-model-int8' : 'field-model', has_report_inputs: false,
+            id: readsBefore ? 'pair-model-int8' : 'after-only-int8', has_report_inputs: false,
             source: {
-              model: READS_BEFORE
+              model: readsBefore
                 ? 'A U-Net that reads the before and after photos together, stored as 8-bit numbers, run in this browser'
-                : 'A U-Net that reads only the after photo, stored as 8-bit numbers, run in this browser',
-              tta: false, checkpoint: FIELD_MODEL.file.split('/').pop()!, notebook: FIELD_MODEL.notebook,
+                : 'The after-photo-only model: a U-Net that reads only the after photo, stored as 8-bit numbers, run in this browser',
+              tta: false, checkpoint: model.file.split('/').pop()!, notebook: model.notebook,
               date: new Intl.DateTimeFormat('en-CA').format(new Date()),
             },
           }],
@@ -151,16 +154,30 @@ export function TryItRunner() {
       }
     };
     setRun({ status: 'busy', stage: 'download', loaded: 0 });
-    const request: RunRequest = { pictures: FIELD_MODEL.images.map((role) => pictures[role]!.rgba), name: after.name };
+    const request: RunRequest = { pictures: model.images.map((role) => pictures[role]!.rgba), name: after.name, afterOnly };
     worker.current.postMessage(request);
   };
 
-  const samples = index?.pairs.filter((p) => p.has_after && (p.has_before || !FIELD_MODEL.images.includes('before'))) ?? [];
+  const samples = index?.pairs.filter((p) => p.has_after && (p.has_before || !readsBefore)) ?? [];
 
   return (
     <>
       <div className="a-panel try-about">
         <h2>What runs here</h2>
+        {afterOnly ? (
+          <>
+            <p>
+              The after-photo-only model: a U-Net of the same kind that reads only the photo taken after the disaster, for a disaster with no before-photo.
+              Its numbers are stored in 8 bits each, which makes it a <Num id="field_model_size" /> file that a laptop or a phone can run without a graphics card.
+            </p>
+            <p>
+              Without a before-photo the map finds fewer buildings: on the 605 clean validation pairs this model scores <Num id="field_unet_miou_clean" /> averaged over all classes,
+              against <Num id="pair_unet_miou_clean" /> for the before-and-after model (both at full precision, averaged over 8 flipped and rotated views).{' '}
+              <Provenance id="field_unet_miou_clean" />
+            </p>
+            <p>It learned from satellite photos taken from straight above. On a phone photo, a picture taken at an angle or a very different zoom, expect a poor map.</p>
+          </>
+        ) : (<>
         <p>
           The before-and-after model: a U-Net (a network that labels every pixel) that reads the photo taken before the disaster and the photo taken after it together,
           so it can see where a building stood before it became rubble. Its numbers are stored in 8 bits each, which makes it a <Num id="pair_model_int8_size" /> file
@@ -177,12 +194,20 @@ export function TryItRunner() {
           It learned from satellite photos taken from straight above. The two photos must show the same place, at the same size and from the same angle, because it
           compares them pixel by pixel. On a phone photo, a picture taken at an angle or a very different zoom, expect a poor map.
         </p>
+        </>)}
         <p className="decision">Your photos never leave your device. The model is downloaded once, then it runs inside this browser tab; nothing is uploaded.</p>
       </div>
 
       <div className="a-panel try-pick">
-        <h2>Choose {FIELD_MODEL.images.length > 1 ? 'the photos' : 'a photo'}</h2>
-        {SHOWN.map((role) => (
+        <h2>Choose {model.images.length > 1 ? 'the photos' : 'a photo'}</h2>
+        <div className="oc-switches try-switch">
+          <label>
+            <input type="checkbox" role="switch" checked={afterOnly} disabled={busy} data-after-only
+              onChange={(e) => { setAfterOnly(e.target.checked); setRun({ status: 'idle' }); }} />
+            <span>I have only an after-photo</span>
+          </label>
+        </div>
+        {shown.map((role) => (
           <div key={role} className="try-file">
             <label>
               <span>{ROLE_LABEL[role]}</span>
@@ -204,15 +229,15 @@ export function TryItRunner() {
         )}
         <div className="a-actions">
           <button type="button" className="a-btn" disabled={!ready || busy} onClick={start}>
-            {run.status === 'done' ? 'Run the model again' : `Run the model (a ${MB(FIELD_MODEL.bytes)} MB download the first time)`}
+            {run.status === 'done' ? 'Run the model again' : `Run the model (a ${MB(model.bytes)} MB download the first time)`}
           </button>
         </div>
 
         <div className="try-status" role="status" aria-live="polite">
           {run.status === 'busy' && run.stage === 'download' && (
             <label>
-              <span>Downloading the model: {MB(run.loaded)} of {MB(FIELD_MODEL.bytes)} MB</span>
-              <progress max={FIELD_MODEL.bytes} value={run.loaded} />
+              <span>Downloading the model: {MB(run.loaded)} of {MB(model.bytes)} MB</span>
+              <progress max={model.bytes} value={run.loaded} />
             </label>
           )}
           {run.status === 'busy' && run.stage !== 'download' && <p>{STAGE_TEXT[run.stage]}</p>}

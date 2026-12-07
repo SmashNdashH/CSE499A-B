@@ -1,0 +1,63 @@
+{
+ "task": "Plan 4, Task A3, step A3-2 (the held-out area, once)",
+ "photos": 436,
+ "checkpoints": {
+  "A3": {
+   "path": "/kaggle/input/notebooks/tamannamou123/taska-a3-1s7-finetune-r9-area/TaskA3s7-finetune/a3s7_chosen.pth",
+   "md5": "46f31045c6b2ba8ed1e15eacbd8ce6ff"
+  },
+  "A2": {
+   "path": "/kaggle/input/notebooks/tamannamou123/taska-a2-1-finetune-r9/TaskA2-finetune/a2_chosen.pth",
+   "md5": "704f02d36aaca622f73b04fb83df2950"
+  },
+  "R9": {
+   "path": "/kaggle/input/datasets/abrarmohammedtanzim/disasterm3-r11-r9-checkpoints/R9/final_model.pth",
+   "md5": "06222115c3a7c1a819295b6b20031a69"
+  }
+ },
+ "a3_chosen_epoch": 1,
+ "a3_chosen_val": {
+  "std_miou": 0.35621718632967436,
+  "std_building_iou": 0.3231928307395228,
+  "std_intact_iou": 0.15295776188520818,
+  "std_damaged_iou": 0.3504408801423695,
+  "std_destroyed_iou": 0.07706194536279379,
+  "std_destroyed_recall": 0.3806914336367742,
+  "tta_miou": 0.3728176073747798,
+  "tta_building_iou": 0.3576737791170905,
+  "tta_intact_iou": 0.17047479557944384,
+  "tta_damaged_iou": 0.3643397178838027,
+  "tta_destroyed_iou": 0.0904885713925048,
+  "tta_destroyed_recall": 0.38517742498713703,
+  "score": 0.39342857127175995
+ },
+ "device": "cpu",
+ "minutes": 14.2,
+ "scale_m_per_px": 0.5,
+ "rule": {
+  "building_iou": 0.47,
+  "destroyed_iou": 0.23
+ },
+ "result": {
+  "photos": 436,
+  "building_iou": 0.3851441754638936,
+  "destroyed_iou": 0.3266916701288242,
+  "building_iou_met": false,
+  "destroyed_iou_met": true,
+  "verdict": "A3 does NOT pass on unseen ground"
+ },
+ "expectation": {
+  "building_iou": [
+   0.5,
+   0.57
+  ],
+  "destroyed_iou": [
+   0.36,
+   0.46
+  ]
+ },
+ "expectation_met": {
+  "building_iou": false,
+  "destroyed_iou": false
+ }
+}

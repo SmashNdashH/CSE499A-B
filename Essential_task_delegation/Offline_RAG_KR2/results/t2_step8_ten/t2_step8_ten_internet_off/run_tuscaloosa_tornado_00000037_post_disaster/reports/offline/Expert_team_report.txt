@@ -1,0 +1,22 @@
+Mode: offline, fixed flow, with C4's damage facts
+
+# Expert Team Report: Post-Disaster Satellite Photos, Estimated Damage and Disaster Grades
+
+## Overview
+The tornado caused widespread destruction, with 54 of 117 damage patches completely destroyed, indicating total or near-total collapse of buildings. Additionally, 50 of 117 damage patches sustained moderate to very heavy damage, characterized by substantial structural and non-structural damage. Only 13 of 117 damage patches remained intact, showing negligible to slight damage. The disaster grades align with severe structural and non-structural impacts, consistent with the EMS-98 Grade 5 and 2 to 4 classifications.
+
+## Description of the photos and the estimated damage
+The pre-disaster photo reveals significant damage to buildings and infrastructure, with visible structural deformation and debris accumulation scattered throughout the affected area. Roads remain intact, and there is no evidence of blockages. The surrounding vegetation remains unaffected, with no observable changes in spectral reflectance indicative of fire or flooding. No water bodies are present in the observed region.
+
+The post-disaster photo depicts widespread destruction caused by the tornado. Buildings are completely demolished, leaving behind debris and rubble. Roads are visibly damaged, with sections obstructed by fallen structures or debris. The surrounding landscape shows signs of vegetation loss, likely due to wind damage. No distinct patterns of water presence are visible within the affected zone.
+
+The estimated damage indicates that 54 out of 117 damage patches were completely destroyed, consistent with total or near-total collapse of buildings. Additionally, 50 of 117 damage patches sustained moderate to very heavy damage, characterized by substantial structural and non-structural damage. Only 13 of 117 damage patches remained intact, showing negligible to slight damage. The hot spots include zones of 223555, 200020, and 66243 pixels, while the safe areas are located at distances of 146, 131, and 124 pixels from the nearest estimated damage.
+
+## Disaster grade of each location
+The disaster grades of the estimated damage patches, written from the damage model's table by the code, not by the language model:
+- Damage patches estimated destroyed: 54: EMS-98 Grade 5, destruction [EMS98-masonry-grade-5]
+- Damage patches estimated damaged: 50: EMS-98 Grades 2 to 4, moderate to very heavy damage [EMS98-masonry-grade-2] [EMS98-masonry-grade-3] [EMS98-masonry-grade-4]
+- Damage patches estimated intact: 13: no visible damage, at most EMS-98 Grade 1, negligible to slight damage [EMS98-masonry-grade-1]
+
+## Conclusion
+The estimated damage indicates severe destruction, with 54 of 117 damage patches completely destroyed and 50 sustaining moderate to very heavy damage, consistent with total or near-total collapse of buildings and substantial structural and non-structural damage. The hot spots, including zones of 223555, 200020, and 66243 pixels, require immediate attention due to their high concentration of destruction. Efforts should prioritize clearing debris, stabilizing collapsed structures, and providing temporary housing to displaced residents. Additionally, roadways must be cleared to facilitate emergency response and aid delivery.

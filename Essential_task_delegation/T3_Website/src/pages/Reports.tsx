@@ -5,6 +5,7 @@ import { sourceUrl } from '../core/facts.ts';
 import { REPORTS } from '../core/reportNotes.ts';
 import { ReportCaveats, ReportsBody } from '../components/DisasTellerReportsModal.tsx';
 import { GuidelineSearch, PassageQuote, useRunFile } from '../components/GuidelineSearch.tsx';
+import { OurReports } from '../components/OurReports.tsx';
 
 export default function Reports() {
   const [tab, setTab] = useState(0);
@@ -13,12 +14,22 @@ export default function Reports() {
   return (
     <>
       <section className="a-section a-page" aria-labelledby="reports-h1">
-        <h1 id="reports-h1">The six offline reports</h1>
+        <h1 id="reports-h1">The reports, written offline</h1>
+        <p className="a-lede">Twelve reports our system wrote for two unseen satellite pairs come first. Below them is the first offline run, on DisasTeller's own sample photos, with its known errors marked.</p>
+      </section>
+
+      <section className="a-section" aria-labelledby="reports-ours">
+        <h2 id="reports-ours">Our system's reports on two unseen test pairs</h2>
+        <div className="a-panel"><OurReports /></div>
+      </section>
+
+      <section className="a-section" aria-labelledby="reports-proof-run">
+        <h2 id="reports-proof-run">The first offline run (11 Nov), on DisasTeller's sample photos</h2>
         <div className="a-panel"><ReportCaveats /></div>
       </section>
 
       <section className="a-section" aria-labelledby="reports-read">
-        <h2 id="reports-read">Read a report</h2>
+        <h2 id="reports-read">Read a report of the first run</h2>
         <div className="a-reports">
           <div className="a-panel"><ReportsBody tab={tab} onTab={setTab} print /></div>
           <aside className="a-panel" aria-label={`Guideline passages given to the ${name} report`}>

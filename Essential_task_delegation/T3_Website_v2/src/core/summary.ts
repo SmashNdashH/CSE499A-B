@@ -42,3 +42,10 @@ export function writtenSummary(buildings: Building[], hotspots: HotSpots | null,
   if (!outlines) limits.push('This map labels pixels, so touching buildings can merge into one patch and the counts can be low.');
   return { found, lookFirst, safe, limits };
 }
+
+/** H5's frozen count range in words, as count_ranges.sentence() words it (Tamanna_task_2/Plan_3). */
+export function rangeSentence(centre: number, low: number, high: number, note: string, unit: string, cls: string): string {
+  if (low === 0 && high === 0) return `No ${cls} ${unit}s found.`;
+  const text = `About ${centre} ${cls} ${unit}${centre === 1 ? '' : 's'} (likely ${low} to ${high})`;
+  return note ? `${text}. ${note[0].toUpperCase()}${note.slice(1)}.` : `${text}.`;
+}

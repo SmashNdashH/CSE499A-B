@@ -1,0 +1,22 @@
+Mode: offline, fixed flow, with C4's damage facts
+
+# Expert Team Report: Post-Disaster Satellite Photos, Estimated Damage and Disaster Grades
+
+## Overview
+The tornado caused widespread destruction, with 91% of the area estimated to be completely destroyed, primarily affecting residential structures, while 9% of the area sustained moderate to very heavy damage. The built environment was heavily impacted, with buildings reduced to rubble or completely demolished, and roads cluttered with debris, disrupting transportation networks. No visible signs of vegetation loss were observed. The disaster grades indicate that 216 damage patches were classified as Grade 5, destruction, and 22 as Grades 2 to 4, moderate to very heavy damage.
+
+## Description of the photos and the estimated damage
+The pre-disaster image shows the tornado caused significant damage to the built environment, with the destruction of multiple buildings and debris scattered across the area. Roads remain intact, but their surfaces show no visible signs of blockage or disruption. The natural vegetation appears unaffected, with no observable changes in spectral reflectance or canopy density.
+
+The post-disaster image reveals widespread destruction to the built environment and infrastructure. The affected area displays extensive damage to residential structures, with many buildings reduced to rubble or completely demolished. Roads remain intact but are cluttered with debris from collapsed buildings, indicating significant disruption to transportation networks. No visible signs of vegetation loss or other environmental impacts are present in the image.
+
+The estimated damage indicates that 91% of the area is completely destroyed, with 216 damage patches classified as Grade 5, destruction. Additionally, 9% of the area sustained moderate to very heavy damage, with 22 damage patches classified as Grades 2 to 4, moderate to very heavy damage. Safe areas include zones located in the north-east, south-west, and south of the photo, with distances of 94, 64, and 51 pixels, respectively, from the nearest estimated damage.
+
+## Disaster grade of each location
+The disaster grades of the estimated damage patches, written from the damage model's table by the code, not by the language model:
+- Damage patches estimated destroyed: 216: EMS-98 Grade 5, destruction [EMS98-masonry-grade-5]
+- Damage patches estimated damaged: 22: EMS-98 Grades 2 to 4, moderate to very heavy damage [EMS98-masonry-grade-2] [EMS98-masonry-grade-3] [EMS98-masonry-grade-4]
+- Damage patches estimated intact: 0: no visible damage, at most EMS-98 Grade 1, negligible to slight damage [EMS98-masonry-grade-1]
+
+## Conclusion
+The estimated damage indicates that the tornado caused severe destruction, with 91% of the area completely destroyed and 9% sustaining moderate to very heavy damage. The hot spot 1, located in the south-west of the photo, is the area of highest impact, with 961,544 pixels affected. This region requires immediate attention due to the high concentration of destruction, including the complete collapse of residential structures and significant debris accumulation on the road network. Efforts should focus on clearing debris, stabilizing the area, and providing temporary shelter to displaced residents to ensure safety and facilitate recovery.

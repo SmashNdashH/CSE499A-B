@@ -50,3 +50,54 @@ export const REPORT_NOTES: Record<string, string[]> = {
     'Not an error in the text: the appendix names the guideline passages this report used. They are real, and each came from this report\'s own searches, but they are written without square brackets, so the run\'s own check doesn\'t count them as citations.',
   ],
 };
+
+// Our own reports of 20 Nov (run 4): wrong words, checked on 7 Dec against the facts the reports were
+// written from, the photos, the damage map (public/reports/c4/*/c4_map.png) and our 7B's two photo
+// descriptions in the run's llm_calls.jsonl. Every number in them passed the number check, so these are
+// all wording. `npm run selfcheck` fails if a phrase is no longer in one of its pair's reports.
+const FLOOD = 'The disaster was an earthquake, and the after-photo shows no water. Our 7B described the photo as a flood, and the reports carried that on.';
+const NO_ROADS = 'The damage map grades buildings only, so the facts say nothing about roads or open ground. This repeats our 7B\'s description of the before-photo.';
+const PER_AREA = 'The 32 destroyed and 11 damaged buildings are counts for the whole photo. The facts give no count per area, and the damage map shows destroyed buildings all over the photo, only about one in five of them in the north-west.';
+const AS_DONE = 'Nothing has been set up or started. The system only suggests where help could go; the model wrote the plan as if it had already happened.';
+const CONTACT = 'There is no hotline or website. No input gave contact details.';
+const SAFE = 'Being far from mapped damage doesn\'t make a place safe. The safe areas are suggestions, to be checked on the ground before use.';
+
+/** Wrong words in our own reports, per test pair (the folder name under public/reports/c4/). */
+export const OUR_ERRORS: Record<string, { phrase: string; note: string }[]> = {
+  turkey_earthquake4_post_327: [
+    { phrase: 'with no visible impacts on the road network or open-space ground', note: NO_ROADS },
+    { phrase: 'Roads appear inundated, with visible water accumulation disrupting their surface', note: FLOOD },
+    { phrase: 'Open-space ground shows signs of flooding as well, with water pooling in areas that were previously dry', note: FLOOD },
+    { phrase: 'inundation of roads and open-space ground', note: FLOOD },
+    { phrase: 'inundation of roads observed in the post-earthquake photo', note: FLOOD },
+    { phrase: 'clearing inundated roads', note: FLOOD },
+    { phrase: 'waterlogged zones', note: FLOOD },
+    { phrase: 'pumps to address waterlogging', note: FLOOD },
+    { phrase: 'in the north-west of the photo', note: PER_AREA },
+    { phrase: 'in the west and north-east of the photo', note: PER_AREA },
+    { phrase: 'Emergency shelters were established in safe areas, and medical points were set up in the south-east', note: AS_DONE },
+    { phrase: 'Debris removal and safety assessments are underway', note: AS_DONE },
+    { phrase: 'Emergency responders are working to clear debris and stabilize partially collapsed structures in these zones', note: AS_DONE },
+    { phrase: 'temporary shelters and medical facilities have been established in safe areas to the south-east', note: AS_DONE },
+    { phrase: 'Our teams are actively working', note: AS_DONE },
+    { phrase: 'Temporary shelters and medical facilities are in place', note: AS_DONE },
+    { phrase: 'stay indoors', note: 'No input gives this advice. After an earthquake, staying inside a damaged building can be unsafe.' },
+    { phrase: 'please contact our emergency hotline or visit our website for updates', note: CONTACT },
+    { phrase: 'These areas show visible signs of structural compromise, such as cracks and partial collapses', note: 'No input describes cracks, and cracks can\'t be seen at this photo\'s resolution. The map gives one grade per building, nothing more.' },
+    { phrase: 'ensuring safety for displaced populations', note: SAFE },
+    { phrase: 'ensuring safety for medical staff and patients', note: SAFE },
+    { phrase: 'ensuring safety for emergency responders', note: SAFE },
+  ],
+  santa_rosa_wildfire_00000155_post_disaster: [
+    { phrase: 'The pre-disaster photo shows significant damage to the built environment, with numerous buildings destroyed and debris scattered throughout the area', note: 'The before-photo was taken before the fire, so it can\'t show burned buildings. Our 7B described it as already burned.' },
+    { phrase: 'evident from reduced spectral reflectance consistent with burning', note: 'Part of the same description of the before-photo as already burned.' },
+    { phrase: 'with no visible vegetation or open-space ground remaining', note: 'The after-photo shows many green trees and an unburned neighbourhood in the west. This repeats our 7B\'s description of the photo, not the facts.' },
+    { phrase: 'no vegetation is visible due to the fire\'s impact', note: 'The after-photo shows many green trees and an unburned neighbourhood in the west. This repeats our 7B\'s description of the photo, not the facts.' },
+    { phrase: 'no intact hospitals or medical facilities are present in the affected area', note: 'No input says what any building is used for. The map grades buildings; it can\'t tell a hospital from a house.' },
+    { phrase: 'no medical points are available for setting up in the current scenario', note: 'No input says what any building is used for. The map grades buildings; it can\'t tell a hospital from a house.' },
+    { phrase: 'ensuring they are safe from the wildfire\'s impact', note: SAFE },
+    { phrase: 'the 3 damaged structures', note: 'On this photo the counts are patches of pixels on the map, not counted buildings: touching buildings can merge into one patch.' },
+    { phrase: 'the three damaged buildings', note: 'On this photo the counts are patches of pixels on the map, not counted buildings: touching buildings can merge into one patch.' },
+    { phrase: 'please contact the local disaster relief hotline or visit our website for updates', note: CONTACT },
+  ],
+};

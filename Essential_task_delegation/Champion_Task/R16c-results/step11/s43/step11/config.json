@@ -1,0 +1,58 @@
+{
+ "task": "R16c step 11: a ConvNeXt-Tiny grader",
+ "smoke_test": false,
+ "labels": [
+  "Intact",
+  "Damaged",
+  "Destroyed",
+  "None"
+ ],
+ "crop": 160,
+ "margin": 96,
+ "encoder": "ConvNeXt-Tiny (ImageNet, IMAGENET1K_V1)",
+ "devices": 2,
+ "epochs": 10,
+ "batch": 128,
+ "lr": 0.0001,
+ "weight_decay": 0.0001,
+ "seeds": [
+  43
+ ],
+ "max_per_image": {
+  "Intact": 12,
+  "None": 4
+ },
+ "min_area": 20,
+ "fit_images": 5218,
+ "held_out_images": 580,
+ "val_images": 645,
+ "fit_buildings": {
+  "Intact": 35259,
+  "Damaged": 32847,
+  "Destroyed": 11725,
+  "None": 9286
+ },
+ "held_out_buildings": {
+  "Intact": 16514,
+  "Damaged": 3475,
+  "Destroyed": 1420,
+  "None": 1750
+ },
+ "chosen": {
+  "43": {
+   "epoch": 5,
+   "held_out_grade_iou": 0.6522,
+   "bias": {
+    "Intact": 0.0,
+    "Damaged": -1.75,
+    "Destroyed": -3.0,
+    "None": -3.5
+   }
+  }
+ },
+ "grader_minutes": 52.7,
+ "val_outlines": 26834,
+ "test_outlines": 137760,
+ "val_images_skipped": [],
+ "test_pairs_skipped": []
+}

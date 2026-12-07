@@ -2,7 +2,7 @@
 // vision and for simulated protanopia, deuteranopia and tritanopia.
 // Simulation: Machado, Oliveira and Fernandes (2009), severity 1.0, on linear RGB.
 // Distance: CIE76 (Euclidean distance in CIELAB). Pass: every pair at least MIN_DELTA_E apart.
-import { DAMAGE_COLOURS, hexToRgb } from '../src/core/palette.ts';
+import { DAMAGE_COLOURS, MISTAKE_COLOURS, MISTAKE_NAMES, hexToRgb } from '../src/core/palette.ts';
 
 const MIN_DELTA_E = 20;
 const SIM: Record<string, number[][]> = {
@@ -31,6 +31,17 @@ for (const [name, set] of Object.entries(DAMAGE_COLOURS)) {
     if (worst < MIN_DELTA_E) failed = true;
     console.log(`${name.padEnd(6)} ${vision.padEnd(13)} ${Object.entries(pairs).map(([k, v]) => `${k} ${v.toFixed(0)}`).join('  ')}  ${worst < MIN_DELTA_E ? 'FAIL' : 'ok'}`);
   }
+}
+// The "where the model was wrong" layer's four colours, by the same rule.
+for (const [vision, m] of Object.entries(SIM)) {
+  const labs = MISTAKE_COLOURS.map((hex) => lab(hex, m));
+  let worst = Infinity, at = '';
+  for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
+    const d = Math.hypot(...labs[i].map((v, k) => v - labs[j][k]));
+    if (d < worst) { worst = d; at = `${MISTAKE_NAMES[i]}/${MISTAKE_NAMES[j]}`; }
+  }
+  if (worst < MIN_DELTA_E) failed = true;
+  console.log(`mistakes ${vision.padEnd(13)} closest ${at} ${worst.toFixed(0)}  ${worst < MIN_DELTA_E ? 'FAIL' : 'ok'}`);
 }
 if (failed) { console.error(`A pair is under ${MIN_DELTA_E} apart (CIE76).`); process.exit(1); }
 console.log(`Every pair is at least ${MIN_DELTA_E} apart (CIE76) in every palette and every simulation.`);

@@ -1,0 +1,18 @@
+Mode: offline, fixed flow, with C4's damage facts
+
+# Expert Team Report: Post-Disaster Satellite Photos, Estimated Damage and Disaster Grades
+
+## Overview
+The earthquake caused significant damage to the built environment, with 19% of buildings destroyed and 16% damaged, primarily concentrated in the north-west and west of the area. The disaster resulted in substantial structural compromise, including partial collapses and debris scattering, while roads remained largely intact. Safe areas were identified in the south-east, with no visible coastal impacts. Based on the damage model, the disaster grades range from Grade 2 to Grade 5, indicating moderate to very heavy structural and non-structural damage to the affected buildings.
+
+## Description of the photos and the estimated damage
+The earthquake caused significant damage to the built environment, with 19% of buildings destroyed and 16% damaged, primarily concentrated in the north-west and west of the area. The disaster resulted in substantial structural compromise, including partial collapses and debris scattering, while roads remained largely intact. Safe areas were identified in the south-east, with no visible coastal impacts. Based on the damage model, the disaster grades range from Grade 2 to Grade 5, indicating moderate to very heavy structural and non-structural damage to the affected buildings.
+
+## Disaster grade of each location
+The disaster grades of the estimated buildings, written from the damage model's table by the code, not by the language model:
+- Buildings estimated destroyed: 12: EMS-98 Grade 5, destruction [EMS98-masonry-grade-5]
+- Buildings estimated damaged: 10: EMS-98 Grades 2 to 4, moderate to very heavy damage [EMS98-masonry-grade-2] [EMS98-masonry-grade-3] [EMS98-masonry-grade-4]
+- Buildings estimated intact: 40: no visible damage, at most EMS-98 Grade 1, negligible to slight damage [EMS98-masonry-grade-1]
+
+## Conclusion
+The estimated damage indicates that the earthquake has caused significant structural and non-structural damage to the built environment, with 19% of buildings destroyed and 16% damaged. The hotspots in the north-west and west of the area require immediate attention due to their high concentration of structural compromise and debris. Efforts should focus on clearing debris, stabilizing partially collapsed structures, and assessing safety to prevent further risks. Additionally, monitoring for potential aftershocks and ensuring road access are critical to facilitate rescue operations and recovery efforts.

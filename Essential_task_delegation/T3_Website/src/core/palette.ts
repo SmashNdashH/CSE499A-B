@@ -18,10 +18,19 @@ export const DAMAGE_COLOURS: Record<PaletteId, Record<ClassId, string>> = {
 /** The danger heatmap's colour: a violet, so it can't be read as a damage class. */
 export const HEAT_COLOUR: Record<PaletteId, string> = { light: '#6b2fb3', dark: '#c58cff' };
 
+/**
+ * The "where the model was wrong" layer, drawn over photos on gallery pairs, in the order of
+ * mistakeKind 1 to 4: right grade, wrong grade, missed, false alarm. Hues the damage classes and
+ * the heatmap don't use; scripts/check-palette.ts tests them like the damage colours.
+ */
+export const MISTAKE_COLOURS = ['#ffffff', '#ff40ff', '#0047ff', '#ffd000'] as const;
+export const MISTAKE_NAMES = ['Right grade', 'Wrong grade', 'Missed building', 'False alarm'] as const;
+
 /** CSS variables for one palette, to spread into a `style` prop. */
 export function damageVars(palette: PaletteId): Record<string, string> {
   const c = DAMAGE_COLOURS[palette];
-  return { '--intact': c[1], '--damaged': c[2], '--destroyed': c[3], '--heat': HEAT_COLOUR[palette] };
+  const m = MISTAKE_COLOURS;
+  return { '--intact': c[1], '--damaged': c[2], '--destroyed': c[3], '--heat': HEAT_COLOUR[palette], '--m1': m[0], '--m2': m[1], '--m3': m[2], '--m4': m[3] };
 }
 
 export function hexToRgb(hex: string): [number, number, number] {

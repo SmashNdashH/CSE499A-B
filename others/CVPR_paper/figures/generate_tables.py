@@ -63,18 +63,21 @@ def build_tab1_damage_maps() -> str:
         "\\begin{table*}[t]",
         "\\centering",
         "\\small",
-        "\\caption{Damage-map performance on the 2,007 unseen clean test pairs (README~\\S4.3 step~11; \\texttt{Model\\_Comparison\\_Report.md}~\\S3.6). "
-        "C4 selects R11 (TTA) on xBD imagery and find-then-grade (SAM~3 + three-seed Siamese ResNet-18 mean) on non-xBD sources. "
-        f"Across 10,000 pair resamples, C4 leads R11 by $+{fmt_dec(res_r11['observed'], 4)}$ "
+        "\\caption{Damage maps on the 2,007 unseen clean test pairs. "
+        "The before-and-after U-Net reads both photos as six input channels; TTA averages its output over 8 flipped and rotated views. "
+        "Find-then-grade has SAM~3 outline each building on the before-photo and a Siamese ResNet-18 grader label it intact, damaged or destroyed from its before- and after-crops (three training seeds). "
+        "The hybrid map uses the U-Net on xBD photos and find-then-grade on the sharper photos from other sources. "
+        f"Across 10,000 resamples of the test pairs, the hybrid map leads the U-Net by $+{fmt_dec(res_r11['observed'], 4)}$ "
         f"(95\\% CI $[+{fmt_dec(res_r11['low_2.5%'], 4)}, +{fmt_dec(res_r11['high_97.5%'], 4)}]$) "
         f"and find-then-grade by $+{fmt_dec(res_ftg['observed'], 4)}$ "
         f"(95\\% CI $[+{fmt_dec(res_ftg['low_2.5%'], 4)}, +{fmt_dec(res_ftg['high_97.5%'], 4)}]$). "
         f"Averaging the three graders' probabilities for each building adds $+{fmt_dec(res_e8['observed'], 4)}$ "
         f"(95\\% CI $[+{fmt_dec(res_e8['low_2.5%'], 4)}, +{fmt_dec(res_e8['high_97.5%'], 4)}]$), and three graders that see 96~px of each building's surroundings "
         f"(ResNet-50, 160~px crops) a further $+{fmt_dec(res_e9['observed'], 4)}$ "
-        f"(95\\% CI $[+{fmt_dec(res_e9['low_2.5%'], 4)}, +{fmt_dec(res_e9['high_97.5%'], 4)}]$); each was chosen on validation before the test.}}",
+        f"(95\\% CI $[+{fmt_dec(res_e9['low_2.5%'], 4)}, +{fmt_dec(res_e9['high_97.5%'], 4)}]$); each change was chosen on the validation pairs before the test.}}",
         f"% bootstrap CIs from {src_step2c_res}, {src_e8_res} and {src_e9_res}",
         "\\label{tab:damage_maps_test}",
+        "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{@{}lcccccc@{}}",
         "\\toprule",
         "Method & mIoU & Destroyed IoU & Building IoU & Dest.\\ Rec. & Turkey Dest.\\ IoU & Non-Turkey Dest.\\ IoU \\\\",
@@ -82,8 +85,8 @@ def build_tab1_damage_maps() -> str:
     ]
 
     for label, key in [
-        ("R11, single view", "R11_std"),
-        ("R11, TTA", "R11_tta"),
+        ("Before-and-after U-Net, single view", "R11_std"),
+        ("Before-and-after U-Net, TTA", "R11_tta"),
         ("Find-then-grade, seed 42", "chain_s42"),
         ("Find-then-grade, seed 43", "chain_s43"),
         ("Find-then-grade, seed 44", "chain_s44"),
@@ -108,7 +111,7 @@ def build_tab1_damage_maps() -> str:
     c4_today = "today's C4 (mean of three graders)"
     lines.extend([
         "\\midrule",
-        "C4 (R11 on xBD, find-then-grade elsewhere)",
+        "Hybrid map (U-Net on xBD, find-then-grade elsewhere)",
         cell(fmt_dec(c4_r["miou"], 4), src_step2c_test),
         cell(fmt_dec(c4_r["destroyed_iou (all)"], 4), src_step2c_test),
         cell(fmt_dec(c4_r["building_iou"], 4), src_step2c_test),
@@ -116,7 +119,7 @@ def build_tab1_damage_maps() -> str:
         cell(fmt_dec(c4_r["destroyed_iou (Turkey)"], 4), src_step2c_test),
         cell(fmt_dec(c4_r["destroyed_iou (without Turkey)"], 4), src_step2c_test),
         "  \\\\",
-        "C4, three graders averaged",
+        "Hybrid map, three graders averaged",
         cell(fmt_dec(e8[("E", "all")]["miou"], 4), src_e8),
         cell(fmt_dec(e8[("E", "all")]["destroyed_iou"], 4), src_e8),
         cell(fmt_dec(e8[("E", "all")]["building_iou"], 4), src_e8),
@@ -124,7 +127,7 @@ def build_tab1_damage_maps() -> str:
         cell(fmt_dec(e8[("E", "Turkey")]["destroyed_iou"], 4), src_e8),
         cell(fmt_dec(e8[("E", "without Turkey")]["destroyed_iou"], 4), src_e8),
         "  \\\\",
-        "\\textbf{C4, three context graders averaged (final)}",
+        "\\textbf{Hybrid map, three context graders averaged (final)}",
         cell(fmt_dec(e9[("E9", "all")]["miou"], 4), src_e9),
         cell(fmt_dec(e9[("E9", "all")]["destroyed_iou"], 4), src_e9, bold=True),
         cell(fmt_dec(e9[("E9", "all")]["building_iou"], 4), src_e9),
@@ -148,7 +151,7 @@ def build_tab1_damage_maps() -> str:
         cell(fmt_dec(ceil_non["destroyed_iou"], 4), src_step2),
         "  \\\\",
         "\\bottomrule",
-        "\\end{tabular}",
+        "\\end{tabular}}",
         "\\end{table*}",
         "",
     ])
@@ -193,11 +196,11 @@ def build_tab2_six_tasks() -> str:
             bold_row,
         ))
 
-    add_s4("our 3B (c) in 4 bits", "Our 3B (c), 4-bit NF4", bold_row=True)
-    add_s4("our 3B (c), the 7B's answers", "Our 3B (c), fp16", bold_row=True)
-    add_s4("our 7B (L0 step 2)", "Our 7B (L0 step 2), fp16")
-    add_s4("our first 7B (CSE499A)", "Our first 7B (CSE499A), fp16")
-    add_s4("our 3B (b), soft labels", "Our 3B (b), soft labels (fp16)")
+    add_s4("our 3B (c) in 4 bits", "Our 3B, 4-bit NF4", bold_row=True)
+    add_s4("our 3B (c), the 7B's answers", "Our 3B, fp16", bold_row=True)
+    add_s4("our 7B (L0 step 2)", "Our 7B, fp16")
+    add_s4("our first 7B (CSE499A)", "Our earlier 7B, fp16")
+    add_s4("our 3B (b), soft labels", "Our 3B, soft-label variant (fp16)")
 
     # Our 7B, 4 bits (L3 step 7)
     ranked.append((
@@ -224,7 +227,7 @@ def build_tab2_six_tasks() -> str:
     # Qwen2.5-VL-3B untrained with overflow fix (L2 step 6b)
     q25_3b_mean = float(s6b_json["mean_of_six"]["Qwen2.5-VL-3B-Instruct"])
     ranked.append((
-        q25_3b_mean, "Qwen2.5-VL-3B, untrained (overflow fix)", "our run",
+        q25_3b_mean, "Qwen2.5-VL-3B, untrained", "our run",
         [(fmt_dec(s6b_res[t]["Qwen2.5-VL-3B-Instruct_%"], 2), src_s6b_r) for t in tasks],
         (fmt_dec(q25_3b_mean, 2), src_s6b_j),
         False,
@@ -269,9 +272,12 @@ def build_tab2_six_tasks() -> str:
         "\\centering",
         "\\footnotesize",
         "\\setlength{\\tabcolsep}{4.5pt}",
-        "\\caption{Full benchmark ranking across all 26 models on the 10,675 optical DisasterM3 questions (README~\\S4.4, ``every model, ranked''). "
-        "Paper rows keep one-decimal task scores from DisasterM3 Table~2; our models and our untrained small-VLM runs keep two decimals from their results files.}",
+        "\\caption{All 26 models ranked on the 10,675 optical DisasterM3 questions (accuracy, \\%). "
+        "Tasks: DTR disaster type, BBR objects bearing the disaster, BDC building-damage counting, DRE road damage, DSR disaster scene, ORR relational reasoning. "
+        "Our 3B is distilled from our fine-tuned 7B's checked answers; the soft-label variant learns the 7B's output probabilities instead. "
+        "Paper rows keep the one-decimal task scores of DisasterM3's Table~2; our models and our runs of untrained small models keep two decimals.}",
         "\\label{tab:six_tasks_models}",
+        "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{@{}rllccccccc@{}}",
         "\\toprule",
         "\\# & Model & Source & DTR & BBR & BDC & DRE & DSR & ORR & Mean of six \\\\",
@@ -300,7 +306,7 @@ def build_tab2_six_tasks() -> str:
         "  & n/a % not defined in DisasterM3 Table 2",
         "  \\\\",
         "\\bottomrule",
-        "\\end{tabular}",
+        "\\end{tabular}}",
         "\\end{table*}",
         "",
     ])
@@ -326,13 +332,15 @@ def build_tab3_counting() -> str:
         "\\begin{table}[t]",
         "\\centering",
         "\\footnotesize",
-        "\\caption{Fair building-counting evaluation on optical BDC questions (README~\\S4.4 steps~2--3 and step~15). "
-        "Top: accuracy (\\%) on all 3,580, fair 2,000 (largest option $\\le 20$), fair clean 1,945, and pattern 1,580 (middle always right), plus mean error on fair questions where measured. "
-        "Bottom: option-free counting on the 2,000 fair questions (snapped to nearest option, our 3B (c) scores "
+        "\\caption{Building-damage counting (DisasterM3's BDC task). "
+        "Top: accuracy (\\%) on all 3,580 questions, on the 2,000 fair ones (largest option $\\le 20$) and on the 1,580 pattern ones (largest option above 20, where the middle option is always right), plus the mean error on the fair questions where measured. "
+        "The blind rule sees only the options, never the photo. The hybrid map's counts are taken either as connected regions of its pixel map or from its building table. "
+        "Bottom: counting with no options on the 2,000 fair questions (snapped to the nearest option, our 3B scores "
         f"{fmt_dec(noopt_tests['fair']['nearest_option_right_%'], 1)}\\% vs.\\ blind rule {fmt_dec(noopt_tests['fair']['blind_rule_%'], 1)}\\%, "
         f"$p={noopt_tests['fair']['test1_p']}$).}}",
         f"% snapped test from {src_noopt_t}",
         "\\label{tab:counting_audit}",
+        "\\resizebox{\\columnwidth}{!}{%",
         "\\begin{tabular}{@{}lcccc@{}}",
         "\\toprule",
         "\\multicolumn{5}{@{}l}{\\textit{Panel A: Multiple-choice accuracy (\\%) and fair mean error (buildings)}} \\\\",
@@ -342,13 +350,13 @@ def build_tab3_counting() -> str:
 
     col_map = [
         ("Blind rule (options only)", "blind rule", "blind rule"),
-        ("C4 map (joined blobs)", "C4 (blobs)", "C4 nearest option"),
-        ("C4 building table", "C4 (building table)", None),
-        ("R11 alone", "R11 alone", None),
+        ("Hybrid map, connected regions", "C4 (blobs)", "C4 nearest option"),
+        ("Hybrid map, building table", "C4 (building table)", None),
+        ("Before-and-after U-Net alone", "R11 alone", None),
         ("Find-then-grade alone", "find-then-grade alone", None),
-        ("Our 7B (L0 step 2)", "our 7B", "our 7B"),
-        ("\\textbf{Our 3B (c), fp16}", "3B (c)", "3B (c)"),
-        ("Our 3B (c), 4-bit", "3B (c), 4 bits", None),
+        ("Our 7B", "our 7B", "our 7B"),
+        ("\\textbf{Our 3B, fp16}", "3B (c)", "3B (c)"),
+        ("Our 3B, 4-bit", "3B (c), 4 bits", None),
     ]
     for label, col, mae_key in col_map:
         lines.append(label)
@@ -370,10 +378,10 @@ def build_tab3_counting() -> str:
         "\\midrule",
     ])
     for label, key in [
-        ("3B (c), with options", "3B, with options (its pick)"),
-        ("3B (c), no options", "3B, no options (its number)"),
-        ("C4 raw count", "C4 raw count"),
-        ("C4 nearest option", "C4 nearest option"),
+        ("Our 3B, with options", "3B, with options (its pick)"),
+        ("Our 3B, no options", "3B, no options (its number)"),
+        ("Hybrid map, raw count", "C4 raw count"),
+        ("Hybrid map, nearest option", "C4 nearest option"),
         ("Blind rule", "blind rule"),
     ]:
         r = noopt_rows[key]
@@ -387,14 +395,14 @@ def build_tab3_counting() -> str:
         ])
 
     lines.extend([
-        "3B (c) + GRPO RL (no opts)",
+        "Our 3B + GRPO RL, no options",
         cell(fmt_dec(rl_json["after"]["exact_pct"], 2), src_rl),
         "  & n/a % not in L2S5B summary.json",
         "  & n/a % not in L2S5B summary.json",
         cell(fmt_dec(rl_json["after"]["mean_abs_error"], 2), src_rl),
         "  \\\\",
         "\\bottomrule",
-        "\\end{tabular}",
+        "\\end{tabular}}",
         "\\end{table}",
         "",
     ])
@@ -427,43 +435,45 @@ def build_tab4_efficiency() -> str:
         "\\begin{table*}[t]",
         "\\centering",
         "\\small",
-        "\\caption{Memory, disk footprint, latency, and accuracy of the field formats across GPU and CPU-only hardware "
-        "(README~\\S4.4 steps~11--14 and \\S4.3 steps~12--13). "
-        f"At full image size instead of 756~px, our 3B (c) moves from {fmt_dec(fs['means_of_six']['fp16']['756px'], 2)}\\% to "
+        "\\caption{Memory, disk footprint, latency and accuracy of the field formats, on GPUs and on CPUs alone. "
+        "The after-only U-Net reads only the after-photo; the before-and-after U-Net reads both. "
+        "INT8 keeps the first layer and the last three in FP32. "
+        f"At full image size instead of 756~px, our 3B moves from {fmt_dec(fs['means_of_six']['fp16']['756px'], 2)}\\% to "
         f"{fmt_dec(fs['means_of_six']['fp16']['full'], 2)}\\% (fp16) and {fmt_dec(fs['means_of_six']['4 bits']['756px'], 2)}\\% to "
         f"{fmt_dec(fs['means_of_six']['4 bits']['full'], 2)}\\% (NF4).}}",
         f"% full-size check from {src_fs}",
         "\\label{tab:quantization_laptop}",
+        "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{@{}llcccc@{}}",
         "\\toprule",
         "Model \\& format & Hardware & Disk size & Peak memory & Latency & Primary score \\\\",
         "\\midrule",
-        "\\multicolumn{6}{@{}l}{\\textit{Damage-map models (per 1024 $\\times$ 1024 pair; validation 645 pairs without TTA for ONNX)}} \\\\",
-        "R9 ONNX FP32 & Xeon CPU (4 threads)",
+        "\\multicolumn{6}{@{}l}{\\textit{Damage-map models (per 1024 $\\times$ 1024 pair; scores on the 645 validation pairs, single view)}} \\\\",
+        "After-only U-Net, ONNX FP32 & Xeon CPU (4 threads)",
         cell(f"{fmt_dec(l1b['ONNX FP32 (accuracy from L1)']['file_mb'], 1)}~MB", src_l1b),
         "  & n/a % not logged in int8_retry.csv",
         cell(f"{l1b['ONNX FP32 (accuracy from L1)']['ms_per_image']}~ms", src_l1b),
         cell(f"Dest.\\ IoU {fmt_dec(l1b['ONNX FP32 (accuracy from L1)']['destroyed_iou'], 4)}", src_l1b),
         "  \\\\",
-        "R9 ONNX INT8 (keep 1+3) & Xeon CPU (4 threads)",
+        "After-only U-Net, ONNX INT8 & Xeon CPU (4 threads)",
         cell(f"{fmt_dec(l1b['INT8 static, keep 1+3 FP32']['file_mb'], 1)}~MB", src_l1b),
         "  & n/a % not logged in int8_retry.csv",
         cell(f"{l1b['INT8 static, keep 1+3 FP32']['ms_per_image']}~ms", src_l1b),
         cell(f"Dest.\\ IoU {fmt_dec(l1b['INT8 static, keep 1+3 FP32']['destroyed_iou'], 4)}", src_l1b),
         "  \\\\",
-        "R11 ONNX FP32 & Xeon CPU (4 threads)",
+        "Before-and-after U-Net, ONNX FP32 & Xeon CPU (4 threads)",
         cell(f"{fmt_dec(l1c['ONNX FP32']['file_mb'], 1)}~MB", src_l1c),
         "  & n/a % not logged in int8_r11.csv",
         cell(f"{l1c['ONNX FP32']['ms_per_image']}~ms", src_l1c),
         cell(f"Dest.\\ IoU {fmt_dec(l1c['ONNX FP32']['destroyed_iou'], 4)}", src_l1c),
         "  \\\\",
-        "\\textbf{R11 ONNX INT8 (keep 1+3)} & Xeon CPU (4 threads)",
+        "\\textbf{Before-and-after U-Net, ONNX INT8} & Xeon CPU (4 threads)",
         cell(f"{fmt_dec(l1c['INT8 static, keep 1+3 FP32']['file_mb'], 1)}~MB", src_l1c, bold=True),
         "  & n/a % not logged in int8_r11.csv",
         cell(f"{l1c['INT8 static, keep 1+3 FP32']['ms_per_image']}~ms", src_l1c, bold=True),
         cell(f"Dest.\\ IoU {fmt_dec(l1c['INT8 static, keep 1+3 FP32']['destroyed_iou'], 4)}", src_l1c, bold=True),
         "  \\\\",
-        "C4 (SAM~3 + grader) & Laptop CPU (10 threads)",
+        "Hybrid map (SAM~3 + grader) & Laptop CPU (10 threads)",
         "  & n/a % SAM 3 + grader weights",
         cell(f"{fmt_dec(s8['peak_memory_gb'], 2)}~GB", src_s8),
         cell(f"{fmt_dec(s8['total_s_mean'], 1)}~s", src_s8),
@@ -471,7 +481,7 @@ def build_tab4_efficiency() -> str:
         "  \\\\",
         "\\midrule",
         "\\multicolumn{6}{@{}l}{\\textit{Vision-language models (per question; T4 timed on 60 questions, laptop scored on 360)}} \\\\",
-        "Our 7B (L0 step 2), fp16 & Two T4 GPUs",
+        "Our 7B, fp16 & Two T4 GPUs",
         "  & n/a % merged fp16 weights",
         "  & 7.6 + 9.0~GB % from Essential_task_delegation/Champion_Task/l0-step1-image-size-check.ipynb",
         "  & n/a % not timed one-by-one",
@@ -483,26 +493,26 @@ def build_tab4_efficiency() -> str:
         cell(f"{fmt_dec(spd['new 7B, 4 bits, full size']['s_per_question_mean'], 3)}~s", src_spd),
         cell(f"Mean {fmt_dec(s7['nf4_mean_of_six'], 2)}\\%", src_s7),
         "  \\\\",
-        "Our 3B (c), fp16 & One T4 GPU",
+        "Our 3B, fp16 & One T4 GPU",
         cell(f"{fmt_dec(spd['3B (c), fp16']['disk_gb'], 2)}~GB", src_spd),
         cell(f"{fmt_dec(spd['3B (c), fp16']['peak_gpu_gb'], 2)}~GB", src_spd),
         cell(f"{fmt_dec(spd['3B (c), fp16']['s_per_question_mean'], 3)}~s", src_spd),
         cell(f"Mean {fmt_dec(s4[k_3bc]['mean'], 2)}\\%", src_s4),
         "  \\\\",
-        "\\textbf{Our 3B (c), NF4 4-bit} & One T4 GPU",
+        "\\textbf{Our 3B, NF4 4-bit} & One T4 GPU",
         cell(f"{fmt_dec(spd['3B (c), 4 bits']['disk_gb'], 2)}~GB", src_spd, bold=True),
         cell(f"{fmt_dec(spd['3B (c), 4 bits']['peak_gpu_gb'], 2)}~GB", src_spd, bold=True),
         cell(f"{fmt_dec(spd['3B (c), 4 bits']['s_per_question_mean'], 3)}~s", src_spd, bold=True),
         cell(f"Mean {fmt_dec(s4['our 3B (c) in 4 bits']['mean'], 2)}\\%", src_s4, bold=True),
         "  \\\\",
-        "\\textbf{Our 3B (c), Q4\\_K\\_M} & Laptop CPU (14 threads)",
+        "\\textbf{Our 3B, Q4\\_K\\_M} & Laptop CPU (14 threads)",
         cell(f"{fmt_dec(lap['disk_gb'], 2)}~GB", src_lap, bold=True),
         cell(f"{fmt_dec(lap['memory']['peak_working_set_gb'], 2)}~GB", src_lap, bold=True),
         cell(f"{fmt_dec(lap['speed']['s_per_question_mean'], 2)}~s", src_lap, bold=True),
         cell(f"{fmt_dec(lap['accuracy_pct']['laptop'], 2)}\\% (T4: {fmt_dec(lap['accuracy_pct']['t4'], 2)}\\%)", src_lap, bold=True),
         "  \\\\",
         "\\bottomrule",
-        "\\end{tabular}",
+        "\\end{tabular}}",
         "\\end{table*}",
         "",
     ]
@@ -523,8 +533,12 @@ def build_tab5_negative_results() -> str:
     src_l3_2b = "Essential_task_delegation/Layer3_Task/results/step2b/rule_tests.csv"
     src_l3_2c = "Essential_task_delegation/Layer3_Task/results/step2c/rule_tests.csv"
     src_l3_3c = "Essential_task_delegation/Layer3_Task/results/step3c-ip2p/rule_tests.csv"
+    src_g = "Essential_task_delegation/Champion_Task/R16c-results/step11/compare/candidates_validation.csv"
+    src_rn_a3s7 = "Essential_task_delegation/Tamanna_task_2/Plan_4/results/TaskA3s7-RescueNet-area/scores.csv"
 
-    s6 = {(r["variant"], r["pairs"]): r for r in read_csv_rows(src_s6)}
+    g = {r["map"]: r for r in read_csv_rows(src_g)}
+    rn_a3s7_tta = {(r["model"], r["mode"]): r for r in read_csv_rows(src_rn_a3s7)}[("A3", "tta")]
+    s6 ={(r["variant"], r["pairs"]): r for r in read_csv_rows(src_s6)}
     s6r = read_csv_rows(src_s6r)[0]
     s7 = {(r["variant"], r["pairs"]): r for r in read_csv_rows(src_s7)}
     s7r = {r["comparison"] + "|" + r["metric"]: r for r in read_csv_rows(src_s7r)}
@@ -550,56 +564,71 @@ def build_tab5_negative_results() -> str:
         "\\begin{table*}[t]",
         "\\centering",
         "\\small",
-        "\\caption{Summary of negative results and domain-transfer checks under pre-registered decision rules (Sections~5--6).}",
+        "\\caption{Negative results and transfer checks, each judged by a rule fixed before its run (Sections~5--6). "
+        "Grader rows: destroyed IoU of the hybrid map on the 605 clean validation pairs. "
+        "Generated before-photos: mIoU of the before-and-after U-Net fed the generated photo, against the after-only U-Net and against simply copying the after-photo as the before-photo. "
+        "Drone rows: the after-only U-Net on RescueNet at 0.5~m per pixel with TTA, against bars set at 80\\% of its satellite validation scores.}",
         "\\label{tab:negative_results}",
-        "\\begin{tabular}{@{}llll@{}}",
+        "\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{4.1cm}>{\\raggedright\\arraybackslash}p{3.4cm}>{\\raggedright\\arraybackslash}p{6.6cm}>{\\raggedright\\arraybackslash}p{2.2cm}@{}}",
         "\\toprule",
         "Intervention / Check & Baseline / Bar & Observed result & Decision \\\\",
         "\\midrule",
-        "Aligned crops at grading (R16c step~6, V1)",
-        cell(f"V0 Dest.\\ IoU {fmt_dec(s6[('V0', 'all')]['destroyed_iou'], 4)}", src_s6),
-        cell(f"V1 {fmt_dec(s6[('V1', 'all')]['destroyed_iou'], 4)} ($\\Delta={fmt_dec(s6r['observed'], 4)}$, 95\\% CI $[{fmt_dec(s6r['low_2.5%'], 4)}, +{fmt_dec(s6r['high_97.5%'], 4)}]$)", f"{src_s6} and {src_s6r}"),
+        "Aligned before- and after-crops for the grader",
+        cell(f"Unchanged: Dest.\\ IoU {fmt_dec(s6[('V0', 'all')]['destroyed_iou'], 4)}", src_s6),
+        cell(f"{fmt_dec(s6[('V1', 'all')]['destroyed_iou'], 4)} ($\\Delta={fmt_dec(s6r['observed'], 4)}$, 95\\% CI $[{fmt_dec(s6r['low_2.5%'], 4)}, +{fmt_dec(s6r['high_97.5%'], 4)}]$)", f"{src_s6} and {src_s6r}"),
         "  & Rejected \\\\",
-        "2$\\times$ Super-resolution crops (Swin2SR, S1)",
-        cell(f"V0 Dest.\\ IoU {fmt_dec(s7[('V0', 'all')]['destroyed_iou'], 4)}", src_s7),
-        cell(f"S1 {fmt_dec(s7[('S1', 'all')]['destroyed_iou'], 4)} ($\\Delta={fmt_dec(sr_s1['observed'], 4)}$, 95\\% CI $[{fmt_dec(sr_s1['low_2.5%'], 4)}, {fmt_dec(sr_s1['high_97.5%'], 4)}]$)", f"{src_s7} and {src_s7r}"),
+        "Small crops enlarged 2$\\times$ by super-resolution (Swin2SR)",
+        cell(f"Unchanged: Dest.\\ IoU {fmt_dec(s7[('V0', 'all')]['destroyed_iou'], 4)}", src_s7),
+        cell(f"{fmt_dec(s7[('S1', 'all')]['destroyed_iou'], 4)} ($\\Delta={fmt_dec(sr_s1['observed'], 4)}$, 95\\% CI $[{fmt_dec(sr_s1['low_2.5%'], 4)}, {fmt_dec(sr_s1['high_97.5%'], 4)}]$)", f"{src_s7} and {src_s7r}"),
         "  & Rejected \\\\",
-        "2$\\times$ Super-resolution crops (Real-ESRGAN, S2)",
-        cell(f"V0 Dest.\\ IoU {fmt_dec(s7[('V0', 'all')]['destroyed_iou'], 4)}", src_s7),
-        cell(f"S2 {fmt_dec(s7[('S2', 'all')]['destroyed_iou'], 4)} ($\\Delta={fmt_dec(sr_s2['observed'], 4)}$, 95\\% CI $[{fmt_dec(sr_s2['low_2.5%'], 4)}, {fmt_dec(sr_s2['high_97.5%'], 4)}]$)", f"{src_s7} and {src_s7r}"),
+        "Small crops enlarged 2$\\times$ by super-resolution (Real-ESRGAN)",
+        cell(f"Unchanged: Dest.\\ IoU {fmt_dec(s7[('V0', 'all')]['destroyed_iou'], 4)}", src_s7),
+        cell(f"{fmt_dec(s7[('S2', 'all')]['destroyed_iou'], 4)} ($\\Delta={fmt_dec(sr_s2['observed'], 4)}$, 95\\% CI $[{fmt_dec(sr_s2['low_2.5%'], 4)}, {fmt_dec(sr_s2['high_97.5%'], 4)}]$)", f"{src_s7} and {src_s7r}"),
         "  & Rejected \\\\",
-        "Synthetic before-photos: pix2pix (Layer~3, step~2b)",
-        cell(f"Bar mIoU {fmt_dec(l3_2b['bar'], 4)} (R9 0.5402)", src_l3_2b),
-        cell(f"mIoU {fmt_dec(l3_2b['miou'], 4)} ($\\Delta$ vs.\\ R9 ${fmt_dec(l3_2b['minus_r9'], 4)}$, vs.\\ copy $+{fmt_dec(l3_2b['minus_copy'], 4)}$)", src_l3_2b),
-        "  & Rejected (keep R9) \\\\",
-        "Synthetic before-photos: edited ceiling (Layer~3, step~2c)",
-        cell(f"Bar mIoU {fmt_dec(l3_2c['bar'], 4)} (R9 0.5402)", src_l3_2c),
-        cell(f"mIoU {fmt_dec(l3_2c['miou'], 4)} ($\\Delta$ vs.\\ R9 ${fmt_dec(l3_2c['minus_r9'], 4)}$, 95\\% CI $[{fmt_dec(l3_2c['minus_r9_ci95_low'], 4)}, +{fmt_dec(l3_2c['minus_r9_ci95_high'], 4)}]$)", src_l3_2c),
-        "  & Ceiling below R9 \\\\",
-        "Synthetic before-photos: InstructPix2Pix (Layer~3, step~3a/3c)",
-        cell(f"Bar mIoU {fmt_dec(l3_3c['bar'], 4)} (R9 0.5402)", src_l3_3c),
-        cell(f"mIoU {fmt_dec(l3_3c['miou'], 4)} ($\\Delta$ vs.\\ R9 ${fmt_dec(l3_3c['minus_r9'], 4)}$, vs.\\ copy ${fmt_dec(l3_3c['minus_copy'], 4)}$)", src_l3_3c),
-        "  & Rejected (keep R9) \\\\",
-        "4-bit NF4 quantization of 7B (L3 step~7)",
+        "Grading each crop in 8 flips and turns",
+        cell(f"Final graders: Dest.\\ IoU {fmt_dec(g['E9']['destroyed_iou'], 4)}; bar $+0.005$", src_g),
+        cell(f"{fmt_dec(g['E9-TTA']['destroyed_iou'], 4)} ($\\Delta={fmt_dec(g['E9-TTA']['gain_over_E9'], 4)}$)", src_g),
+        "  & Rejected \\\\",
+        "ConvNeXt-Tiny graders",
+        cell(f"Final graders: Dest.\\ IoU {fmt_dec(g['E9']['destroyed_iou'], 4)}; bar $+0.005$", src_g),
+        cell(f"Alone {fmt_dec(g['E11']['destroyed_iou'], 4)} ($\\Delta={fmt_dec(g['E11']['gain_over_E9'], 4)}$); with the final graders {fmt_dec(g['E9+E11']['destroyed_iou'], 4)} ($\\Delta={fmt_dec(g['E9+E11']['gain_over_E9'], 4)}$)", src_g),
+        "  & Rejected \\\\",
+        "Generated before-photos: pix2pix",
+        cell(f"Bar mIoU {fmt_dec(l3_2b['bar'], 4)} (after-only 0.5402)", src_l3_2b),
+        cell(f"mIoU {fmt_dec(l3_2b['miou'], 4)} ($\\Delta$ vs.\\ after-only ${fmt_dec(l3_2b['minus_r9'], 4)}$, vs.\\ copy $+{fmt_dec(l3_2b['minus_copy'], 4)}$)", src_l3_2b),
+        "  & Rejected \\\\",
+        "Generated before-photos: real except at the damage (ceiling)",
+        cell(f"Bar mIoU {fmt_dec(l3_2c['bar'], 4)} (after-only 0.5402)", src_l3_2c),
+        cell(f"mIoU {fmt_dec(l3_2c['miou'], 4)} ($\\Delta$ vs.\\ after-only ${fmt_dec(l3_2c['minus_r9'], 4)}$, 95\\% CI $[{fmt_dec(l3_2c['minus_r9_ci95_low'], 4)}, +{fmt_dec(l3_2c['minus_r9_ci95_high'], 4)}]$)", src_l3_2c),
+        "  & Even the ceiling fails \\\\",
+        "Generated before-photos: fine-tuned InstructPix2Pix",
+        cell(f"Bar mIoU {fmt_dec(l3_3c['bar'], 4)} (after-only 0.5402)", src_l3_3c),
+        cell(f"mIoU {fmt_dec(l3_3c['miou'], 4)} ($\\Delta$ vs.\\ after-only ${fmt_dec(l3_3c['minus_r9'], 4)}$, vs.\\ copy ${fmt_dec(l3_3c['minus_copy'], 4)}$)", src_l3_3c),
+        "  & Rejected \\\\",
+        "4-bit NF4 quantization of our 7B",
         cell(f"fp16 mean {fmt_dec(l3s7['fp16_mean_of_six'], 2)}\\%", src_l3s7),
         cell(f"NF4 mean {fmt_dec(l3s7['nf4_mean_of_six'], 2)}\\% ($\\Delta={fmt_dec(l3s7['change'], 2)}$, $p<10^{{-11}}$)", src_l3s7),
         "  & Keep 7B in fp16 \\\\",
-        "GRPO RL for option-free counting (L2 step~5b)",
+        "GRPO reinforcement learning, counting with no options",
         cell(f"Exact {fmt_dec(rl['before']['exact_pct'], 2)}\\%, snapped {fmt_dec(rl['before']['nearest_option_right_pct'], 2)}\\%", src_rl),
         cell(f"Exact {fmt_dec(rl['after']['exact_pct'], 2)}\\%, snapped {fmt_dec(rl['after']['nearest_option_right_pct'], 2)}\\% (vs.\\ blind {fmt_dec(rl['blind_rule_pct'], 2)}\\%)", src_rl),
         "  & Rejected \\\\",
-        "R9 zero-shot on RescueNet UAV (A1, 450 test, 0.5~m TTA)",
+        "Drone photos, no fine-tuning (450 test photos)",
         "  & Bars: Bldg 0.47, Dest.\\ 0.23 % from Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md",
         cell(f"Bldg IoU {fmt_dec(rn_05['building_iou'], 4)}, Dest.\\ IoU {fmt_dec(rn_05['destroyed_iou'], 4)}, mIoU {fmt_dec(rn_05['miou'], 4)}", src_rn),
         "  & Fails zero-shot \\\\",
-        "R9 fine-tuned on RescueNet official split (A2, 449/450 overlap)",
+        "Fine-tuned, official split (449 of 450 test photos on seen ground)",
         "  & Bars: Bldg 0.47, Dest.\\ 0.23 % from Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md",
         cell(f"Bldg IoU {fmt_dec(rn_a2_05['building_iou'], 4)}, Dest.\\ IoU {fmt_dec(rn_a2_05['destroyed_iou'], 4)}, mIoU {fmt_dec(rn_a2_05['miou'], 4)}", src_rn_a2),
         "  & Seen ground only \\\\",
-        "R9 fine-tuned on RescueNet area split (A3, 436 held-out, 0 overlap)",
+        "Fine-tuned, split by area (436 held-out photos, no overlap)",
         "  & Bars: Bldg 0.47, Dest.\\ 0.23 % from Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA3_AreaSplit_README.md",
-        cell(f"Bldg IoU {fmt_dec(rn_a3_tta['building_iou'], 4)}, Dest.\\ IoU {fmt_dec(rn_a3_tta['destroyed_iou'], 4)}, mIoU {fmt_dec(rn_a3_tta['miou'], 4)} (R9 {fmt_dec(rn_a3_r9['building_iou'], 2)}/{fmt_dec(rn_a3_r9['destroyed_iou'], 2)}; A2 {fmt_dec(rn_a3_a2['building_iou'], 2)}/{fmt_dec(rn_a3_a2['destroyed_iou'], 2)})", src_rn_a3),
-        "  & Passes unseen ground (same storm) \\\\",
+        cell(f"Bldg IoU {fmt_dec(rn_a3_tta['building_iou'], 4)}, Dest.\\ IoU {fmt_dec(rn_a3_tta['destroyed_iou'], 4)}, mIoU {fmt_dec(rn_a3_tta['miou'], 4)} (no fine-tuning {fmt_dec(rn_a3_r9['building_iou'], 2)}/{fmt_dec(rn_a3_r9['destroyed_iou'], 2)}; official split {fmt_dec(rn_a3_a2['building_iou'], 2)}/{fmt_dec(rn_a3_a2['destroyed_iou'], 2)})", src_rn_a3),
+        "  & Passes (seed 42, same storm) \\\\",
+        "Same, second seed (epoch 1 of 40 kept)",
+        "  & Bars: Bldg 0.47, Dest.\\ 0.23 % from Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA3_AreaSplit_README.md",
+        cell(f"Bldg IoU {fmt_dec(rn_a3s7_tta['building_iou'], 4)}, Dest.\\ IoU {fmt_dec(rn_a3s7_tta['destroyed_iou'], 4)}, mIoU {fmt_dec(rn_a3s7_tta['miou'], 4)}", src_rn_a3s7),
+        "  & Fails Bldg bar \\\\",
         "\\bottomrule",
         "\\end{tabular}",
         "\\end{table*}",

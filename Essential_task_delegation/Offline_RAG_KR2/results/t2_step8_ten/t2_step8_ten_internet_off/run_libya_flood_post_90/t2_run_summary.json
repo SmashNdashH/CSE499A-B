@@ -1,0 +1,168 @@
+{
+  "verdict": "PASSED: the offline proof (internet off)",
+  "internet": "off",
+  "rules": {
+    "1. The run finished": true,
+    "2. All six reports, each starting 'Mode: offline', each 50+ words": true,
+    "3. Nothing went outside this computer": true,
+    "4. No Gemini library was loaded": true,
+    "5. Every model question got an answer": true
+  },
+  "signals": {
+    "flow": "ten",
+    "minutes": 6.7,
+    "network_events": 4,
+    "external": [],
+    "guideline_searches": 18,
+    "photo_questions": 2,
+    "map_questions": 0,
+    "map_reading": "made by the code",
+    "map_label_questions": 0,
+    "labelled_map_saved": true,
+    "map_labels_drawn": [
+      6
+    ],
+    "sections_written": 28,
+    "grades_found": [
+      3
+    ],
+    "model_messages_shortened": 0,
+    "model_call_retries": 0,
+    "total_words": 3198,
+    "total_citations": 25,
+    "total_citations_real": 25,
+    "llm_calls_log": true,
+    "agent_calls": 0,
+    "image_calls": 2,
+    "section_calls": 33,
+    "section_words_median": 105,
+    "section_words_min": 60,
+    "calls_with_errors": 0,
+    "biggest_prompt_tokens_real": 6766,
+    "biggest_prompt_tokens_estimated": 9436,
+    "lowest_estimate_to_real_ratio": 1.25,
+    "answer_tokens_real": 5312,
+    "minutes_in_model_calls": 6.2,
+    "step_limit_reached": 0,
+    "final_answers_asked_again": 0,
+    "final_answers_kept_short": 0,
+    "photo_descriptions": 2,
+    "photo_descriptions_different": 2,
+    "sticker_questions": 0,
+    "stickers_read": 0,
+    "sticker_words": {},
+    "answers_checked": 27,
+    "answers_asked_again": 6,
+    "answers_second_kept": 6,
+    "answers_kept_with_problems": 5,
+    "problems_left": {
+      "Emergency_team_report.txt / Emergency shelters": [
+        "no_citation"
+      ],
+      "Emergency_team_report.txt / Hospitals": [
+        "no_citation"
+      ],
+      "Emergency_service_human_resource_allocation.txt / Human Resource Requirements": [
+        "no_citation"
+      ],
+      "Emergency_service_human_resource_allocation.txt / Allocation Plan": [
+        "no_citation"
+      ],
+      "Reconstruction_plan.txt / Assessment of Damage": [
+        "no_citation"
+      ]
+    },
+    "search_index_load_seconds": 13.2,
+    "search_backend": "numpy + torch",
+    "searches_timed": 18,
+    "search_ms_median": 118.0,
+    "search_ms_p90": 440.4,
+    "search_ms_max": 6062.3,
+    "agent_call_seconds_median": null,
+    "agent_call_seconds_p90": null,
+    "agent_call_seconds_max": null,
+    "image_call_seconds_median": 4.8,
+    "image_call_seconds_p90": 4.9,
+    "image_call_seconds_max": 4.9,
+    "section_call_seconds_median": 10.4,
+    "section_call_seconds_p90": 16.0,
+    "section_call_seconds_max": 26.3,
+    "answer_tokens_per_second_median": 15.0,
+    "report_minutes": {
+      "Expert_team_report.txt": 1.1,
+      "Alerts_team_report_for_social_media.txt": 0.4,
+      "Emergency_team_report.txt": 0.8,
+      "Emergency_service_human_resource_allocation.txt": 1.4,
+      "Public_community_report.txt": 1.1,
+      "Reconstruction_plan.txt": 1.7
+    }
+  },
+  "reports": {
+    "Expert_team_report.txt": {
+      "exists": true,
+      "starts_with_mode_offline": true,
+      "words": 465,
+      "words_outside_headings": 434,
+      "citations": 5,
+      "citations_real": 5,
+      "citations_unknown": [],
+      "not_available_offline": 0,
+      "error_text": false
+    },
+    "Alerts_team_report_for_social_media.txt": {
+      "exists": true,
+      "starts_with_mode_offline": true,
+      "words": 231,
+      "words_outside_headings": 212,
+      "citations": 0,
+      "citations_real": 0,
+      "citations_unknown": [],
+      "not_available_offline": 0,
+      "error_text": false
+    },
+    "Emergency_team_report.txt": {
+      "exists": true,
+      "starts_with_mode_offline": true,
+      "words": 328,
+      "words_outside_headings": 309,
+      "citations": 0,
+      "citations_real": 0,
+      "citations_unknown": [],
+      "not_available_offline": 1,
+      "error_text": false
+    },
+    "Emergency_service_human_resource_allocation.txt": {
+      "exists": true,
+      "starts_with_mode_offline": true,
+      "words": 766,
+      "words_outside_headings": 738,
+      "citations": 0,
+      "citations_real": 0,
+      "citations_unknown": [],
+      "not_available_offline": 0,
+      "error_text": false
+    },
+    "Public_community_report.txt": {
+      "exists": true,
+      "starts_with_mode_offline": true,
+      "words": 560,
+      "words_outside_headings": 540,
+      "citations": 6,
+      "citations_real": 6,
+      "citations_unknown": [],
+      "not_available_offline": 0,
+      "error_text": false
+    },
+    "Reconstruction_plan.txt": {
+      "exists": true,
+      "starts_with_mode_offline": true,
+      "words": 848,
+      "words_outside_headings": 826,
+      "citations": 14,
+      "citations_real": 14,
+      "citations_unknown": [],
+      "not_available_offline": 1,
+      "error_text": false
+    }
+  }
+}

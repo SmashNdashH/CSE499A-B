@@ -24,15 +24,6 @@ const SAFE_COLOUR = '#bfe9ff';
 
 interface Props { pair: PairEntry; buildings: Building[]; hotspots: HotSpots | null }
 
-export function webglAvailable(): boolean {
-  try {
-    const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2') ?? c.getContext('webgl'));
-  } catch {
-    return false;
-  }
-}
-
 /** One class's blocks as a single merged geometry: few draw calls, so it stays light on a laptop. */
 function classGeometry(buildings: Building[], cls: ClassId, w: number, h: number): THREE.BufferGeometry | null {
   const depth = HEIGHT[cls] * w * UNIT;

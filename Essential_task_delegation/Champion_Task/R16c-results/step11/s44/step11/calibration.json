@@ -1,0 +1,12 @@
+{
+ "44": {
+  "epoch": 9,
+  "held_out_grade_iou": 0.6507,
+  "bias": {
+   "Intact": 0.0,
+   "Damaged": -1.75,
+   "Destroyed": -3.0,
+   "None": -3.75
+  }
+ }
+}

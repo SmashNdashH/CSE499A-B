@@ -1,8 +1,9 @@
 // The six reports of the offline proof run (11 Nov), word for word. The text is never edited:
 // known errors are marked in place and explained underneath (the list is in core/reportNotes.ts).
 // ReportsBody is the content; the Reports page shows it in full, and the map's pop-up shows it compact.
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { fact, sourceUrl, type Fact } from '../core/facts.ts';
+import { flag } from '../core/flag.tsx';
 import { KNOWN_ERRORS, REPORT_NOTES, REPORTS } from '../core/reportNotes.ts';
 import { COURSE, DECISION_LINE } from '../site/shared.tsx';
 
@@ -14,27 +15,6 @@ interface DisasTellerReportsModalProps {
 const RUN_PATH = 'Essential_task_delegation/Offline_RAG_KR2/results/t2_proof/t2_run_internet_off/run/reports/offline/';
 const ERRORS_SOURCE = 'Essential_task_delegation/Offline_RAG_KR2/README.md';
 const CALL_LOG = 'Essential_task_delegation/Offline_RAG_KR2/results/t2_proof/t2_run_internet_off/run/llm_calls.jsonl';
-
-/** Splits the text at each known error and wraps it in a mark. Returns the nodes and the notes that apply. */
-function flag(text: string): { nodes: ReactNode[]; notes: string[] } {
-  const nodes: ReactNode[] = [];
-  const notes: string[] = [];
-  let rest = text;
-  let key = 0;
-  for (;;) {
-    let first: { at: number; e: (typeof KNOWN_ERRORS)[number] } | null = null;
-    for (const e of KNOWN_ERRORS) {
-      const at = rest.indexOf(e.phrase);
-      if (at >= 0 && (!first || at < first.at)) first = { at, e };
-    }
-    if (!first) break;
-    if (!notes.includes(first.e.note)) notes.push(first.e.note);
-    nodes.push(rest.slice(0, first.at), <mark key={key++} title={first.e.note}>{first.e.phrase}<sup>{notes.indexOf(first.e.note) + 1}</sup></mark>);
-    rest = rest.slice(first.at + first.e.phrase.length);
-  }
-  nodes.push(rest);
-  return { nodes, notes };
-}
 
 /** The chosen report alone goes to the printer, with its caveats, its notes and the decision line. */
 function printReport() {
@@ -78,7 +58,7 @@ export function ReportsBody({ tab, onTab, print }: { tab: number; onTab: (i: num
   }, [file, texts]);
 
   const text = texts[file];
-  const flagged = typeof text === 'string' ? flag(text) : null;
+  const flagged = typeof text === 'string' ? flag(text, KNOWN_ERRORS) : null;
   const unmarked = REPORT_NOTES[file] ?? [];
   return (
     <>

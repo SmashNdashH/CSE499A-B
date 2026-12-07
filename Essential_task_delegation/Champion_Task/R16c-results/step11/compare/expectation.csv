@@ -1,0 +1,7 @@
+step,expectation (fixed before the run),met,result
+both,cell 2 reproduces every published score; E9 rebuilds to 0.3905 / 0.6008,True,checked in cells 2 and 4
+10,each grader's held-out grade IoU rises by 0.005 to 0.015 with the views,False,"+0.0131, +0.0197, +0.0191"
+10,E9-TTA beats E9 on validation by 0.000 to 0.010,False,-0.0040
+11,each ConvNeXt grader's held-out grade IoU 0.62 to 0.65,False,"0.6598, 0.6522, 0.6507"
+11,E11 within ±0.01 of E9 on validation,False,-0.0178
+11,E9+E11 beats E9 by 0.005 to 0.015 (the likelier pick),False,-0.0054

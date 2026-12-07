@@ -1,0 +1,134 @@
+{
+ "43": [
+  {
+   "epoch": 1,
+   "loss": 0.6785666912194641,
+   "balanced_train_accuracy": 0.7213204920977011,
+   "held_out_grade_iou": 0.6301,
+   "held_out_grade_iou_real_shares": 0.611,
+   "bias": [
+    0.0,
+    -0.25,
+    -1.75,
+    -2.25
+   ]
+  },
+  {
+   "epoch": 2,
+   "loss": 0.5043987176199068,
+   "balanced_train_accuracy": 0.8010843211206896,
+   "held_out_grade_iou": 0.6192,
+   "held_out_grade_iou_real_shares": 0.6129,
+   "bias": [
+    0.0,
+    -2.0,
+    -3.5,
+    -3.25
+   ]
+  },
+  {
+   "epoch": 3,
+   "loss": 0.4160053450614214,
+   "balanced_train_accuracy": 0.8389569863505747,
+   "held_out_grade_iou": 0.6324,
+   "held_out_grade_iou_real_shares": 0.6276,
+   "bias": [
+    0.0,
+    -1.25,
+    -2.25,
+    -2.5
+   ]
+  },
+  {
+   "epoch": 4,
+   "loss": 0.3411903379634879,
+   "balanced_train_accuracy": 0.8704314834770115,
+   "held_out_grade_iou": 0.6484,
+   "held_out_grade_iou_real_shares": 0.6388,
+   "bias": [
+    0.0,
+    -2.0,
+    -3.0,
+    -3.75
+   ]
+  },
+  {
+   "epoch": 5,
+   "loss": 0.2787608111855285,
+   "balanced_train_accuracy": 0.8947557471264368,
+   "held_out_grade_iou": 0.6522,
+   "held_out_grade_iou_real_shares": 0.64,
+   "bias": [
+    0.0,
+    -1.75,
+    -3.0,
+    -3.5
+   ]
+  },
+  {
+   "epoch": 6,
+   "loss": 0.22082662051436544,
+   "balanced_train_accuracy": 0.9180136494252874,
+   "held_out_grade_iou": 0.6464,
+   "held_out_grade_iou_real_shares": 0.6284,
+   "bias": [
+    0.0,
+    -2.0,
+    -4.0,
+    -3.5
+   ]
+  },
+  {
+   "epoch": 7,
+   "loss": 0.18815859354732709,
+   "balanced_train_accuracy": 0.9308324353448276,
+   "held_out_grade_iou": 0.6518,
+   "held_out_grade_iou_real_shares": 0.6309,
+   "bias": [
+    0.0,
+    -2.0,
+    -4.0,
+    -3.75
+   ]
+  },
+  {
+   "epoch": 8,
+   "loss": 0.15636644932045335,
+   "balanced_train_accuracy": 0.9426971084770115,
+   "held_out_grade_iou": 0.6495,
+   "held_out_grade_iou_real_shares": 0.6451,
+   "bias": [
+    0.0,
+    -1.75,
+    -3.0,
+    -3.25
+   ]
+  },
+  {
+   "epoch": 9,
+   "loss": 0.1401734171895546,
+   "balanced_train_accuracy": 0.9498810165229885,
+   "held_out_grade_iou": 0.6491,
+   "held_out_grade_iou_real_shares": 0.6398,
+   "bias": [
+    0.0,
+    -2.0,
+    -2.75,
+    -3.25
+   ]
+  },
+  {
+   "epoch": 10,
+   "loss": 0.13566757381583253,
+   "balanced_train_accuracy": 0.9514749461206896,
+   "held_out_grade_iou": 0.649,
+   "held_out_grade_iou_real_shares": 0.6413,
+   "bias": [
+    0.0,
+    -2.0,
+    -3.75,
+    -4.0
+   ]
+  }
+ ]
+}

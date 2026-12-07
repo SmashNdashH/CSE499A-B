@@ -1,0 +1,49 @@
+[{"stream_name":"stderr","time":7.84176973,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.841921101,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.910506457,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.910540827,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.910545277,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.910548517,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.544860236,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.544891316,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.544896416,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.544900067,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.904315427,"data":"⏳ Installing pinned versions:\n"}
+,{"stream_name":"stdout","time":10.904347027,"data":"   segmentation-models-pytorch: not installed → 0.3.4\n"}
+,{"stream_name":"stdout","time":24.337254603,"data":"✓ Dependencies installed (background run) — continuing without restart.\n"}
+,{"stream_name":"stdout","time":26.465193475,"data":"  torch 2.11.0+cpu, python 3.13.18\n"}
+,{"stream_name":"stdout","time":29.573567053,"data":"  [PASS] area_split_checked: all 19 of A3-0's checks passed, including zero overlap between the zones\n"}
+,{"stream_name":"stdout","time":29.573599453,"data":"  [PASS] test_data: 436 held-out photos at 0.5 m, the test zone of zones.csv, classes 0-3\n"}
+,{"stream_name":"stdout","time":32.239077373,"data":"  [PASS] a3_is_chosen_epoch: MD5 46f31045c6b2ba8ed1e15eacbd8ce6ff: A3-1's chosen epoch 1 of 40, from its full run\n"}
+,{"stream_name":"stdout","time":32.239101483,"data":"  [PASS] a2_checkpoint: A2's epoch 38: MD5 704f02d36aaca622f73b04fb83df2950\n"}
+,{"stream_name":"stdout","time":32.239105513,"data":"  [PASS] r9_checkpoint: R9: MD5 06222115c3a7c1a819295b6b20031a69\n"}
+,{"stream_name":"stdout","time":32.272364184,"data":"✓ A3-2: 436 held-out photos; models ['A3', 'A2', 'R9']; device cpu\n"}
+,{"stream_name":"stdout","time":40.571905101,"data":"✓ Prediction code ready (self-checks passed)\n"}
+,{"stream_name":"stdout","time":41.051910318,"data":"  [PASS] A3_loads: A3 loads into a 3-channel U-Net with every key matched\n"}
+,{"stream_name":"stdout","time":326.752900889,"data":"  [PASS] A2_loads: A2 loads into a 3-channel U-Net with every key matched\n"}
+,{"stream_name":"stdout","time":607.467415663,"data":"  [PASS] R9_loads: R9 loads into a 3-channel U-Net with every key matched\n"}
+,{"stream_name":"stdout","time":889.649856008,"data":"  [PASS] same_code_as_a22: A2 on the 46 held-out photos from RescueNet's test split: 92 of 92 photo-mode counts identical to A2-2's; 0.00000% of pixels differ\n"}
+,{"stream_name":"stdout","time":889.649907219,"data":"✓ 3 models on 436 photos in 14.2 min on cpu\n"}
+,{"stream_name":"stdout","time":889.686197387,"data":"model mode  photos   miou  building_iou  destroyed_iou  destroyed_recall  intact_iou  damaged_iou\n"}
+,{"stream_name":"stdout","time":889.686234647,"data":"   A3  std     436 0.4064        0.3383         0.3009            0.4857      0.0933       0.3494\n"}
+,{"stream_name":"stdout","time":889.686240187,"data":"   A3  tta     436 0.4347        0.3851         0.3267            0.4721      0.1122       0.3952\n"}
+,{"stream_name":"stdout","time":889.686243977,"data":"   A2  std     436 0.6598        0.6439         0.5266            0.7488      0.5216       0.6333\n"}
+,{"stream_name":"stdout","time":889.686247227,"data":"   A2  tta     436 0.6642        0.6546         0.5400            0.7256      0.5159       0.6406\n"}
+,{"stream_name":"stdout","time":889.686250507,"data":"   R9  std     436 0.3384        0.2283         0.1412            0.6746      0.2622       0.1629\n"}
+,{"stream_name":"stdout","time":889.686253937,"data":"   R9  tta     436 0.3500        0.2401         0.1481            0.6729      0.2939       0.1531\n"}
+,{"stream_name":"stdout","time":889.686257167,"data":"  A3 never saw this ground. A2 trained on it (RescueNet's own split); R9 never saw RescueNet. Only A3's row decides.\n"}
+,{"stream_name":"stdout","time":889.686260477,"data":"\n"}
+,{"stream_name":"stdout","time":889.686264097,"data":"Held-out area (436 photos), 0.5 m with TTA: building IoU 0.3851 (bar 0.47, not met); destroyed IoU 0.3267 (bar 0.23, met)\n"}
+,{"stream_name":"stdout","time":889.686267107,"data":"==\u003e A3 does NOT pass on unseen ground\n"}
+,{"stream_name":"stdout","time":889.686270267,"data":"  Against my expectation: building_iou 0.3851 OUTSIDE 0.5 to 0.57; destroyed_iou 0.3267 OUTSIDE 0.36 to 0.46\n"}
+,{"stream_name":"stdout","time":889.686273247,"data":"\n"}
+,{"stream_name":"stdout","time":889.686275917,"data":"✓ All 9 checks passed. Wrote ['checks.json', 'config.json', 'confusion_A2_tta.csv', 'confusion_A3_tta.csv', 'confusion_R9_tta.csv', 'per_photo.csv', 'scores.csv'] (numbers only)\n"}
+,{"stream_name":"stderr","time":893.696765719,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":893.69679739,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":893.847086094,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":893.847114985,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":894.569496632,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":894.636939679,"data":"[NbConvertApp] Writing 65429 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":897.062463672,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":897.577371746,"data":"[NbConvertApp] Writing 400537 bytes to __results__.html\n"}
+]

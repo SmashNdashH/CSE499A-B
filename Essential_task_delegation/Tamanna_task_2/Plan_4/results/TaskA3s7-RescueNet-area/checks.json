@@ -1,0 +1,38 @@
+{
+ "area_split_checked": {
+  "passed": true,
+  "detail": "all 19 of A3-0's checks passed, including zero overlap between the zones"
+ },
+ "test_data": {
+  "passed": true,
+  "detail": "436 held-out photos at 0.5 m, the test zone of zones.csv, classes 0-3"
+ },
+ "a3_is_chosen_epoch": {
+  "passed": true,
+  "detail": "MD5 46f31045c6b2ba8ed1e15eacbd8ce6ff: A3-1's chosen epoch 1 of 40, from its full run"
+ },
+ "a2_checkpoint": {
+  "passed": true,
+  "detail": "A2's epoch 38: MD5 704f02d36aaca622f73b04fb83df2950"
+ },
+ "r9_checkpoint": {
+  "passed": true,
+  "detail": "R9: MD5 06222115c3a7c1a819295b6b20031a69"
+ },
+ "A3_loads": {
+  "passed": true,
+  "detail": "A3 loads into a 3-channel U-Net with every key matched"
+ },
+ "A2_loads": {
+  "passed": true,
+  "detail": "A2 loads into a 3-channel U-Net with every key matched"
+ },
+ "R9_loads": {
+  "passed": true,
+  "detail": "R9 loads into a 3-channel U-Net with every key matched"
+ },
+ "same_code_as_a22": {
+  "passed": true,
+  "detail": "A2 on the 46 held-out photos from RescueNet's test split: 92 of 92 photo-mode counts identical to A2-2's; 0.00000% of pixels differ"
+ }
+}

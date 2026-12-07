@@ -63,7 +63,7 @@ The Try it page runs the before-and-after model, in 8 bits, on the visitor's own
 
 - **What runs (since 18 Nov):** the 8-bit before-and-after U-Net (`r11_int8_static_keep1_3.onnx`, 33.2 MB, from [L1c](../Champion_Task/L1C-results/L1c/README.md)) in ONNX Runtime Web 1.20.1 on WebAssembly, pinned to that exact version in `package.json`. It reads two photos as 6 channels, the after-photo first, as it was trained; checked with `onnx`: input `image` [1, 6, 1024, 1024], output `logits` [1, 4, 1024, 1024]. The page asks for the before-photo, then the after-photo; a gallery button fills both, and the result has the before/after slider. The model and the runtime's two files are served from this site (`/model/`, `/ort/`), never from a CDN. The model is downloaded only when the visitor presses Run, with its size and progress shown.
 - **Until 17 Nov** it ran the 8-bit after-image-only U-Net (`r9_int8_static_keep1_3.onnx`, 33.1 MB, from L1b). The checks below dated 16 and 17 Nov are of that model.
-- **One config:** [src/core/modelConfig.ts](src/core/modelConfig.ts) holds the file, its size, the input size, the normalisation and which photos the model reads (`images`, in channel order). Going back to the after-photo model needs only its file there and `images: ['after']`.
+- **One config:** [src/core/modelConfig.ts](src/core/modelConfig.ts) holds the file, its size, the input size, the normalisation and which photos the model reads (`images`, in channel order). Beside it, `AFTER_ONLY_MODEL` is R9's config, for the switch "I have only an after-photo" (7 Dec, below).
 - **Where the work happens:** [src/core/segment.worker.ts](src/core/segment.worker.ts) (a worker, so the page stays usable): model, then the mask, then the building table with the same code as the gallery ([buildings.ts](src/core/buildings.ts)), then the heatmap ([heatmap.ts](src/core/heatmap.ts)). The page ([src/components/TryItRunner.tsx](src/components/TryItRunner.tsx)) shows the result in the same building map as Explore.
 - **A picture that isn't 1024 x 1024:** the middle square is cut out and resized to 1024 x 1024, and the page says exactly that, with the sizes.
 - **The moving background is hidden while the model runs.** With it drawing, a run took 6.1 to 6.6 s in our test instead of 4.1 to 5.2 s.
@@ -93,6 +93,8 @@ Run again on 17 Nov, after the building map's changes (the result view is the sa
 - What's left is the 8-bit arithmetic, which differs slightly between ONNX Runtime's WebAssembly and native CPU code. It flips pixels that sit right on a class boundary, and Santa Rosa's dense rows of houses have many of those.
 - The model's accuracy was measured natively in L1c.
 - `npm run check:model` now reads both photos and uses the Santa Rosa pair by default; `IMAGE` and `BEFORE` choose other photos.
+
+**Run on 7 Dec with the switch "I have only an after-photo" (Plan 4, Task B; `MODEL=after` turns it on in the check):** R9 in 8 bits gives the native run's class on 100% of the October test image's pixels (its class counts equal October's), 99.9858% on Moore tornado 120 and 99.8144% on Santa Rosa wildfire 58 (under the rule, for the reason above). With the switch off, R11 gives 99.9882% and 99.8448% again, as on 18 Nov. With the network cut, the installed app runs R9 from its stored copy. Details: [Task B README](../Tamanna_task_2/Plan_4/TaskB_AfterPhotoOnly_README.md).
 
 The full result of the last run is in `checks/browser-model.json` (git-ignored).
 

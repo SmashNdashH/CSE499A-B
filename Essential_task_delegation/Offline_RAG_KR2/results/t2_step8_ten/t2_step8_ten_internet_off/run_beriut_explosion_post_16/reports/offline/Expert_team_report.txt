@@ -1,0 +1,18 @@
+Mode: offline, fixed flow, with C4's damage facts
+
+# Expert Team Report: Post-Disaster Satellite Photos, Estimated Damage and Disaster Grades
+
+## Overview
+The explosion caused significant damage to the port area in Beirut, with 80% of buildings completely destroyed and 20% moderately damaged. Debris was scattered across the ground, and the water body adjacent to the port showed signs of disturbance. The disaster resulted in severe structural and non-structural damage to masonry buildings, classified as Grade 5 destruction and Grades 2 to 4 damage based on the EMS-98 guidelines. Safe areas remained unaffected, with no visible damage to infrastructure or open ground.
+
+## Description of the photos and the estimated damage
+The explosion caused significant damage to the port area in Beirut, with 80% of buildings completely destroyed and 20% moderately damaged. Debris was scattered across the ground, and the water body adjacent to the port showed signs of disturbance. The disaster resulted in severe structural and non-structural damage to masonry buildings, classified as Grade 5 destruction and Grades 2 to 4 damage based on the EMS-98 guidelines. Safe areas remained unaffected, with no visible damage to infrastructure or open ground.
+
+## Disaster grade of each location
+The disaster grades of the estimated buildings, written from the damage model's table by the code, not by the language model:
+- Buildings estimated destroyed: 8: EMS-98 Grade 5, destruction [EMS98-masonry-grade-5]
+- Buildings estimated damaged: 2: EMS-98 Grades 2 to 4, moderate to very heavy damage [EMS98-masonry-grade-2] [EMS98-masonry-grade-3] [EMS98-masonry-grade-4]
+- Buildings estimated intact: 0: no visible damage, at most EMS-98 Grade 1, negligible to slight damage [EMS98-masonry-grade-1]
+
+## Conclusion
+The explosion has caused severe damage to the port area in Beirut, with 80% of buildings completely destroyed and 20% moderately damaged. The hot spots identified in the north-east and south-east of the image require immediate attention due to the highest concentration of damage. Emergency response teams should prioritize clearing debris and stabilizing the affected structures to prevent further risks, while rescue operations focus on assessing the safety of the remaining intact buildings.

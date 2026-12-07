@@ -115,7 +115,7 @@ export function Workspace({ palette, ticks, sweep, own }: WorkspaceProps) {
             <span className="ws-note">Made in your browser; nothing is uploaded. The picture carries the model's name and the decision-support line.</span>
           </div>
         )}
-        {data && <WrittenSummary buildings={data.buildings} hotspots={data.hotspots ?? null} methodId={method.id} />}
+        {data && <WrittenSummary buildings={data.buildings} hotspots={data.hotspots ?? null} methodId={method.id} pairId={own ? null : pair.id} />}
       </div>
       <SplineInspectorPanel pair={pair} method={method} buildings={data?.buildings ?? null} hotspots={data?.hotspots ?? null} accuracy={data?.accuracy ?? null}
         selected={data?.buildings.find((b) => b.building_id === selectedId) ?? null} tab={tab} onTab={setTab}

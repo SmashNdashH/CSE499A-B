@@ -19,7 +19,13 @@ import { fileURLToPath } from 'node:url';
 import * as ort from 'onnxruntime-node';
 import puppeteer from 'puppeteer-core';
 import sharp from 'sharp';
-import { FIELD_MODEL } from '../src/core/modelConfig.ts';
+import { AFTER_ONLY_MODEL, FIELD_MODEL as PAIR_MODEL } from '../src/core/modelConfig.ts';
+
+// MODEL=after checks Try it's "I have only an after-photo" switch (R9, Plan 4 Task B): the page's switch
+// is turned on and the after-photo-only model is run natively. Its results get their own file names.
+const AFTER_ONLY = process.env.MODEL === 'after';
+const FIELD_MODEL = AFTER_ONLY ? AFTER_ONLY_MODEL : PAIR_MODEL;
+const TAG = AFTER_ONLY ? '-after-only' : '';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = path.resolve(SITE, '..', '..');
@@ -71,6 +77,7 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', (e) => errors.push((e as Error).message));
 await page.goto(BASE + '/try', { waitUntil: 'networkidle0' });
 const isolated = await page.evaluate(() => self.crossOriginIsolated);
+if (AFTER_ONLY) await page.click('input[data-after-only]');
 for (const role of FIELD_MODEL.images) await (await page.$(`input[type=file][data-role=${role}]`))!.uploadFile(FILES[role]);
 await page.waitForFunction((n: number) => document.querySelectorAll('.try-note').length >= n, {}, FIELD_MODEL.images.length);
 const note = (await page.$$eval('.try-note', (els) => els.map((el) => el.textContent ?? ''))).join(' | ');
@@ -100,11 +107,11 @@ const maskB64 = await page.$eval('[data-mask]', async (a) => {
 const counts = await page.$$eval('.ws-bottom .ws-countbtn', (els) => els.map((e) => Number(e.getAttribute('data-count'))));
 const dir = path.join(SITE, 'checks', 'screenshots');
 fs.mkdirSync(dir, { recursive: true });
-await page.screenshot({ path: path.join(dir, 'try-1440-result.png'), fullPage: true });
+await page.screenshot({ path: path.join(dir, `try${TAG}-1440-result.png`), fullPage: true });
 await page.setViewport({ width: 390, height: 844 });
 await new Promise((r) => setTimeout(r, 600));
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-await page.screenshot({ path: path.join(dir, 'try-390-result.png'), fullPage: true });
+await page.screenshot({ path: path.join(dir, `try${TAG}-390-result.png`), fullPage: true });
 await browser.close();
 
 // --- compare ----------------------------------------------------------------------------------
@@ -127,7 +134,7 @@ const report = {
   first_run_s: seconds[0], later_runs_s: seconds.slice(1), building_counts_on_page: counts,
   requests: requests.size, requests_outside_127_0_0_1: outside, overflow_px_at_390: overflow, console_errors: errors,
 };
-fs.writeFileSync(path.join(SITE, 'checks', 'browser-model.json'), JSON.stringify(report, null, 1));
+fs.writeFileSync(path.join(SITE, 'checks', `browser-model${TAG}.json`), JSON.stringify(report, null, 1));
 console.log(JSON.stringify(report, null, 1));
 const problems = [
   pct < PASS_PCT && `only ${pct.toFixed(4)}% of pixels match the native run (need ${PASS_PCT}%)`,

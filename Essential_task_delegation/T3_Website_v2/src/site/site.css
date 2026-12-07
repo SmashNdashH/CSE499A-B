@@ -119,6 +119,8 @@ html[data-model-running] .hero-bg { display: none; }
 .try-or { font-size: 0.875rem; color: var(--muted); }
 .try-pick .ws-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .dir-a .a-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.try-switch { margin: 0 0 12px; font-size: 1rem; }
+.try-switch label { min-height: 44px; }
 .try-status { margin-top: 14px; min-height: 3.2em; max-width: 78ch; color: var(--muted); }
 .try-status p { margin: 0; }
 .try-status label { display: grid; gap: 6px; }
@@ -296,5 +298,14 @@ html[data-look="c"] .dir-a .a-name, html[data-look="c"] .dir-a .a-bar nav a { co
 .our-report-tabs button { min-height: 44px; padding: 8px 14px; font: inherit; font-size: 0.9375rem; font-weight: 600; color: var(--muted); background: transparent; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
 .our-report-tabs button.is-on { color: var(--ink); border-bottom-color: var(--link); }
 .our-report-tabs button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.our-split { display: grid; gap: 20px; margin-top: 14px; }
+@media (min-width: 960px) { .our-split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } .our-map { position: sticky; top: 84px; } }
+.our-map { margin: 0; display: grid; gap: 8px; }
+.our-map-stage { position: relative; aspect-ratio: 1; border-radius: var(--radius-sm); overflow: hidden; background: var(--bg); }
+.our-map-stage img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.our-map-mask { pointer-events: none; }
+.our-map .swatch { margin: 0 4px 0 2px; }
 .our-report { margin-top: 14px; max-height: 70vh; overflow: auto; padding: 18px 20px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .our-report pre { margin: 0; font-family: var(--font-body); font-size: 0.9375rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 82ch; }
+.our-report mark { padding: 0 2px; color: var(--ink); background: transparent; text-decoration: underline wavy var(--destroyed); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.our-reports .ws-flags { max-width: 82ch; }

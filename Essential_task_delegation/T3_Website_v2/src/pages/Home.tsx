@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { DECISION_LINE, HeroPair } from '../site/shared.tsx';
 import { useGalleryIndex, useMethodData } from '../core/useGallery.ts';
 import { fact, sourceUrl } from '../core/facts.ts';
-import { webglAvailable } from '../components/HeroScene3D.tsx';
+import { webglAvailable } from '../core/webgl.ts';
 
 const HeroScene3D = lazy(() => import('../components/HeroScene3D.tsx'));
 const GITHUB = 'https://github.com/SmashNdashH/CSE499A-B';
@@ -99,7 +99,7 @@ function Hero({ look }: { look: Look }) {
 /** Four numbers, each linked to the results file it comes from. A missing fact drops its tile. */
 const STATS = [
   ['test_c4_destroyed_iou', 'destroyed-building overlap (IoU) on 2,007 unseen test pairs; the goal was 0.30'],
-  ['report_number_check', 'wrong, unsourced or misused numbers in 12 reports written with the internet off'],
+  ['report_number_check_ten', 'wrong, unsourced or misused numbers in 60 reports on ten disasters, written with the internet off'],
   ['pair_model_int8_size', 'the damage model that runs inside your browser, in 8 bits'],
   ['browser_time', 'per photo in the browser after the first run, with nothing uploaded'],
 ] as const;
