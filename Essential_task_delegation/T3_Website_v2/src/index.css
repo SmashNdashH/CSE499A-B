@@ -356,3 +356,11 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Aryan's phone check (8 Dec). On touch screens and narrow windows, every control a finger can hit is at least
+   44 px. Kept last: this file loads after site/site.css, so these win over both files' smaller sizes. */
+@media (pointer: coarse), (max-width: 660px) {
+  .ws-chip, .ws-tabs button, .hx-tabs button, .ws-blist summary, .ws-blist li button, .a-pwa-pill .a-btn { min-height: 44px; }
+  .ws-blist li button.ws-eye { width: 44px; }
+  .dir-a .a-bar nav a { display: inline-flex; flex: none; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+}

@@ -567,7 +567,7 @@ def build_tab5_negative_results() -> str:
         "\\caption{Negative results and transfer checks, each judged by a rule fixed before its run (Sections~5--6). "
         "Grader rows: destroyed IoU of the hybrid map on the 605 clean validation pairs. "
         "Generated before-photos: mIoU of the before-and-after U-Net fed the generated photo, against the after-only U-Net and against simply copying the after-photo as the before-photo. "
-        "Drone rows: the after-only U-Net on RescueNet at 0.5~m per pixel with TTA, against bars set at 80\\% of its satellite validation scores.}",
+        "Drone rows: the after-only U-Net on RescueNet's drone photos of Hurricane Michael (2018) at Mexico Beach, Florida, at 0.5~m per pixel with TTA, against bars set at 80\\% of its satellite validation scores.}",
         "\\label{tab:negative_results}",
         "\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{4.1cm}>{\\raggedright\\arraybackslash}p{3.4cm}>{\\raggedright\\arraybackslash}p{6.6cm}>{\\raggedright\\arraybackslash}p{2.2cm}@{}}",
         "\\toprule",
@@ -617,13 +617,13 @@ def build_tab5_negative_results() -> str:
         "  & Bars: Bldg 0.47, Dest.\\ 0.23 % from Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA_RescueNet_README.md",
         cell(f"Bldg IoU {fmt_dec(rn_05['building_iou'], 4)}, Dest.\\ IoU {fmt_dec(rn_05['destroyed_iou'], 4)}, mIoU {fmt_dec(rn_05['miou'], 4)}", src_rn),
         "  & Fails zero-shot \\\\",
-        "Fine-tuned, official split (449 of 450 test photos on seen ground)",
+        "Fine-tuned, official split (449 of 450 test photos overlap seen ground, 421 fully)",
         "  & Bars: Bldg 0.47, Dest.\\ 0.23 % from Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA2_FineTune_README.md",
         cell(f"Bldg IoU {fmt_dec(rn_a2_05['building_iou'], 4)}, Dest.\\ IoU {fmt_dec(rn_a2_05['destroyed_iou'], 4)}, mIoU {fmt_dec(rn_a2_05['miou'], 4)}", src_rn_a2),
-        "  & Seen ground only \\\\",
+        "  & Passes, seen ground only \\\\",
         "Fine-tuned, split by area (436 held-out photos, no overlap)",
         "  & Bars: Bldg 0.47, Dest.\\ 0.23 % from Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA3_AreaSplit_README.md",
-        cell(f"Bldg IoU {fmt_dec(rn_a3_tta['building_iou'], 4)}, Dest.\\ IoU {fmt_dec(rn_a3_tta['destroyed_iou'], 4)}, mIoU {fmt_dec(rn_a3_tta['miou'], 4)} (no fine-tuning {fmt_dec(rn_a3_r9['building_iou'], 2)}/{fmt_dec(rn_a3_r9['destroyed_iou'], 2)}; official split {fmt_dec(rn_a3_a2['building_iou'], 2)}/{fmt_dec(rn_a3_a2['destroyed_iou'], 2)})", src_rn_a3),
+        cell(f"Bldg IoU {fmt_dec(rn_a3_tta['building_iou'], 4)}, Dest.\\ IoU {fmt_dec(rn_a3_tta['destroyed_iou'], 4)}, mIoU {fmt_dec(rn_a3_tta['miou'], 4)} (no fine-tuning {fmt_dec(rn_a3_r9['building_iou'], 2)}/{fmt_dec(rn_a3_r9['destroyed_iou'], 2)}; official-split model, trained on most of these photos, {fmt_dec(rn_a3_a2['building_iou'], 2)}/{fmt_dec(rn_a3_a2['destroyed_iou'], 2)})", src_rn_a3),
         "  & Passes (seed 42, same storm) \\\\",
         "Same, second seed (epoch 1 of 40 kept)",
         "  & Bars: Bldg 0.47, Dest.\\ 0.23 % from Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA3_AreaSplit_README.md",

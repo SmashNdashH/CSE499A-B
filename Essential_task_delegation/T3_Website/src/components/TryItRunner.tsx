@@ -1,7 +1,7 @@
 // Try it: the 8-bit before-and-after model on the visitor's own photos, inside their browser. The page
 // prepares each picture (says what it did to it), a worker runs the model and measures the result, and
 // the same building map as Explore shows it, with the before/after slider.
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { PairEntry } from '../types/disaster.ts';
 import { pairUrl } from '../core/gallery.ts';
@@ -15,6 +15,8 @@ type Role = (typeof FIELD_MODEL.images)[number];
 const SIZE = FIELD_MODEL.size;
 const MB = (bytes: number) => (bytes / 1e6).toFixed(1);
 const ROLE_LABEL: Record<Role, string> = { before: 'The photo from before the disaster', after: 'The photo from after the disaster' };
+/** A file name that may wrap after its underscores, never in the middle of a number. */
+const breakAtUnderscores = (s: string) => s.split('_').map((part, i) => <Fragment key={i}>{i > 0 && <>_<wbr /></>}{part}</Fragment>);
 
 interface Prepared {
   name: string;
@@ -215,7 +217,7 @@ export function TryItRunner() {
                 onChange={(e) => { const f = e.target.files?.[0]; if (f) choose(role, f, f.name); }} />
             </label>
             {pictures[role] && (
-              <p className="try-note"><img src={pictures[role].url} alt="" width={72} height={72} /><span><b>{pictures[role].name}</b> {pictures[role].note}</span></p>
+              <p className="try-note"><img src={pictures[role].url} alt="" width={72} height={72} /><span><b>{breakAtUnderscores(pictures[role].name)}</b> {pictures[role].note}</span></p>
             )}
           </div>
         ))}

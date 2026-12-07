@@ -115,7 +115,7 @@ html[data-model-running] .hero-bg { display: none; }
 .try-file input::file-selector-button { margin-right: 12px; min-height: 44px; padding: 8px 16px; font: inherit; font-weight: 600; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 999px; cursor: pointer; }
 .try-note { display: flex; gap: 12px; align-items: center; margin: 10px 0 0; max-width: 78ch; font-size: 0.9375rem; color: var(--muted); }
 .try-note img { flex: none; border-radius: 8px; border: 1px solid var(--line-strong); }
-.try-note b { color: var(--ink); overflow-wrap: anywhere; }
+.try-note b { color: var(--ink); overflow-wrap: break-word; }
 .try-or { font-size: 0.875rem; color: var(--muted); }
 .try-pick .ws-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .dir-a .a-btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -164,3 +164,11 @@ html[data-model-running] .hero-bg { display: none; }
 .our-report pre { margin: 0; font-family: var(--font-body); font-size: 0.9375rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 82ch; }
 .our-report mark { padding: 0 2px; color: var(--ink); background: transparent; text-decoration: underline wavy var(--destroyed); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .our-reports .ws-flags { max-width: 82ch; }
+
+/* Aryan's phone check (8 Dec): the 44 px touch sizes are at the end of index.css, which loads after this file. */
+/* "Install app" stays on one line; a narrow header gives it less padding instead. */
+.dir-a .a-bar .a-btn { white-space: nowrap; }
+@media (max-width: 480px) { .dir-a .a-bar .a-btn { padding: 8px 12px; } }
+/* A tap on a building shows the highlight a mouse hover shows; the selected outline then stays. */
+.oc-b.is-pickable:active path:first-child { fill-opacity: 0.72; }
+.city-b:active .city-top { fill: color-mix(in srgb, var(--c) 78%, #fff); }
