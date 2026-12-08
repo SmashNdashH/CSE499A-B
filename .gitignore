@@ -201,6 +201,14 @@ CONTEXT.md
 others/CSE499B_update_6*
 others/CSE499B_Review_Script_English.html
 others/CSE499B_Review_Script_Banglish.html
+# Local only, never on GitHub (9 Dec 2026): the paper's working folder, the poster and slide
+# work, update 7, the presentation brief and Tamanna's review. The final report PDF stays tracked.
+others/CVPR_paper/
+others/poster/
+others/slides/
+others/CSE499B_update_7*
+others/upsell our every nodes or features.txt
+others/Review Aftermap paper, Abstract to Related Work.docx
 # Local-only or regenerable files
 **/minority_instances/
 train_release.json
