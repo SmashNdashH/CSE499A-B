@@ -4,7 +4,7 @@ import { METHOD_LABELS, prettyEvent, useGalleryIndex, useMethodData } from '../c
 import { DEFAULT_LAYERS, OfflineCanvas } from '../components/OfflineCanvas.tsx';
 import { CLASS_IDS, CLASS_NAMES } from '../types/disaster.ts';
 
-/** A placeholder until the project's name is chosen: change it here only. */
+/** The system's name, chosen 8 Dec (also the paper's title and the installed app's name): change it here only. */
 export const SITE_NAME = 'Aftermap';
 export const SENTENCE ='From one satellite photo taken before a disaster and one taken after, this system maps which buildings are intact, damaged or destroyed, counts them, and marks where to search first, with no internet.';
 export const DECISION_LINE = 'A model\'s estimate, to be checked by people on the ground.';
