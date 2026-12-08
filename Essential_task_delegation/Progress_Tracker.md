@@ -1,6 +1,15 @@
 # CSE499B progress tracker
 
 **Last updated:** 9 Dec 2026.
+- **9 Dec, morning: deck finalised for Abrar's review; point-cloud mockups started.**
+  - **Deck:** 15 slides. Aryan presents 1 to 5 and Abrar 6 to 9; slides 10 to 15 have notes but no presenter names. Changes in this round:
+    - Aryan's control bar (slim, expands on hover);
+    - clickable links;
+    - a weekly Gantt chart;
+    - a live Mermaid flowchart on the reports slide;
+    - the laptop-helper slide.
+  - **GitHub copy:** once approved, the deck goes to GitHub as `others/CSE499B_Final_Presentation.html` (named like the CSE499A deck), next to Abrar's own PPTX.
+  - **Mockups:** a point-cloud version of our real Santa Rosa map, inspired by the Alder & Stone page, shown on the thank-you slide, the website's home hero and a faint strip on the inner pages. File: `others/slides/final_9dec/mockups/pointcloud_mockups.html` (local), waiting for Abrar's comments.
 - **9 Dec: first wording fixes to the final report, from the notebook audit** ([`others/CSE499B_Final_report.pdf`](../others/CSE499B_Final_report.pdf), still 10 pages):
   - the test pairs are now described as "never used for training or to tune any model; scored for each method we report", not "scored once";
   - the hybrid map's split is described as "chosen among five candidates on the validation pairs";
