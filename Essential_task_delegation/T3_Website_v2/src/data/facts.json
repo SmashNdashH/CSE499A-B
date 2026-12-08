@@ -313,5 +313,17 @@
     "measures": "Share of photos whose true count of damaged buildings (or patches) falls inside the printed range",
     "image_set": "the 2,007 clean test pairs, tested once after the ranges were frozen on the 605 clean validation pairs", "model": "Split conformal ranges around one count per photo: the before-and-after U-Net's on xBD photos; on the others, the seed-42 grader's top choice for each SAM 3 outline, without the label offsets the hybrid map adds",
     "source": "Essential_task_delegation/Tamanna_task_2/Plan_3/README.md", "find": ["at 0.888 overall and 0.839 on the 950 photos with damaged buildings"], "public_from": "2026-12-01"
+  },
+  {
+    "id": "count_range_cover_destroyed_some", "value": 0.811, "display": "81.1%",
+    "measures": "Share of photos with at least one destroyed building whose true count of destroyed buildings (or patches) falls inside the printed range",
+    "image_set": "the 684 of the 2,007 clean test pairs that hold destroyed buildings", "model": "Split conformal ranges around one count per photo: the before-and-after U-Net's on xBD photos; on the others, the seed-42 grader's top choice for each SAM 3 outline, without the label offsets the hybrid map adds",
+    "source": "Essential_task_delegation/Tamanna_task_2/Plan_3/README.md", "find": ["They cover 0.891 of the 2,007 clean test photos, and 0.811 of the 684 photos with destroyed buildings"], "public_from": "2026-12-01"
+  },
+  {
+    "id": "count_range_cover_damaged_some", "value": 0.839, "display": "83.9%",
+    "measures": "Share of photos with at least one damaged building whose true count of damaged buildings (or patches) falls inside the printed range",
+    "image_set": "the 950 of the 2,007 clean test pairs that hold damaged buildings", "model": "Split conformal ranges around one count per photo: the before-and-after U-Net's on xBD photos; on the others, the seed-42 grader's top choice for each SAM 3 outline, without the label offsets the hybrid map adds",
+    "source": "Essential_task_delegation/Tamanna_task_2/Plan_3/README.md", "find": ["at 0.888 overall and 0.839 on the 950 photos with damaged buildings"], "public_from": "2026-12-01"
   }
 ]

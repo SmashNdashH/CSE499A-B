@@ -1,6 +1,7 @@
 # CSE499B progress tracker
 
 **Last updated:** 8 Dec 2026.
+- **8 Dec: Tamanna's Plan 5 done (all three tasks).** Licence check: no RescueNet photo or mask anywhere we publish or in git (her check and Abrar's agree). From her paper check: the count-range coverage is now always paired, in the paper (introduction, section 4: 89.1% of 2,007 test photos, 81.1% of the 684 with destroyed buildings) and on both websites (destroyed 89.1% / 81.1%, damaged 88.8% / 83.9%, two new facts); related work now says we also fine-tune on RescueNet. She also found "[Fine-tune: 5 Dec]" placeholders still in the final slides (`build_slides.py`, the animated deck) and three poster versions, and 30 AIDER photos (a different dataset) tracked in `data/raw_dataset/AIDAR/`; both raised with Abrar.
 - **8 Dec, late morning: all five problems from Aryan's phone check fixed, in both prototypes.**
   1. Prototype 2's home page on phones: the 3D scene and its counts come first, the words below them, no longer on top (`site.css`, under 900 px).
   2. Every chip, tab, menu link, report tab, building-list button and eye toggle is at least 44 px on touch screens and narrow windows (`index.css`, last block: it loads after `site.css`).

@@ -27,8 +27,9 @@ export function WrittenSummary({ buildings, hotspots, methodId, pairId }: Props)
         <h4>Likely counts</h4>
         <ul>{(['destroyed', 'damaged'] as const).map((k) => <li key={k}>{rangeSentence(...ranges[k], RANGES.unit, k)}</li>)}</ul>
         <p className="ws-note">
-          On 2,007 unseen test photos the true count fell inside the range for <Num id="count_range_cover_destroyed" /> of photos (destroyed)
-          and <Num id="count_range_cover_damaged" /> (damaged). This photo was one of the 605 the ranges were set on, so it is no test of them. <Provenance id="count_range_cover_destroyed" />
+          On 2,007 unseen test photos the true count fell inside the range for <Num id="count_range_cover_destroyed" /> of photos for destroyed
+          buildings (<Num id="count_range_cover_destroyed_some" /> of the 684 that have some) and <Num id="count_range_cover_damaged" /> for damaged
+          ones (<Num id="count_range_cover_damaged_some" /> of the 950 that have some). This photo was one of the 605 the ranges were set on, so it is no test of them. <Provenance id="count_range_cover_destroyed" />
         </p>
       </>)}
       {s.lookFirst.length > 0 && (<><h4>Look here first</h4><ul>{s.lookFirst.map((t) => <li key={t}>{t}</li>)}</ul></>)}
