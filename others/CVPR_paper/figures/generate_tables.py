@@ -566,7 +566,7 @@ def build_tab5_negative_results() -> str:
         "\\small",
         "\\caption{Negative results and transfer checks, each judged by a rule fixed before its run (Sections~5--6). "
         "Grader rows: destroyed IoU of the hybrid map on the 605 clean validation pairs. "
-        "Generated before-photos: mIoU of the before-and-after U-Net fed the generated photo, against the after-only U-Net and against simply copying the after-photo as the before-photo. "
+        "Before-photo rows: mIoU (8-view TTA, 605 clean validation pairs) of the before-and-after U-Net given a generated or edited picture as its before-photo, against the after-only U-Net and against simply copying the after-photo as the before-photo. "
         "Drone rows: the after-only U-Net on RescueNet's drone photos of Hurricane Michael (2018) at Mexico Beach, Florida, at 0.5~m per pixel with TTA, against bars set at 80\\% of its satellite validation scores.}",
         "\\label{tab:negative_results}",
         "\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{4.1cm}>{\\raggedright\\arraybackslash}p{3.4cm}>{\\raggedright\\arraybackslash}p{6.6cm}>{\\raggedright\\arraybackslash}p{2.2cm}@{}}",
@@ -597,7 +597,7 @@ def build_tab5_negative_results() -> str:
         cell(f"Bar mIoU {fmt_dec(l3_2b['bar'], 4)} (after-only 0.5402)", src_l3_2b),
         cell(f"mIoU {fmt_dec(l3_2b['miou'], 4)} ($\\Delta$ vs.\\ after-only ${fmt_dec(l3_2b['minus_r9'], 4)}$, vs.\\ copy $+{fmt_dec(l3_2b['minus_copy'], 4)}$)", src_l3_2b),
         "  & Rejected \\\\",
-        "Generated before-photos: real except at the damage (ceiling)",
+        "Edited before-photo (not generated): real except at the damaged buildings (ceiling)",
         cell(f"Bar mIoU {fmt_dec(l3_2c['bar'], 4)} (after-only 0.5402)", src_l3_2c),
         cell(f"mIoU {fmt_dec(l3_2c['miou'], 4)} ($\\Delta$ vs.\\ after-only ${fmt_dec(l3_2c['minus_r9'], 4)}$, 95\\% CI $[{fmt_dec(l3_2c['minus_r9_ci95_low'], 4)}, +{fmt_dec(l3_2c['minus_r9_ci95_high'], 4)}]$)", src_l3_2c),
         "  & Even the ceiling fails \\\\",

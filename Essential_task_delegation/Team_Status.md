@@ -17,7 +17,7 @@ From Abrar, for Noman, Aryan, Ridita and Tamanna. This puts you where I am: what
 >   - part 1 of the app (installable, offline) is pushed and verified;
 >   - part 2, the local helper, moved to Abrar (3 Dec; note at the top of [T3_App_Brief.md](Aryan_Task/T3_App_Brief.md)).
 > - **Ridita:**
->   - **Layer 3 is done and verified (4-5 Dec, checked 6 Dec):** both generators fail the 0.5604 mIoU bar on the 605 clean pairs (pix2pix 0.4216; InstructPix2Pix-style diffusion step 3a **0.3816**, below R9's 0.5402 and even `copy`'s 0.4046; step 2d picture scores worse than pix2pix on every score). Step 3b (CraftX) stays on hold, no test pairs used, and the system stays on R9 / "no before-photo" ([Layer3_Task/README.md](Layer3_Task/README.md)).
+>   - **Layer 3 is done and verified (4-5 Dec, checked 6 Dec):** both generators fail the 0.5604 mIoU bar on the 605 clean pairs (pix2pix 0.4216; InstructPix2Pix-style diffusion step 3a **0.3816**, below R9's 0.5402 and even `copy`'s 0.4046; step 2d picture scores worse than pix2pix on every score). Step 3b (CraftX) stays on hold, no test pairs used, and the system stays on R9 / "no before-photo" ([Layer3_Task/README.md](Layer3_Task/README.md)). **Paper check done 8 Dec:** all Layer 3 numbers match; her four wording fixes (pix2pix passed test 3; the ceiling is edited, real except at damaged buildings; "picture", not "photo") are in the paper. Next: the website's Bangla, once Abrar sends the file.
 > - **Abrar's runs since 29 Nov:**
 >   - the 7B in 4 bits isn't level (37.56 against 39.20);
 >   - the 3B at full photo size: no change;
