@@ -150,7 +150,7 @@ def plot_fig1_damage_maps() -> None:
     ax.set_ylabel("Destroyed-Building IoU")
     ax.set_ylim(0, 0.85)
     ax.set_xlim(-0.55, 2.75)
-    ax.set_title("Damage-Map Destroyed IoU on 2,007 Unseen Clean Test Pairs", pad=58)
+    ax.set_title("Damage-Map Destroyed IoU on 2,007 Held-Out Clean Test Pairs", pad=58)
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.2, frameon=True)
     ax.set_axisbelow(True)
     save_fig(fig, "fig1_damage_maps_test")

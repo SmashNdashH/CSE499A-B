@@ -5,7 +5,7 @@ From Abrar. **Owner: Tamanna.** Plan 5 is complete, and all your fixes are in: t
 ## 1. Check table 3 and figure 3, the counting audit (due today, 16:00)
 
 - **Why:** this is the paper's counting evidence, and counting is your area. Your drone check caught real problems the same way.
-- **Read:** the paper, [`others/CSE499B_Paper.pdf`](../../../others/CSE499B_Paper.pdf): table 3 ("Building-damage counting") and figure 3 ("The counting audit"), and the counting bullet of the introduction's contributions.
+- **Read:** the paper, [`others/CSE499B_Final_report.pdf`](../../../others/CSE499B_Final_report.pdf) (renamed from `CSE499B_Paper.pdf` on 8 Dec): table 3 ("Building-damage counting") and figure 3 ("The counting audit"), and the counting bullet of the introduction's contributions.
 - **Check every number** against the files the table and figure are built from:
   - [`Champion_Task/E7-results/step3c/accuracy_by_subset.csv`](../../Champion_Task/E7-results/step3c/accuracy_by_subset.csv): accuracy on all 3,580, the 2,000 fair and the 1,580 pattern questions;
   - [`Champion_Task/E7-results/step3c/count_error.csv`](../../Champion_Task/E7-results/step3c/count_error.csv): the fair-question mean error;

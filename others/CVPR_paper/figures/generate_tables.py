@@ -63,7 +63,7 @@ def build_tab1_damage_maps() -> str:
         "\\begin{table*}[t]",
         "\\centering",
         "\\small",
-        "\\caption{Damage maps on the 2,007 unseen clean test pairs. "
+        "\\caption{Damage maps on the 2,007 held-out clean test pairs. "
         "The before-and-after U-Net reads both photos as six input channels; TTA averages its output over 8 flipped and rotated views. "
         "Find-then-grade has SAM~3 outline each building on the before-photo and a Siamese ResNet-18 grader label it intact, damaged or destroyed from its before- and after-crops (three training seeds). "
         "The hybrid map uses the U-Net on xBD photos and find-then-grade on the sharper photos from other sources. "
