@@ -1,6 +1,16 @@
 # CSE499B progress tracker
 
 **Last updated:** 9 Dec 2026.
+- **9 Dec: first wording fixes to the final report, from the notebook audit** ([`others/CSE499B_Final_report.pdf`](../others/CSE499B_Final_report.pdf), still 10 pages):
+  - the test pairs are now described as "never used for training or to tune any model; scored for each method we report", not "scored once";
+  - the hybrid map's split is described as "chosen among five candidates on the validation pairs";
+  - one reinforcement-learning run was scored (the first crashed), and its model answered only 2 or 9 (checked in the saved answers);
+  - table 5's caption separates the find-then-grade rows from the hybrid rows;
+  - table 3 labels the reinforcement-learning row's own baseline;
+  - the routing rule uses the file name;
+  - the loss is the library's Tversky version.
+
+  The rest of the fix list waits until after the presentation (Abrar). The plan is in `Champion_Task/Champion_Audit_8Dec/CHAMPION_AUDIT_FIX_PLAN.md`, which is local. Slides 7, 9 and 12 were corrected, and slide 9 gained "27 of 30". Slide 6 is kept for now. A likely-questions sheet for the four presenters is in `others/slides/final_9dec/Presenter_QA_Sheets.md` (local).
 - **9 Dec, early: the website is live at https://aftermap.vercel.app** (prototype 2, `T3_Website_v2`). Vercel is linked to GitHub (`SmashNdashH/CSE499A-B`, root `Essential_task_delegation/T3_Website_v2`), and a push to `main` that touches the site folder redeploys it. The two 33 MB 8-bit models are now tracked in git for this. Checked on the live site: all seven pages return 200; the isolation headers are present (`crossOriginIsolated` is true); both models are served at their exact sizes. On the Try it page, the Santa Rosa gallery pair ran in a real Chrome in 8.7 s on 20 threads after 5.9 s to download and start, with no page errors. The link is on the deck's last slide.
 - **9 Dec, 00:45: the final presentation is drafted** as an HTML deck on the Signal template: 13 slides, about 8 minutes spoken. Abrar takes slides 1 to 5 (about 2.7 min), Aryan 6 to 8 (about 1.9 min), Ridita slide 9, Tamanna 10 to 13. The deck and its self-contained copy (`Aftermap_Final_Presentation_standalone.html`) are in `others/slides/final_9dec/`, which stays local (Abrar, 9 Dec). Abrar makes the PPTX himself once the HTML is approved. The live-demo link on the last slide waits for the Vercel deploy. **The Antigravity audit of all 161 Champion_Task notebooks (8 Dec) was reviewed.** Fixes are needed but deferred (Abrar, 9 Dec). The plan, with instructions for people and for Claude Code, is `CHAMPION_AUDIT_FIX_PLAN.md`, which sits with the copied audit in `Champion_Task/Champion_Audit_8Dec/` (git-ignored, local only). Confirmed so far:
   - the paper's perfect-grader ceiling cannot assign "no building";
