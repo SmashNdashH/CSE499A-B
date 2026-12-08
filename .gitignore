@@ -193,6 +193,9 @@ CONTEXT.md
 *.pth
 *.safetensors
 *.onnx
+# ...except the website's two 8-bit field models (33 MB each), so Vercel can build the site from GitHub (9 Dec)
+!Essential_task_delegation/T3_Website_v2/public/model/r11_int8_static_keep1_3.onnx
+!Essential_task_delegation/T3_Website_v2/public/model/r9_int8_static_keep1_3.onnx
 *.gguf
 *.zip
 *.mp4

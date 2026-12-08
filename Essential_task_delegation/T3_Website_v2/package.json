@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "engines": { "node": ">=22.18" },
   "description": "Showcase website for NSU CSE499B Section 13 Group 5: offline disaster damage mapping from satellite image pairs",
   "scripts": {
     "dev": "vite",

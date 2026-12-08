@@ -11,8 +11,7 @@ public/data/index.json
 # Development fixtures: remade from the repository's results files by `npm run fixtures`
 fixtures/
 
-# The field model is downloaded into place before a deploy (see README.md)
-public/model/*.onnx
+# The two 8-bit field models (33 MB each) are tracked since 9 Dec, so Vercel can build the site from GitHub
 
 # Screenshots and audit output from local checks
 checks/

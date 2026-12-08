@@ -165,11 +165,14 @@ Five things from Aryan Sami's prototype came back on 17 Nov, built on the real b
 - **Plain words on the page:** internal run names appear only in source links.
 - **Damage colours** live in `src/core/palette.ts` and nowhere else.
 
-## Deploying to Vercel (by hand, from this PC)
+## Deploying to Vercel
 
-These steps are written but have not been run yet: they need Abrar's Vercel login.
+**Since 9 Dec (Abrar's go): from GitHub.** The Vercel project is linked to `SmashNdashH/CSE499A-B`, and a push to `main` that changes this folder deploys the site. `vercel.json`'s `ignoreCommand` skips pushes that don't touch this folder. The two 8-bit models in `public/model/` are tracked in git for this, by exceptions in the root `.gitignore`. The Vercel project's settings:
+- **Root Directory:** `Essential_task_delegation/T3_Website_v2`;
+- **Include files outside the root directory:** on, because the build's checks read result files elsewhere in the repository;
+- **Framework:** Vite. Build and output come from `vercel.json`. Node comes from `engines` in `package.json` (22.18 or later).
 
-Nothing goes public from a push to GitHub. The project is not connected to the repository, and `vercel.json` also turns git deployments off.
+**The older route, from this PC without GitHub.** It is kept below for reference.
 
 1. **Once: install and log in.**
    ```text

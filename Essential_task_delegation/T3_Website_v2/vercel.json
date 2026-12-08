@@ -2,7 +2,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
-  "git": { "deploymentEnabled": false },
+  "ignoreCommand": "git diff HEAD^ HEAD --quiet -- .",
   "rewrites": [{ "source": "/((?!data/|assets/|reports/|guidelines/|model/|ort/|icons/|manifest\\.webmanifest|sw\\.js).*)", "destination": "/index.html" }],
   "headers": [
     {
