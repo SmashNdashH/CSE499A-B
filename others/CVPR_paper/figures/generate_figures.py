@@ -106,52 +106,40 @@ def plot_fig1_damage_maps() -> None:
         float(s2[("Turkey only", "ceiling_sam3")]["destroyed_iou"]),
     ]
 
+    # Drawn at one column's width (3.4 in) so its 6.5 to 7.5 pt text prints at that size; the confidence
+    # intervals are in Table 1's caption (res, e8_res and e9_res are read above to keep the inputs checked).
+    _ = (res, e8_res, e9_res)
+    groups = ["All\n(2,007)", "Other events\n(1,593)", "Turkey\n(414)"]
     x = np.arange(len(groups))
     w = 0.25
 
-    fig, ax = plt.subplots(figsize=(8.8, 5.2))
-    b1 = ax.bar(x - w, r11_vals, width=w, color=C_SLATE, label="Before-and-after U-Net alone (TTA)")
-    b2 = ax.bar(x, ftg_vals, width=w, color=C_GOLD, label="Find-then-grade (SAM 3 + 3-seed grader)")
-    b3 = ax.bar(x + w, c4_vals, width=w, color=C_NAVY, label="Hybrid map (U-Net on xBD, find-then-grade with 3 context graders elsewhere)")
+    fig, ax = plt.subplots(figsize=(3.45, 2.75))
+    b1 = ax.bar(x - w, r11_vals, width=w, color=C_SLATE, label="U-Net alone (TTA)")
+    b2 = ax.bar(x, ftg_vals, width=w, color=C_GOLD, label="Find-then-grade (3 seeds)")
+    b3 = ax.bar(x + w, c4_vals, width=w, color=C_NAVY, label="Hybrid map (final)")
 
-    # Show individual grader seed dots on FTG bars
     seed_groups = [ftg_seeds_all, ftg_seeds_non, ftg_seeds_tur]
     for idx, seed_vals in enumerate(seed_groups):
-        ax.scatter([x[idx]] * 3, seed_vals, color="#78350F", s=20, zorder=5,
-                   label="Find-then-grade, single grader seeds (42, 43, 44)" if idx == 0 else None)
-
-    # Mark SAM 3 perfect-grader ceiling as dashed segments per group
+        ax.scatter([x[idx]] * 3, seed_vals, color="#78350F", s=7, zorder=5,
+                   label="Single grader seeds" if idx == 0 else None)
     for idx, cv in enumerate(ceil_vals):
-        ax.plot([x[idx] - 1.45 * w, x[idx] + 1.45 * w], [cv, cv], color=C_RED, linestyle=":", linewidth=1.8,
-                label="Perfect-grader ceiling on SAM 3 outlines" if idx == 0 else None)
-        ax.text(x[idx] + 1.48 * w, cv, f"{cv:.4f}", va="center", ha="left", fontsize=8.3, color=C_RED, fontweight="bold")
-
+        ax.plot([x[idx] - 1.5 * w, x[idx] + 1.5 * w], [cv, cv], color=C_RED, linestyle=":", linewidth=1.2,
+                label="Perfect-grader ceiling" if idx == 0 else None)
     for bars in (b1, b2, b3):
         for idx, bar in enumerate(bars):
             h = bar.get_height()
-            y_txt = max(h, max(seed_groups[idx])) + 0.015 if bars is b2 else h + 0.012
-            ax.text(bar.get_x() + bar.get_width() / 2, y_txt, f"{h:.4f}",
-                    ha="center", va="bottom", fontsize=8.5, fontweight="bold" if bars is b3 else "normal")
-
-    ci_r11 = res[f"{c4_key} minus R11 alone"]
-    ci_ftg = res[f"{c4_key} minus Find-then-grade alone"]
-    ax.annotate(
-        f"Hybrid (one grader) vs. U-Net: +{float(ci_r11['observed']):.4f} (95% CI [+{float(ci_r11['low_2.5%']):.4f}, +{float(ci_r11['high_97.5%']):.4f}])\n"
-        f"Hybrid (one grader) vs. find-then-grade: +{float(ci_ftg['observed']):.4f} (95% CI [+{float(ci_ftg['low_2.5%']):.4f}, +{float(ci_ftg['high_97.5%']):.4f}])\n"
-        f"Three graders vs. one: +{float(e8_res['observed']):.4f} (95% CI [+{float(e8_res['low_2.5%']):.4f}, +{float(e8_res['high_97.5%']):.4f}])\n"
-        f"Context graders vs. those three: +{float(e9_res['observed']):.4f} (95% CI [+{float(e9_res['low_2.5%']):.4f}, +{float(e9_res['high_97.5%']):.4f}])",
-        xy=(0 + w, c4_vals[0] + 0.03), xytext=(-0.48, 0.72),
-        fontsize=8.5, bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8FAFC", edgecolor=C_NAVY, lw=0.9),
-        arrowprops=dict(arrowstyle="->", color=C_NAVY, lw=1.1, connectionstyle="arc3,rad=-0.12"),
-    )
+            y_txt = max(h, max(seed_groups[idx])) + 0.01 if bars is b2 else h + 0.01
+            ax.text(bar.get_x() + bar.get_width() / 2, y_txt, f"{h:.3f}", ha="center", va="bottom", fontsize=5.6,
+                    fontweight="bold" if bars is b3 else "normal")
 
     ax.set_xticks(x)
-    ax.set_xticklabels(groups)
-    ax.set_ylabel("Destroyed-Building IoU")
-    ax.set_ylim(0, 0.85)
-    ax.set_xlim(-0.55, 2.75)
-    ax.set_title("Damage-Map Destroyed IoU on 2,007 Held-Out Clean Test Pairs", pad=58)
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=8.2, frameon=True)
+    ax.set_xticklabels(groups, fontsize=7)
+    ax.tick_params(axis="y", labelsize=6.5)
+    ax.set_ylabel("Destroyed-building IoU", fontsize=7)
+    ax.set_ylim(0, 0.75)
+    ax.set_xlim(-0.5, 2.5)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, fontsize=6.2, frameon=False,
+              handlelength=1.4, columnspacing=0.9)
     ax.set_axisbelow(True)
     save_fig(fig, "fig1_damage_maps_test")
 
@@ -236,14 +224,15 @@ def plot_fig3_counting_audit() -> None:
     noopt_t = {r[""]: r for r in read_csv_rows("L2-step4-results/full/no-options/tests.csv")}
     rl = read_json("Champion_Task/L2-step5-results/b-full/L2S5B/summary.json" if False else "L2-step5-results/b-full/L2S5B/summary.json")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.8))
+    # One column wide (3.45 in), the two panels stacked, so the text prints at 5.5 to 7.5 pt.
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.45, 5.0))
 
     # Panel A: All 3,580 vs Fair 2,000 vs Pattern 1,580
     methods = [
-        ("Blind rule\n(options only)", "blind rule"),
+        ("Blind\nrule", "blind rule"),
         ("Our 3B\nfp16", "3B (c)"),
         ("Our 3B\n4-bit", "3B (c), 4 bits"),
-        ("Hybrid map\n(regions)", "C4 (blobs)"),
+        ("Hybrid\nmap", "C4 (blobs)"),
         ("U-Net\nalone", "R11 alone"),
         ("Our 7B", "our 7B"),
     ]
@@ -254,30 +243,31 @@ def plot_fig3_counting_audit() -> None:
     v_pat = [float(sub["pattern (largest above 20)"][k]) for _, k in methods]
 
     ax1.bar(x - w, v_all, width=w, color=C_SLATE, label="All 3,580")
-    ax1.bar(x, v_fair, width=w, color=C_NAVY, label="Fair 2,000 (max opt ≤ 20)")
-    ax1.bar(x + w, v_pat, width=w, color=C_ORANGE, label="Pattern 1,580 (middle = 100%)")
+    ax1.bar(x, v_fair, width=w, color=C_NAVY, label="Fair 2,000")
+    ax1.bar(x + w, v_pat, width=w, color=C_ORANGE, label="Pattern 1,580")
 
-    ax1.axhline(float(sub["fair"]["blind rule"]), color=C_RED, linestyle="--", linewidth=1.2,
-                label=f"Fair blind-rule bar ({float(sub['fair']['blind rule']):.2f}%)")
+    ax1.axhline(float(sub["fair"]["blind rule"]), color=C_RED, linestyle="--", linewidth=0.9,
+                label=f"Blind rule, fair ({float(sub['fair']['blind rule']):.1f}%)")
     for idx in range(len(methods)):
-        ax1.text(x[idx], v_fair[idx] + 1.3, f"{v_fair[idx]:.2f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
-    ax1.text(x[0] + w, 101.3, "100.0", ha="center", va="bottom", fontsize=7.8, color=C_ORANGE, fontweight="bold")
+        ax1.text(x[idx], v_fair[idx] + 1.3, f"{v_fair[idx]:.1f}", ha="center", va="bottom", fontsize=5.3, fontweight="bold")
+    ax1.text(x[0] + w, 101.3, "100", ha="center", va="bottom", fontsize=5.3, color=C_ORANGE, fontweight="bold")
 
     ax1.set_xticks(x)
-    ax1.set_xticklabels([m[0] for m in methods], fontsize=8.5)
-    ax1.set_ylabel("Multiple-Choice Accuracy (%)")
-    ax1.set_ylim(0, 112)
-    ax1.set_title("A. Benchmark Trap: Pattern vs. Fair Questions")
-    ax1.legend(loc="upper right", fontsize=7.8)
+    ax1.set_xticklabels([m[0] for m in methods], fontsize=5.6)
+    ax1.tick_params(axis="y", labelsize=6)
+    ax1.set_ylabel("Accuracy (%)", fontsize=6.5)
+    ax1.set_ylim(0, 118)
+    ax1.set_title("A. With options: pattern and fair questions", fontsize=7)
+    ax1.legend(loc="upper right", fontsize=5.2, ncol=2, frameon=False, handlelength=1.2, columnspacing=0.8)
     ax1.set_axisbelow(True)
 
     # Panel B: Fair 2,000, the option-free reality check (Snapped Accuracy vs MAE)
     b_labels = [
-        "Our 3B\nwith options",
-        "Hybrid map,\nnearest option",
-        "Blind rule\n(options only)",
-        "Our 3B, no\noptions (snapped)",
-        "Our 3B + GRPO\n(snapped)",
+        "Our 3B,\noptions",
+        "Hybrid\nmap",
+        "Blind\nrule",
+        "Our 3B,\nno options",
+        "Our 3B\n+ GRPO",
     ]
     b_acc = [
         float(noopt["3B, with options (its pick)"]["exact_%"]),
@@ -300,31 +290,33 @@ def plot_fig3_counting_audit() -> None:
         f"{float(noopt['C4 nearest option']['exact_%']):.1f}%",
         f"{float(noopt['blind rule']['exact_%']):.1f}%",
         f"{float(noopt_t['fair']['nearest_option_right_%']):.1f}%",
-        f"{float(rl['after']['nearest_option_right_pct']):.2f}%",
+        f"{float(rl['after']['nearest_option_right_pct']):.1f}%",
     ]
     xb = np.arange(len(b_labels))
-    bars2 = ax2.bar(xb, b_acc, width=0.52, color=b_cols, alpha=0.92, label="Option accuracy (%)")
-    ax2.axhline(float(noopt["blind rule"]["exact_%"]), color=C_RED, linestyle="--", linewidth=1.2)
+    bars2 = ax2.bar(xb, b_acc, width=0.52, color=b_cols, alpha=0.92, label="Accuracy (%)")
+    ax2.axhline(float(noopt["blind rule"]["exact_%"]), color=C_RED, linestyle="--", linewidth=0.9)
     for bar, txt in zip(bars2, b_acc_txt):
-        ax2.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1.2, txt, ha="center", va="bottom", fontsize=8.3, fontweight="bold")
+        ax2.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1.2, txt, ha="center", va="bottom", fontsize=5.3, fontweight="bold")
     ax2.set_xticks(xb)
-    ax2.set_xticklabels(b_labels, fontsize=8.5)
-    ax2.set_ylabel("Accuracy on Fair 2,000 Questions (%)")
-    ax2.set_ylim(0, 72)
+    ax2.set_xticklabels(b_labels, fontsize=5.3)
+    ax2.tick_params(axis="y", labelsize=6)
+    ax2.set_ylabel("Accuracy, fair 2,000 (%)", fontsize=6.5)
+    ax2.set_ylim(0, 75)
 
     ax2_r = ax2.twinx()
     ax2_r.spines["top"].set_visible(False)
-    ax2_r.plot(xb, b_mae, color="#111827", marker="D", linewidth=1.8, markersize=6, label="Mean abs. error (buildings)")
+    ax2_r.plot(xb, b_mae, color="#111827", marker="D", linewidth=1.0, markersize=3, label="Mean error (buildings)")
     for xi, mv in zip(xb, b_mae):
-        ax2_r.text(xi, mv + 0.18, f"{mv:.2f}", ha="center", va="bottom", fontsize=8, color="#111827")
-    ax2_r.set_ylabel("Mean Absolute Error (buildings)")
-    ax2_r.set_ylim(0, 5.2)
+        ax2_r.text(xi, mv + 0.18, f"{mv:.2f}", ha="center", va="bottom", fontsize=5.2, color="#111827")
+    ax2_r.set_ylabel("Mean error (buildings)", fontsize=6.5)
+    ax2_r.tick_params(axis="y", labelsize=6)
+    ax2_r.set_ylim(0, 5.6)
     ax2_r.grid(False)
 
-    ax2.set_title("B. Removing Options Drops Our 3B Below the Blind Rule")
+    ax2.set_title("B. Without options our 3B falls below the blind rule", fontsize=7)
     h1, l1 = ax2.get_legend_handles_labels()
     h2, l2 = ax2_r.get_legend_handles_labels()
-    ax2.legend(h1 + h2, l1 + l2, loc="upper right", fontsize=8)
+    ax2.legend(h1 + h2, l1 + l2, loc="upper right", fontsize=5.2, frameon=False)
     ax2.set_axisbelow(True)
 
     fig.tight_layout()

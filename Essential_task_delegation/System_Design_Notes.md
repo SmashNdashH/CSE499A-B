@@ -252,7 +252,7 @@ Both can live in one Next.js project, with a story page and a demo page: one des
         - *a per-task split that sends disaster type, bearing bodies and scene to the 7B: 48.15% against 45.04% on the reporting half, but both models loaded, about 11 GB.*
     - *(30 Nov) **Decided: the 3B alone,** no per-task split (Abrar: the field can't spare 11 GB).*
     - *(29 Nov) **The 7B in 4 bits is not level** with fp16 on the benchmark: 37.56 against 39.20 (p < 10⁻⁴), so where the 7B runs, it runs in fp16 (L3 step 7).*
-    - *(30 Nov) **C4 runs on a laptop CPU:** SAM 3 takes 163.7 s per photo and the grader 0.54 s, 6.85 GB at peak; 7 of 8 outline sets match the GPU's (L3 step 8). So the full damage map is possible with no GPU, at about 3 minutes per photo; R11 alone stays the fast map.*
+    - *(30 Nov) **C4 runs on a laptop CPU:** SAM 3 takes 162.9 s per photo on average and the grader 0.54 s, 6.85 GB at peak; on 7 of 8 photos the outline count is within 10% of the GPU's, 6 of them exact (L3 step 8; 163.7 s, written here before 9 Dec, was the first photo's time). So the full damage map is possible with no GPU, at about 3 minutes per photo; R11 alone stays the fast map.*
       - *Abrar's call. Ledger, L3.*
 - **Stretch: uploads on the public site with no server (decided 24 Oct: try it).**
   - ONNX Runtime Web can run an ONNX model in the visitor's browser, so their images never leave their device.

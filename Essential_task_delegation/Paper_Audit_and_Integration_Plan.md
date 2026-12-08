@@ -49,7 +49,7 @@ The CSE499A final presentation ended with a Future Work list (slide 22 of [CSE49
 > - **O3:** the heatmap is done (T1 v3), and an offline guideline search is built (Ridita, 25 Oct). **11 Nov:** DisasTeller on our 7B passed its proof run with the internet off, with a fixed flow instead of CrewAI's agents (Ridita). The reports' quality is still open.
 > - **O4, 25 Nov: met on the target machine.** The INT8 edge segmenter is done (L1b; R11's version L1c). The distilled 3B (c) averages 43.7% on the six tasks (44.5% in 4 bits) against the 7B teacher's 39.2%, with per-task accuracy against the 7B in the comparison (L2 step 4c). In 4 bits it peaks at 3.03 GB on a T4 and 4.67 GB on a laptop CPU, where it answers as on the T4 (39.7% against 40.8% on 360 questions) but takes about 84 s per question (L3 step 6).
 > - **O4, 29–30 Nov:**
->   - C4's full damage map also runs on a laptop CPU: 163.7 s per photo for SAM 3, 6.85 GB at peak (L3 step 8).
+>   - C4's full damage map also runs on a laptop CPU: 162.9 s per photo for SAM 3 on average (163.5 s with the grader), 6.85 GB at peak (L3 step 8; 163.7 s, written here before 9 Dec, was the first photo's time).
 >   - The 7B in 4 bits loses accuracy (37.56 against 39.20, p < 10⁻⁴; L3 step 7), so the 3B stays the field model.
 >   - Full-size photos change the 3B's score by under 1 point (L2 step 4e).
 > - **O2, 1 Dec:**

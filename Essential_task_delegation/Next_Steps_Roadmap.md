@@ -1044,7 +1044,7 @@ R16's two parts are **the finding** (which buildings are there) and **the gradin
   - *Step 6, the laptop CPU, done 25 Nov ([l3-step6-laptop-cpu.ipynb](Champion_Task/l3-step6-laptop-cpu.ipynb), llama.cpp b12237): 4.67 GB at peak and 39.72% against the T4's 40.83% on the same 360 questions (no difference beyond chance), but 84 s per question, mostly reading the photos (about 47 s each). [Laptop results](Champion_Task/L3-results/laptop/README.md); ledger, L3.)*
 - *(29–30 Nov: steps 7 and 8, and the split decided.*
   - ***Step 7, the 7B in 4 bits on all 10,675 questions:** 37.56 against 39.20 in fp16 (p < 10⁻⁴; bearing bodies −7.13), so it isn't level and the 7B stays in fp16 ([results](Champion_Task/L3-results/step7/full/README.md)).*
-  - ***Step 8, C4 on a laptop CPU** (SAM 3 with four run-time redirections to the CPU): 163.7 s per photo for SAM 3, 0.54 s for the grader, 6.85 GB at peak; 7 of 8 outline sets match the GPU's. C4 runs with no GPU, slowly ([results](Champion_Task/L3-results/step8/README.md)).*
+  - ***Step 8, C4 on a laptop CPU** (SAM 3 with four run-time redirections to the CPU): 162.9 s per photo for SAM 3 on average (163.5 s with the grader's 0.54 s), 6.85 GB at peak; on 7 of 8 photos the outline count is within 10% of the GPU's (6 exact). (163.7 s, written here before 9 Dec, was the first photo's time, not the mean.) C4 runs with no GPU, slowly ([results](Champion_Task/L3-results/step8/README.md)).*
   - ***The per-task split is not used** (Abrar, 30 Nov: it needs both models loaded, about 11 GB more than the field can spare). The 3B answers everything.)*
 
 ### L4 · EfficientSAM3 against SAM 3

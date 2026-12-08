@@ -272,7 +272,7 @@ def build_tab2_six_tasks() -> str:
         "\\centering",
         "\\footnotesize",
         "\\setlength{\\tabcolsep}{4.5pt}",
-        "\\caption{All 26 models ranked on the 10,675 optical DisasterM3 questions (accuracy, \\%). "
+        "\\caption{15 of the 26 models we compare on the 10,675 optical DisasterM3 questions (accuracy, \\%), with each one's rank among all 26 (the full table is in our repository). "
         "Tasks: DTR disaster type, BBR objects bearing the disaster, BDC building-damage counting, DRE road damage, DSR disaster scene, ORR relational reasoning. "
         "Our 3B is distilled from our fine-tuned 7B's checked answers; the soft-label variant learns the 7B's output probabilities instead. "
         "Paper rows keep the one-decimal task scores of DisasterM3's Table~2; our models and our runs of untrained small models keep two decimals.}",
@@ -284,7 +284,16 @@ def build_tab2_six_tasks() -> str:
         "\\midrule",
     ]
 
+    # The paper shows 15 of the 26 (page budget, 8 Dec): ours, the strongest commercial and fine-tuned models,
+    # the untrained small models and the remote-sensing models. Ranks stay those among all 26.
+    keep = {"Our 3B, 4-bit NF4", "Our 3B, fp16", "GPT-4.1", "InternVL3-8B, fine-tuned", "Qwen2.5-VL-7B, fine-tuned",
+            "GPT-4o", "Our 7B, fp16", "Our 7B, 4-bit NF4", "Qwen3-VL-4B, untrained", "Our 3B, soft-label variant (fp16)",
+            "InternVL3-2B, untrained", "Qwen2.5-VL-3B, untrained", "Qwen3-VL-2B, untrained",
+            "TeoChat-7B (remote sensing)", "EarthDial-4B (remote sensing)"}
+    assert keep <= {r[1] for r in ranked}, keep - {r[1] for r in ranked}
     for rank_idx, (_, label, src_tag, task_cells, (mean_s, mean_src), bold_row) in enumerate(ranked, 1):
+        if label not in keep:
+            continue
         lbl_tex = f"\\textbf{{{label}}}" if bold_row else label
         lines.append(f"{rank_idx} & {lbl_tex} & {src_tag}")
         for idx, t in enumerate(tasks):
@@ -569,7 +578,7 @@ def build_tab5_negative_results() -> str:
         "Before-photo rows: mIoU (8-view TTA, 605 clean validation pairs) of the before-and-after U-Net given a generated or edited picture as its before-photo, against the after-only U-Net and against simply copying the after-photo as the before-photo. "
         "Drone rows: the after-only U-Net on RescueNet's drone photos of Hurricane Michael (2018) at Mexico Beach, Florida, at 0.5~m per pixel with TTA, against bars set at 80\\% of its satellite validation scores.}",
         "\\label{tab:negative_results}",
-        "\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{4.1cm}>{\\raggedright\\arraybackslash}p{3.4cm}>{\\raggedright\\arraybackslash}p{6.6cm}>{\\raggedright\\arraybackslash}p{2.2cm}@{}}",
+        "\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{4.1cm}>{\\raggedright\\arraybackslash}p{3.4cm}>{\\raggedright\\arraybackslash}p{6.4cm}>{\\raggedright\\arraybackslash}p{2.2cm}@{}}",
         "\\toprule",
         "Intervention / Check & Baseline / Bar & Observed result & Decision \\\\",
         "\\midrule",
