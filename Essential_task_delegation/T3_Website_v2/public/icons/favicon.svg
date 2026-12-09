@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    :root { --ink: #ECEBE6; --acc: #FF6A1A; --bg: #111214; }
+    @media (prefers-color-scheme: light) { :root { --ink: #161616; --acc: #1747D6; --bg: #ECECE9; } }
+  </style>
+  <rect width="32" height="32" rx="7" fill="var(--bg)" />
+  <g transform="translate(2.4 2.4) scale(0.85)">
+    <polygon points="16,3.5 27.5,10 16,16.5 4.5,10" fill="var(--ink)" />
+    <polygon points="4.5,10 16,16.5 16,28.5 4.5,22" fill="var(--ink)" fill-opacity="0.11" />
+    <path fill-rule="evenodd" d="M4.5 10 L16 16.5 L16 28.5 L4.5 22 Z M5.85 12.1 L14.65 17.07 L14.65 26.38 L5.85 21.41 Z" fill="var(--ink)" />
+    <g transform="translate(10.25 19.35) matrix(0.8705 0.4921 0 1 0 0)">
+      <path d="M-2.2 2.95 L-0.18 -3.1 L0.18 -3.1 L2.2 2.95 M-1.4 1.05 L1.4 1.05" stroke="var(--ink)" stroke-opacity="0.48" stroke-width="0.72" stroke-linecap="butt" stroke-linejoin="miter" />
+    </g>
+    <polygon points="16,16.5 27.5,10 27.5,16.8 16,23.3" fill="var(--acc)" />
+    <polygon points="16,23.3 24.5,18.5 24.5,23.7 16,28.5" fill="var(--ink)" fill-opacity="0.46" />
+    <line x1="16" y1="16.5" x2="16" y2="28.5" stroke="var(--acc)" stroke-width="0.95" stroke-linecap="butt" />
+  </g>
+</svg>

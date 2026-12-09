@@ -72,7 +72,7 @@ export function ChainStory({ palette }: { palette: PaletteId }) {
     },
     {
       title: 'Each building becomes a row',
-      body: <>Every outlined region of at least 20 pixels becomes one row of a table: its class, its area, where it is, and how far it is from the nearest destroyed building. Distances are in pixels, because the dataset gives no ground scale.</>,
+      body: <>Every outlined region of at least 20 pixels becomes one row of a table: its class, its area, where it is, and how far it is from the nearest destroyed building. Distances shown here are in pixels, because DisasterM3's masks carry no ground scale (xBD label files carry coordinates, not yet shown on this site).</>,
       model: 'No model: plain code reads the damage map.',
       number: <>The table built for the benchmark has <Num id="table_size" />. <Provenance id="table_size" /></>,
     },

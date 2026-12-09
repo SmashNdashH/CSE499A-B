@@ -12,7 +12,7 @@ html {
   --surface: rgba(var(--glass-rgb), var(--glass-a)); --surface-2: var(--bg2); --line-strong: var(--line2);
   --accent: var(--btn); --on-accent: var(--btn-ink); --link: var(--acc); --select: var(--ink);
   --hatch: rgba(0, 0, 0, 0.6); --bld-casing: rgba(0, 0, 0, 0.9); --map-ground: var(--bg2); --map-radius: 16px; --radius: 16px; --radius-sm: 10px;
-  --font-display: 'Plus Jakarta Sans Variable', system-ui, sans-serif; --font-body: 'Plus Jakarta Sans Variable', system-ui, sans-serif; --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-display: 'Plus Jakarta Sans Variable', 'Noto Sans Bengali Variable', system-ui, sans-serif; --font-body: 'Plus Jakarta Sans Variable', 'Noto Sans Bengali Variable', system-ui, sans-serif; --font-mono: 'JetBrains Mono Variable', 'Noto Sans Bengali Variable', ui-monospace, monospace;
   --top: calc(var(--hdr-b, 126px) + 39px);   /* 39 px under the bar, as in the first mockup */
   --story-top: calc(var(--hdr-b, 126px) + 12px);
   background: var(--bg); transition: background-color 0.5s;
@@ -36,7 +36,8 @@ html[data-model-running] .scene-canvas { visibility: hidden; }
 .dir-a .skip:focus { top: 8px; }
 .cockpit { position: fixed; z-index: 30; top: 14px; left: 50%; transform: translateX(-50%); width: min(1400px, calc(100vw - 28px)); padding: 12px 18px; background: rgba(var(--glass-rgb), max(var(--glass-a), 0.94)); }
 .cockpit .hrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.dir-a .cockpit .brand { font-weight: 800; font-size: 20px; color: var(--ink); text-decoration: none; }
+.dir-a .cockpit .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+.dir-a .cockpit .brand .brand-mark { flex: none; display: block; }
 .cockpit .sub { color: var(--muted); font-size: 14px; }
 .cockpit .hstats { margin-left: auto; color: var(--muted); font-size: 13px; }
 .cockpit nav { display: flex; gap: 4px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); min-width: 0; overflow-x: auto; scrollbar-width: none; }
@@ -46,6 +47,11 @@ html[data-model-running] .scene-canvas { visibility: hidden; }
 .cockpit .org { margin-left: auto; padding-left: 12px; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .a-pwa-pill { display: flex; gap: 6px; }
 .a-pwa-pill .a-btn { min-height: 34px; padding: 4px 14px; font-size: 0.8125rem; white-space: nowrap; }
+.lang-switch { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--bg2) 65%, transparent); }
+.lang-switch button { min-block-size: 30px; min-inline-size: 36px; padding: 3px 10px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 600 12px var(--font-body); cursor: pointer; }
+.lang-switch button:hover { color: var(--ink); }
+.lang-switch button.is-on { background: var(--btn); color: var(--btn-ink); }
+.lang-note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
 @media (max-width: 760px) {
   .cockpit { top: 8px; width: calc(100vw - 16px); padding: 10px 12px; }
   .cockpit .sub, .cockpit .hstats, .cockpit .org { display: none; }

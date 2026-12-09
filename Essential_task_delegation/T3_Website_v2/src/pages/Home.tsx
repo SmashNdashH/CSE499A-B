@@ -4,6 +4,7 @@
 import { useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { DECISION_LINE } from '../site/shared.tsx';
+import { UI, useLang } from '../core/i18n.ts';
 import { fact, sourceUrl } from '../core/facts.ts';
 import { SECTORS, sceneStore } from '../site/sceneState.ts';
 import { CLASS_IDS, CLASS_NAMES } from '../types/disaster.ts';
@@ -28,6 +29,8 @@ function Num({ id, children }: { id: string; children?: ReactNode }) {
 }
 
 function Hero() {
+  const lang = useLang();
+  const t = UI[lang];
   const [active, setActive] = useState(0);
   const a = AUDIENCES[active];
   const score = fact('test_c4_destroyed_iou');
@@ -46,7 +49,7 @@ function Hero() {
             <i>New</i>Damage map: <b>{score.display}</b> on {score.image_set}
           </a>
         )}
-        <h1 id="home-h1">See what a disaster did, <em className="p3-grad">building by building.</em></h1>
+        <h1 id="home-h1">{t.homeHeroA} <em className="p3-grad">{t.homeHeroB}</em></h1>
         <div className="p3-who" role="tablist" aria-label="Who it is for" onKeyDown={onKey}>
           {AUDIENCES.map((x, i) => (
             <button key={x.id} id={`who-tab-${i}`} type="button" role="tab" aria-selected={i === active} aria-controls="who-panel"

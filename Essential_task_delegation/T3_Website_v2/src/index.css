@@ -356,11 +356,11 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
-/* Aryan's phone check (8 Dec). On touch screens and narrow windows, every control a finger can hit is at least
-   44 px. Kept last: this file loads after site/site.css, so these win over both files' smaller sizes. */
+/* Phone touch-target pass (8 Dec, updated 9 Dec). On touch screens and narrow windows, every control a finger can hit
+   is at least 44 px using min-block-size / min-inline-size so text can still grow. Kept last: loads after site.css. */
 @media (pointer: coarse), (max-width: 660px) {
-  .ws-chip, .ws-tabs button, .hx-tabs button, .ws-blist summary, .ws-blist li button, .a-pwa-pill .a-btn { min-height: 44px; }
-  .ws-blist li button.ws-eye { width: 44px; }
-  .dir-a .cockpit nav a { display: inline-flex; flex: none; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
-  .p3-who button, .cad-btn { min-height: 44px; }
+  .ws-chip, .ws-tabs button, .hx-tabs button, .ws-blist summary, .ws-blist li button, .a-pwa-pill .a-btn, .ws-countbtn, .lang-switch button { min-block-size: 44px; }
+  .ws-blist li button.ws-eye, .oc-zoom button, .lang-switch button { min-inline-size: 44px; min-block-size: 44px; }
+  .dir-a .cockpit nav a { display: inline-flex; flex: none; align-items: center; justify-content: center; min-block-size: 44px; min-inline-size: 44px; }
+  .p3-who button, .cad-btn { min-block-size: 44px; }
 }

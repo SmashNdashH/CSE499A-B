@@ -1,6 +1,7 @@
 // About: what the system can't do yet, what is only an idea, who built it, and what it is built on.
 import { FutureIdeas, Limitations } from '../components/AboutSections.tsx';
 import { COURSE, TEAM_PROFILES } from '../site/shared.tsx';
+import { UI, useLang } from '../core/i18n.ts';
 
 const CREDITS: [string, string][] = [
   ['DisasterM3', 'the dataset and benchmark of before-and-after satellite pairs that every result here is measured on'],
@@ -12,23 +13,24 @@ const CREDITS: [string, string][] = [
 ];
 
 export default function About() {
+  const t = UI[useLang()];
   return (
     <>
       <section className="a-section a-page" aria-labelledby="about-h1">
         <header className="p3-intro p3-glass">
-          <h1 id="about-h1">What it can't do yet</h1>
-          <p className="a-lede">A map like this can send people to the wrong place if it is trusted too far. These are its known limits.</p>
+          <h1 id="about-h1">{t.aboutTitle}</h1>
+          <p className="a-lede">{t.aboutLede}</p>
         </header>
         <div className="a-panel"><Limitations /></div>
       </section>
 
       <section className="a-section" aria-labelledby="about-ideas">
-        <h2 id="about-ideas">Future ideas, not built</h2>
+        <h2 id="about-ideas">{t.aboutIdeas}</h2>
         <div className="a-panel"><FutureIdeas /></div>
       </section>
 
       <section className="a-section" aria-labelledby="about-team">
-        <h2 id="about-team">The team</h2>
+        <h2 id="about-team">{t.aboutTeam}</h2>
         <div className="a-panel">
           <ul className="p3-team">
             {TEAM_PROFILES.map((p) => (

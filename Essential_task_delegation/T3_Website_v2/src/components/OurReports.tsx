@@ -66,7 +66,7 @@ export function OurReports() {
       <ul className="ws-caveats">
         <li>Written on 20 Nov by our fine-tuned Qwen2.5-VL-7B with the internet off, from what our system found on two of the 2,007 unseen test pairs: the damage map, the building table, the counts, the hot spots and safe areas, and the guideline passages the offline search returned.</li>
         <li>Every number was checked against those facts while the model wrote, and a section with a wrong number was asked again: <Num id="report_number_check" /> wrong, unsourced or misused numbers in all twelve. <Provenance id="report_number_check" /></li>
-        <li>That check covers numbers only. Wording that doesn't match the photo, the damage map or the facts is marked in the text and explained under it (checked 7 Dec); the text itself is never edited. These are a model's estimates, to be checked by people on the ground. Distances are in pixels, because the dataset gives no ground scale.</li>
+        <li>That check covers numbers only. Wording that doesn't match the photo, the damage map or the facts is marked in the text and explained under it (checked 7 Dec); the text itself is never edited. These are a model's estimates, to be checked by people on the ground. Distances shown here are in pixels, because DisasterM3's masks carry no ground scale.</li>
       </ul>
       <div className="aud-tabs" role="tablist" aria-label="Test pair" onKeyDown={arrowKeys(PAIRS.length, pair, setPair, (i) => `our-pair-${i}`)}>
         {PAIRS.map((x, i) => (

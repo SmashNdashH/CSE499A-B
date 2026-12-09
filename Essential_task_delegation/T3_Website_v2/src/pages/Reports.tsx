@@ -6,8 +6,10 @@ import { REPORTS } from '../core/reportNotes.ts';
 import { ReportCaveats, ReportsBody } from '../components/DisasTellerReportsModal.tsx';
 import { GuidelineSearch, PassageQuote, useRunFile } from '../components/GuidelineSearch.tsx';
 import { OurReports } from '../components/OurReports.tsx';
+import { UI, useLang } from '../core/i18n.ts';
 
 export default function Reports() {
+  const t = UI[useLang()];
   const [tab, setTab] = useState(0);
   const run = useRunFile();
   const [file, name] = REPORTS[tab];
@@ -15,8 +17,8 @@ export default function Reports() {
     <>
       <section className="a-section a-page" aria-labelledby="reports-h1">
         <header className="p3-intro p3-glass">
-          <h1 id="reports-h1">The reports, written offline</h1>
-          <p className="a-lede">Twelve reports our system wrote for two unseen satellite pairs come first. Below them is the first offline run, on DisasTeller's own sample photos, with its known errors marked.</p>
+          <h1 id="reports-h1">{t.reportsTitle}</h1>
+          <p className="a-lede">{t.reportsLede}</p>
         </header>
       </section>
 

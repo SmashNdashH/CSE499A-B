@@ -104,6 +104,14 @@ for (const [pair, errors] of Object.entries(OUR_ERRORS)) {
   assert.equal(s.safe[0], 'S1. The south-east, around (190, 190) px, 42 px from the nearest damage the map shows.');
   assert.equal(s.limits.length, 4);                                     // pixel maps add the merged-patches caveat
   assert.equal(writtenSummary(b, hs, true).limits.length, 3);
+  // Bangla summary (A10): must preserve the exact same numbers as English in every section.
+  const nums = (txt: string) => (txt.match(/\d+(?:\.\d+)?/g) ?? []);
+  const sBn = writtenSummary(b, hs, false, 'bn');
+  assert.deepEqual(nums(sBn.found), nums(s.found), 'Bangla summary found counts match English');
+  assert.deepEqual(sBn.lookFirst.map((x) => nums(x).slice().sort()), s.lookFirst.map((x) => nums(x).slice().sort()), 'Bangla hot-spot numbers match English');
+  assert.deepEqual(sBn.safe.map(nums), s.safe.map(nums), 'Bangla safe-area numbers match English');
+  assert.equal(sBn.limits.length, s.limits.length);
+  assert.deepEqual(nums(rangeSentence(52, 9, 95, '', 'building', 'destroyed', 'bn')), nums(rangeSentence(52, 9, 95, '', 'building', 'destroyed', 'en')), 'Bangla range numbers match English');
 }
 
 // H5's count ranges: count_ranges.sentence()'s wording, and each gallery entry's centres are its table's counts.

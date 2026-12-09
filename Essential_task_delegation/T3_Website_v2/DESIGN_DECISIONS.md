@@ -4,7 +4,7 @@
 
 - **Project:** CSE499B Group 5 offline building-damage assessment: the website (prototype 2, this folder; prototype 1 in `../T3_Website/`) and the laptop helper (`helper/`). Working name "Aftermap" (a placeholder).
 - **Constraints:** academic capstone, final on Tue 8 Dec 2026. The site's own rules stay: no AI chatbot or online service, no real-world maps, GPS or metres, no rescue orders the system didn't produce, every number from the facts file or the building table. RescueNet numbers only (no RescueNet photos, masks or derived pictures).
-- **Last Updated:** 2026-12-07
+- **Last Updated:** 2026-12-09
 
 ## Locked Module Picks
 - **SDN-1 (Frontend Visuals & Layout):** `1.1=[open: looks A, B or C of 4 Dec, or a mockup set]`, `1.2=B` (a rich procedural 3D damage scene: windows, rubble, embers, glow, fly-in; picked 4 Dec), `1.3=A` (tile-free 3D blocks, in place), `1.4=[open]` | Custom notes: `phones checked by emulation only for now (7 Dec); look C's legend card renders blurred (to fix)`
@@ -17,7 +17,7 @@
   3. **Large photos:** cut into 1024 px tiles with 64 px overlap; buildings cut by a tile edge are joined back.
   4. **Phones over the laptop's Wi-Fi:** off by default; a switch on the laptop opens it to the local network and shows a 6-digit code that a phone must type; off again when the helper closes.
   5. **Portable folder:** one small zip with the helper and `start-helper.cmd`; a PowerShell script downloads the model files from Hugging Face and checks each file's hash (internet needed once).
-- **SDN-6 (Pitch & Freeze):** `6.1=n/a` (academic deck and poster), `6.2=A` (a plain-English five-box architecture diagram for the poster and the deck), `6.3=[open]` | Custom notes: `no invented Taka figures (we have no cost data); no AI-tool disclosure in committed files (project rule)`
+- **SDN-6 (Pitch & Freeze):** `6.1=n/a` (academic deck and poster), `6.2=A` (a plain-English five-box architecture diagram for the poster and the deck), `6.3=[open]` | Custom notes: `no invented Taka figures (we have no cost data); no AI-tool disclosure in committed files (project rule); poster MUST include a scannable QR code linking to the live Vercel web app (https://aftermap.vercel.app)`
 
 ## Teammate tasks moved to Abrar (7 Dec)
 - Tamanna's Plan 4 tasks B and C (the after-photo-only switch on Try it; "where the model was wrong"; the code-written "look here first" paragraph; our own 12 reports beside their pairs) are built in **both** prototypes. Task D (ground photos) is a future-work note in the paper.

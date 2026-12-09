@@ -23,7 +23,7 @@ export function BenchmarkPanelModal({ isOpen, onClose }: BenchmarkPanelModalProp
       </header>
       {isOpen && (
         <div className="ws-dialog-body">
-          <p className="ws-note">Each part was tested on its own, with its own model and its own images. They don't run as one chain yet, so these numbers must not be read as one system's score.</p>
+          <p className="ws-note">Each benchmark table tests one part on its own model and test set, so these numbers must not be read as one combined score (the full chain ran end to end offline on ten unseen test pairs for the sixty reports).</p>
           <DamageMapTable />
           <SixTasksTable />
           <OtherParts />

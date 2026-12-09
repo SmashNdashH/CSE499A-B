@@ -4,10 +4,13 @@ import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'rea
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/noto-sans-bengali';
 import './site.css';
 import { damageVars } from '../core/palette.ts';
+import { UI, langStore, useLang } from '../core/i18n.ts';
 import { webglAvailable } from '../core/webgl.ts';
-import { COURSE, DECISION_LINE, SITE_NAME, TEAM } from './shared.tsx';
+import { COURSE, SITE_NAME, TEAM } from './shared.tsx';
+import { BrandMark } from './BrandMark.tsx';
 import { CadInspect, SceneStats } from './CadInspect.tsx';
 import { THEMES, sceneStore, setHome } from './sceneState.ts';
 
@@ -16,24 +19,22 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
-const PAGES = [
-  ['/', 'Home'],
-  ['/how', 'How it works'],
-  ['/explore', 'Explore'],
-  ['/try', 'Try it'],
-  ['/results', 'Results'],
-  ['/reports', 'Reports'],
-  ['/about', 'About'],
-] as const;
+const PAGE_ROUTES = ['/', '/how', '/explore', '/try', '/results', '/reports', '/about'] as const;
 
 export function Layout() {
   const { pathname } = useLocation();
   const page = pathname === '/' ? 'home' : pathname.slice(1).split('/')[0];
+  const lang = useLang();
+  const t = UI[lang];
   const [updateReg, setUpdateReg] = useState<ServiceWorkerRegistration | null>(null);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [gl] = useState(webglAvailable);
   const canvas = useRef<HTMLCanvasElement>(null), header = useRef<HTMLElement>(null);
   const theme = useSyncExternalStore(sceneStore.subscribe, () => sceneStore.get().theme);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   // A new page starts at its top, and keyboard and screen-reader users land on its content. The scene follows:
   // the city on Home, the contours elsewhere (a pulse marks the change).
@@ -94,23 +95,28 @@ export function Layout() {
   return (
     <div className="dir dir-a" style={damageVars(THEMES[theme].light ? 'light' : 'dark')}>
       {gl && <canvas ref={canvas} className="scene-canvas" aria-hidden="true" />}
-      <a className="skip" href="#main">Skip to the content</a>
+      <a className="skip" href="#main">{t.skip}</a>
       <header ref={header} className="cockpit p3-glass">
         <div className="hrow">
-          <NavLink className="brand" to="/" end>{SITE_NAME}</NavLink>
-          <span className="sub">Building damage from before-and-after satellite photos, offline</span>
+          <NavLink className="brand" to="/" end><BrandMark size={24} /><span>{SITE_NAME}</span></NavLink>
+          <span className="sub">{t.subtitle}</span>
           {gl && <SceneStats />}
+          <div className="lang-switch" role="group" aria-label={t.langLabel}>
+            <button type="button" lang="en" aria-pressed={lang === 'en'} className={lang === 'en' ? 'is-on' : undefined} onClick={() => langStore.set('en')}>EN</button>
+            <button type="button" lang="bn" aria-pressed={lang === 'bn'} className={lang === 'bn' ? 'is-on' : undefined} onClick={() => langStore.set('bn')}>বাংলা</button>
+          </div>
           {(updateReg || installPrompt) && (
             <div className="a-pwa-pill" role="status">
-              {updateReg && <button type="button" className="a-btn" onClick={reloadToUpdate} title="A new version of the app is ready">Reload to update</button>}
-              {installPrompt && <button type="button" className="a-btn a-btn-quiet" onClick={installApp} title="Install this site as an offline app on your device">Install app</button>}
+              {updateReg && <button type="button" className="a-btn" onClick={reloadToUpdate} title="A new version of the app is ready">{t.reloadUpdate}</button>}
+              {installPrompt && <button type="button" className="a-btn a-btn-quiet" onClick={installApp} title="Install this site as an offline app on your device">{t.installApp}</button>}
             </div>
           )}
         </div>
-        <nav aria-label="Pages">
-          {PAGES.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'}>{label}</NavLink>)}
+        <nav aria-label={t.navLabel}>
+          {PAGE_ROUTES.map((to) => <NavLink key={to} to={to} end={to === '/'}>{t.pages[to]}</NavLink>)}
           <span className="org num">{COURSE}</span>
         </nav>
+        {t.machineNote && <p className="lang-note">{t.machineNote}</p>}
       </header>
       <main id="main">
         <Suspense fallback={<p className="a-section ws-note ws-loading">Loading the page.</p>}>
@@ -118,7 +124,7 @@ export function Layout() {
         </Suspense>
       </main>
       <footer className="team-footer">
-        <p className="decision">{DECISION_LINE}</p>
+        <p className="decision">{t.decisionLine}</p>
         <p>{TEAM.join(', ')}</p>
         <p>{COURSE}</p>
         <p className="credits">Built on DisasterM3, xBD, Qwen2.5-VL, SAM 3, DisasTeller and ONNX Runtime Web.</p>
