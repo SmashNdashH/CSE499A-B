@@ -1,6 +1,12 @@
 # CSE499B progress tracker
 
 **Last updated:** 9 Dec 2026.
+- **9 Dec: final deck approved** (Abrar). [`others/CSE499B_Final_Presentation.html`](../others/CSE499B_Final_Presentation.html), 15 slides, is a single file. Its last slide carries the point-cloud city of our real Santa Rosa map in navy and gold. Abrar's own PPTX will go beside it under the same name.
+- **Website prototype 3 mockup:** `D:\CSE499AB_Frontend_Mockups\aftermap_prototype3_final_mockup.html`, kept outside the repo.
+  - Obsidian is the default of four colourways, with complementary headline colours.
+  - The CAD INSPECT dock is copied exactly from the Alder & Stone page.
+  - The home page is a scroll-driven point city. The cursor lift rebuilds the city as it stood before, and the sweep shows the disaster passing.
+  - The inner pages use the cockpit layout over a contour terrain that ripples outward, with a transition from home in which the city dissolves as the contours spread.
 - **9 Dec, morning: deck finalised for Abrar's review; point-cloud mockups started.**
   - **Deck:** 15 slides. Aryan presents 1 to 5 and Abrar 6 to 9; slides 10 to 15 have notes but no presenter names. Changes in this round:
     - Aryan's control bar (slim, expands on hover);
