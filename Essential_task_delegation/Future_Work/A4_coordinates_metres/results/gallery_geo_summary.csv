@@ -1,0 +1,7 @@
+pair,source,matched_local_xbd,status,before_mad_rgb,before_r,after_mad_rgb,after_r,n_label_buildings,gsd_metadata_m,effective_m_per_px,max_corner_err_px,median_corner_err_px
+hurricane_harvey_00000472,xBD,True,verified_and_exported,2.4755,0.993882,2.1921,0.99522,108,3.024613,0.46686,0.00874,0.001663
+midwest_flooding_00000287,xBD,False,xbd_tier3_not_on_this_pc,,,,,,,,,
+moore_tornado_00000120,xBD,False,xbd_tier3_not_on_this_pc,,,,,,,,,
+palu_tsunami_00000122,xBD,True,verified_and_exported,2.558,0.99457,2.5308,0.996176,218,2.8247435,0.49788,0.001198,0.000322
+santa_rosa_wildfire_00000058,xBD,True,verified_and_exported,2.4869,0.992456,2.6882,0.991389,281,1.8769937,0.44813,0.016913,0.003826
+turkey_earthquake0_post_380,other,False,non_xbd_source,,,,,,,,,

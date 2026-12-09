@@ -1,0 +1,74 @@
+{
+  "hurricane_harvey_00000472": {
+    "crs": "OGC:CRS84",
+    "source_label": "hurricane-harvey_00000472_post_disaster.json",
+    "sensor": "GEOEYE01",
+    "capture_date": "2017-08-31T17:38:50.685Z",
+    "gsd_metadata_m": 3.024613,
+    "m_per_px_x": 0.46685,
+    "m_per_px_y": 0.46686,
+    "effective_m_per_px": 0.46686,
+    "area_m2_per_px2": 0.217955,
+    "center_lng_lat": [
+      -95.589273,
+      29.7589592
+    ],
+    "affine_xy_to_lnglat": {
+      "a": 4.825700560866013e-06,
+      "b": 1.0836678457359916e-07,
+      "c": -95.59179921587642,
+      "d": 9.451647377272633e-08,
+      "e": -4.2106310853898266e-06,
+      "f": 29.761066682956137
+    },
+    "max_corner_err_px": 0.00874
+  },
+  "palu_tsunami_00000122": {
+    "crs": "OGC:CRS84",
+    "source_label": "palu-tsunami_00000122_post_disaster.json",
+    "sensor": "WORLDVIEW02",
+    "capture_date": "2018-10-01T02:26:02.000Z",
+    "gsd_metadata_m": 2.8247435,
+    "m_per_px_x": 0.49788,
+    "m_per_px_y": 0.49788,
+    "effective_m_per_px": 0.49788,
+    "area_m2_per_px2": 0.247888,
+    "center_lng_lat": [
+      119.8475347,
+      -0.8857824
+    ],
+    "affine_xy_to_lnglat": {
+      "a": 4.473096556687274e-06,
+      "b": 3.438875406658326e-09,
+      "c": 119.84524276357782,
+      "d": 3.4641612583639223e-09,
+      "e": -4.5026961836402285e-06,
+      "f": -0.8834787530797666
+    },
+    "max_corner_err_px": 0.001198
+  },
+  "santa_rosa_wildfire_00000058": {
+    "crs": "OGC:CRS84",
+    "source_label": "santa-rosa-wildfire_00000058_post_disaster.json",
+    "sensor": "GEOEYE01",
+    "capture_date": "2017-10-11T19:19:41.000Z",
+    "gsd_metadata_m": 1.8769937,
+    "m_per_px_x": 0.44814,
+    "m_per_px_y": 0.44813,
+    "effective_m_per_px": 0.44813,
+    "area_m2_per_px2": 0.200824,
+    "center_lng_lat": [
+      -122.7543485,
+      38.4734958
+    ],
+    "affine_xy_to_lnglat": {
+      "a": 5.135328392980409e-06,
+      "b": -1.3704707924055981e-08,
+      "c": -122.75697073604253,
+      "d": -1.076671238868496e-08,
+      "e": -4.0370302264031155e-06,
+      "f": 38.475568230364644
+    },
+    "max_corner_err_px": 0.016913
+  }
+}

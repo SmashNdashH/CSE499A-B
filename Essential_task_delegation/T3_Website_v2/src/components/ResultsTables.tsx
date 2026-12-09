@@ -1,6 +1,6 @@
 // The benchmark numbers, each read from the facts file and linked to its results file.
 // A fact that isn't public yet is absent from the build, so every block copes with a missing fact.
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { fact, sourceLabel, sourceUrl, type Fact } from '../core/facts.ts';
 
 /** A number from the facts file, linked to its source. Renders nothing if the fact isn't in this build. */
@@ -43,10 +43,12 @@ const DAMAGE_MAP_NOTE = (
 /** `bare` leaves out the note underneath, for when the table sits under its chart. */
 export function DamageMapTable({ bare }: { bare?: boolean }) {
   const testRows = fact(LATER[0]) && fact(LATER[2]);
+  const capId = useId();
   return (
     <figure className="res-figure">
-      <table className="res-table">
-        <caption>The damage map, by three models, on the same 605 validation pairs</caption>
+      <div className="res-table-wrap" tabIndex={0} role="region" aria-labelledby={capId}>
+        <table className="res-table">
+          <caption id={capId}>The damage map, by three models, on the same 605 validation pairs</caption>
         <thead>
           <tr><th scope="col">Method</th><th scope="col">Destroyed-building IoU</th><th scope="col">Mean IoU</th></tr>
         </thead>
@@ -74,7 +76,8 @@ export function DamageMapTable({ bare }: { bare?: boolean }) {
             <tr><th scope="row">Before-and-after model</th><td><Num id={LATER[2]} /></td><td><Num id={LATER[3]} /></td></tr>
           </tbody>
         )}
-      </table>
+        </table>
+      </div>
       {!bare && <figcaption>{DAMAGE_MAP_NOTE}</figcaption>}
     </figure>
   );
@@ -99,11 +102,13 @@ const sixTasksNote = (paper: PaperColumns) => (
 
 export function SixTasksTable({ bare }: { bare?: boolean }) {
   const paper = fact('vlm_paper_columns') as PaperColumns | undefined;
+  const capId = useId();
   if (!paper) return null;
   return (
     <figure className="res-figure">
-      <table className="res-table">
-        <caption>Our fine-tuned language model on the benchmark's six multiple-choice tasks (% answered right)</caption>
+      <div className="res-table-wrap" tabIndex={0} role="region" aria-labelledby={capId}>
+        <table className="res-table">
+          <caption id={capId}>Our fine-tuned language model on the benchmark's six multiple-choice tasks (% answered right)</caption>
         <thead>
           <tr><th scope="col">Task</th><th scope="col">Ours</th><th scope="col">Base model (paper)</th><th scope="col">Paper's fine-tune</th></tr>
         </thead>
@@ -117,7 +122,8 @@ export function SixTasksTable({ bare }: { bare?: boolean }) {
             </tr>
           ))}
         </tbody>
-      </table>
+        </table>
+      </div>
       {!bare && <figcaption>{sixTasksNote(paper)}</figcaption>}
     </figure>
   );

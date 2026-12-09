@@ -1,0 +1,20 @@
+{
+  "id": "torshaalam/b6-gen-why-explanations-7b",
+  "title": "b6-gen-why-explanations-7b",
+  "code_file": "b6-gen-why-explanations-7b.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "keywords": [],
+  "dataset_sources": [
+    "abrarmohammedtanzim/disasterm3-mirror",
+    "torshaalam/l2-hf-write-token"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

@@ -1,8 +1,17 @@
 {
  "port": 8765,
- "allowed_origins": ["http://127.0.0.1:3000", "http://localhost:3000", "http://127.0.0.1:3005", "http://localhost:3005",
-                     "http://127.0.0.1:4173", "http://localhost:4173"],
+ "allowed_origins": [
+  "http://127.0.0.1:3000",
+  "http://localhost:3000",
+  "http://127.0.0.1:3005",
+  "http://localhost:3005",
+  "http://127.0.0.1:4173",
+  "http://localhost:4173",
+  "http://127.0.0.1:5173",
+  "http://localhost:5173"
+ ],
  "max_upload_mb": 20,
+ "max_image_px": 4096,
  "threads": 14,
  "models": {
   "grader_42": "D:/CSE499_laptop_test/t3-helper-models/grader_step9_seed42.pth",
@@ -14,5 +23,10 @@
   "3b_image": "D:/CSE499_laptop_test/gguf/mmproj-3b-c-f16.gguf",
   "7b_language": "D:/CSE499_laptop_test/gguf/7b-l0s2-Q4_K_M.gguf",
   "7b_image": "D:/CSE499_laptop_test/gguf/mmproj-7b-l0s2-f16.gguf"
+ },
+ "report_flow": {
+  "flow_python": "D:/CSE499_laptop_test/flow-venv/Scripts/python.exe",
+  "disasteller_dir": "../../Offline_RAG_KR2/disasteller_offline",
+  "guideline_index_dir": "../../Offline_RAG_KR2"
  }
 }

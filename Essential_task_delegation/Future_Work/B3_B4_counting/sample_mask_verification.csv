@@ -1,0 +1,11 @@
+sample_source,sample_id,intact_cc,damaged_cc,destroyed_cc,train_release_gt,note
+xbd_label_vs_train_release,hurricane_florence_00000001_post_disaster.png,86,2,0,"{""damaged"": 2, ""intact"": 86}","xbd_polygons={'intact': 88, 'damaged': 2}"
+xbd_label_vs_train_release,hurricane_florence_00000002_post_disaster.png,6,0,0,"{""intact"": 6}",xbd_polygons={'intact': 6}
+xbd_label_vs_train_release,hurricane_florence_00000003_post_disaster.png,60,0,0,"{""intact"": 60}",xbd_polygons={'intact': 66}
+xbd_label_vs_train_release,hurricane_florence_00000012_post_disaster.png,34,0,0,"{""intact"": 34}",xbd_polygons={'intact': 36}
+xbd_label_vs_train_release,hurricane_florence_00000015_post_disaster.png,103,0,0,"{""intact"": 103}",xbd_polygons={'intact': 106}
+xbd_label_vs_train_release,hurricane_florence_00000016_post_disaster.png,63,0,0,"{""intact"": 63}",xbd_polygons={'intact': 67}
+xbd_label_vs_train_release,hurricane_florence_00000018_post_disaster.png,0,26,5,"{""damaged"": 37, ""destroyed"": 5}","xbd_polygons={'damaged': 42, 'destroyed': 5}"
+xbd_label_vs_train_release,hurricane_florence_00000020_post_disaster.png,10,0,0,"{""intact"": 10}",xbd_polygons={'intact': 11}
+xbd_label_vs_train_release,hurricane_florence_00000022_post_disaster.png,0,4,0,"{""damaged"": 4}",xbd_polygons={'damaged': 6}
+xbd_label_vs_train_release,hurricane_florence_00000023_post_disaster.png,3,0,0,"{""intact"": 3}",xbd_polygons={'intact': 3}

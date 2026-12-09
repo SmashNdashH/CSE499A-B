@@ -1,0 +1,5 @@
+check,rebuilt,published,pass
+"validation, E9 (final hybrid): destroyed_iou",0.3905,0.3905,True
+"validation, E9 (final hybrid): miou",0.6008,0.6008,True
+"validation, U-Net alone (R11, TTA): destroyed_iou",0.2692,0.2692,True
+"validation, U-Net alone (R11, TTA): miou",0.5805,0.5805,True

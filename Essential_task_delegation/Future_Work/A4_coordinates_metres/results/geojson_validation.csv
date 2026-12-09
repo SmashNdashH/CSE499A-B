@@ -1,0 +1,7 @@
+pair,method,features,valid_rings,invalid_rings,file
+hurricane_harvey_00000472,before-after-unet,52,58,0,hurricane_harvey_00000472_before-after-unet.geojson
+hurricane_harvey_00000472,find-then-grade,78,98,0,hurricane_harvey_00000472_find-then-grade.geojson
+palu_tsunami_00000122,before-after-unet,107,128,0,palu_tsunami_00000122_before-after-unet.geojson
+palu_tsunami_00000122,find-then-grade,106,146,0,palu_tsunami_00000122_find-then-grade.geojson
+santa_rosa_wildfire_00000058,before-after-unet,144,160,0,santa_rosa_wildfire_00000058_before-after-unet.geojson
+santa_rosa_wildfire_00000058,find-then-grade,245,261,0,santa_rosa_wildfire_00000058_find-then-grade.geojson

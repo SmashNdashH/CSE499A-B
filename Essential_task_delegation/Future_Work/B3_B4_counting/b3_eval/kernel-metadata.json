@@ -1,0 +1,20 @@
+{
+  "id": "abrarmohammedtanzim/b3-eval-no-options",
+  "title": "b3-eval-no-options",
+  "code_file": "b3-eval-no-options.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "keywords": [],
+  "dataset_sources": [
+    "redwannewaz/disasterm3-bench-mirror-v2",
+    "abrarmohammedtanzim/l2-hf-write-token"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

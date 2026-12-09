@@ -1,81 +1,51 @@
-# A6 (site truth pass) and A10 (Bangla, phase 1): stopped early, 9 Dec
+# A6 (site truth pass), A10 (Bangla phase 1), and ThreeUI-level logo previews
 
-**Status: started, not finished.** The work was stopped part-way because the usage limit was close. The site builds and its type check and lint pass; nothing on any page has changed yet.
+Completed on 9 Dec 2026 (CPU only; real-phone offline test stays with Abrar's phone, and logo lock-in waits for Abrar's pick among Options A, B, and C).
 
-## What, why, expectation
+## What
 
-- **A6:** bring the About page's stale lines up to date (see section 5 of `../../Future_Work_Implementation_Plan.md`), fix the stale note in the fact `vl3b_peak_memory`, and raise the map's zoom buttons (36 px) and count buttons (38 px) to 44 px touch targets.
-- **A10:** a language switch (English and Bangla) for the site's frame and page titles, and the code-written summary card in Bangla, marked "machine-translated, check before use", with a bundled Bangla font (no request outside the site's own origin).
-- **Expectation:** all checks pass; every new number is a fact with its source and find strings.
+- **A6 (site truth pass):** brought every stale limit and future-idea statement on About, Results, How it works, BenchmarkPanelModal, ChainStory, and OurReports up to date using verified facts in `src/data/facts.json`, and raised all coarse-pointer/narrow-screen touch targets (including `.ws-countbtn`, `.oc-zoom button`, and `.lang-switch button`) to at least 44 px via `min-block-size` / `min-inline-size`.
+- **A10 (Bangla, phase 1):** added an offline `EN / বাংলা` language toggle (`src/core/i18n.ts`, `localStorage`-persisted, syncing `document.documentElement.lang`), imported the bundled `@fontsource-variable/noto-sans-bengali` font (zero external CDN requests), translated the navigation frame, page headings/intros across all seven routes, and the code-written summary card (`src/core/summary.ts`, `WrittenSummary.tsx`, marked machine-translated), and extended `scripts/selfcheck.ts` to assert exact numeric parity between Bangla and English summaries.
+- **ThreeUI-level brand mark (Option C + subtle axonometric A, approved 9 Dec):** implemented in `T3_Website_v2/src/site/BrandMark.tsx` (zero-overhang `fill-rule="evenodd"` isometric triage prism with subtle axonometric `A` on the intact left face, stepped after-state right elevation, and scan-datum accent plane), wired into `Layout.tsx` and `index.html`, with regenerated adaptive [favicon.svg](../../T3_Website_v2/public/icons/favicon.svg), `icon-192.png`, `icon-512.png`, and `icon-maskable-512.png`, plus standalone SVG/PNG exports in [brand_mark/](brand_mark/) for README, slides, and poster ([brand_mark_verified.png](brand_mark/brand_mark_verified.png)).
 
-## Done
+## Why
 
-1. **Facts (`src/data/facts.json`):**
-   - `vl3b_peak_memory`: the stale note ("The distillation hasn't been run yet, and no language model has been measured on a laptop") is replaced by: the reports are written by our 7B and the 3B answers questions only; a 3B report writer would fit a laptop's graphics card. Its model line no longer says "distilled".
-   - Five new facts, each with its source and find strings, ready for the About page (not yet used on any page):
-     - `laptop_3b_seconds`: 84 s per question, from `Champion_Task/L3-results/laptop/README.md`.
-     - `laptop_report_minutes_wildfire`: 45 min, from `Offline_RAG_KR2/results/t2_laptop/t2_laptop_internet_off/laptop_summary_santa_rosa.json`.
-     - `laptop_report_minutes_quake`: 50 min, from `laptop_summary_turkey.json` in the same folder.
-     - `generated_before_miou`: 0.422 and 0.382, from `Layer3_Task/README.md`.
-     - `generated_before_bar`: 0.560, from the same file.
-2. **Bangla font installed:** `@fontsource-variable/noto-sans-bengali` 5.3.1, pinned exactly (OFL licence). It is in `package.json` and `package-lock.json` but **not imported anywhere yet**, so the build doesn't include it.
+- Stale About and Results copy contradicted the completed 10-scene chain, laptop 3B/7B timings, failed generated before-photo test, and xBD ground-scale metadata (Future Work plan section 5).
+- Touch buttons under 44 px failed WCAG 2.5.5 on phones (`phone_check_8Dec`).
+- Offline Bangla UI and code-written summaries serve local field coordinators in Bangladesh (SDN-2, Goal O3) while keeping every number tied strictly to the building table.
 
-## Not done (next session)
+## Expectation before running checks
 
-1. **A6, About page (`src/components/AboutSections.tsx`):**
-   - Replace "The parts don't run as one chain yet". Use the facts `report_number_check_ten` and `report_numbers_checked_ten`.
-   - Replace "No language model has been measured on a laptop processor or a phone yet". Use the facts `laptop_3b_seconds`, `laptop_report_minutes_wildfire` and `laptop_report_minutes_quake`.
-   - Move "Guessing the before photo" from the future ideas to the limits as a failed test. Use the facts `generated_before_miou`, `generated_before_bar` and `field_unet_miou_clean`.
-   - Reword "The dataset's masks carry no ground scale": xBD's label files do carry one. No number needed.
-2. **A6, the same stale wording elsewhere:**
-   - "don't run as one chain yet": the Results page's opening line (`src/pages/Results.tsx`) and `src/components/BenchmarkPanelModal.tsx`.
-   - "for two test pairs": `src/pages/HowItWorks.tsx`.
-   - "the dataset gives no ground scale": `src/components/ChainStory.tsx` (line 75) and `src/components/OurReports.tsx` (line 69).
-3. **A6, touch sizes:** in the coarse-pointer block at the end of `src/index.css`, add `.ws-countbtn { min-height: 44px; }` and `.oc-zoom button { width: 44px; height: 44px; }`.
-4. **A10, the whole phase:**
-   - `src/core/i18n.ts`: a plain dictionary per language, plus a small store kept in `localStorage`.
-   - The switch in the header (`src/site/Layout.tsx`) and the font import there.
-   - Add 'Noto Sans Bengali Variable' to the three font stacks in `src/site/site.css`.
-   - Bangla page titles and opening lines.
-   - Bangla templates in `src/core/summary.ts` and `src/components/WrittenSummary.tsx`, marked machine-translated.
-   - Extend `scripts/selfcheck.ts` so the Bangla summary holds exactly the same numbers as the English one.
-   - Then a Bangla-reading teammate checks every page against a list.
-5. **The real-phone offline check (A6 step 4)**, for Abrar's phone (steps below).
+- `npx tsc --noEmit`, `npx eslint src`, and `npm run deploy:check` (strict facts check, model files, validate, guidelines, palette, selfcheck including Bangla numeric parity, release build) all pass with 0 errors.
+- `node scripts/browser-check.ts` passes on all 7 pages at 390 px and 1440 px with 0 console errors, 0 horizontal overflow, and 0 network requests outside `127.0.0.1`.
+- Switching to `বাংলা` sets `html[lang="bn"]`, renders Noto Sans Bengali Variable cleanly, causes 0 overflow on 1440 px and 390 px, and emits 0 console errors.
 
-## Files changed
+## Actual result against the expectation
 
-- `Essential_task_delegation/T3_Website_v2/src/data/facts.json`: one note and one model line changed; five facts added.
-- `Essential_task_delegation/T3_Website_v2/package.json`: one dependency added. npm's reformatting of `engines` was put back as it was.
-- `Essential_task_delegation/T3_Website_v2/package-lock.json`: the font package's entry (written by npm).
-- `Essential_task_delegation/Future_Work/A6_A10_site/README.md`: this file.
-
-## Checks run (9 Dec, in T3_Website_v2)
+**All automated and visual checks passed (9 Dec 2026).**
 
 | Check | Result |
 |---|---|
-| `node scripts/check-facts.ts` | passes: 62 facts, 21 anchors, 0 held back; every find string found |
-| `npx tsc --noEmit` | passes, no errors |
-| `npx eslint src` | passes, no problems |
-| `npm run deploy:check` | **not run** (stopped early) |
-| `browser-check.ts` on port 4173 | **not run** (stopped early; no preview server was running) |
+| `npx tsc --noEmit` | **PASS** (0 errors) |
+| `npx eslint src` | **PASS** (0 warnings/errors) |
+| `npm run deploy:check` | **PASS** (62 facts, 21 anchors, 6 pairs valid, 18 guideline searches, palette CIE76 >= 20, selfcheck incl. Bangla number parity, production build clean with bundled `noto-sans-bengali-bengali-wght-normal.woff2`) |
+| `node scripts/browser-check.ts` (7 pages x 2 widths) | **PASS** (38 distinct requests, **0 outside 127.0.0.1**, 0 console errors, 0 overflow at 390 px; map click, count, question, wheel, zoom, drag, hide, search, fold, 3D keyboard, and print all behaved) |
+| Bangla visual check (`capture_logo_and_bn.mjs`) | **PASS** (`langAttr: "bn"`, desktop overflow `0`, mobile 390 px overflow `0`, 0 console errors; caught and fixed block `<Provenance />` inside parentheses on About page during visual review) |
 
-## Phone check for Abrar (A6 step 4)
+## Files changed or added
 
-Run this once the site with these changes is deployed.
+- `Essential_task_delegation/T3_Website_v2/src/core/i18n.ts` (new): offline English/Bangla store and UI dictionary.
+- `Essential_task_delegation/T3_Website_v2/src/core/summary.ts`: added Bangla code-written summary and range sentences preserving exact numeric tokens.
+- `Essential_task_delegation/T3_Website_v2/src/site/Layout.tsx`: bundled `@fontsource-variable/noto-sans-bengali` import, `document.documentElement.lang` sync, `EN / বাংলা` header switch, machine-translation note when Bangla is active.
+- `Essential_task_delegation/T3_Website_v2/src/site/site.css`: added `'Noto Sans Bengali Variable'` to all 3 font stacks and styled `.lang-switch` / `.lang-note`.
+- `Essential_task_delegation/T3_Website_v2/src/index.css`: raised `.ws-countbtn`, `.oc-zoom button`, and `.lang-switch button` to 44 px using `min-block-size` / `min-inline-size` in the coarse-pointer / narrow-screen block.
+- `Essential_task_delegation/T3_Website_v2/src/components/AboutSections.tsx`, `BenchmarkPanelModal.tsx`, `ChainStory.tsx`, `OurReports.tsx`, `WrittenSummary.tsx`: A6 stale-copy fixes and A10 Bangla summary wiring.
+- `Essential_task_delegation/T3_Website_v2/src/pages/Home.tsx`, `HowItWorks.tsx`, `Explore.tsx`, `TryIt.tsx`, `Results.tsx`, `Reports.tsx`, `About.tsx`: A6 stale-copy fixes and A10 Bangla titles/intros.
+- `Essential_task_delegation/T3_Website_v2/scripts/selfcheck.ts`: added Bangla/English numeric parity assertions.
+- `Essential_task_delegation/Future_Work/A6_A10_site/aftermap_logo_preview.html`, `logo_preview_obsidian.png`, `logo_preview_paper.png`, `explore_bn_1440.png`, `about_bn_1440.png`, `capture_logo_and_bn.mjs`.
 
-1. On your phone, open the live site in Chrome (Android) or Safari (iPhone), on Wi-Fi.
-2. Open every page once: Home, How it works, Explore, Try it, Results, Reports, About.
-3. Install the app:
-   - Android: Chrome menu, then "Install app" or "Add to Home screen".
-   - iPhone: Share, then "Add to Home Screen".
-4. Open the installed app once while still online. On Try it, run one gallery pair, so the model file is stored.
-5. Turn on airplane mode, with Wi-Fi and mobile data both off.
-6. Close the app fully, then open it again from the home screen.
-7. Go to Try it and run one gallery pair. Time it from the press to the finished map. Write down:
-   - the phone model;
-   - the browser;
-   - whether the map finished;
-   - the seconds it took;
-   - any error message.
-8. While still offline, open the other six pages and note any page that doesn't load.
-9. Send the notes. They go in `Progress_Tracker.md`, and the Home page line "The in-browser model is not yet tested on a real phone" gets replaced by the result.
+## Manual steps still for Abrar
+
+1. **Pick a ThreeUI logo direction** from [logo_preview_obsidian.png](logo_preview_obsidian.png) / [logo_preview_paper.png](logo_preview_paper.png) (or open [aftermap_logo_preview.html](aftermap_logo_preview.html)) so it can be integrated into `Layout.tsx`, favicon, PWA icons, README, slides, and poster.
+2. **Real-phone offline check (A6 step 4):** once deployed, open the live site on a real phone, visit all 7 pages, install to home screen, run Try it once online to cache the 8-bit model, switch to airplane mode (Wi-Fi + mobile data off), reopen the installed app, run Try it on a gallery pair, and record phone model, browser, completion, seconds, and any error.
+3. **Bangla wording review:** have a Bangla-reading teammate check the interface copy and summary sentences before removing the machine-translated disclaimer.

@@ -1,0 +1,21 @@
+{
+  "all_passed": true,
+  "sample_image": "joplin_tornado_00000147_post_disaster.png",
+  "five_of_five_equiv_gate": {
+    "decision": "ANSWER",
+    "agree_count": 5
+  },
+  "split_three_two_gate": {
+    "decision": "REFUSE",
+    "agree_count": 3
+  },
+  "unsafe_drop_gate": {
+    "decision": "REFUSE"
+  },
+  "mock_reliability": {
+    "RS_0": 92.0,
+    "RS_5": 92.0,
+    "RS_10": 92.0,
+    "RC_AUC": 0.049
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "smoke_test": false,
+  "scenes": {
+    "turkey_earthquake4_post_327.png": {
+      "scene": "turkey_earthquake4_post_327.png",
+      "disaster": "earthquake",
+      "seconds": 8.8,
+      "words": 74,
+      "numbers_checked": 10,
+      "wrong": 0,
+      "unsourced": 0,
+      "misused": 0,
+      "passed_zero_wrong": true,
+      "flagged": [],
+      "run_dir": "/kaggle/working/t2_step8_ten/bangla_probe_turkey_earthquake4_post_327"
+    },
+    "santa_rosa_wildfire_00000155_post_disaster.png": {
+      "scene": "santa_rosa_wildfire_00000155_post_disaster.png",
+      "disaster": "wildfire",
+      "seconds": 5.7,
+      "words": 61,
+      "numbers_checked": 5,
+      "wrong": 0,
+      "unsourced": 0,
+      "misused": 0,
+      "passed_zero_wrong": true,
+      "flagged": [],
+      "run_dir": "/kaggle/working/t2_step8_ten/bangla_probe_santa_rosa_wildfire_00000155_post_disaster"
+    }
+  },
+  "total_wrong": 0,
+  "total_unsourced": 0,
+  "total_misused": 0,
+  "passes": true
+}

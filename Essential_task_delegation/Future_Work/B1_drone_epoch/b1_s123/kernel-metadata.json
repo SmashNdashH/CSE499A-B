@@ -1,0 +1,21 @@
+{
+  "id": "tamannamou123/b1-s123-finetune-r9-area",
+  "title": "b1-s123-finetune-r9-area",
+  "code_file": "b1-s123-finetune-r9-area.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "tamannamou123/rescuenet-area",
+    "abrarmohammedtanzim/disasterm3-r11-r9-checkpoints",
+    "tamannamou123/l2-hf-write-token"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

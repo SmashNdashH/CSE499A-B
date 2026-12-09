@@ -1,0 +1,15 @@
+metric,value
+total_targets_written,10160.0
+unique_training_scenes,6134.0
+held_out_leaks,0.0
+count_eq_0,0.0
+count_1_to_5,4312.0
+count_6_to_20,2791.0
+count_gt_20,3057.0
+median_truth,8.0
+max_truth,388.0
+stat_kept,10160.0
+stat_kept_gt_20,3057.0
+stat_kept_le_20,7103.0
+stat_skipped_held_out,507.0
+stat_skipped_non_optical,3864.0

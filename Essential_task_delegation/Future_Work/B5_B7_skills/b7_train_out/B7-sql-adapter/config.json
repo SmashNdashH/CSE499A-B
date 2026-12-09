@@ -1,0 +1,6 @@
+{
+  "smoke_test": false,
+  "pairs": 1680,
+  "base_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "hf_dir": "b7-sql-adapter"
+}

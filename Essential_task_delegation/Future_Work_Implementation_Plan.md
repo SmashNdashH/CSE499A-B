@@ -385,7 +385,7 @@ Kaggle quotas before the 7 Dec runs: account 1 45.00 h; accounts 2, 3 and 5 30.0
 |---|---|
 | **Website** (prototype 3, deployed) | A6 first; then A3 (marking), A4 (metres, GeoJSON), A7 (helper switches), A8 (tiling), A10 (Bangla); B1's result as a research note only |
 | **README** | A1, A2, A4, A7, A9 (how to run the helper offline), B1, B3 |
-| **Poster** | A1 (wording check), A3, A4, B1, B3 |
+| **Poster** | A1 (wording check), A3, A4, B1, B3, plus a scannable QR code linking to the live Vercel web app (`https://aftermap.vercel.app`) |
 | **Final paper pass** | A1 (Limits, Conclusion), A2 (Damage maps, Limits), A3 (one sentence and a number), A5 (Count ranges), B1 and B2 (Limits), B3 and B4 (Counting), plus a future-work paragraph listing C1 to C6 by name |
 
 ---

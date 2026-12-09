@@ -1,0 +1,13 @@
+group,scene,hazard,rows_kind,reports_flagged,total_reports,total_sentences,flagged_sentences,top_rules
+ten_scene,beriut_explosion_post_16,explosion,outline,4,6,124,7,land_cover:7
+ten_scene,hawaii_wildfire_post_646,wildfire,outline,2,6,135,2,"no_damage:1, count_place:1"
+ten_scene,joplin_tornado_00000147_post_disaster,tornado,patch,5,6,144,17,"land_cover:12, advice:2, before_photo:1, distance_safety:1, as_done:1"
+ten_scene,libya_flood_post_90,flood,outline,3,6,145,5,"land_cover:3, before_photo:1, as_done:1"
+ten_scene,moore_tornado_00000045_post_disaster,tornado,patch,5,6,141,19,"land_cover:15, hazard:2, as_done:2, before_photo:1, distance_safety:1"
+ten_scene,noto_earthquake_post_162,earthquake,outline,5,6,131,13,"land_cover:8, as_done:2, distance_safety:1, advice:1, contact:1"
+ten_scene,palu_tsunami_00000180_post_disaster,tsunami,patch,4,6,137,17,"land_cover:13, hazard:2, as_done:2"
+ten_scene,santa_rosa_wildfire_00000155_post_disaster,wildfire,patch,4,6,136,19,"land_cover:11, facility:3, unit:2, before_photo:1, distance_safety:1, contact:1"
+ten_scene,turkey_earthquake4_post_327,earthquake,outline,6,6,150,37,"count_place:18, land_cover:10, hazard:8, distance_safety:4, as_done:3, contact:1"
+ten_scene,tuscaloosa_tornado_00000037_post_disaster,tornado,patch,4,6,141,8,"land_cover:4, as_done:2, before_photo:1, hazard:1, advice:1"
+laptop,santa_rosa_wildfire_00000155_post_disaster,wildfire,patch,4,6,133,9,"land_cover:7, count_place:2"
+laptop,turkey_earthquake4_post_327,earthquake,outline,5,6,161,23,"count_place:18, land_cover:4, as_done:1"

@@ -1,0 +1,25 @@
+{
+  "id": "tamannamou123/b1-test-area-3seeds",
+  "title": "b1-test-area-3seeds",
+  "code_file": "b1-test-area-3seeds.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "tamannamou123/rescuenet-area",
+    "abrarmohammedtanzim/disasterm3-r11-r9-checkpoints"
+  ],
+  "kernel_sources": [
+    "tamannamou123/b1-drone-map-fine-tune-seed-42-fixed-epoch-40",
+    "tamannamou123/b1-drone-map-fine-tune-seed-7-fixed-epoch-40",
+    "tamannamou123/b1-s123-finetune-r9-area",
+    "tamannamou123/taska-a2-1-finetune-r9",
+    "tamannamou123/taska-a2-2-test-once"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

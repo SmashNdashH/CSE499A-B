@@ -1,0 +1,10 @@
+run_id,report,rules,details,sentence
+run4_turkey_earthquake4_post_327,Expert_team_report.txt,land_cover,land_cover=roads/shows,"The pre-earthquake photo (turkey_earthquake4_pre_327.png) shows no visible damage to buildings, roads, or open-space ground."
+run4_santa_rosa_wildfire_00000155_post_disaster,Expert_team_report.txt,land_cover,land_cover=Roads/intact,Roads were intact but surrounded by destruction.
+run4_santa_rosa_wildfire_00000155_post_disaster,Emergency_team_report.txt,facility,facility=no medical facilities are operational,"Since no medical facilities are operational, the focus should be on ensuring that any rescued individuals are transported to nearby functional medical centers."
+run4_santa_rosa_wildfire_00000155_post_disaster,Public_community_report.txt,land_cover,land_cover=Road/remain,"Road networks remain intact but are encircled by destruction, posing challenges for access and recovery efforts."
+run4_santa_rosa_wildfire_00000155_post_disaster,Public_community_report.txt,land_cover,land_cover=Road/remain,"Road networks remain intact but are encircled by destruction, posing challenges for access and recovery efforts."
+run4_santa_rosa_wildfire_00000155_post_disaster,Public_community_report.txt,land_cover,land_cover=Road/remain,"Road networks remain intact but are encircled by destruction, posing challenges for access and recovery efforts."
+proof_noto_earthquake,Expert_team_report.txt,hazard,hazard=flood:submerged,"The bridge structure is visibly fractured and partially submerged in water, with its central portion completely collapsed."
+proof_noto_earthquake,Expert_team_report.txt,hazard,hazard=flood:inundated,"Structures show signs of structural compromise, including broken windows and collapsed facades, and the streets are inundated with water and debris."
+proof_noto_earthquake,Public_community_report.txt,as_done,as_done=Emergency services are working,Emergency services are working to clear debris and repair roads to restore accessibility and facilitate rescue operations.

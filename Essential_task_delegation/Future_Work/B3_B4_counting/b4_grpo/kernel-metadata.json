@@ -1,0 +1,21 @@
+{
+  "id": "redwannewaz/b4-grpo-counting-v2",
+  "title": "b4-grpo-counting-v2",
+  "code_file": "b4-grpo-counting-v2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "keywords": [],
+  "dataset_sources": [
+    "abrarmohammedtanzim/disasterm3-mirror",
+    "redwannewaz/disasterm3-bench-mirror-v2",
+    "redwannewaz/l2-hf-write-token"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

@@ -7,6 +7,7 @@
 #   - the averaging of the three graders: r16c-step9-compare.ipynb, cell 3 (grader_probs_new, PROBS["E9"], classes).
 # One change, at load time only: the grader is built with weights=None instead of ImageNet's, which training used as a
 # starting point; the trained weights replace them at once, and nothing is downloaded.
+import gc
 import importlib.util
 import json
 import sys
@@ -22,6 +23,15 @@ import torch.nn.functional as F
 import torchvision
 from PIL import Image
 from scipy import ndimage
+
+from tiling import (
+    TILE_OVERLAP,
+    TILE_SIZE,
+    compute_tiles,
+    segment_tiled,
+    stitch_class_masks,
+    stitch_instance_tiles,
+)
 
 DEVICE = torch.device("cpu")
 PROMPT, CONFIDENCE, GRID, MIN_INSTANCE_PX = "building", 0.5, 2, 10        # E7 step 2's (E3's and R16c step 4's) values
@@ -186,7 +196,7 @@ def load_sam3():
     return _processor
 
 
-def segment(image, grid=GRID):
+def _segment_single_tile(image, grid=GRID):
     """E3's segment(): the quarters separately, so each can return up to 200 objects; higher scores win any overlap."""
     processor = load_sam3()
     h, w = image.shape[:2]
@@ -208,7 +218,20 @@ def segment(image, grid=GRID):
     return ids
 
 
+def segment(image, grid=GRID, tile_size=TILE_SIZE, overlap=TILE_OVERLAP, tile_segment_fn=None):
+    """Segment buildings on any image size (A8).
+
+    Images <= tile_size (1024 px) run as a single tile, matching E3/R16c exactly.
+    Larger images are cut into 1024 px tiles with 64 px overlap, center-tile
+    preference, and seam-crossing connected-component stitching.
+    """
+    runner = tile_segment_fn if tile_segment_fn is not None else (lambda tile: _segment_single_tile(tile, grid=grid))
+    return segment_tiled(image, tile_segment_fn=runner, tile_size=tile_size, overlap=overlap,
+                         min_instance_px=MIN_INSTANCE_PX)
+
+
 def unload_sam3():
     """Frees SAM 3, so the next heavy model fits (the helper holds one at a time)."""
     global _processor
     _processor = None
+    gc.collect()

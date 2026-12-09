@@ -1,0 +1,48 @@
+{
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "faithful_count",
+      "expected_pass": true,
+      "actual_pass": true,
+      "matched": true,
+      "reasons": []
+    },
+    {
+      "case": "planted_wrong_count",
+      "expected_pass": false,
+      "actual_pass": false,
+      "matched": true,
+      "reasons": [
+        "unverified_building_counts: 99 buildings"
+      ]
+    },
+    {
+      "case": "planted_wrong_hazard",
+      "expected_pass": false,
+      "actual_pass": false,
+      "matched": true,
+      "reasons": [
+        "wrong_hazard_words: floodwater, inundated, wildfire"
+      ]
+    },
+    {
+      "case": "planted_missing_answer",
+      "expected_pass": false,
+      "actual_pass": false,
+      "matched": true,
+      "reasons": [
+        "missing_verified_answer_count (5)"
+      ]
+    },
+    {
+      "case": "too_short",
+      "expected_pass": false,
+      "actual_pass": false,
+      "matched": true,
+      "reasons": [
+        "length_out_of_bounds (3 words; expected 15 to 120)"
+      ]
+    }
+  ]
+}

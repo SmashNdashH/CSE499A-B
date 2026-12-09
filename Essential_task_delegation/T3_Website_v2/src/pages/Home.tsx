@@ -63,7 +63,10 @@ function Hero() {
             <Link className="p3-btn" to="/how">See how it works</Link>
           </div>
         </div>
-        <p className="p3-hint" aria-hidden="true">Move the cursor to rebuild the city as it stood before · scroll to fly through · click for a scan pulse</p>
+        <p className="p3-hint" aria-hidden="true">
+          <span className="p3-hint-pointer">Move the cursor to rebuild the city as it stood before · scroll to fly through · click for a scan pulse</span>
+          <span className="p3-hint-touch">Scroll to fly through the damaged city · tap for a scan pulse</span>
+        </p>
       </div>
     </section>
   );

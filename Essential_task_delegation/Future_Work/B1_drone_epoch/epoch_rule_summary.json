@@ -1,0 +1,55 @@
+{
+  "chosen_rule": "fixed_epoch_40_last_e_protocol",
+  "chosen_epoch_full_run": 40,
+  "why": "On the 425-photo south-east validation zone (only 44 photos with destroyed buildings), destroyed IoU set min(building/0.47, destroyed/0.23) on 40 of 40 epochs for both seeds, ignoring building IoU completely and letting epoch 1 win seed 7 by 0.0007 destroyed IoU. Fixing the final epoch (epoch 40, matching D4 E-protocol across R1..R12) eliminates validation-noise epoch selection and sits on the converged post-Lovasz plateau (epochs 33..40 std <= 0.003; epoch 40 matches across seeds 42 and 7 to 3 decimals on destroyed IoU and mIoU).",
+  "pre_registered_pass_rule": {
+    "held_out_photos": 436,
+    "scale_m_per_px": 0.5,
+    "mode": "8-view TTA",
+    "per_seed_building_iou_min": 0.47,
+    "per_seed_destroyed_iou_min": 0.23,
+    "three_seed_mean_building_iou_min": 0.47,
+    "three_seed_mean_destroyed_iou_min": 0.23,
+    "seeds": [
+      42,
+      7,
+      123
+    ]
+  },
+  "old_rule_bottleneck": {
+    "42": {
+      "epochs_destroyed_was_min": 40,
+      "total_epochs": 40
+    },
+    "7": {
+      "epochs_destroyed_was_min": 40,
+      "total_epochs": 40
+    }
+  },
+  "post_lovasz_plateau_33_to_40": {
+    "42": {
+      "epochs": "33..40",
+      "bldg_iou_mean": 0.6661,
+      "bldg_iou_std": 0.0021,
+      "dest_iou_mean": 0.0677,
+      "dest_iou_std": 0.002,
+      "miou_mean": 0.4681,
+      "miou_std": 0.003,
+      "epoch40_bldg_iou": 0.663,
+      "epoch40_dest_iou": 0.067,
+      "epoch40_miou": 0.4649
+    },
+    "7": {
+      "epochs": "33..40",
+      "bldg_iou_mean": 0.6549,
+      "bldg_iou_std": 0.003,
+      "dest_iou_mean": 0.065,
+      "dest_iou_std": 0.0016,
+      "miou_mean": 0.4669,
+      "miou_std": 0.0027,
+      "epoch40_bldg_iou": 0.6545,
+      "epoch40_dest_iou": 0.0669,
+      "epoch40_miou": 0.4662
+    }
+  }
+}

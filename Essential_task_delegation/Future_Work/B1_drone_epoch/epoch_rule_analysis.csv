@@ -1,0 +1,13 @@
+rule,seed,chosen_epoch,val_tta_building_iou,val_tta_destroyed_iou,val_tta_miou,val_tta_intact_iou,val_tta_damaged_iou,val_old_score
+old_min_ratio_all_epochs,42,31,0.6477,0.075,0.4713,0.4379,0.4128,0.3263
+fixed_epoch_31_pre_lovasz,42,31,0.6477,0.075,0.4713,0.4379,0.4128,0.3263
+fixed_epoch_35_mid_lovasz,42,35,0.666,0.0684,0.4669,0.4244,0.4106,0.2972
+fixed_epoch_40_last_e_protocol,42,40,0.663,0.067,0.4649,0.4201,0.4093,0.2912
+max_tta_miou_epochs_20_to_40,42,26,0.6643,0.0745,0.4786,0.4649,0.4132,0.324
+max_tta_bldg_iou_epochs_20_to_40,42,34,0.6688,0.071,0.4727,0.4393,0.4164,0.3089
+old_min_ratio_all_epochs,7,1,0.3577,0.0905,0.3728,0.1705,0.3643,0.3934
+fixed_epoch_31_pre_lovasz,7,31,0.6522,0.0776,0.468,0.4362,0.3989,0.3373
+fixed_epoch_35_mid_lovasz,7,35,0.657,0.0668,0.4701,0.4395,0.4111,0.2905
+fixed_epoch_40_last_e_protocol,7,40,0.6545,0.0669,0.4662,0.4256,0.4109,0.2909
+max_tta_miou_epochs_20_to_40,7,21,0.6515,0.0872,0.4718,0.4219,0.4196,0.379
+max_tta_bldg_iou_epochs_20_to_40,7,38,0.6599,0.0653,0.4681,0.4337,0.4104,0.2839

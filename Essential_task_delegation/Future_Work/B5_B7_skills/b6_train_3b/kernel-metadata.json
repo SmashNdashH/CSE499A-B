@@ -1,0 +1,24 @@
+{
+  "id": "torshaalam/b6-train-3b-two-skill",
+  "title": "b6-train-3b-two-skill",
+  "code_file": "b6-train-3b-two-skill.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "keywords": [],
+  "dataset_sources": [
+    "abrarmohammedtanzim/disasterm3-mirror",
+    "torshaalam/l2-hf-write-token"
+  ],
+  "kernel_sources": [
+    "torshaalam/b6-gen-why-explanations-7b",
+    "abrarmohammedtanzim/l2-step1-new-teacher",
+    "abrar2222864642/l2-step1c-options-rerun"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

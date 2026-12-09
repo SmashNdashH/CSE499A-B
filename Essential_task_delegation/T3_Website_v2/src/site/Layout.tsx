@@ -29,7 +29,7 @@ export function Layout() {
   const [updateReg, setUpdateReg] = useState<ServiceWorkerRegistration | null>(null);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [gl] = useState(webglAvailable);
-  const canvas = useRef<HTMLCanvasElement>(null), header = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null), header = useRef<HTMLElement>(null), nav = useRef<HTMLElement>(null);
   const theme = useSyncExternalStore(sceneStore.subscribe, () => sceneStore.get().theme);
 
   useEffect(() => {
@@ -37,12 +37,16 @@ export function Layout() {
   }, [lang]);
 
   // A new page starts at its top, and keyboard and screen-reader users land on its content. The scene follows:
-  // the city on Home, the contours elsewhere (a pulse marks the change).
+  // the city on Home, the contours elsewhere (a pulse marks the change). On phones, keep the active tab in view.
   useEffect(() => {
     window.scrollTo(0, 0);
     document.documentElement.dataset.page = page;
     setHome(page === 'home');
-  }, [page]);
+    const activeLink = nav.current?.querySelector<HTMLElement>('a.active, a[aria-current="page"]');
+    if (activeLink && nav.current && nav.current.scrollWidth > nav.current.clientWidth + 1) {
+      activeLink.scrollIntoView({ inline: 'center', block: 'nearest' });
+    }
+  }, [page, lang]);
 
   // The 3D library loads after the first paint; the page works (and keeps its colours) before and without it.
   useEffect(() => {
@@ -56,10 +60,17 @@ export function Layout() {
   useEffect(() => {
     const el = header.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--hdr-b', `${Math.round(el.getBoundingClientRect().bottom)}px`));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+    const sync = () => document.documentElement.style.setProperty('--hdr-b', `${Math.round(el.getBoundingClientRect().bottom)}px`);
+    sync();
+    const ro = new ResizeObserver(sync);
+    ro.observe(el, { box: 'border-box' });
+    window.addEventListener('resize', sync);
+    void document.fonts?.ready.then(sync);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', sync);
+    };
+  }, [lang, installPrompt, updateReg]);
 
   useEffect(() => {
     const onUpdate = (e: Event) => setUpdateReg((e as CustomEvent<ServiceWorkerRegistration>).detail);
@@ -112,7 +123,7 @@ export function Layout() {
             </div>
           )}
         </div>
-        <nav aria-label={t.navLabel}>
+        <nav ref={nav} aria-label={t.navLabel}>
           {PAGE_ROUTES.map((to) => <NavLink key={to} to={to} end={to === '/'}>{t.pages[to]}</NavLink>)}
           <span className="org num">{COURSE}</span>
         </nav>

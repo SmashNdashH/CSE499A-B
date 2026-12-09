@@ -1,0 +1,11 @@
+expectation (fixed before the run),met,result
+the rebuilt E9 and U-Net scores match the published ones,True,checked in cell 2
+gate check: both intervals contain 0 and are wider than 0.2,False,by pair: -0.0340 to +0.1039; by event: -0.0340 to +0.1032
+A: best T is 0 or the 10th percentile,True,T = 0.0
+A: cross-validated gain at most +0.01,True,-0.0001
+B: best S is 0,True,S = 0.0
+B: cross-validated gain at most +0.002,True,+0.0003
+C: best t at most 0.5,True,t = 0.0
+C: cross-validated gain at most +0.01,True,+0.0000
+cross-validated scores at or below in-sample ones,False,"A: 0.3904 vs 0.3905, B: 0.3908 vs 0.3905, C: 0.3905 vs 0.3905"
+no candidate passes,True,"No candidate passes: the pick (A, by building size per photo (threshold T, px)) does not beat E9 beyond noise on validation; today's rule stays"

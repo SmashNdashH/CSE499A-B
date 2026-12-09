@@ -78,28 +78,53 @@ Also reported, not part of the rule: the interval with the 24 events redrawn ins
 - **Cross-validated scores** sit at or below the in-sample ones.
 - **Verdict expected:** no candidate passes. The honest result is the plan's own expectation: "no rule chosen on validation fixes the 8 events".
 
-## Result against the expectation (stopped early on 9 Dec, usage limit)
+## Result against the expectation (run on 9 Dec 2026)
 
-**Done:**
-- The rule, the gate, the three candidates, the pass rule and the expectation are fixed above.
-- The gate count (plan step 3) is done: only 21 non-xBD, non-Turkey clean validation pairs, from 7 events, at most 5 per event. **The gate fails.** So, as the plan says, no rule is chosen for the 8 events and no test score is computed. No test file was opened.
-- The notebook `e7-step2d-routing-rule.ipynb` is built (cells 0 to 6, as described in "How"). **It has not been run.** No score in it has been seen.
+**Verdict: no candidate passes; today's routing rule stays. No test file was opened or scored.**
 
-**Not done yet:**
-- The rebuild check, the gate's score check (U-Net minus E9 on the 21 pairs), and the three candidates on validation.
-- So the expectation can't yet be marked met or not met, except the gate: the count fails it, as expected.
+*(One minor code fix was needed before running: Cell 6's `GRID.query(...)` raised a NumExpr 2 Unicode dtype error on pandas here and was replaced with equivalent boolean indexing `GRID[(GRID["candidate"] == n) & (GRID["setting"] == best[n])]`. No logic, grid, or rule changed.)*
 
-**What this means now:** today's rule (xBD names to the U-Net, all others to find-then-grade) stays. Validation can't choose a rule for the 8 events. The paper should state this limit with the per-event test numbers already in the audit re-check (`../../Champion_Task/E7-results/audit_recheck_9dec/per_event.csv`).
+### 1. Rebuild check (`checks.csv`)
+All four published validation numbers matched exactly to four decimals:
+- Final hybrid (E9): destroyed IoU `0.3905`, mIoU `0.6008`.
+- Before-and-after U-Net (R11, 8-view averaging): destroyed IoU `0.2692`, mIoU `0.5805`.
 
-**Next steps:**
-1. Run the notebook on the PC, CPU only, from this folder: `jupyter nbconvert --to notebook --execute --inplace e7-step2d-routing-rule.ipynb` (the `cse499` venv). It reads only validation files and takes a few minutes. Cell 2 stops it if the rebuild doesn't match.
-2. Fill this section from its `expectation.csv`, `candidates_validation.csv` and `resampling.csv`.
-3. If a candidate passes, it still needs Abrar's go before any test score, reported as one more use of the test set.
+### 2. Gate check on the 7 small non-xBD events (`gate_per_event.csv`, `resampling.csv`)
+- Of the 21 clean validation pairs across 7 non-xBD, non-Turkey events, **only 2 pairs contain any true destroyed building pixels**: 1 Hawaii wildfire pair (114,135 px: U-Net `0.2292` vs E9 `0.1250`) and 1 Kalehe flooding pair (4,510 px: U-Net `0.0000` vs E9 `0.0340`). The other 5 events (15 pairs) have 0 true destroyed pixels in validation.
+- Pooled over those 21 pairs, U-Net minus E9 is `+0.0934`, with 95% resample intervals of `-0.0340 to +0.1039` by pair (64.1% above 0) and `-0.0340 to +0.1032` by event (66.5% above 0). Both intervals contain 0, confirming validation cannot distinguish the two methods on these events. (The intervals are narrower than 0.2 only because 19 of the 21 pairs have zero destroyed pixels, capping the resample spread.)
+
+### 3. Candidates on the 605 clean validation pairs (`candidates_validation.csv`, `resampling.csv`)
+
+| Map | Setting picked on all 605 | In-sample destroyed IoU | Cross-validated destroyed IoU | Gain vs E9 | Pair 95% CI | Event 95% CI | mIoU | Turkey | 7 small non-xBD | xBD |
+|---|---:|---:|---:|---:|---|---|---:|---:|---:|---:|
+| E9, today's rule (reference) | n/a | 0.3905 | 0.3905 | 0.0000 | n/a | n/a | 0.6008 | 0.3954 | 0.1205 | 0.4356 |
+| U-Net alone (reference) | n/a | 0.2692 | 0.2692 | -0.1213 | n/a | n/a | 0.5805 | 0.0000 | 0.2139 | 0.4356 |
+| **A**, building size per photo (T, px) | 0.0 | 0.3905 | 0.3904 | -0.0001 | -0.0014 to +0.0011 | -0.0030 to +0.0010 | 0.6017 | 0.3970 | 0.1172 | 0.4356 |
+| **B**, small buildings to U-Net (S, px) | 0.0 | 0.3905 | 0.3908 | +0.0003 | -0.0007 to +0.0016 | 0.0000 to +0.0007 | 0.6009 | 0.3962 | 0.1205 | 0.4356 |
+| **C**, agreement tie rule (t) | 0.0 | 0.3905 | 0.3905 | +0.0000 | 0.0000 to 0.0000 | 0.0000 to 0.0000 | 0.6008 | 0.3954 | 0.1205 | 0.4356 |
+
+- On all 605 pairs, the 0.002 tie rule picks `0.0` (today's rule) for all three candidates. In-sample, `A` at `T = 1322 px` reaches `0.3925` (+0.0020, purely by switching the single Hawaii pair to the U-Net), which falls back to `0.3904` (-0.0001) under leave-one-event-out cross-validation.
+- Every cross-validated 95% pair interval contains 0, so no candidate meets the pass rule.
+
+### 4. Expectation check (`expectation.csv`)
+8 of 10 pre-registered checks were met; the 2 misses are minor and explained by the data:
+- **Gate interval width > 0.2 (not met):** intervals are 0.138 and 0.137 wide because only 2 of the 21 pairs have destroyed pixels; both still straddle 0 as expected.
+- **Cross-validated <= in-sample (not met for B by +0.0003):** when Turkey is left out of B's fold, the remaining 23 events pick `S = 880 px` instead of `0.0`, which adds +0.0008 on Turkey (`0.3962` vs `0.3954`) and +0.0003 overall (`0.3908` vs `0.3905`), still well inside noise.
+- **Core verdict met:** no candidate passes; today's rule stays.
+
+**What this means now:** validation has too few non-xBD, non-Turkey destroyed-building examples (2 pairs across 2 events) to learn or validate a replacement router honestly. Today's rule (xBD file names to U-Net, all others to find-then-grade) stays, and the paper should keep stating this measured limit alongside the per-event test table in `../../Champion_Task/E7-results/audit_recheck_9dec/per_event.csv`.
 
 ## Files
 
 - `README.md`: this file.
-- `e7-step2d-routing-rule.ipynb`: the analysis, validation only, not run yet. Its outputs will be `checks.csv`, `gate_per_event.csv`, `grid_validation.csv`, `loeo_choices.csv`, `candidates_validation.csv`, `resampling.csv`, `expectation.csv`.
+- `e7-step2d-routing-rule.ipynb`: the executed validation-only notebook (outputs saved inline).
+- `checks.csv`: exact rebuild verification of E9 and U-Net validation scores.
+- `gate_per_event.csv`: per-event counts and destroyed-building IoU across the 8 non-xBD validation events.
+- `grid_validation.csv`: full grid sweep for candidates A, B, and C on all 605 clean validation pairs.
+- `loeo_choices.csv`: threshold chosen on each of the 24 leave-one-event-out folds.
+- `candidates_validation.csv`: cross-validated comparison of A, B, and C against E9 and U-Net.
+- `resampling.csv`: 10,000-draw paired and event-cluster bootstrap 95% intervals (seed 0).
+- `expectation.csv`: automated check of the 10 pre-registered expectations.
 
 ## Alternatives considered and why not
 

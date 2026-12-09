@@ -1,0 +1,15 @@
+{
+  "gallery_total": 6,
+  "gallery_verified": 3,
+  "gallery_tier3_missing_local": 2,
+  "gallery_non_xbd": 1,
+  "spot_check_buildings": 21,
+  "spot_check_all_within_1px": true,
+  "spot_check_max_err_px": 0.014223,
+  "geojson_files_exported": 6,
+  "geojson_invalid_rings_total": 0,
+  "test_tier1_matched": 433,
+  "test_tier1_fittable": 433,
+  "test_tier1_within_1px": 433,
+  "test_tier1_max_err_px": 0.023939
+}

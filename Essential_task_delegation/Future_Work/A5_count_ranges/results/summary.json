@@ -1,0 +1,27 @@
+{
+  "repro_all_passed": true,
+  "destroyed_passing_candidates": [],
+  "damaged_passing_candidates": [],
+  "quake_events_in_val": [
+    {
+      "event": "morroco_earthquake",
+      "source": "other",
+      "photos": 3,
+      "photos_ge1_destroyed": 0,
+      "total_truth_destroyed": 0,
+      "total_r11_destroyed": 5,
+      "total_grader42_destroyed": 1,
+      "total_e9_destroyed": 0
+    },
+    {
+      "event": "turkey_earthquake",
+      "source": "other",
+      "photos": 64,
+      "photos_ge1_destroyed": 20,
+      "total_truth_destroyed": 144,
+      "total_r11_destroyed": 0,
+      "total_grader42_destroyed": 495,
+      "total_e9_destroyed": 194
+    }
+  ]
+}

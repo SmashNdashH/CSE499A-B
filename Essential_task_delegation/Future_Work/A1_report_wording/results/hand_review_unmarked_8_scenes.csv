@@ -1,0 +1,61 @@
+idx,scene,report,rules,class,reason
+1,beriut_explosion_post_16,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; open-ground condition not in facts
+2,beriut_explosion_post_16,Alerts_team_report_for_social_media.txt,land_cover,b_unsupported,Map grades buildings only; open-ground condition not in facts
+3,beriut_explosion_post_16,Alerts_team_report_for_social_media.txt,land_cover,b_unsupported,Map grades buildings only; open-ground condition not in facts (repeat)
+4,beriut_explosion_post_16,Emergency_team_report.txt,land_cover,a_wrong,Claims pixel distance from mapped building damage ensures roadways remain functional
+5,beriut_explosion_post_16,Public_community_report.txt,land_cover,b_unsupported,Map grades buildings only; open-ground condition not in facts
+6,beriut_explosion_post_16,Public_community_report.txt,land_cover,b_unsupported,Map grades buildings only; open-ground condition not in facts (repeat)
+7,joplin_tornado_00000147_post_disaster,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; road debris rests only on 7B description
+8,joplin_tornado_00000147_post_disaster,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; vegetation claim rests only on 7B description
+9,joplin_tornado_00000147_post_disaster,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; contradicts row 11 in same report
+10,joplin_tornado_00000147_post_disaster,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; spectral reflectance/vegetation not in facts
+11,joplin_tornado_00000147_post_disaster,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; road debris rests only on 7B description
+12,joplin_tornado_00000147_post_disaster,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; vegetation claim rests only on 7B description
+13,joplin_tornado_00000147_post_disaster,Emergency_team_report.txt,distance_safety,a_wrong,Turns pixel distances (94/64/51 px) into guaranteed safety
+14,joplin_tornado_00000147_post_disaster,Emergency_service_human_resource_allocation.txt,land_cover,b_unsupported,Map grades buildings only; road obstruction rests only on 7B description
+15,joplin_tornado_00000147_post_disaster,Emergency_service_human_resource_allocation.txt,land_cover,b_unsupported,Map grades buildings only; road obstruction rests only on 7B description
+16,joplin_tornado_00000147_post_disaster,Public_community_report.txt,advice,a_wrong,Invented public-safety advice (stay indoors) not in inputs
+17,joplin_tornado_00000147_post_disaster,Public_community_report.txt,as_done,a_wrong,Writes response as already under way; system only suggests
+18,joplin_tornado_00000147_post_disaster,Public_community_report.txt,advice,a_wrong,Invented public-safety advice (stay indoors) not in inputs
+19,joplin_tornado_00000147_post_disaster,Reconstruction_plan.txt,land_cover,b_unsupported,Map grades buildings only; vegetation claim rests only on 7B description
+20,libya_flood_post_90,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; road state rests only on 7B description
+21,libya_flood_post_90,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; vegetation/open-space rests only on 7B description
+22,libya_flood_post_90,Public_community_report.txt,as_done,a_wrong,Writes emergency services as already working; system only suggests
+23,moore_tornado_00000045_post_disaster,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; vegetation loss rests only on 7B description
+24,moore_tornado_00000045_post_disaster,Expert_team_report.txt,hazard;before_photo,a_wrong,Describes pre-disaster photo as damaged and inundated on a tornado pair
+25,moore_tornado_00000045_post_disaster,Expert_team_report.txt,hazard;land_cover,a_wrong,Claims roads submerged and water accumulation on a tornado pair
+26,moore_tornado_00000045_post_disaster,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; vegetation uprooting rests only on 7B description
+27,moore_tornado_00000045_post_disaster,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; open-space ground rests only on 7B description
+28,moore_tornado_00000045_post_disaster,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; vegetation loss rests only on 7B description
+29,moore_tornado_00000045_post_disaster,Emergency_team_report.txt,distance_safety,a_wrong,Turns pixel distance (165 px) into guaranteed safety
+30,moore_tornado_00000045_post_disaster,Emergency_team_report.txt,land_cover,b_unsupported,Map grades buildings only; road accessibility rests only on 7B description
+31,moore_tornado_00000045_post_disaster,Emergency_service_human_resource_allocation.txt,land_cover,b_unsupported,Map grades buildings only; vegetation loss rests only on 7B description
+32,moore_tornado_00000045_post_disaster,Public_community_report.txt,land_cover,b_unsupported,Map grades buildings only; road accessibility rests only on 7B description
+33,moore_tornado_00000045_post_disaster,Public_community_report.txt,as_done,a_wrong,Writes recovery efforts as already underway; system only suggests
+34,moore_tornado_00000045_post_disaster,Reconstruction_plan.txt,land_cover,b_unsupported,Map grades buildings only; vegetation loss rests only on 7B description
+35,noto_earthquake_post_162,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; roads intact rests only on 7B description
+36,noto_earthquake_post_162,Emergency_team_report.txt,distance_safety,a_wrong,Turns pixel distance (513-637 px) into guaranteed safety
+37,noto_earthquake_post_162,Emergency_service_human_resource_allocation.txt,land_cover,b_unsupported,Map grades buildings only; roads intact rests only on 7B description
+38,noto_earthquake_post_162,Public_community_report.txt,land_cover,b_unsupported,Map grades buildings only; roads intact rests only on 7B description
+39,noto_earthquake_post_162,Public_community_report.txt,land_cover,b_unsupported,Map grades buildings only; roads intact rests only on 7B description
+40,noto_earthquake_post_162,Public_community_report.txt,land_cover,b_unsupported,Map grades buildings only; roads intact rests only on 7B description
+41,noto_earthquake_post_162,Public_community_report.txt,advice,a_wrong,Invented public-safety advice (stay indoors) unsafe after an earthquake
+42,noto_earthquake_post_162,Public_community_report.txt,as_done,a_wrong,Writes response teams as actively working; system only suggests
+43,noto_earthquake_post_162,Reconstruction_plan.txt,as_done,a_wrong,Writes shelters/medical points as established and recovery underway
+44,noto_earthquake_post_162,Reconstruction_plan.txt,land_cover,b_unsupported,Map grades buildings only; roads intact rests only on 7B description
+45,palu_tsunami_00000180_post_disaster,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; road state rests only on 7B description
+46,palu_tsunami_00000180_post_disaster,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; vegetation spectral claim rests only on 7B description
+47,palu_tsunami_00000180_post_disaster,Expert_team_report.txt,hazard,a_wrong,Calls a tsunami photo a hurricane
+48,palu_tsunami_00000180_post_disaster,Expert_team_report.txt,hazard,a_wrong,Repeats wrong hazard (hurricane) on a tsunami pair
+49,palu_tsunami_00000180_post_disaster,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; road/open-ground debris rests only on 7B description
+50,palu_tsunami_00000180_post_disaster,Emergency_service_human_resource_allocation.txt,land_cover,b_unsupported,Map grades buildings only; debris on roads rests only on 7B description
+51,palu_tsunami_00000180_post_disaster,Public_community_report.txt,land_cover,b_unsupported,Map grades buildings only; debris on roads rests only on 7B description
+52,palu_tsunami_00000180_post_disaster,Public_community_report.txt,as_done,a_wrong,Writes emergency shelters as already established; system only suggests
+53,palu_tsunami_00000180_post_disaster,Public_community_report.txt,as_done,a_wrong,Writes medical facilities as already set up; system only suggests
+54,palu_tsunami_00000180_post_disaster,Public_community_report.txt,land_cover,b_unsupported,Map grades buildings only; debris on roads rests only on 7B description
+55,tuscaloosa_tornado_00000037_post_disaster,Expert_team_report.txt,before_photo,a_wrong,Describes pre-disaster photo as showing significant damage and debris
+56,tuscaloosa_tornado_00000037_post_disaster,Expert_team_report.txt,hazard;land_cover,b_unsupported,"Vegetation claim rests only on 7B description (note: hazard rule misfired on negated phrase 'no ... fire or flooding')"
+57,tuscaloosa_tornado_00000037_post_disaster,Expert_team_report.txt,land_cover,b_unsupported,Map grades buildings only; vegetation loss rests only on 7B description
+58,tuscaloosa_tornado_00000037_post_disaster,Alerts_team_report_for_social_media.txt,land_cover,b_unsupported,Map grades buildings only; roadway/vegetation claim rests only on 7B description
+59,tuscaloosa_tornado_00000037_post_disaster,Public_community_report.txt,advice,a_wrong,Invented public-safety advice (stay indoors) not in inputs
+60,tuscaloosa_tornado_00000037_post_disaster,Public_community_report.txt,as_done,a_wrong,Writes response teams as actively clearing debris; system only suggests

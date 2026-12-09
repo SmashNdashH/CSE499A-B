@@ -1,0 +1,6 @@
+map,setting_on_all_605,in_sample_destroyed_iou,destroyed_iou,gain_over_E9,miou,building_iou,destroyed_iou (Turkey),destroyed_iou (7 small non-xBD events),destroyed_iou (xBD)
+"E9, today's rule (reference)",,,0.3905,0.0,0.6008,0.6829,0.3954,0.1205,0.4356
+U-Net alone (reference),,,0.2692,-0.1213,0.5805,0.7429,0.0,0.2139,0.4356
+"A, by building size per photo (threshold T, px), cross-validated",0.0,0.3905,0.3904,-0.0001,0.6017,0.6862,0.397,0.1172,0.4356
+"B, small buildings to the U-Net (threshold S, px), cross-validated",0.0,0.3905,0.3908,0.0003,0.6009,0.6828,0.3962,0.1205,0.4356
+"C, agreement with a tie rule (threshold t), cross-validated",0.0,0.3905,0.3905,0.0,0.6008,0.6829,0.3954,0.1205,0.4356

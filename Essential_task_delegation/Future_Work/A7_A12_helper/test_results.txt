@@ -1,0 +1,49 @@
+Command:
+& "D:\CSE499AB_project\cse499\Scripts\python.exe" -m unittest discover -s "D:\CSE499AB_project\Essential_task_delegation\T3_Website_v2\helper\tests" -v
+
+Date: 2026-12-09
+Hardware: Abrar's laptop CPU (no GPU, no SAM 3 / ResNet / 3B / 7B weights loaded)
+
+Output:
+test_15_ask_with_options_uses_single_choice_prompt (test_helper.TestAskEndpoint.test_15_ask_with_options_uses_single_choice_prompt) ... ok
+test_16_ask_without_options_labels_free_answer_untested (test_helper.TestAskEndpoint.test_16_ask_without_options_labels_free_answer_untested) ... ok
+test_17_ask_rejects_missing_or_empty_question (test_helper.TestAskEndpoint.test_17_ask_rejects_missing_or_empty_question) ... ok
+test_18_ask_returns_409_when_busy (test_helper.TestAskEndpoint.test_18_ask_returns_409_when_busy) ... ok
+test_32_pairing_is_off_by_default (test_helper.TestLanWifiPairing.test_32_pairing_is_off_by_default) ... ok
+test_33_pairing_valid_code_issues_token_and_serves_phone_readonly (test_helper.TestLanWifiPairing.test_33_pairing_valid_code_issues_token_and_serves_phone_readonly) ... ok
+test_34_pairing_wrong_code_returns_403 (test_helper.TestLanWifiPairing.test_34_pairing_wrong_code_returns_403) ... ok
+test_35_pairing_missing_or_invalid_token_returns_401 (test_helper.TestLanWifiPairing.test_35_pairing_missing_or_invalid_token_returns_401) ... ok
+test_36_pairing_preserves_origin_check_and_blocks_mutating_phone_posts (test_helper.TestLanWifiPairing.test_36_pairing_preserves_origin_check_and_blocks_mutating_phone_posts) ... ok
+test_37_disable_lan_mode_invalidates_tokens_on_shutdown (test_helper.TestLanWifiPairing.test_37_disable_lan_mode_invalidates_tokens_on_shutdown) ... ok
+test_19_compute_tiles_single_tile_at_1024 (test_helper.TestLargePhotoTiling.test_19_compute_tiles_single_tile_at_1024) ... ok
+test_20_compute_tiles_2048_overlap_and_exact_core_partition (test_helper.TestLargePhotoTiling.test_20_compute_tiles_2048_overlap_and_exact_core_partition) ... ok
+test_21_2048_mosaic_seam_buildings_have_zero_split_duplication (test_helper.TestLargePhotoTiling.test_21_2048_mosaic_seam_buildings_have_zero_split_duplication) ... ok
+test_22_stitching_preserves_distinct_intra_tile_touching_buildings (test_helper.TestLargePhotoTiling.test_22_stitching_preserves_distinct_intra_tile_touching_buildings) ... ok
+test_23_2048_mosaic_end_to_end_grade_exact_class_preservation (test_helper.TestLargePhotoTiling.test_23_2048_mosaic_end_to_end_grade_exact_class_preservation) ... ok
+test_24_stitch_class_masks_resolves_seam_buildings_and_preserves_class (test_helper.TestLargePhotoTiling.test_24_stitch_class_masks_resolves_seam_buildings_and_preserves_class) ... ok
+test_12_map_fake_path_returns_mask_and_counts (test_helper.TestMapEndpoint.test_12_map_fake_path_returns_mask_and_counts) ... ok
+test_13_map_large_image_reports_tiled_metadata (test_helper.TestMapEndpoint.test_13_map_large_image_reports_tiled_metadata) ... ok
+test_14_map_returns_409_when_busy (test_helper.TestMapEndpoint.test_14_map_returns_409_when_busy) ... ok
+test_07_photo_accepts_valid_png_and_jpeg (test_helper.TestPhotoValidation.test_07_photo_accepts_valid_png_and_jpeg) ... ok
+test_08_photo_rejects_non_image_bytes (test_helper.TestPhotoValidation.test_08_photo_rejects_non_image_bytes) ... ok
+test_09_photo_rejects_oversized_dimensions (test_helper.TestPhotoValidation.test_09_photo_rejects_oversized_dimensions) ... ok
+test_10_map_rejects_mismatched_dimensions (test_helper.TestPhotoValidation.test_10_map_rejects_mismatched_dimensions) ... ok
+test_11_map_rejects_missing_file_and_oversized_upload (test_helper.TestPhotoValidation.test_11_map_rejects_missing_file_and_oversized_upload) ... ok
+test_25_report_fallback_code_summary_when_7b_missing (test_helper.TestReportJobEndpoint.test_25_report_fallback_code_summary_when_7b_missing) ... ok
+test_26_report_7b_runner_progress_and_number_check_catches_planted_errors (test_helper.TestReportJobEndpoint.test_26_report_7b_runner_progress_and_number_check_catches_planted_errors) ... ok
+test_27_report_single_job_lock_returns_409_and_status_tracks_active_job (test_helper.TestReportJobEndpoint.test_27_report_single_job_lock_returns_409_and_status_tracks_active_job) ... ok
+test_28_report_resumes_state_from_disk_after_memory_clear (test_helper.TestReportJobEndpoint.test_28_report_resumes_state_from_disk_after_memory_clear) ... ok
+test_29_report_validates_inputs_and_unknown_job_404 (test_helper.TestReportJobEndpoint.test_29_report_validates_inputs_and_unknown_job_404) ... ok
+test_30_report_frees_heavy_models_before_and_after_job (test_helper.TestReportJobEndpoint.test_30_report_frees_heavy_models_before_and_after_job) ... ok
+test_31_models_manifest_valid_sha256_and_licence_notes (test_helper.TestReportJobEndpoint.test_31_models_manifest_valid_sha256_and_licence_notes) ... ok
+test_01_status_returns_capabilities_and_fields (test_helper.TestStatusAndOrigins.test_01_status_returns_capabilities_and_fields) ... ok
+test_02_status_cors_allows_configured_origin (test_helper.TestStatusAndOrigins.test_02_status_cors_allows_configured_origin) ... ok
+test_03_status_refuses_disallowed_origin_403 (test_helper.TestStatusAndOrigins.test_03_status_refuses_disallowed_origin_403) ... ok
+test_04_options_preflight_allowed_vs_disallowed (test_helper.TestStatusAndOrigins.test_04_options_preflight_allowed_vs_disallowed) ... ok
+test_05_extra_origins_env_extends_allowlist (test_helper.TestStatusAndOrigins.test_05_extra_origins_env_extends_allowlist) ... ok
+test_06_status_never_leaks_pairing_code_or_tokens (test_helper.TestStatusAndOrigins.test_06_status_never_leaks_pairing_code_or_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 4.474s
+
+OK

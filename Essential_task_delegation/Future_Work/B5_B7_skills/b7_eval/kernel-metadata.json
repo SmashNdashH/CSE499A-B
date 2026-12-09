@@ -1,0 +1,22 @@
+{
+  "id": "abrar2222864642/b7-eval-sql-gate",
+  "title": "b7-eval-sql-gate",
+  "code_file": "b7-eval-sql-gate.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "keywords": [],
+  "dataset_sources": [
+    "abrar2222864642/l2-hf-write-token"
+  ],
+  "kernel_sources": [
+    "abrar2222864642/h2-sql-counting-agent",
+    "abrar2222864642/b7-train-sql-adapter"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}
