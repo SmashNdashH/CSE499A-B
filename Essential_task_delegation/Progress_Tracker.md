@@ -2,11 +2,51 @@
 
 **Last updated:** 9 Dec 2026.
 - **9 Dec: final deck approved** (Abrar). [`others/CSE499B_Final_Presentation.html`](../others/CSE499B_Final_Presentation.html), 15 slides, is a single file. Its last slide carries the point-cloud city of our real Santa Rosa map in navy and gold. Abrar's own PPTX will go beside it under the same name.
+- **9 Dec, evening: paper fixes and the future-work plan** (Abrar's go). Details are in the fix plan's section 0.
+  - The paper's groups 1 to 3 are in, with the supervisor acknowledgement (Dr. Mohammad Shifat-E-Rabbi). Waiting on the ceiling, twins and four-part audit agents before the final copy to `others/CSE499B_Final_report.pdf`.
+  - [`Future_Work_Implementation_Plan.md`](Future_Work_Implementation_Plan.md): 27 items (12 CPU-only to start today, 8 needing a GPU go, 7 research bets).
+  - Stale About-page lines it found go to the site revamp:
+    - "guessing the before photo" was run and failed;
+    - a 3B was measured on a laptop;
+    - the chain did run end to end;
+    - xBD labels do carry a ground scale.
 - **Website prototype 3 mockup:** `D:\CSE499AB_Frontend_Mockups\aftermap_prototype3_final_mockup.html`, kept outside the repo.
   - Obsidian is the default of four colourways, with complementary headline colours.
   - The CAD INSPECT dock is copied exactly from the Alder & Stone page.
   - The home page is a scroll-driven point city. The cursor lift rebuilds the city as it stood before, and the sweep shows the disaster passing.
   - The inner pages use the cockpit layout over a contour terrain that ripples outward, with a transition from home in which the city dissolves as the contours spread.
+  - **Page tools added (9 Dec, evening), all on the real gallery data:**
+    - **Explore:** the three gallery pairs, a before/after slider over the photos, Heatmap and Hot spots & safe layers, a clickable building list (class, pixel area, distance to the nearest destroyed), and five fixed questions.
+    - **Try it:** two photo pickers or a gallery pair, a map preview, and the laptop helper's recorded 3 Dec answers for `/map`, `/ask` and `/report`.
+    - **How it works:** a five-step walkthrough with Previous and Next.
+  - Free Orbit turns the city with a drag and zooms with the wheel or a touchpad pinch, on Home only. The active tab is back to its first look (soft fill, hairline border).
+  - **Inner-page contours, from the cockpit mockup:**
+    - a click on open space sends a wave through the ground, up to four at once;
+    - a brighter index line every fifth contour;
+    - soft sun shading on the slopes.
+  - **Spacing:** a 39 px gap under the bar, as in the first version. The Home headline keeps its own left edge, offset from the bar.
+  - **9 Dec, evening: production build started** (Abrar's go, option (a): add the newer numbers to the facts file).
+    - **Slice 1 done, not pushed yet:**
+      - the 3D scene (`src/site/scene.ts`, loaded after the first paint) and its settings (`sceneState.ts`);
+      - the CAD INSPECT dock;
+      - the cockpit bar and the four colourways;
+      - the new Home: hero, audience tabs, six scroll stages.
+    - **Four new facts**, each with its source: the hybrid map on Turkey 0.376; the 3B's 44.49%; GPT-4.1's 42.28%; 1,027 report numbers checked.
+    - **Removed:** the old Home scene, the old contour background and the hero slider.
+    - **Checks:** types, lint and the full build pass. In the browser:
+      - crossOriginIsolated is true;
+      - no outside requests;
+      - no errors;
+      - a 39 px gap under the bar on every page.
+    - **Slice 2 done (inner pages):**
+      - each page opens with its title in a glass card, and panels rise in;
+      - How it works' steps are glass cards, and its pinned photo sits under the bar;
+      - the Explore map and side panels size themselves from the bar's real height (the map drag works again).
+    - **About:** team cards in Abrar's order, linked to GitHub, with their GitHub pictures saved in the site; Abrar "Team lead", the others "Research engineer". Noman is in the footer line only (Abrar, 9 Dec).
+    - **No "who did what" on any page** (Abrar, 9 Dec): the workspace credit line is gone, "(by ...)" is gone from a fact, and source labels skip the task folders.
+    - **Checks:** `npm run deploy:check` and `scripts/browser-check.ts` pass on all 7 pages at 390 px and 1440 px: no console errors, nothing leaving the site, every map interaction behaves. The check now skips the site's own `blob:` addresses (in-tab map layers, not network requests).
+    - **Kept for the later revamp:** the README and DESIGN_DECISIONS updates, and new "Where it runs" screenshots.
+    - **GPT-4.1 comparison on Home:** kept with no caveat until the paper fix (Abrar, 9 Dec; noted in the fix plan as E1).
 - **9 Dec, morning: deck finalised for Abrar's review; point-cloud mockups started.**
   - **Deck:** 15 slides. Aryan presents 1 to 5 and Abrar 6 to 9; slides 10 to 15 have notes but no presenter names. Changes in this round:
     - Aryan's control bar (slim, expands on hover);

@@ -1,0 +1,5 @@
+variant,file,file_bytes,process_base_mb,peak_working_set_mb
+"After-only U-Net, ONNX FP32",L1-results/L1/r9_fp32.onnx,130010667,50,944
+"After-only U-Net, ONNX INT8 (keep 1+3)",L1B-results/L1b/r9_int8_static_keep1_3.onnx,33125992,50,812
+"Before-and-after U-Net, ONNX FP32",L1C-results/L1c/r11_fp32.onnx,130048299,50,1005
+"Before-and-after U-Net, ONNX INT8 (keep 1+3)",L1C-results/L1c/r11_int8_static_keep1_3.onnx,33163619,50,820

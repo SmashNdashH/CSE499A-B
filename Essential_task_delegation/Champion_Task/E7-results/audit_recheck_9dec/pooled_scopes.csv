@@ -1,0 +1,5 @@
+scope,pairs,events,U-Net (TTA),"find-then-grade, first graders (mean of 3 seeds)","first hybrid (E7 step 2c: U-Net on xBD, first graders per seed, mean of 3)","hybrid, first graders averaged (E8, 'E')","final hybrid, context graders averaged (R16c step 9, 'E9')"
+events with no training pairs,513,5,0.4991,0.4552,0.493,0.493,0.5008
+"sharper photos, without Turkey",325,8,0.2304,0.1532,0.1532,0.1537,0.1648
+Turkey,414,1,0.0867,0.3231,0.3231,0.3554,0.376
+xBD photos,1268,19,0.5789,0.5182,0.5789,0.5789,0.5789

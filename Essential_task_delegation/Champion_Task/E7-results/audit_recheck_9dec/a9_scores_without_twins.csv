@@ -1,0 +1,6 @@
+map,"all 2,007",without the 6 twin pairs
+U-Net (TTA),0.3984,0.3983
+"find-then-grade, first graders (mean of 3 seeds)",0.3898,0.3898
+"first hybrid (E7 step 2c: U-Net on xBD, first graders per seed, mean of 3)",0.4296,0.4295
+"hybrid, first graders averaged (E8, 'E')",0.4379,0.4379
+"final hybrid, context graders averaged (R16c step 9, 'E9')",0.4477,0.4477

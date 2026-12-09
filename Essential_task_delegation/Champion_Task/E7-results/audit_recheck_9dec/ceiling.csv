@@ -1,0 +1,37 @@
+ceiling,applied,scope,pairs,miou,destroyed_iou,building_iou,destroyed_recall
+published (every outline forced to its main building class),on every photo (as published),all,2007,0.6648,0.5898,0.5457,0.655
+published (every outline forced to its main building class),on every photo (as published),Turkey,414,0.7007,0.6965,0.6008,0.7557
+published (every outline forced to its main building class),on every photo (as published),without Turkey,1593,0.6506,0.5626,0.5159,0.6286
+published (every outline forced to its main building class),on every photo (as published),xBD photos,1268,0.7079,0.687,0.5426,0.7345
+published (every outline forced to its main building class),on every photo (as published),sharper photos,739,0.6085,0.4633,0.5483,0.5419
+published (every outline forced to its main building class),on every photo (as published),sharper photos without Turkey,325,0.5186,0.2599,0.4524,0.3262
+published (every outline forced to its main building class),"the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",all,2007,0.6284,0.5356,0.6234,0.6901
+published (every outline forced to its main building class),"the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",Turkey,414,0.7007,0.6965,0.6008,0.7557
+published (every outline forced to its main building class),"the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",without Turkey,1593,0.6147,0.5015,0.635,0.673
+published (every outline forced to its main building class),"the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",xBD photos,1268,0.6462,0.5789,0.7056,0.7944
+published (every outline forced to its main building class),"the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",sharper photos,739,0.6085,0.4633,0.5483,0.5419
+published (every outline forced to its main building class),"the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",sharper photos without Turkey,325,0.5186,0.2599,0.4524,0.3262
+corrected (an outline with no true building pixel is background),on every photo (as published),all,2007,0.6673,0.5898,0.5526,0.655
+corrected (an outline with no true building pixel is background),on every photo (as published),Turkey,414,0.7027,0.6965,0.6061,0.7557
+corrected (an outline with no true building pixel is background),on every photo (as published),without Turkey,1593,0.6533,0.5626,0.5235,0.6286
+corrected (an outline with no true building pixel is background),on every photo (as published),xBD photos,1268,0.7104,0.687,0.5502,0.7345
+corrected (an outline with no true building pixel is background),on every photo (as published),sharper photos,739,0.611,0.4633,0.5547,0.5419
+corrected (an outline with no true building pixel is background),on every photo (as published),sharper photos without Turkey,325,0.5217,0.2599,0.4598,0.3262
+corrected (an outline with no true building pixel is background),"the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",all,2007,0.6297,0.5356,0.6272,0.6901
+corrected (an outline with no true building pixel is background),"the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",Turkey,414,0.7027,0.6965,0.6061,0.7557
+corrected (an outline with no true building pixel is background),"the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",without Turkey,1593,0.6156,0.5015,0.6379,0.673
+corrected (an outline with no true building pixel is background),"the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",xBD photos,1268,0.6462,0.5789,0.7056,0.7944
+corrected (an outline with no true building pixel is background),"the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",sharper photos,739,0.611,0.4633,0.5547,0.5419
+corrected (an outline with no true building pixel is background),"the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",sharper photos without Turkey,325,0.5217,0.2599,0.4598,0.3262
+"alternative (each outline takes its most common true class, background included)",on every photo (as published),all,2007,0.6735,0.6043,0.5561,0.6411
+"alternative (each outline takes its most common true class, background included)",on every photo (as published),Turkey,414,0.7068,0.7026,0.6104,0.7516
+"alternative (each outline takes its most common true class, background included)",on every photo (as published),without Turkey,1593,0.6596,0.5783,0.5264,0.6122
+"alternative (each outline takes its most common true class, background included)",on every photo (as published),xBD photos,1268,0.7133,0.6927,0.5522,0.7329
+"alternative (each outline takes its most common true class, background included)",on every photo (as published),sharper photos,739,0.6185,0.4794,0.5594,0.5106
+"alternative (each outline takes its most common true class, background included)",on every photo (as published),sharper photos without Turkey,325,0.5229,0.2522,0.4622,0.2674
+"alternative (each outline takes its most common true class, background included)","the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",all,2007,0.6331,0.5438,0.6306,0.6772
+"alternative (each outline takes its most common true class, background included)","the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",Turkey,414,0.7068,0.7026,0.6104,0.7516
+"alternative (each outline takes its most common true class, background included)","the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",without Turkey,1593,0.6185,0.5093,0.6408,0.6577
+"alternative (each outline takes its most common true class, background included)","the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",xBD photos,1268,0.6462,0.5789,0.7056,0.7944
+"alternative (each outline takes its most common true class, background included)","the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",sharper photos,739,0.6185,0.4794,0.5594,0.5106
+"alternative (each outline takes its most common true class, background included)","the hybrid's ceiling (U-Net on xBD photos, perfect grader on the others)",sharper photos without Turkey,325,0.5229,0.2522,0.4622,0.2674

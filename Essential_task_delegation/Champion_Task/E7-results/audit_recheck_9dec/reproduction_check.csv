@@ -1,0 +1,8 @@
+check,rebuilt,published,pass
+"U-Net destroyed IoU, all",0.3984,0.3984,True
+"U-Net mIoU, all",0.5721,0.5721,True
+"find-then-grade seed 42 destroyed IoU, all",0.4055,0.4055,True
+"first hybrid destroyed IoU, all (E7 step 2c)",0.4296,0.4296,True
+"hybrid E destroyed IoU, all (E8)",0.4379,0.4379,True
+"final hybrid E9 destroyed IoU, all (step 9)",0.4477,0.4477,True
+"final hybrid E9 destroyed IoU, Turkey",0.376,0.376,True

@@ -1,0 +1,13 @@
+comparison,level,observed,low_2.5%,high_97.5%,share_above_0
+first hybrid minus U-Net,"by pair (2,007 units)",0.0312,0.0075,0.0569,0.9944
+first hybrid minus U-Net,by event (28 units),0.0312,-0.0295,0.1101,0.6741
+first hybrid minus find-then-grade,"by pair (2,007 units)",0.0397,0.0265,0.0545,1.0
+first hybrid minus find-then-grade,by event (28 units),0.0397,0.0114,0.0854,1.0
+averaging the graders (E minus first hybrid),"by pair (2,007 units)",0.0084,0.0047,0.0124,1.0
+averaging the graders (E minus first hybrid),by event (28 units),0.0084,-0.001,0.0201,0.7892
+context graders (E9 minus E),"by pair (2,007 units)",0.0098,0.0013,0.0195,0.9889
+context graders (E9 minus E),by event (28 units),0.0098,0.0026,0.0195,0.9979
+final hybrid minus U-Net,"by pair (2,007 units)",0.0494,0.0251,0.076,0.9999
+final hybrid minus U-Net,by event (28 units),0.0494,-0.0194,0.146,0.8324
+final hybrid minus find-then-grade,"by pair (2,007 units)",0.0579,0.042,0.0751,1.0
+final hybrid minus find-then-grade,by event (28 units),0.0579,0.0274,0.0969,1.0
