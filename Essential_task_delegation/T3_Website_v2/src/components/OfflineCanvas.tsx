@@ -7,6 +7,7 @@ import type { Building, ClassId, HotSpots, PairEntry } from '../types/disaster.t
 import { mistakeKind } from '../core/buildings.ts';
 import { methodUrl, pairUrl, paintPng, paintPngPair } from '../core/gallery.ts';
 import { DAMAGE_COLOURS, HEAT_COLOUR, MISTAKE_COLOURS, hexToRgb, type PaletteId } from '../core/palette.ts';
+import { tx, useLang } from '../core/i18n.ts';
 import { FULL_VIEW, MAX_ZOOM, centreOn, panBy, shows, zoomAt, type View } from '../core/view.ts';
 import Crosshair from '../vendor/react-bits/Crosshair.tsx';
 import { BuildingFacts, useBuildingTip } from './BuildingTip.tsx';
@@ -94,6 +95,7 @@ const BuildingLayer = memo(function BuildingLayer({ buildings, layers, selectedI
 });
 
 export function OfflineCanvas({ pair, methodId, buildings, hotspots, palette, layers: wanted, selectedId = null, highlight = null, onSelect, sweep, position, switches, cover, ticks, urls, label }: OfflineCanvasProps) {
+  const lang = useLang();
   // The visitor's own switches. They only ever hide a layer the page asked for; they never add one.
   const [mapOff, setMapOff] = useState(false);
   const [heatOff, setHeatOff] = useState(false);
@@ -360,37 +362,37 @@ export function OfflineCanvas({ pair, methodId, buildings, hotspots, palette, la
         )}
         {onSelect && tip.card}
         {zoomable && (
-          <div className="oc-zoom" role="group" aria-label="Zoom the map" onPointerDown={(e) => e.stopPropagation()} onKeyDown={zoomKeys}>
-            <button type="button" aria-label="Zoom in" title="Zoom in" aria-disabled={view.k >= MAX_ZOOM} onClick={() => zoomStep(ZOOM_STEP)}><ZoomIn size={18} aria-hidden="true" /></button>
-            <button type="button" aria-label="Zoom out" title="Zoom out" aria-disabled={view.k <= 1} onClick={() => zoomStep(1 / ZOOM_STEP)}><ZoomOut size={18} aria-hidden="true" /></button>
-            <button type="button" aria-label="Show the whole image" title="Show the whole image" aria-disabled={view.k <= 1} onClick={() => zoomTo(FULL_VIEW)}><Maximize size={18} aria-hidden="true" /></button>
-            <span className="oc-zoom-keys">Arrow keys move the zoomed map.</span>
+          <div className="oc-zoom" role="group" aria-label={tx(lang, 'Zoom the map', 'মানচিত্র জুম করুন')} onPointerDown={(e) => e.stopPropagation()} onKeyDown={zoomKeys}>
+            <button type="button" aria-label={tx(lang, 'Zoom in', 'বড় করুন')} title={tx(lang, 'Zoom in', 'বড় করুন')} aria-disabled={view.k >= MAX_ZOOM} onClick={() => zoomStep(ZOOM_STEP)}><ZoomIn size={18} aria-hidden="true" /></button>
+            <button type="button" aria-label={tx(lang, 'Zoom out', 'ছোট করুন')} title={tx(lang, 'Zoom out', 'ছোট করুন')} aria-disabled={view.k <= 1} onClick={() => zoomStep(1 / ZOOM_STEP)}><ZoomOut size={18} aria-hidden="true" /></button>
+            <button type="button" aria-label={tx(lang, 'Show the whole image', 'পুরো ছবি দেখান')} title={tx(lang, 'Show the whole image', 'পুরো ছবি দেখান')} aria-disabled={view.k <= 1} onClick={() => zoomTo(FULL_VIEW)}><Maximize size={18} aria-hidden="true" /></button>
+            <span className="oc-zoom-keys">{tx(lang, 'Arrow keys move the zoomed map.', 'অ্যারো কী দিয়ে জুম করা মানচিত্র সরানো যায়।')}</span>
             <span className="sr-only" role="status">{zoomSaid}</span>
           </div>
         )}
-        {wheelHint && <p className="oc-hint" aria-hidden="true">Hold {ZOOM_KEY} and scroll to zoom the map</p>}
-        {!pair.has_after && <p className="oc-nophoto">No photo of this pair is on this device. The outlines, masks and numbers are real.</p>}
+        {wheelHint && <p className="oc-hint" aria-hidden="true">{lang === 'bn' ? `মানচিত্র জুম করতে ${ZOOM_KEY} ধরে স্ক্রল করুন` : `Hold ${ZOOM_KEY} and scroll to zoom the map`}</p>}
+        {!pair.has_after && <p className="oc-nophoto">{tx(lang, 'No photo of this pair is on this device. The outlines, masks and numbers are real.', 'এই জোড়ার ছবি এই ডিভাইসে নেই। সীমারেখা, মাস্ক ও সংখ্যাগুলো বাস্তব।')}</p>}
       </div>
       {hasPair && (
         <label className="oc-slider">
-          <span>Before</span>
-          <input type="range" min={0} max={100} step={1} value={Math.round(pos)} onChange={(e) => setPos(Number(e.target.value))} aria-label="Slide between the before photo and the after photo" />
-          <span>After</span>
+          <span>{tx(lang, 'Before', 'আগে')}</span>
+          <input type="range" min={0} max={100} step={1} value={Math.round(pos)} onChange={(e) => setPos(Number(e.target.value))} aria-label={tx(lang, 'Slide between the before photo and the after photo', 'আগে ও পরের ছবির মধ্যে স্লাইড করুন')} />
+          <span>{tx(lang, 'After', 'পরে')}</span>
         </label>
       )}
       {switches && (mapWanted || heatWanted) && (
         <div className="oc-switches">
           {mapWanted && (
-            <label><input type="checkbox" role="switch" checked={!mapOff} onChange={() => setMapOff(!mapOff)} /><span>Damage map</span></label>
+            <label><input type="checkbox" role="switch" checked={!mapOff} onChange={() => setMapOff(!mapOff)} /><span>{tx(lang, 'Damage map', 'ক্ষতির মানচিত্র')}</span></label>
           )}
           {heatWanted && (
-            <label><input type="checkbox" role="switch" checked={!heatOff} onChange={() => setHeatOff(!heatOff)} /><span>Heatmap and hot spots</span></label>
+            <label><input type="checkbox" role="switch" checked={!heatOff} onChange={() => setHeatOff(!heatOff)} /><span>{tx(lang, 'Heatmap and hot spots', 'হিটম্যাপ ও ঝুঁকিপূর্ণ অঞ্চল')}</span></label>
           )}
         </div>
       )}
       {onSelect && (
         <p className="oc-readout">
-          {selected ? <BuildingFacts b={selected} /> : buildings ? 'Click or tap a building to open its facts.' : ''}
+          {selected ? <BuildingFacts b={selected} /> : buildings ? tx(lang, 'Click or tap a building to open its facts.', 'তথ্য দেখতে যেকোনো ভবনে ক্লিক বা ট্যাপ করুন।') : ''}
         </p>
       )}
     </div>

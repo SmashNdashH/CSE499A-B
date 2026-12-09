@@ -6,6 +6,7 @@
 import { useId, useMemo, useRef, useState } from 'react';
 import type { Building, ClassId, PairEntry } from '../types/disaster.ts';
 import { pairUrl } from '../core/gallery.ts';
+import { tx, useLang } from '../core/i18n.ts';
 import type { Layers } from './OfflineCanvas.tsx';
 import { BuildingFacts, useBuildingTip } from './BuildingTip.tsx';
 
@@ -28,6 +29,7 @@ interface DamageCityProps {
 interface Block { b: Building; depth: number; top: string; wallsLeft: string; wallsRight: string }
 
 export function DamageCity({ pair, buildings, layers, selectedId, highlight, onSelect, photoUrl }: DamageCityProps) {
+  const lang = useLang();
   const uid = useId().replace(/:/g, '');
   const stage = useRef<HTMLDivElement>(null);
   const tip = useBuildingTip(stage);
@@ -99,19 +101,22 @@ export function DamageCity({ pair, buildings, layers, selectedId, highlight, onS
           })}
         </svg>
         {tip.card}
-        {!pair.has_after && <p className="oc-nophoto">No photo of this pair is on this device. The blocks and numbers are real.</p>}
+        {!pair.has_after && <p className="oc-nophoto">{tx(lang, 'No photo of this pair is on this device. The blocks and numbers are real.', 'এই জোড়ার ছবি এই ডিভাইসে নেই। ব্লক ও সংখ্যাগুলো বাস্তব।')}</p>}
       </div>
       <label className="oc-slider">
-        <span>Turn the view</span>
-        <input type="range" min={-180} max={180} step={5} value={turn} onChange={(e) => setTurn(Number(e.target.value))} aria-label="Turn the 3D view, in degrees" />
+        <span>{tx(lang, 'Turn the view', 'দৃশ্য ঘোরান')}</span>
+        <input type="range" min={-180} max={180} step={5} value={turn} onChange={(e) => setTurn(Number(e.target.value))} aria-label={tx(lang, 'Turn the 3D view, in degrees', '৩ডি দৃশ্য ঘোরান, ডিগ্রিতে')} />
         <span className="num">{turn}°</span>
       </label>
       <p className="city-note">
-        <b>A 3D view of our 2D results, not a reconstruction.</b> The model outlines buildings and grades them; it measures no heights.
-        A block's height only repeats its class: intact tallest, damaged lower, destroyed almost flat.
+        <b>{tx(lang, 'A 3D view of our 2D results, not a reconstruction.', 'আমাদের ২ডি ফলাফলের ৩ডি দৃশ্য, বাস্তব পুনর্গঠন নয়।')}</b>{' '}
+        {tx(lang,
+          "The model outlines buildings and grades them; it measures no heights. A block's height only repeats its class: intact tallest, damaged lower, destroyed almost flat.",
+          'মডেল ভবনের সীমারেখা এঁকে শ্রেণি নির্ধারণ করে, উচ্চতা মাপে না। প্রতিটি ব্লকের উচ্চতা শুধু তার শ্রেণি দেখায়: অক্ষত সবচেয়ে উঁচু, ক্ষতিগ্রস্ত মাঝারি, ধ্বংসপ্রাপ্ত প্রায় সমতল।',
+        )}
       </p>
       <p className="oc-readout">
-        {shown ? <BuildingFacts b={shown} /> : buildings ? 'Click or tap a block to open its facts.' : ''}
+        {shown ? <BuildingFacts b={shown} /> : buildings ? tx(lang, 'Click or tap a block to open its facts.', 'তথ্য দেখতে যেকোনো ব্লকে ক্লিক বা ট্যাপ করুন।') : ''}
       </p>
     </div>
   );

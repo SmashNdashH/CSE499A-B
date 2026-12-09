@@ -38,6 +38,93 @@ export function useLang(): Lang {
   return useSyncExternalStore(langStore.subscribe, langStore.get, () => 'en');
 }
 
+/** Inline bilingual selector: returns Bangla when active, keeping English exact for tests and default view. */
+export function tx<T>(lang: Lang, en: T, bn: T): T {
+  return lang === 'bn' ? bn : en;
+}
+
+const BN_CLASS: Record<1 | 2 | 3, string> = { 1: 'অক্ষত', 2: 'ক্ষতিগ্রস্ত', 3: 'ধ্বংসপ্রাপ্ত' };
+const EN_CLASS: Record<1 | 2 | 3, string> = { 1: 'intact', 2: 'damaged', 3: 'destroyed' };
+export function classLabel(lang: Lang, c: 1 | 2 | 3): string {
+  return lang === 'bn' ? BN_CLASS[c] : EN_CLASS[c];
+}
+
+const BN_EVENTS: Record<string, string> = {
+  'hurricane harvey': 'হারিকেন হার্ভি',
+  'midwest flooding': 'মিডওয়েস্ট বন্যা',
+  'moore tornado': 'মুর টর্নেডো',
+  'palu tsunami': 'পালু সুনামি',
+  'santa rosa wildfire': 'সান্তা রোসা দাবানল',
+  'turkey earthquake': 'তুরস্ক ভূমিকম্প',
+  'your image': 'আপনার ছবি',
+};
+export function eventLabel(lang: Lang, pretty: string): string {
+  if (lang !== 'bn') return pretty;
+  const low = pretty.toLowerCase();
+  if (BN_EVENTS[low]) return BN_EVENTS[low];
+  const m = low.match(/^(.+?)\s*\(gallery photo\)$/);
+  if (m && BN_EVENTS[m[1]]) return `${BN_EVENTS[m[1]]} (গ্যালারির ছবি)`;
+  return pretty;
+}
+
+const BN_METHODS: Record<string, string> = {
+  'before-after-unet': 'আগে-ও-পরের মডেল',
+  'before-after-unet-int8': 'আগে-ও-পরের মডেল (৮-বিট)',
+  'pair-model': 'আগে-ও-পরের মডেল',
+  'pair-model-int8': 'আগে-ও-পরের মডেল (৮-বিট)',
+  'find-then-grade': 'খুঁজে-গ্রেড মডেল',
+  'after-only-unet': 'শুধু-পরের-ছবি মডেল',
+  'after-only': 'শুধু-পরের-ছবি মডেল',
+  'after-only-int8': 'শুধু-পরের-ছবি মডেল (৮-বিট)',
+  'c4': 'হাইব্রিড মানচিত্র',
+};
+export function methodLabelFor(lang: Lang, id: string, fallback: string): string {
+  return lang === 'bn' ? (BN_METHODS[id] ?? fallback) : fallback;
+}
+
+const BN_MISTAKES = ['সঠিক শ্রেণি', 'ভুল শ্রেণি', 'বাদ পড়া ভবন', 'ভুল শনাক্তকরণ'] as const;
+export function mistakeLabel(lang: Lang, index: number, fallback: string): string {
+  return lang === 'bn' ? (BN_MISTAKES[index] ?? fallback) : fallback;
+}
+
+const BN_REPORTS: Record<string, string> = {
+  'expert_team_report.txt': 'বিশেষজ্ঞ দল',
+  'emergency_team_report.txt': 'জরুরি উদ্ধার দল',
+  'resource_allocation_report.txt': 'সম্পদ বণ্টন',
+  'government_report.txt': 'সরকারি সংস্থা',
+  'public_community_report.txt': 'সাধারণ জনগণ',
+  'reconstruction_report.txt': 'পুনর্গঠন',
+};
+export function reportTabLabel(lang: Lang, file: string, fallback: string): string {
+  return lang === 'bn' ? (BN_REPORTS[file] ?? fallback) : fallback;
+}
+
+const BN_WHERE: Record<string, string> = {
+  'north-west': 'উত্তর-পশ্চিম অংশে',
+  'north-east': 'উত্তর-পূর্ব অংশে',
+  'south-west': 'দক্ষিণ-পশ্চিম অংশে',
+  'south-east': 'দক্ষিণ-পূর্ব অংশে',
+  'north': 'উত্তর অংশে',
+  'south': 'দক্ষিণ অংশে',
+  'east': 'পূর্ব অংশে',
+  'west': 'পশ্চিম অংশে',
+  'centre': 'কেন্দ্রে',
+  'center': 'কেন্দ্রে',
+};
+export function whereLabel(lang: Lang, w: string): string {
+  if (lang !== 'bn') return w;
+  return BN_WHERE[w.toLowerCase()] ?? w;
+}
+
+export function roleLabel(lang: Lang, role: string): string {
+  if (lang !== 'bn') return role;
+  if (role === 'Team lead') return 'দলনেতা';
+  if (role === 'Research engineer') return 'গবেষণা প্রকৌশলী';
+  return role;
+}
+
+export const COURSE_BN = 'নর্থ সাউথ ইউনিভার্সিটি, CSE499B, সেকশন ১৩, গ্রুপ ৫';
+
 export const UI = {
   en: {
     skip: 'Skip to the content',

@@ -3,16 +3,19 @@
 // building, and its line shows under the map.
 import { useCallback, useLayoutEffect, useRef, useState, type PointerEvent, type RefObject } from 'react';
 import type { Building } from '../types/disaster.ts';
-import { CLASS_NAMES } from '../types/disaster.ts';
+import { classLabel, tx, useLang } from '../core/i18n.ts';
 
 export function BuildingFacts({ b }: { b: Building }) {
+  const lang = useLang();
   return (
     <>
-      <b>Building {b.building_id}</b>
+      <b>{tx(lang, 'Building', 'ভবন')} {b.building_id}</b>
       <span className={`swatch swatch-${b.class_id}`} />
-      <span>{CLASS_NAMES[b.class_id]}</span>
-      <span>area {b.area_px.toLocaleString('en')} px</span>
-      <span>{b.dist_to_nearest_destroyed_px === null ? 'no other destroyed building in this image' : `${b.dist_to_nearest_destroyed_px} px to the nearest destroyed building`}</span>
+      <span>{classLabel(lang, b.class_id)}</span>
+      <span>{tx(lang, 'area', 'আয়তন')} {b.area_px.toLocaleString('en')} px</span>
+      <span>{b.dist_to_nearest_destroyed_px === null
+        ? tx(lang, 'no other destroyed building in this image', 'এই ছবিতে অন্য কোনো ধ্বংসপ্রাপ্ত ভবন নেই')
+        : tx(lang, `${b.dist_to_nearest_destroyed_px} px to the nearest destroyed building`, `নিকটতম ধ্বংসপ্রাপ্ত ভবন থেকে ${b.dist_to_nearest_destroyed_px} px`)}</span>
     </>
   );
 }

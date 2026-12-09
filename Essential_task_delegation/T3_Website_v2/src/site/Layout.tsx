@@ -7,7 +7,7 @@ import '@fontsource-variable/jetbrains-mono';
 import '@fontsource-variable/noto-sans-bengali';
 import './site.css';
 import { damageVars } from '../core/palette.ts';
-import { UI, langStore, useLang } from '../core/i18n.ts';
+import { COURSE_BN, UI, langStore, tx, useLang } from '../core/i18n.ts';
 import { webglAvailable } from '../core/webgl.ts';
 import { COURSE, SITE_NAME, TEAM } from './shared.tsx';
 import { BrandMark } from './BrandMark.tsx';
@@ -125,20 +125,20 @@ export function Layout() {
         </div>
         <nav ref={nav} aria-label={t.navLabel}>
           {PAGE_ROUTES.map((to) => <NavLink key={to} to={to} end={to === '/'}>{t.pages[to]}</NavLink>)}
-          <span className="org num">{COURSE}</span>
+          <span className="org num">{lang === 'bn' ? COURSE_BN : COURSE}</span>
         </nav>
         {t.machineNote && <p className="lang-note">{t.machineNote}</p>}
       </header>
       <main id="main">
-        <Suspense fallback={<p className="a-section ws-note ws-loading">Loading the page.</p>}>
+        <Suspense fallback={<p className="a-section ws-note ws-loading">{tx(lang, 'Loading the page.', 'পৃষ্ঠা লোড হচ্ছে।')}</p>}>
           <Outlet />
         </Suspense>
       </main>
       <footer className="team-footer">
         <p className="decision">{t.decisionLine}</p>
         <p>{TEAM.join(', ')}</p>
-        <p>{COURSE}</p>
-        <p className="credits">Built on DisasterM3, xBD, Qwen2.5-VL, SAM 3, DisasTeller and ONNX Runtime Web.</p>
+        <p>{lang === 'bn' ? COURSE_BN : COURSE}</p>
+        <p className="credits">{tx(lang, 'Built on DisasterM3, xBD, Qwen2.5-VL, SAM 3, DisasTeller and ONNX Runtime Web.', 'ভিত্তি প্রযুক্তি: DisasterM3, xBD, Qwen2.5-VL, SAM 3, DisasTeller এবং ONNX Runtime Web।')}</p>
       </footer>
       <CadInspect page={page} />
     </div>

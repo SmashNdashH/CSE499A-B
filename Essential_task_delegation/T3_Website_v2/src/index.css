@@ -142,6 +142,8 @@ body { margin: 0; }
 .ws-fold::after { content: "Hide"; font-weight: 500; color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
 .ws-panel > details:not([open]) > .ws-fold { margin: 0; }
 .ws-panel > details:not([open]) > .ws-fold::after { content: "Show"; }
+html[lang="bn"] .ws-fold::after { content: "লুকান"; }
+html[lang="bn"] .ws-panel > details:not([open]) > .ws-fold::after { content: "দেখান"; }
 .ws-panel .ws-fold + h3 { margin-top: 0; }
 .ws-fixture { grid-area: fixture; margin: 0; padding: 8px 12px; font-size: 0.875rem; border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); color: var(--muted); }
 .ws-fixture b { color: var(--ink); }

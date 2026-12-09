@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState } from 'react';
 import type { Building, ClassId, HotSpots, PairEntry } from '../types/disaster.ts';
 import type { PaletteId } from '../core/palette.ts';
 import { METHOD_LABELS, prettyEvent, useGalleryIndex, useMethodData } from '../core/useGallery.ts';
+import { eventLabel, methodLabelFor, tx, useLang } from '../core/i18n.ts';
 import { DEFAULT_LAYERS, OfflineCanvas, type Layers } from './OfflineCanvas.tsx';
 import { DamageCity } from './DamageCity.tsx';
 import { SplineTopBar } from './SplineTopBar.tsx';
@@ -35,6 +36,7 @@ export interface OwnImage {
 }
 
 export function Workspace({ palette, ticks, sweep, own }: WorkspaceProps) {
+  const lang = useLang();
   const index = useGalleryIndex();
   const [pickedPair, setPickedPair] = useState<string | null>(null);
   const [pickedMethod, setPickedMethod] = useState<string | null>(null);
@@ -76,17 +78,21 @@ export function Workspace({ palette, ticks, sweep, own }: WorkspaceProps) {
     setHighlightIds(c && data ? data.buildings.filter((b) => b.class_id === c).map((b) => b.building_id) : null);
   };
 
-  if (!own && !index) return <p className="ws-note ws-loading">Loading the gallery.</p>;
+  if (!own && !index) return <p className="ws-note ws-loading">{tx(lang, 'Loading the gallery.', 'গ্যালারি লোড হচ্ছে।')}</p>;
   if (!pair || !method) {
-    return <p className="ws-missing">This build has no gallery pairs yet. The building map appears here once the gallery export is in place.</p>;
+    return <p className="ws-missing">{tx(lang, 'This build has no gallery pairs yet. The building map appears here once the gallery export is in place.', 'এই বিল্ডে এখনো কোনো গ্যালারি জোড়া নেই। গ্যালারি এক্সপোর্ট যুক্ত হলে ভবন মানচিত্র এখানে দেখা যাবে।')}</p>;
   }
-  const methodLabel = METHOD_LABELS[method.id] ?? method.id;
+  const methodLabel = methodLabelFor(lang, method.id, METHOD_LABELS[method.id] ?? method.id);
 
   return (
     <div className="ws">
       {fixture && (
         <p className="ws-fixture">
-          <b>Development fixtures.</b> These are real validation pairs with the output of the lighter after-image-only model, standing in until the gallery export arrives. They can't be published: the release build refuses them.
+          <b>{tx(lang, 'Development fixtures.', 'ডেভেলপমেন্ট ফিক্সচার।')}</b>{' '}
+          {tx(lang,
+            "These are real validation pairs with the output of the lighter after-image-only model, standing in until the gallery export arrives. They can't be published: the release build refuses them.",
+            'এগুলো বাস্তব ভ্যালিডেশন জোড়ায় শুধু-পরের-ছবি মডেলের আউটপুট, গ্যালারি এক্সপোর্ট আসার আগ পর্যন্ত নমুনা হিসেবে রাখা।',
+          )}
         </p>
       )}
       <SplineTopBar pairs={own ? [pair] : index!.pairs} pairId={pair.id} onSelectPair={(id) => { setPickedPair(id); setPickedMethod(null); clear(); }}
@@ -95,24 +101,24 @@ export function Workspace({ palette, ticks, sweep, own }: WorkspaceProps) {
       <SplineLayersPanel buildings={all} layers={layers} onLayers={setLayers} selectedId={selectedId} onSelect={select} methodLabel={methodLabel} own={!!own}
         hidden={hidden} onToggleHidden={toggleHidden} onShowAll={() => setHiddenIds([])} query={query} onQuery={setQuery} />
       <div className="ws-map">
-        {!own && state.status === 'missing' &&<p className="ws-missing">The building table for this pair could not be read, so no building is drawn. Missing data is not zero buildings.</p>}
-        <div className="ws-view" role="group" aria-label="View of the map">
-          <button type="button" className="ws-chip" aria-pressed={view === 'flat'} onClick={() => setView('flat')}>Flat map</button>
-          <button type="button" className="ws-chip" aria-pressed={view === '3d'} onClick={() => setView('3d')}>3D damage city</button>
+        {!own && state.status === 'missing' && <p className="ws-missing">{tx(lang, 'The building table for this pair could not be read, so no building is drawn. Missing data is not zero buildings.', 'এই জোড়ার ভবন সারণি পড়া যায়নি, তাই কোনো ভবন আঁকা হয়নি। অনুপস্থিত ডেটা মানে শূন্য ভবন নয়।')}</p>}
+        <div className="ws-view" role="group" aria-label={tx(lang, 'View of the map', 'মানচিত্রের ধরন')}>
+          <button type="button" className="ws-chip" aria-pressed={view === 'flat'} onClick={() => setView('flat')}>{tx(lang, 'Flat map', 'সমতল মানচিত্র')}</button>
+          <button type="button" className="ws-chip" aria-pressed={view === '3d'} onClick={() => setView('3d')}>{tx(lang, '3D damage city', '৩ডি ক্ষতির শহর')}</button>
         </div>
         {view === '3d'
           ? <DamageCity pair={pair} buildings={drawn} layers={layers} selectedId={selectedId} highlight={highlight} onSelect={select} photoUrl={own?.urls.after} />
           : <OfflineCanvas key={pair.id} pair={pair} methodId={method.id} buildings={drawn} hotspots={data?.hotspots ?? null} palette={palette}
               layers={layers} selectedId={selectedId} highlight={highlight} onSelect={select} ticks={ticks} sweep={sweep} urls={own?.urls}
-              label={`Damage map of ${own ? 'the picture you chose' : `the ${prettyEvent(pair.info.event)} pair`}. Model output: ${methodLabel}. Buildings are listed in the layers panel.`} />}
+              label={`Damage map of ${own ? 'the picture you chose' : `the ${eventLabel(lang, prettyEvent(pair.info.event))} pair`}. Model output: ${methodLabel}. Buildings are listed in the layers panel.`} />}
         <SplineBottomBar buildings={data?.buildings ?? null} activeClass={activeClass} onPickClass={pickClass} />
         {data && (
           <div className="ws-actions">
             <button type="button" className="ws-chip"
               onClick={() => exportMapPng({ pair, buildings: data.buildings, classes: layers.classes, methodLabel, fixture, ownPhotoUrl: own?.urls.after })}>
-              Save this map as a picture (PNG)
+              {tx(lang, 'Save this map as a picture (PNG)', 'এই মানচিত্র ছবি (PNG) হিসেবে সংরক্ষণ করুন')}
             </button>
-            <span className="ws-note">Made in your browser; nothing is uploaded. The picture carries the model's name and the decision-support line.</span>
+            <span className="ws-note">{tx(lang, "Made in your browser; nothing is uploaded. The picture carries the model's name and the decision-support line.", 'আপনার ব্রাউজারেই তৈরি; কিছুই আপলোড হয় না। ছবিতে মডেলের নাম ও যাচাইয়ের সতর্কবার্তা যুক্ত থাকে।')}</span>
           </div>
         )}
         {data && <WrittenSummary buildings={data.buildings} hotspots={data.hotspots ?? null} methodId={method.id} pairId={own ? null : pair.id} />}
