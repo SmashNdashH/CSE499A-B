@@ -31,7 +31,8 @@ for (const route of PAGES) {
   for (const width of WIDTHS) {
     const page = await browser.newPage();
     await page.setViewport({ width, height: width === 390 ? 844 : 900, deviceScaleFactor: 1 });
-    page.on('request', (r) => { if (!r.url().startsWith('data:')) requests.add(r.url()); });
+    // data: and the site's own blob: addresses are memory inside the tab (the painted map layers), not network requests.
+    page.on('request', (r) => { if (!r.url().startsWith('data:') && !r.url().startsWith(`blob:${BASE}`)) requests.add(r.url()); });
     page.on('console', (m) => { if (m.type() === 'error') problems.push(`${route} @${width}: console error: ${m.text()}`); });
     page.on('pageerror', (e) => problems.push(`${route} @${width}: page error: ${(e as Error).message}`));
     page.on('requestfailed', (r) => problems.push(`${route} @${width}: request failed: ${r.url()}`));

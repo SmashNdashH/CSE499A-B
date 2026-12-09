@@ -1,9 +1,9 @@
 [
   {
     "id": "vl3b_peak_memory", "value": 2.55, "display": "2.6 GB",
-    "note": "Our fine-tuned 7B language model is to be distilled into a 3B one, small enough for a laptop's graphics card: in 4-bit, a 3B model of the same family peaked at {value} of GPU memory, against 6.2 GB for our 7B. The distillation hasn't been run yet, and no language model has been measured on a laptop.",
+    "note": "The reports are written by our fine-tuned 7B; our 3B answers questions only. A 3B report writer would fit a laptop's graphics card: in 4-bit, a base 3B model of the same family peaked at {value} of GPU memory, against 6.2 GB for our 7B.",
     "measures": "Peak GPU memory while answering one question at a time, 4-bit weights",
-    "image_set": "the counting-agent test questions, one at a time, on one T4 GPU", "model": "Base Qwen2.5-VL-3B in 4-bit (the family the 7B is distilled into); our 7B in 4-bit for comparison",
+    "image_set": "the counting-agent test questions, one at a time, on one T4 GPU", "model": "Base Qwen2.5-VL-3B in 4-bit (the family of our 3B); our 7B in 4-bit for comparison",
     "source": "Essential_task_delegation/Champion_Task/H2b-results/H2b/README.md", "find": ["| VL-3B nf4       |", "2.55", "6.17"], "public_from": "2026-11-18"
   },
   {
@@ -230,7 +230,7 @@
   {
     "id": "misaligned_pairs", "value": 52, "display": "52%",
     "measures": "Share of measured pairs whose before and after images are shifted by more than 2 px",
-    "image_set": "2,966 pairs that our alignment check (by Ridita Afrin Riya) could measure", "model": "none (an image alignment measurement)",
+    "image_set": "2,966 pairs that our alignment check could measure", "model": "none (an image alignment measurement)",
     "source": "Essential_task_delegation/Task_Ledger.md", "find": ["52% of the 2,966 measurable pairs are shifted by more than 2 px"], "public_from": "2026-11-11"
   },
   {
@@ -325,5 +325,59 @@
     "measures": "Share of photos with at least one damaged building whose true count of damaged buildings (or patches) falls inside the printed range",
     "image_set": "the 950 of the 2,007 clean test pairs that hold damaged buildings", "model": "Split conformal ranges around one count per photo: the before-and-after U-Net's on xBD photos; on the others, the seed-42 grader's top choice for each SAM 3 outline, without the label offsets the hybrid map adds",
     "source": "Essential_task_delegation/Tamanna_task_2/Plan_3/README.md", "find": ["at 0.888 overall and 0.839 on the 950 photos with damaged buildings"], "public_from": "2026-12-01"
+  },
+  {
+    "id": "test_c4_turkey_destroyed_iou", "value": 0.376, "display": "0.376",
+    "measures": "Destroyed-building IoU of the hybrid map on the Turkey earthquake's test pairs",
+    "image_set": "414 Turkey earthquake pairs of the 2,007 unseen test pairs", "model": "The hybrid map (as in test_c4_destroyed_iou)",
+    "source": "Essential_task_delegation/Champion_Task/R16c-results/step9/compare/README.md", "find": ["0.3760 0.4795", "E9 replaces E in C4"], "public_from": "2026-12-02"
+  },
+  {
+    "id": "vlm_mean_ours_3b_4bit", "value": 44.49, "display": "44.49%",
+    "measures": "Mean accuracy over DisasterM3's six optical question tasks",
+    "image_set": "10,675 optical benchmark questions", "model": "Our 3B, taught by our fine-tuned 7B's answers, in 4 bits",
+    "source": "Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/README.md", "find": ["our 3B (c) in 4 bits", "55.71  44.49"], "public_from": "2026-11-23"
+  },
+  {
+    "id": "vlm_mean_gpt41", "value": 42.28, "display": "42.28%",
+    "measures": "Mean accuracy over DisasterM3's six optical question tasks, as reported in the DisasterM3 paper's Table 2",
+    "image_set": "the same benchmark's optical questions", "model": "GPT-4.1, untrained on the benchmark",
+    "source": "Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/README.md", "find": ["GPT-4.1 (paper)", "64.0  42.28"], "public_from": "2026-11-23"
+  },
+  {
+    "id": "report_numbers_checked_ten", "value": 1027, "display": "1,027",
+    "measures": "Numbers checked in the reports, against the facts each report was written from",
+    "image_set": "60 reports, six for each of ten unseen test pairs", "model": "As in report_number_check_ten",
+    "source": "Essential_task_delegation/Offline_RAG_KR2/results/t2_step8_ten/README.md", "find": ["among 1,027 numbers in the 60 reports"], "public_from": "2026-12-07"
+  },
+  {
+    "id": "laptop_3b_seconds", "value": 84.04, "display": "84 s",
+    "measures": "Mean seconds per question on a laptop processor, with no graphics card",
+    "image_set": "60 timed benchmark questions, on a laptop with an Intel Core i9-13900H and no graphics card", "model": "Our 3B in 4 bits (Q4_K_M), run by llama.cpp on the processor",
+    "source": "Essential_task_delegation/Champion_Task/L3-results/laptop/README.md", "find": ["| Seconds per question, mean (median), the 60 L3 timed | 84.04 (96.68) |", "no NVIDIA GPU"], "public_from": "2026-12-09"
+  },
+  {
+    "id": "laptop_report_minutes_wildfire", "value": 44.8, "display": "45 min",
+    "measures": "Minutes to write one test pair's six reports on a laptop processor, internet off",
+    "image_set": "a Santa Rosa wildfire test pair's six reports, on a laptop processor", "model": "Our fine-tuned Qwen2.5-VL-7B in 4 bits (Q4_K_M), run by llama.cpp, in DisasTeller's fixed flow with the number check",
+    "source": "Essential_task_delegation/Offline_RAG_KR2/results/t2_laptop/t2_laptop_internet_off/laptop_summary_santa_rosa.json", "find": ["\"minutes\": 44.8", "7b-l0s2-Q4_K_M.gguf"], "public_from": "2026-12-09"
+  },
+  {
+    "id": "laptop_report_minutes_quake", "value": 49.8, "display": "50 min",
+    "measures": "Minutes to write one test pair's six reports on a laptop processor, internet off",
+    "image_set": "a Turkey earthquake test pair's six reports, on the same laptop", "model": "As in laptop_report_minutes_wildfire",
+    "source": "Essential_task_delegation/Offline_RAG_KR2/results/t2_laptop/t2_laptop_internet_off/laptop_summary_turkey.json", "find": ["\"minutes\": 49.8", "7b-l0s2-Q4_K_M.gguf"], "public_from": "2026-12-09"
+  },
+  {
+    "id": "generated_before_miou", "value": [0.4216, 0.3816], "display": "0.422 and 0.382",
+    "measures": "Mean IoU of the before-and-after model when its before photo is generated from the after photo: by pix2pix, and by a fine-tuned InstructPix2Pix-style diffusion model",
+    "image_set": "605 clean validation pairs", "model": "Our before-and-after U-Net, given a generated before photo",
+    "source": "Essential_task_delegation/Layer3_Task/README.md", "find": ["R11 scores mIoU **0.4216** on the 605 clean validation pairs", "R11 scores **0.3816**"], "public_from": "2026-12-09"
+  },
+  {
+    "id": "generated_before_bar", "value": 0.5604, "display": "0.560",
+    "measures": "The pass mark fixed before the run: the after-photo model's mean IoU plus half its gap to the before-and-after model with the real before photo",
+    "image_set": "605 clean validation pairs", "model": "Our before-and-after U-Net and our after-photo U-Net",
+    "source": "Essential_task_delegation/Layer3_Task/README.md", "find": ["The bar was 0.5604."], "public_from": "2026-12-09"
   }
 ]

@@ -1,6 +1,6 @@
 // About: what the system can't do yet, what is only an idea, who built it, and what it is built on.
 import { FutureIdeas, Limitations } from '../components/AboutSections.tsx';
-import { COURSE, TEAM } from '../site/shared.tsx';
+import { COURSE, TEAM_PROFILES } from '../site/shared.tsx';
 
 const CREDITS: [string, string][] = [
   ['DisasterM3', 'the dataset and benchmark of before-and-after satellite pairs that every result here is measured on'],
@@ -15,8 +15,10 @@ export default function About() {
   return (
     <>
       <section className="a-section a-page" aria-labelledby="about-h1">
-        <h1 id="about-h1">What it can't do yet</h1>
-        <p className="a-lede">A map like this can send people to the wrong place if it is trusted too far. These are its known limits.</p>
+        <header className="p3-intro p3-glass">
+          <h1 id="about-h1">What it can't do yet</h1>
+          <p className="a-lede">A map like this can send people to the wrong place if it is trusted too far. These are its known limits.</p>
+        </header>
         <div className="a-panel"><Limitations /></div>
       </section>
 
@@ -28,9 +30,19 @@ export default function About() {
       <section className="a-section" aria-labelledby="about-team">
         <h2 id="about-team">The team</h2>
         <div className="a-panel">
-          <ul className="a-team">{TEAM.map((n) => <li key={n}>{n}</li>)}</ul>
+          <ul className="p3-team">
+            {TEAM_PROFILES.map((p) => (
+              <li key={p.github}>
+                <a className="p3-member" href={`https://github.com/${p.github}`} aria-label={`${p.name}, ${p.role}, on GitHub as ${p.github}`}>
+                  <span className="p3-avatar"><img src={`/icons/team/${p.github}.webp`} alt="" width="96" height="96" loading="lazy" decoding="async" /></span>
+                  <b>{p.name}</b>
+                  <span className="p3-role">{p.role}</span>
+                  <span className="p3-handle num">@{p.github}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
           <p className="ws-note">{COURSE}.</p>
-          <p className="ws-note">The building map's workspace began as Aryan Sami's prototype.</p>
         </div>
       </section>
 

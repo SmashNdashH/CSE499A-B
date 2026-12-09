@@ -134,11 +134,13 @@ export function ChainStory({ palette }: { palette: PaletteId }) {
       <ol className="story-steps">
         {steps.map((s, i) => (
           <li key={s.title} data-step={i} ref={(el) => { items.current[i] = el; }} className={i === step ? 'is-current' : undefined}>
-            <span className="story-n num">{i + 1} of {steps.length}</span>
-            <h3>{s.title}</h3>
-            <p>{s.body}</p>
-            <p className="story-model"><b>Done by:</b> {s.model}</p>
-            {s.number && <p className="story-number">{s.number}</p>}
+            <div className="story-card p3-glass">
+              <span className="story-n num">{i + 1} of {steps.length}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+              <p className="story-model"><b>Done by:</b> {s.model}</p>
+              {s.number && <p className="story-number">{s.number}</p>}
+            </div>
           </li>
         ))}
       </ol>

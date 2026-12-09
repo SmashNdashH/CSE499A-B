@@ -14,8 +14,10 @@ export default function Reports() {
   return (
     <>
       <section className="a-section a-page" aria-labelledby="reports-h1">
-        <h1 id="reports-h1">The reports, written offline</h1>
-        <p className="a-lede">Twelve reports our system wrote for two unseen satellite pairs come first. Below them is the first offline run, on DisasTeller's own sample photos, with its known errors marked.</p>
+        <header className="p3-intro p3-glass">
+          <h1 id="reports-h1">The reports, written offline</h1>
+          <p className="a-lede">Twelve reports our system wrote for two unseen satellite pairs come first. Below them is the first offline run, on DisasTeller's own sample photos, with its known errors marked.</p>
+        </header>
       </section>
 
       <section className="a-section" aria-labelledby="reports-ours">

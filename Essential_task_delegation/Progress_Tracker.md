@@ -2,6 +2,12 @@
 
 **Last updated:** 9 Dec 2026.
 - **9 Dec: final deck approved** (Abrar). [`others/CSE499B_Final_Presentation.html`](../others/CSE499B_Final_Presentation.html), 15 slides, is a single file. Its last slide carries the point-cloud city of our real Santa Rosa map in navy and gold. Abrar's own PPTX will go beside it under the same name.
+- **9 Dec, late: future work, first results** (`Future_Work/`). Paused at the usage limit; Gemini in Antigravity takes over from a handoff note.
+  - **A3 "needs a look": done, passes.** Unsure buildings (the graders disagree, or confidence under 0.80) are graded right 58.5% of the time against 91.8% for sure ones on validation; the flag catches 60.7% of the wrong grades. Test, once: 62.8% against 92.0%.
+  - **A2 routing:** validation has only 21 clean pairs from the 8 other non-xBD events, too few to choose a rule; the notebook is built, not run.
+  - **A1 wording check:** the rules are written, nothing run yet.
+  - **A6:** 5 new facts are in, plus the Bangla font package; no page changed yet. The site checks pass.
+  - **A4, A5, the helper items and the GPU prep:** stopped early.
 - **9 Dec, evening: paper fixes and the future-work plan** (Abrar's go). Details are in the fix plan's section 0.
   - The paper's groups 1 to 3 are in, with the supervisor acknowledgement (Dr. Mohammad Shifat-E-Rabbi). Waiting on the ceiling, twins and four-part audit agents before the final copy to `others/CSE499B_Final_report.pdf`.
   - [`Future_Work_Implementation_Plan.md`](Future_Work_Implementation_Plan.md): 27 items (12 CPU-only to start today, 8 needing a GPU go, 7 research bets).

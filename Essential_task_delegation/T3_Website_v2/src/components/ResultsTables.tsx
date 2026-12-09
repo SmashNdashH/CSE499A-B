@@ -1,7 +1,7 @@
 // The benchmark numbers, each read from the facts file and linked to its results file.
 // A fact that isn't public yet is absent from the build, so every block copes with a missing fact.
 import type { ReactNode } from 'react';
-import { fact, sourceUrl, type Fact } from '../core/facts.ts';
+import { fact, sourceLabel, sourceUrl, type Fact } from '../core/facts.ts';
 
 /** A number from the facts file, linked to its source. Renders nothing if the fact isn't in this build. */
 export function Num({ id }: { id: string }) {
@@ -15,7 +15,7 @@ export function Provenance({ id, children }: { id: string; children?: ReactNode 
   if (!f) return null;
   return (
     <span className="prov">
-      Measured on: {f.image_set}. {children}Source: <a href={sourceUrl(f.source)}>{f.source.split('/').slice(-3).join('/')}</a>
+      Measured on: {f.image_set}. {children}Source: <a href={sourceUrl(f.source)}>{sourceLabel(f.source)}</a>
     </span>
   );
 }

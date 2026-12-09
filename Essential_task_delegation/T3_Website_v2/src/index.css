@@ -129,7 +129,7 @@ body { margin: 0; }
 .ws { display: grid; gap: var(--ws-gap, 12px); grid-template-columns: minmax(0, 1fr); grid-template-areas: "fixture" "top" "map" "left" "right"; align-items: start; }
 @media (min-width: 1100px) {
   .ws { grid-template-columns: var(--ws-left, 250px) minmax(0, 1fr) var(--ws-right, 340px); grid-template-areas: "fixture fixture fixture" "top top top" "left map right"; }
-  .ws-panel { max-height: max(560px, calc(100vh - 150px)); overflow: auto; }
+  .ws-panel { max-height: max(560px, calc(100vh - var(--hdr-b, 58px) - 92px)); overflow: auto; }
   /* A hidden side panel shrinks to its title, written down the side, and gives its room to the map. */
   .ws:has(.ws-left > details:not([open])) { --ws-left: max-content; }
   .ws:has(.ws-right > details:not([open])) { --ws-right: max-content; }
@@ -153,7 +153,7 @@ body { margin: 0; }
 .ws-chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .ws-left { grid-area: left; }
 .ws-right { grid-area: right; }
-.ws-map { grid-area: map; display: grid; gap: 10px; min-width: 0; width: 100%; max-width: max(420px, calc(100vh - 230px)); margin-inline: auto; }
+.ws-map { grid-area: map; display: grid; gap: 10px; min-width: 0; width: 100%; max-width: max(420px, calc(100vh - var(--hdr-b, 58px) - 172px)); margin-inline: auto; }   /* the bar's height, not a fixed 58 px */
 .ws-panel { padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-size: 0.875rem; }
 .ws-panel h3 { margin: 18px 0 6px; font-family: var(--font-display); font-size: 0.9375rem; font-weight: 650; color: var(--ink); }
 .ws-panel h3:first-child { margin-top: 0; }
@@ -255,7 +255,7 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
   html { background: #fff; }
   .dir-a { --bg: #fff; --surface: #fff; --surface-2: #f1f2f4; --ink: #000; --muted: #333; --line: #c9c9c9; --line-strong: #777; --link: #000; --accent: #000; --on-accent: #fff; background-image: none;
     -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .a-bar, .hero-bg, .skip, .ws-actions, .ws-tabs, .oc-zoom, .oc-hint, .oc-tip, .no-print { display: none !important; }
+  .cockpit, .scene-canvas, .cad-dock, .skip, .ws-actions, .ws-tabs, .oc-zoom, .oc-hint, .oc-tip, .no-print { display: none !important; }
   .ws-panel { max-height: none; overflow: visible; }
   .ws-report mark { text-decoration: underline; font-weight: 700; }
   /* "Print this report": the chosen report alone, with its caveats, its notes and the decision line. */
@@ -280,8 +280,7 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 .story-readout dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 4px 16px; margin: 0; }
 .story-readout dt { font-size: 0.75rem; }
 .story-readout dd { margin: 0; font-weight: 650; color: var(--ink); }
-.story-steps li { display: flex; flex-direction: column; justify-content: center; min-height: 56vh; padding: 6vh 0 6vh 18px; border-left: 3px solid var(--line); }
-.story-steps li.is-current { border-left-color: var(--accent); }
+.story-steps li { display: flex; flex-direction: column; justify-content: center; min-height: 56vh; padding: 6vh 0; }
 .story-n { font-size: 0.8125rem; color: var(--muted); }
 .story-steps h3 { margin: 4px 0 10px; font-family: var(--font-display); font-size: clamp(1.5rem, 1.6vw + 1rem, 2.4rem); font-weight: 750; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
 .story-steps p { margin: 0 0 10px; max-width: 56ch; }
@@ -290,7 +289,7 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 @media (min-width: 900px) {
   .story { grid-template-columns: minmax(0, 1fr) minmax(0, min(560px, 62vh)); }
   .story-steps { grid-column: 1; grid-row: 1; }
-  .story-stage { grid-column: 2; grid-row: 1; top: 84px; background: transparent; }
+  .story-stage { grid-column: 2; grid-row: 1; top: var(--story-top, 84px); background: transparent; }
   .story-stage .oc { max-width: none; }
   .story-readout { min-height: 5em; font-size: 0.875rem; }
   .story-steps li { min-height: 78vh; }
@@ -362,5 +361,6 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 @media (pointer: coarse), (max-width: 660px) {
   .ws-chip, .ws-tabs button, .hx-tabs button, .ws-blist summary, .ws-blist li button, .a-pwa-pill .a-btn { min-height: 44px; }
   .ws-blist li button.ws-eye { width: 44px; }
-  .dir-a .a-bar nav a { display: inline-flex; flex: none; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  .dir-a .cockpit nav a { display: inline-flex; flex: none; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  .p3-who button, .cad-btn { min-height: 44px; }
 }

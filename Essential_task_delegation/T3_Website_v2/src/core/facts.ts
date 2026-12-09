@@ -28,3 +28,6 @@ const byId = new Map(facts.map((f) => [f.id, f]));
 
 export const fact = (id: string): Fact | undefined => byId.get(id);
 export const sourceUrl = (repoPath: string) => REPO_URL + repoPath.split('/').map(encodeURIComponent).join('/');
+/** A source file's name as the page shows it: the last folders of its path, without the task folders, some of which
+ *  carry a teammate's name. The pages say what was measured, not who did it (Abrar, 9 Dec); the link stays exact. */
+export const sourceLabel = (repoPath: string) => repoPath.split('/').filter((s) => !/_task/i.test(s)).slice(-3).join('/');
