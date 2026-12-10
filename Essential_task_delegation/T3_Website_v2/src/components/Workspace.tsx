@@ -73,6 +73,18 @@ export function Workspace({ palette, ticks, sweep, own }: WorkspaceProps) {
   const toggleHidden = useCallback((id: number) => setHiddenIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id])), []);
   const onHighlight = useCallback((ids: number[] | null) => { setHighlightIds(ids); setActiveClass(null); }, []);
   const onShowSpots = useCallback(() => setLayers((l) => (l.spots ? l : { ...l, spots: true })), []);
+  // The flat map's "Damage map" switch. Off greys out the class checkboxes (their ticks are kept for when it
+  // comes back on); with every class unticked it reads off, and turning it on ticks all three again.
+  const [mapOff, setMapOff] = useState(false);
+  const noClass = !layers.classes[1] && !layers.classes[2] && !layers.classes[3];
+  const mapSwitch = useMemo(() => ({
+    off: mapOff || noClass,
+    onChange: (off: boolean) => {
+      setMapOff(off);
+      if (!off && noClass) setLayers((l) => ({ ...l, classes: { 1: true, 2: true, 3: true } }));
+    },
+  }), [mapOff, noClass]);
+  const mapPaused = view === 'flat' && mapOff;
   const pickClass = (c: ClassId | null) => {
     setActiveClass(c);
     setHighlightIds(c && data ? data.buildings.filter((b) => b.class_id === c).map((b) => b.building_id) : null);
@@ -98,7 +110,7 @@ export function Workspace({ palette, ticks, sweep, own }: WorkspaceProps) {
       <SplineTopBar pairs={own ? [pair] : index!.pairs} pairId={pair.id} onSelectPair={(id) => { setPickedPair(id); setPickedMethod(null); clear(); }}
         methodId={method.id} onSelectMethod={(id) => { setPickedMethod(id); clear(); }}
         onOpenReports={() => setModal('reports')} onOpenBenchmark={() => setModal('benchmark')} />
-      <SplineLayersPanel buildings={all} layers={layers} onLayers={setLayers} selectedId={selectedId} onSelect={select} methodLabel={methodLabel} own={!!own}
+      <SplineLayersPanel buildings={all} layers={layers} onLayers={setLayers} mapOff={mapPaused} selectedId={selectedId} onSelect={select} methodLabel={methodLabel} own={!!own}
         hidden={hidden} onToggleHidden={toggleHidden} onShowAll={() => setHiddenIds([])} query={query} onQuery={setQuery} />
       <div className="ws-map">
         {!own && state.status === 'missing' && <p className="ws-missing">{tx(lang, 'The building table for this pair could not be read, so no building is drawn. Missing data is not zero buildings.', 'এই জোড়ার ভবন সারণি পড়া যায়নি, তাই কোনো ভবন আঁকা হয়নি। অনুপস্থিত ডেটা মানে শূন্য ভবন নয়।')}</p>}
@@ -109,13 +121,13 @@ export function Workspace({ palette, ticks, sweep, own }: WorkspaceProps) {
         {view === '3d'
           ? <DamageCity pair={pair} buildings={drawn} layers={layers} selectedId={selectedId} highlight={highlight} onSelect={select} photoUrl={own?.urls.after} />
           : <OfflineCanvas key={pair.id} pair={pair} methodId={method.id} buildings={drawn} hotspots={data?.hotspots ?? null} palette={palette}
-              layers={layers} switches="map" selectedId={selectedId} highlight={highlight} onSelect={select} ticks={ticks} sweep={sweep} urls={own?.urls}
+              layers={layers} switches="map" mapSwitch={mapSwitch} selectedId={selectedId} highlight={highlight} onSelect={select} ticks={ticks} sweep={sweep} urls={own?.urls}
               label={`Damage map of ${own ? 'the picture you chose' : `the ${eventLabel(lang, prettyEvent(pair.info.event))} pair`}. Model output: ${methodLabel}. Buildings are listed in the layers panel.`} />}
         <SplineBottomBar buildings={data?.buildings ?? null} activeClass={activeClass} onPickClass={pickClass} />
         {data && (
           <div className="ws-actions">
             <button type="button" className="ws-chip"
-              onClick={() => exportMapPng({ pair, buildings: data.buildings, classes: layers.classes, methodLabel, fixture, ownPhotoUrl: own?.urls.after })}>
+              onClick={() => exportMapPng({ pair, buildings: data.buildings, classes: mapPaused ? { 1: false, 2: false, 3: false } : layers.classes, methodLabel, fixture, ownPhotoUrl: own?.urls.after })}>
               {tx(lang, 'Save this map as a picture (PNG)', 'এই মানচিত্র ছবি (PNG) হিসেবে সংরক্ষণ করুন')}
             </button>
             <span className="ws-note">{tx(lang, "Made in your browser; nothing is uploaded. The picture carries the model's name and the decision-support line.", 'আপনার ব্রাউজারেই তৈরি; কিছুই আপলোড হয় না। ছবিতে মডেলের নাম ও যাচাইয়ের সতর্কবার্তা যুক্ত থাকে।')}</span>

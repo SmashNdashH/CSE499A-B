@@ -50,6 +50,8 @@ interface OfflineCanvasProps {
   /** Show on/off switches under the map for the overlays, where no layers panel is beside it.
    *  'map': the damage-map switch only, for a page whose layers panel already has the heatmap checkboxes. */
   switches?: boolean | 'map';
+  /** The damage-map switch held by the page (Explore), so its layers panel can follow it; without it the canvas keeps its own. */
+  mapSwitch?: { off: boolean; onChange: (off: boolean) => void };
   /** Fill a wide frame by cropping the top and bottom of the image. */
   cover?: boolean;
   /** Pixel coordinates along the frame: distances on this site are in pixels. */
@@ -95,10 +97,12 @@ const BuildingLayer = memo(function BuildingLayer({ buildings, layers, selectedI
   );
 });
 
-export function OfflineCanvas({ pair, methodId, buildings, hotspots, palette, layers: wanted, selectedId = null, highlight = null, onSelect, sweep, position, switches, cover, ticks, urls, label }: OfflineCanvasProps) {
+export function OfflineCanvas({ pair, methodId, buildings, hotspots, palette, layers: wanted, selectedId = null, highlight = null, onSelect, sweep, position, switches, mapSwitch, cover, ticks, urls, label }: OfflineCanvasProps) {
   const lang = useLang();
   // The visitor's own switches. They only ever hide a layer the page asked for; they never add one.
-  const [mapOff, setMapOff] = useState(false);
+  const [ownMapOff, setOwnMapOff] = useState(false);
+  const mapOff = mapSwitch ? mapSwitch.off : ownMapOff;
+  const setMapOff = mapSwitch ? mapSwitch.onChange : setOwnMapOff;
   const [heatOff, setHeatOff] = useState(false);
   const mapWanted = wanted.classes[1] || wanted.classes[2] || wanted.classes[3];
   const heatWanted = wanted.heat || wanted.spots;
@@ -381,9 +385,9 @@ export function OfflineCanvas({ pair, methodId, buildings, hotspots, palette, la
           <span>{tx(lang, 'After', 'পরে')}</span>
         </label>
       )}
-      {switches && (mapWanted || (heatWanted && switches !== 'map')) && (
+      {switches && (mapWanted || mapSwitch || (heatWanted && switches !== 'map')) && (
         <div className="oc-switches">
-          {mapWanted && (
+          {(mapWanted || mapSwitch) && (
             <label><input type="checkbox" role="switch" checked={!mapOff} onChange={() => setMapOff(!mapOff)} /><span>{tx(lang, 'Damage map', 'ক্ষতির মানচিত্র')}</span></label>
           )}
           {heatWanted && switches !== 'map' && (

@@ -4,6 +4,7 @@
 import { useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { DECISION_LINE } from '../site/shared.tsx';
+import { IouHelp } from '../components/IouHelp.tsx';
 import { COURSE_BN, UI, classLabel, tx, useLang } from '../core/i18n.ts';
 import { fact, sourceUrl } from '../core/facts.ts';
 import { SECTORS, sceneStore } from '../site/sceneState.ts';
@@ -51,10 +52,11 @@ function Hero() {
           <a className="p3-pill" href={sourceUrl(score.source)}>
             <i>{tx(lang, 'New', 'নতুন')}</i>
             {lang === 'bn'
-              ? <>ক্ষতির মানচিত্র: <b>{score.display}</b> (২,০০৭ অদেখা পরীক্ষামূলক জোড়ায়)</>
-              : <>Damage map: <b>{score.display}</b> on {score.image_set}</>}
+              ? <>ক্ষতির মানচিত্র: <b>{score.display}</b> ধ্বংসপ্রাপ্ত ভবনের ওভারল্যাপ (২,০০৭ অদেখা পরীক্ষামূলক জোড়ায়)</>
+              : <>Damage map: <b>{score.display}</b> destroyed-building overlap on {score.image_set}</>}
           </a>
         )}
+        {score && <IouHelp />}
         <h1 id="home-h1">{t.homeHeroA} <em className="p3-grad">{t.homeHeroB}</em></h1>
         <div className="p3-who" role="tablist" aria-label={tx(lang, 'Who it is for', 'কার জন্য তৈরি')} onKeyDown={onKey}>
           {AUDIENCES.map((x, i) => (
@@ -121,7 +123,7 @@ function Stages() {
           'A U-Net reads both photos at once, and for sharper photos SAM 3 outlines every building before three graders mark each one.',
           'একটি U-Net দুটি ছবি একসাথে পড়ে, আর বেশি স্পষ্ট ছবির জন্য SAM 3 প্রতিটি ভবনের সীমারেখা আঁকে এবং তিনটি গ্রেডার প্রতিটি ভবনের ক্ষতির মাত্রা নির্ধারণ করে।',
         )}</p>
-        <Num id="test_c4_destroyed_iou" /><small>{tx(lang, 'destroyed-building overlap on 2,007 unseen test pairs', '২,০০৭ অদেখা পরীক্ষামূলক জোড়ায় ধ্বংসপ্রাপ্ত ভবনের ওভারল্যাপ (IoU)')}</small>
+        <Num id="test_c4_destroyed_iou" /><small>{tx(lang, 'destroyed-building overlap on 2,007 unseen test pairs', '২,০০৭ অদেখা পরীক্ষামূলক জোড়ায় ধ্বংসপ্রাপ্ত ভবনের ওভারল্যাপ (IoU)')}<IouHelp /></small>
         {turkeyUnet && turkeyHybrid && (
           <p>{lang === 'bn'
             ? `তুরস্ক ভূমিকম্পে, যেখানে শুধু আগে-ও-পরের মডেল ${turkeyUnet} পায়, সেখানে হাইব্রিড মানচিত্র ${turkeyHybrid.display} পায়।`

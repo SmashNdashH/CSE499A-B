@@ -10,6 +10,8 @@ interface SplineLayersPanelProps {
   buildings: Building[] | null;
   layers: Layers;
   onLayers: (next: Layers) => void;
+  /** The map's "Damage map" switch is off: the class checkboxes are greyed out, their ticks kept. */
+  mapOff?: boolean;
   selectedId: number | null;
   onSelect: (id: number | null) => void;
   methodLabel: string;
@@ -27,7 +29,7 @@ interface SplineLayersPanelProps {
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
 
-export function SplineLayersPanel({ buildings, layers, onLayers, selectedId, onSelect, methodLabel, own, hidden, onToggleHidden, onShowAll, query, onQuery }: SplineLayersPanelProps) {
+export function SplineLayersPanel({ buildings, layers, onLayers, mapOff, selectedId, onSelect, methodLabel, own, hidden, onToggleHidden, onShowAll, query, onQuery }: SplineLayersPanelProps) {
   const lang = useLang();
   const toggleClass = (c: ClassId) => onLayers({ ...layers, classes: { ...layers.classes, [c]: !layers.classes[c] } });
   const matches = (b: Building) => String(b.building_id).startsWith(query);
@@ -41,10 +43,11 @@ export function SplineLayersPanel({ buildings, layers, onLayers, selectedId, onS
         <ul className="ws-layers">
           {CLASS_IDS.map((c) => (
             <li key={c}>
-              <label><input type="checkbox" checked={layers.classes[c]} disabled={layers.mistakes} onChange={() => toggleClass(c)} /><span className={`swatch swatch-${c}`} />{lang === 'bn' ? `${classLabel(lang, c)} ভবন` : `${cap(classLabel(lang, c))} buildings`}</label>
+              <label><input type="checkbox" checked={layers.classes[c]} disabled={layers.mistakes || mapOff} onChange={() => toggleClass(c)} /><span className={`swatch swatch-${c}`} />{lang === 'bn' ? `${classLabel(lang, c)} ভবন` : `${cap(classLabel(lang, c))} buildings`}</label>
             </li>
           ))}
           {layers.mistakes && <li className="ws-note">{tx(lang, 'The damage colours are paused while "Where the model was wrong" is on.', '"মডেল যেখানে ভুল করেছে" চালু থাকায় ক্ষতির রং স্থগিত আছে।')}</li>}
+          {mapOff && !layers.mistakes && <li className="ws-note">{tx(lang, 'Damage colours are off. Turn on "Damage map" under the map to change them.', 'ক্ষতির রং বন্ধ আছে। পরিবর্তন করতে মানচিত্রের নিচে "ক্ষতির মানচিত্র" চালু করুন।')}</li>}
           <li><label><input type="checkbox" checked={layers.spots} onChange={() => onLayers({ ...layers, spots: !layers.spots })} /><span className="swatch swatch-spot" />{tx(lang, 'Hot spots and safe areas', 'ঝুঁকিপূর্ণ ও নিরাপদ এলাকা')}</label></li>
           <li><label><input type="checkbox" checked={layers.heat} onChange={() => onLayers({ ...layers, heat: !layers.heat })} /><span className="swatch swatch-heat" />{tx(lang, 'Danger heatmap', 'ঝুঁকির হিটম্যাপ')}</label></li>
           {!own && <li><label><input type="checkbox" checked={layers.truth} onChange={() => onLayers({ ...layers, truth: !layers.truth })} /><span className="swatch swatch-truth" />{tx(lang, "Ground truth (the dataset's own labels)", 'প্রকৃত লেবেল (ডেটাসেটের নিজস্ব লেবেল)')}</label></li>}

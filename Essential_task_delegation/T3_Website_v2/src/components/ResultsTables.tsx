@@ -3,11 +3,15 @@
 import { useId, type ReactNode } from 'react';
 import { fact, sourceLabel, sourceUrl, type Fact } from '../core/facts.ts';
 import { tx, useLang, type Lang } from '../core/i18n.ts';
+import { IouHelp } from './IouHelp.tsx';
 
 /** A number from the facts file, linked to its source. Renders nothing if the fact isn't in this build. */
-export function Num({ id }: { id: string }) {
+export function Num({ id, help = true }: { id: string; help?: boolean }) {
   const f = fact(id);
-  return f ? <a className="fact" href={sourceUrl(f.source)} title={`${f.measures}. Measured on: ${f.image_set}. Model: ${f.model}.`}>{f.display}</a> : null;
+  if (!f) return null;
+  const n = <a className="fact" href={sourceUrl(f.source)} title={`${f.measures}. Measured on: ${f.image_set}. Model: ${f.model}.`}>{f.display}</a>;
+  // An overlap (IoU) number gets the round "?" that explains it (help={false} inside the guide itself).
+  return help && /\bIoU\b/.test(f.measures) ? <>{n}<IouHelp /></> : n;
 }
 
 /** "Measured on ... Source: file" under a number. */
@@ -37,8 +41,8 @@ const LATER = ['test_ftg_destroyed_iou', 'test_ftg_miou', 'test_pair_unet_destro
 const damageMapNote = (lang: Lang) => (
   <>
     {tx(lang,
-      "IoU (intersection over union) is the overlap between the pixels a model marks and the true pixels, from 0 to 1. Mean IoU averages it over background, intact, damaged and destroyed. The validation set has 645 pairs; 40 share images with training and are left out. Both U-Nets average their predictions over 8 flipped and rotated views. Which of the first two methods the system keeps is still open: on these validation pairs, find-then-grade is ahead on destroyed buildings and the before-and-after model on the mean.",
-      'IoU হলো মডেলের চিহ্নিত পিক্সেল ও প্রকৃত পিক্সেলের ওভারল্যাপ (০ থেকে ১)। গড় IoU চারটি শ্রেণির (পটভূমি, অক্ষত, ক্ষতিগ্রস্ত ও ধ্বংসপ্রাপ্ত) গড়। ভ্যালিডেশন সেটে ৬৪৫টি জোড়া আছে; ৪০টি ট্রেনিংয়ের সাথে মিলে যাওয়ায় বাদ দেওয়া হয়েছে। দুটি U-Net-ই ৮টি ঘোরানো দৃশ্যের গড় ব্যবহার করে।',
+      "IoU (intersection over union) is the overlap between the pixels a model marks and the true pixels, from 0% to 100%. Mean IoU averages it over background, intact, damaged and destroyed. The validation set has 645 pairs; 40 share images with training and are left out. Both U-Nets average their predictions over 8 flipped and rotated views. On these validation pairs find-then-grade is ahead on destroyed buildings and the before-and-after model on the mean, so the system uses both: the before-and-after model on xBD photos and find-then-grade on the sharper photos from other sources.",
+      'IoU হলো মডেলের চিহ্নিত পিক্সেল ও প্রকৃত পিক্সেলের ওভারল্যাপ (০% থেকে ১০০%)। গড় IoU চারটি শ্রেণির (পটভূমি, অক্ষত, ক্ষতিগ্রস্ত ও ধ্বংসপ্রাপ্ত) গড়। ভ্যালিডেশন সেটে ৬৪৫টি জোড়া আছে; ৪০টি ট্রেনিংয়ের সাথে মিলে যাওয়ায় বাদ দেওয়া হয়েছে। দুটি U-Net-ই ৮টি ঘোরানো দৃশ্যের গড় ব্যবহার করে।',
     )}
   </>
 );
@@ -181,7 +185,7 @@ function IouPanel({ title, rows }: { title: string; rows: [string, string, strin
           <FactBar id={id} max={1} />
         </div>
       ))}
-      <div className="bar-axis" aria-hidden="true"><span>{tx(lang, '0 (no overlap)', '০ (কোনো মিল নেই)')}</span><span>0.5</span><span>{tx(lang, '1 (exact)', '১ (হুবহু)')}</span></div>
+      <div className="bar-axis" aria-hidden="true"><span>{tx(lang, '0% (no overlap)', '০% (কোনো মিল নেই)')}</span><span>50%</span><span>{tx(lang, '100% (exact)', '১০০% (হুবহু)')}</span></div>
     </div>
   );
 }

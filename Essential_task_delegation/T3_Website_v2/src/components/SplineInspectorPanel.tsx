@@ -6,6 +6,7 @@ import { methodUrl } from '../core/gallery.ts';
 import { sourceUrl } from '../core/facts.ts';
 import { classLabel, tx, useLang } from '../core/i18n.ts';
 import { FixedQuestionConsole } from './FixedQuestionConsole.tsx';
+import { IouHelp } from './IouHelp.tsx';
 
 interface SplineInspectorPanelProps {
   pair: PairEntry;
@@ -90,14 +91,14 @@ export function SplineInspectorPanel({ pair, method, buildings, hotspots, accura
           {accuracy && (
             <>
               <table className="ws-table">
-                <thead><tr><th scope="col">{tx(lang, 'Class', 'শ্রেণি')}</th><th scope="col">IoU</th></tr></thead>
+                <thead><tr><th scope="col">{tx(lang, 'Class', 'শ্রেণি')}</th><th scope="col">IoU<IouHelp /></th></tr></thead>
                 <tbody>
                   {IOU_ROWS.map(([key, en, bn]) => (
-                    <tr key={key}><th scope="row">{tx(lang, en, bn)}</th><td className="num">{accuracy.iou[key] === null ? tx(lang, 'not in this image', 'এই ছবিতে নেই') : accuracy.iou[key]!.toFixed(3)}</td></tr>
+                    <tr key={key}><th scope="row">{tx(lang, en, bn)}</th><td className="num">{accuracy.iou[key] === null ? tx(lang, 'not in this image', 'এই ছবিতে নেই') : `${(accuracy.iou[key]! * 100).toFixed(1)}%`}</td></tr>
                   ))}
                 </tbody>
               </table>
-              <p className="ws-note">{tx(lang, "IoU is the overlap between the model's pixels and the true pixels of a class, from 0 (none) to 1 (exact). The gallery comes from validation images, so the truth is known.", 'IoU হলো মডেলের চিহ্নিত পিক্সেল ও প্রকৃত পিক্সেলের ওভারল্যাপ (০ থেকে ১)। গ্যালারি ভ্যালিডেশন ছবি থেকে নেওয়া হওয়ায় প্রকৃত লেবেল জানা আছে।')}</p>
+              <p className="ws-note">{tx(lang, "IoU is the overlap between the model's pixels and the true pixels of a class, from 0% (none) to 100% (exact). The gallery comes from validation images, so the truth is known.", 'IoU হলো মডেলের চিহ্নিত পিক্সেল ও প্রকৃত পিক্সেলের ওভারল্যাপ (০% থেকে ১০০%)। গ্যালারি ভ্যালিডেশন ছবি থেকে নেওয়া হওয়ায় প্রকৃত লেবেল জানা আছে।')}</p>
             </>
           )}
 

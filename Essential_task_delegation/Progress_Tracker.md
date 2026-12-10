@@ -1,6 +1,11 @@
 # CSE499B progress tracker
 
-**Last updated:** 11 Dec 2026, 03:45.
+**Last updated:** 11 Dec 2026.
+- **11 Dec: three live-site changes, at Abrar's go (the mockup stays for the rest of the merge).**
+  - **Explore, "Damage map" switch** under the flat map (pushed 04:16). Off greys out the three class checkboxes, ticks kept, with a note; with all three unticked it reads off, and turning it on ticks all three again.
+  - **IoU shown as percentages** everywhere on the site: 24 facts (44.8%, not 0.448; the two differences in percentage points), the bar axes, the per-photo IoU table and the How it works line, in English and Bangla. The Results note's stale "which method the system keeps is still open" now says the system uses both.
+  - **"How to read the overlap numbers"**: a guide card on Results (the overlap drawn as two shapes; how to judge ours against the U-Net alone, 39.8%, our map, 44.8%, and a perfect grader on our outlines, 60.4%, a new sourced fact from `E7-results/audit_recheck_9dec/ceiling.csv`), and a round "?" beside each IoU number (23 on Results, 2 on Home, 1 in Explore's table) opening a native pop-up that links to the card. The Home pill now says "destroyed-building overlap". Picks and details: [`T3_Website_v2/DESIGN_DECISIONS.md`](T3_Website_v2/DESIGN_DECISIONS.md), SDN-3.
+  - **Checked:** `deploy:check` (63 facts); in headless Chrome the pop-up opens under its "?", closes on Esc, opens from the keyboard, and its link focuses the card; no sideways scroll at phone width; no console errors.
 - **10 Dec, night to 11 Dec: future-work results, B3 and B6 continued, and the audit's remaining fixes** (Abrar's go: "B3 and B6 on all possible accounts", "the remaining minor items, C and D").
   - **B1, drone map with the last-epoch rule: passes, as a second look.** All three seeds pass both bars on the 436 held-out photos (building IoU 0.5427 ± 0.0034, destroyed 0.3985 ± 0.0093; bars 0.47 and 0.23). The rule was changed after seed 7 failed on this same zone, so this isn't a first test of it ([results](Future_Work/B1_drone_epoch/README.md)).
   - **B4, the second reinforcement-learning design: fails.** It stopped flat after 11 updates; exact answers 22.58% → 23.08%, snapped 33.07% against the blind rule's 40.91% (p = 7.9e-6), mean error 4.20 → 4.76. A rerun makes sense only on B3's model, if B3 passes.
