@@ -28,7 +28,8 @@ Model `AbrarAlam/disasterm3-qwen2.5vl7b-mergedFP`, greedy decoding, images 512 x
 ## Notes
 
 - The six-task mean uses H1 V2's plain scores for disaster type, bearing bodies, road damage, land use and relational reasoning, and the best BDC answer here.
-- SAR questions get the fact line of the optical twin of the same tile.
+- ~~SAR questions get the fact line of the optical twin of the same tile.~~ **Corrected 10 Dec (audit fix C3):** only 623 of the 1,399 SAR questions have an optical twin; the other 776 (480 radar-only tiles) got a fact line counted by the optical U-Net on the radar image itself (0 buildings on 89.2% of them). See `../../H1-V1-results/H1/README.md`.
+- **The fact lines contradict themselves in 8.8% of photos** (234 of 2,653, from H1 V1: counts from the single-view mask, damage location from the 8-view mask). Re-run only if these results are ever cited.
 
 ## Files
 

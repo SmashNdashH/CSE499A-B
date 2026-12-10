@@ -104,6 +104,8 @@ A report is split into sentences (headings skipped). Each rule looks at one sent
   1. Proof run: `"the collapsed bridge on South Central Asaichi Street"` (expected miss: real names in the wrong relation).
   2. Proof run: `"In South Central Asaichi Street, deploy"` (expected miss: real names in the wrong relation).
   3. Run 4 Turkey `Reconstruction_plan.txt`: 2 later occurrences of `"in the north-west of the photo"` / `"in the west and north-east of the photo"` in sentences without an explicit building count next to the direction.
+> **Who did this review (corrected 10 Dec):** the two "hand reviews" below were labelled by the AI agent that built the checker, not by a person, so they aren't an independent check. A human spot-check of 20 of the 60 sampled flags, blind to these labels, is with Aryan (`Aryan_Task/A1_wording_spotcheck_10Dec/`); the checker counts as confirmed only if at least 18 of the 20 come back (a) or (b).
+
 - **Hand review of all 9 v2 strict false alarms (`results/hand_review_strict_fa.csv`):**
   - `(a) wrong`: **2** (unmarked proof-run repeat `"streets are inundated with water and debris"`, and unmarked proof-run `as_done` `"Emergency services are working to clear debris..."`).
   - `(b) unsupported`: **6** (Santa Rosa `"Roads were intact"` + 3x `"Road networks remain intact"`, Santa Rosa unmarked `facility` error `"Since no medical facilities are operational..."`, and Turkey pre-photo `"no visible damage to buildings, roads, or open-space ground"`).

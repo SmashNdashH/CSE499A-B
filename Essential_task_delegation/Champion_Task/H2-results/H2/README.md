@@ -1,5 +1,7 @@
 # H2: per-building table and SQL counting agent
 
+> **10 Dec (audit fix C3):** the 100 scored questions are all optical, so the result below stands. But `buildings.sqlite` also holds rows for the 480 radar-only tiles (nine events with no optical after-photo), made by running the optical U-Net on the radar image; those rows are not building counts. Filter them out (any after-image from Haiti, La Palma, Marshall, Mexico, Morocco, Myanmar, Rwanda, Spain or Ukraine) before reusing the table.
+
 R11 8-view TTA mask (after- and before-image) on 2,652 benchmark after-images, 117,687 buildings (blobs of at least 20 px) in `buildings.sqlite`. 100 BDC questions (Optical, seed 42, split evenly over the classes).
 
 ## Result

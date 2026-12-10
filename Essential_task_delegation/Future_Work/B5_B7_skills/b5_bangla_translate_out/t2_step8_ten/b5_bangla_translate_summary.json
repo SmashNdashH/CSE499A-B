@@ -1,0 +1,40 @@
+{
+  "step": "b5_translate_probe",
+  "scenes": {
+    "turkey_earthquake4_post_327.png": {
+      "scene": "turkey_earthquake4_post_327.png",
+      "disaster": "earthquake",
+      "seconds": 31.5,
+      "bn_chars": 201,
+      "en_chars": 2,
+      "bengali_letter_ratio": 0.9901,
+      "is_bangla_script": true,
+      "numbers_checked": 10,
+      "wrong": 0,
+      "unsourced": 0,
+      "misused": 0,
+      "passed": true,
+      "flagged": []
+    },
+    "santa_rosa_wildfire_00000155_post_disaster.png": {
+      "scene": "santa_rosa_wildfire_00000155_post_disaster.png",
+      "disaster": "wildfire",
+      "seconds": 25.7,
+      "bn_chars": 178,
+      "en_chars": 2,
+      "bengali_letter_ratio": 0.9889,
+      "is_bangla_script": true,
+      "numbers_checked": 5,
+      "wrong": 0,
+      "unsourced": 0,
+      "misused": 0,
+      "passed": true,
+      "flagged": []
+    }
+  },
+  "total_wrong": 0,
+  "total_unsourced": 0,
+  "total_misused": 0,
+  "all_bangla_script": true,
+  "passes": true
+}

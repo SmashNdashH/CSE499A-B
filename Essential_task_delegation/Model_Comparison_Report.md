@@ -255,8 +255,8 @@ How it got there (validation):
 |---|---|
 | Our Siamese grader (seed 42) | **212** |
 | Our 7B as it is (vision part frozen in training): called 298 of the 300 intact | 100 |
-| Our 7B with its upper vision blocks trained (L0b) | 176 (but 86 destroyed right, against the grader's 66) |
-| The two combined, rule A / rule B | 207 / 211 (no better than the grader alone: p = 0.59 / 1.0) |
+| Our 7B with all 32 vision blocks adapted (L0b) | 176 (but 86 destroyed right, against the grader's 66) |
+| The two combined, rule A / rule B | 201 / 211 (no better than the grader alone: p = 0.15 / 1.0; rule A corrected 10 Dec from a reported 207) |
 
 ### 3.6 The four damage maps, on clean validation and on the unseen test pairs
 

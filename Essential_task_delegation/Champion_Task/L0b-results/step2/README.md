@@ -2,6 +2,10 @@
 
 Made by [l0b-step2-grader-combination.ipynb](../../l0b-step2-grader-combination.ipynb), on your PC, from L0b's saved answers. The rules, the scoring, the criteria and the expectation were fixed in its first cell before scoring.
 
+> **Note 10 Dec (audit fix D1):** the notebook's first cell calls L0b the 7B "with its upper vision blocks trained"; L0b's adapter covers all 32 vision blocks (0 to 31). The notebook is left as it ran.
+
+> **Corrected 10 Dec (audit fix C4, recounted on the PC from `per_building.csv`):** Cell 2 turned 11 of the grader's 16 "not a building" answers into "destroyed", though Cell 0 says they stay as they are (wrong) under both rules. Following Cell 0, rule A gets **201** right (intact 76, damaged 40, destroyed 85), accuracy at real shares 70.4%, destroyed recall 0.85, F1 0.34, McNemar 19 against 30 (p = 0.15). The verdict is unchanged. `scores.csv` and the line below keep the run's original numbers.
+
 - **Rule A: doesn't earn a confirmation run.** 207 right of 300 (grader 212; McNemar p = 0.5901); at real shares, accuracy 70.8% (grader 83.9%) and destroyed F1 0.35 (grader 0.61).
 - **Rule B: doesn't earn a confirmation run.** 211 right of 300 (grader 212; McNemar p = 1.0); at real shares, accuracy 82.3% (grader 83.9%) and destroyed F1 0.59 (grader 0.61).
 

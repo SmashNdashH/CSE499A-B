@@ -1,0 +1,54 @@
+{
+  "area_split_checked": {
+    "passed": true,
+    "detail": "all 19 of A3-0's checks passed, including zero overlap between the zones"
+  },
+  "test_data": {
+    "passed": true,
+    "detail": "436 held-out photos at 0.5 m, the test zone of zones.csv, classes 0-3"
+  },
+  "b1_s42_is_chosen_epoch": {
+    "passed": true,
+    "detail": "MD5 44e7c2943718283f3fc21bf16bcb778b: B1_s42 fixed epoch 40 of 40, from its full run"
+  },
+  "b1_s7_is_chosen_epoch": {
+    "passed": true,
+    "detail": "MD5 b07e93c27846c3b91fad2b9d8b91e01b: B1_s7 fixed epoch 40 of 40, from its full run"
+  },
+  "b1_s123_is_chosen_epoch": {
+    "passed": true,
+    "detail": "MD5 0fabfb011553fd9213181afb478ec5dc: B1_s123 fixed epoch 40 of 40, from its full run"
+  },
+  "a2_checkpoint": {
+    "passed": true,
+    "detail": "A2's epoch 38: MD5 704f02d36aaca622f73b04fb83df2950"
+  },
+  "r9_checkpoint": {
+    "passed": true,
+    "detail": "R9: MD5 06222115c3a7c1a819295b6b20031a69"
+  },
+  "B1_s42_loads": {
+    "passed": true,
+    "detail": "B1_s42 loads into a 3-channel U-Net with every key matched"
+  },
+  "B1_s7_loads": {
+    "passed": true,
+    "detail": "B1_s7 loads into a 3-channel U-Net with every key matched"
+  },
+  "B1_s123_loads": {
+    "passed": true,
+    "detail": "B1_s123 loads into a 3-channel U-Net with every key matched"
+  },
+  "A2_loads": {
+    "passed": true,
+    "detail": "A2 loads into a 3-channel U-Net with every key matched"
+  },
+  "R9_loads": {
+    "passed": true,
+    "detail": "R9 loads into a 3-channel U-Net with every key matched"
+  },
+  "same_code_as_a22": {
+    "passed": true,
+    "detail": "A2 on the 46 held-out photos from RescueNet's test split: 92 of 92 photo-mode counts identical to A2-2's; 0.00000% of pixels differ"
+  }
+}

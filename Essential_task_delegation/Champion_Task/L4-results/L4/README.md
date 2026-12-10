@@ -14,6 +14,8 @@ Repo `SimonZeng7108/efficientsam3@bd0936c`, weights `Simon7108528/EfficientSAM3@
 | TV-M           |     103.53 |     492.8 |               1 | fp16        |         176.9 |         712.6 |          1.19 |                       0 |        1      |         6273.6 |        24841.5 |
 | SAM 3 (E3 ref) |     841    |    3450   |             nan | fp16        |         540   |        2110   |          4.07 |                      11 |        0.9998 |          nan   |          nan   |
 
+> **10 Dec (audit fix C7): the half-precision check above proves nothing.** On the probe photo, where SAM 3 finds 11 buildings, all three EfficientSAM3 students found 0 in both fp32 and fp16, so `iou_vs_fp32 = 1.0` compares two empty masks (0/0 is scored as 1). fp16 was then used for the 645-photo sweep without a check on a photo where the students find anything. The near-zero results below may come from the students themselves or from the setup; [L4b](../../L4b-results/L4b/README.md) tested that on the repo's own example. Report L4 and L4b together if either is cited.
+
 ## Part 2: building finding on the 605 clean validation pairs (source = all)
 
 | model          | run       | split     | source   |   images |   building_iou |   count_ratio |   count_mae |   recall_intact |   recall_damaged |   recall_destroyed |   sec_per_image |

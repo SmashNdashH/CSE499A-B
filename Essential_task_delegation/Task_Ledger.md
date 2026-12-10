@@ -21,7 +21,7 @@ Status is kept in [Progress_Tracker.md](Progress_Tracker.md); the plans are in [
   - **O3:** DisasTeller on our model, with a damage map, counts and a survivability heatmap.
   - **O4:** a distilled 3B model plus an edge segmenter.
 - **The validation set** is always the same 645 images (560 xBD, 85 other), scored at full resolution on a dataset-level confusion matrix (the E-protocol). TTA means averaging 8 flipped or rotated copies of each image.
-- **The current champion is R11:** mIoU 0.581 and Destroyed IoU 0.291, or 0.588 and 0.297 with TTA.
+- **The final damage map (since 2 Dec) is the hybrid map E9:** the before-and-after U-Net (R11, with TTA) on xBD photos and find-then-grade (SAM 3 + three context graders, averaged) on the others; destroyed IoU 0.3905 and mIoU 0.6008 on the 605 clean validation pairs, 0.4477 and 0.5657 once on the 2,007 test pairs. *(Until 19 Nov this line named R11 alone the champion: mIoU 0.581 and Destroyed IoU 0.291, or 0.588 and 0.297 with TTA, on all 645 validation pairs.)*
 - **Seed noise:** Destroyed IoU moves by about 0.013 from the random seed alone (R1 against R1s7, which was called R6 until 20 Oct).
 - **The keep rule for training runs:** mIoU may not drop by more than about 0.005, and Destroyed IoU must rise by more than 0.013. The O1 gate needs two seeds, or their mean.
 - **The two-model rule:** a model trained on DisasterM3 benchmark images never answers benchmark questions.
@@ -365,7 +365,8 @@ Status is kept in [Progress_Tracker.md](Progress_Tracker.md); the plans are in [
   - **The zero case:** on the check halves, 12% of "0 to 0" ranges have destroyed buildings, holding 3.7% of all destroyed buildings. Calibrated on all 605 photos, 11 of 116 "0 to 0" photos do, with true counts 3, 2 and nine of 1. So a zero is worded "none found", not "likely 0 to 0".
 - **Asked of her before the test run:** the 0.776 beside the 0.920; no "99.7% on big earthquake collapses" (5 photos); 1.56× beside 3.15×; the zero-case wording; `ranges.json` and `question_ranges.json` committed before any test file is opened.
 - **Test files:** R11's maps (E7 step 2) and E6's four-class masks on the test pairs, in a private dataset on her Kaggle account, `tamannamou123/h5-inputs` (2,065 PNGs each, checked after the upload). Not on GitHub, which is public.
-- **What remains:** her steps 2–4: the seed and leave-one-event-out checks, the frozen variant, `count_ranges.py`, then one test run against the expectations in her section 7.
+- ~~**What remains:** her steps 2–4: the seed and leave-one-event-out checks, the frozen variant, `count_ranges.py`, then one test run against the expectations in her section 7.~~
+- **Done 1 Dec: her steps 2–4 and the one test run** ([results](Tamanna_task_2/Plan_3/README.md); the decision is in §2, 1 Dec). On the 2,007 test photos the destroyed ranges hold the true count on 89.1% (81.1% of the 684 with destroyed buildings; median width 4, 14 on those 684), the damaged ranges on 88.8% (83.9% of 950; median width 8, against the 5 allowed, which was itself raised from 3 after validation). On the benchmark's 3,514 clean counting questions they cover 0.887 against the options-only ranges' 0.833 and are 2.23× narrower (1.29× on destroyed). They fail on the Noto earthquake (0.441). "None found" appears on 219 photos, 16 of them with destroyed buildings (0.4% of all destroyed buildings).
 
 ### T1, T1 v2, T1 v3 · Survivability heatmap
 - **What:** danger, safety and search-priority maps from the predicted damage, with circled hot spots and marked safe areas.
@@ -1072,7 +1073,7 @@ The website's "Try it" page keeps running Method 1 in the visitor's browser, bec
     - seed 42: mIoU 0.587, Destroyed IoU 0.316;
     - seed 43: mIoU 0.585, Destroyed IoU 0.311;
     - R11: 0.588 and 0.297.
-  - **Caveat added 26 Oct (E5):** these scores are on all 645 validation images, some of which are near-copies of training images. Without the 21 leaked pairs found so far, the four combinations of steps 2 and 3 score 0.2915–0.3070. The clean score decides O1.
+  - **Caveat added 26 Oct (E5):** these scores are on all 645 validation images, some of which are near-copies of training images. Without the 21 leaked pairs found so far, the four combinations of steps 2 and 3 score 0.2915–0.3070. The clean score decides O1. *(Final, E5 the same day: 40 leaked pairs; on the 605 clean pairs steps 2 and 3 score 0.2838–0.2980, so they fail, and only step 5's SAM 3 map passes.)*
   - The grader on the true buildings scored macro F1 0.778 and 0.784, against R16's 0.656 and BDAChat's 0.763.
   - It closed 25–27% of the gap to the ceiling.
   - Read-only checks on your PC, from its per-building table:
@@ -1109,7 +1110,7 @@ R16c's steps were renumbered 1–5 on 20 Oct (your decision): step 3 was first c
   - **Against the expectation:** the gate and the closeness to step 2 came out as expected; the keep rule didn't.
 - **What it led to:**
   - **O1's gate is met on two U-Net seeds**, with every combination of U-Net seed and grader seed above 0.30. The mean of the four is 0.585 / 0.309.
-  - **At risk since 26 Oct (E5):** measured on all 645 validation images, which include leaked pairs. Without the 21 found so far, the mean of the four is 0.3000, and one combination is at 0.2915.
+  - **At risk since 26 Oct (E5):** measured on all 645 validation images, which include leaked pairs. Without the 21 found so far, the mean of the four is 0.3000, and one combination is at 0.2915. *(Final: E5 found 40 leaked pairs; without them all four combinations fall below 0.30, 0.2838–0.2980.)*
   - **The honest caveats:**
     - the weakest combination clears 0.30 by only 0.0006;
     - against the stronger U-Net seed, the system trades about 0.007 mIoU for its Destroyed gain, so our stricter keep rule (against the U-Net) holds on one U-Net seed only.
@@ -1125,7 +1126,7 @@ R16c's steps were renumbered 1–5 on 20 Oct (your decision): step 3 was first c
 - **Step 4 result (20 Oct, account 1, 4.6 h):** complete, 5,798 of 5,798 maps.
   - Building IoU 0.629 and destroyed footprint recall 0.693 on the training images, against 0.630 and 0.634 on validation (E3).
   - So step 5's grader trains on outlines as good as the ones it grades.
-  - Results in [R16c-results/step4/](Champion_Task/R16c-results/step4/README.md). Step 5 is running.
+  - Results in [R16c-results/step4/](Champion_Task/R16c-results/step4/README.md).
 - **Step 5 result (account 1, finished 26 Oct; graders 60 min, validation 36 min): it doesn't replace step 2. But its SAM 3-only map is the one map that passes O1's gate on clean data.**
   - **Against the rule fixed before the run:** its SAM 3 + R11 map scores 0.5496 / 0.2434 (grader 42) and 0.5410 / 0.2158 (grader 43), against step 2's 0.5869 / 0.3159 and 0.5852 / 0.3106. That's 0.07–0.09 lower in Destroyed IoU, so it doesn't replace step 2.
   - **The SAM 3-only map** (SAM 3's outlines graded, with no R11 pieces added):
@@ -1250,6 +1251,21 @@ R16c's steps were renumbered 1–5 on 20 Oct (your decision): step 3 was first c
   - The rule picks Δ = 0, so the test pairs weren't used.
 - **Against the expectation:** missed. I expected a pick between 0.5 and 2.0 and a gain of 0.005–0.02. The grader's extra "destroyed" calls are more often wrong than right on the map's pixels, so its caution suits destroyed IoU too, not only average grade IoU.
 - **What it leads to:** the graders stay as they are. It also explains why L0b step 2's rule A failed: more "destroyed" calls cost more false pixels than they add true ones. Fixing L0b (option 2) wasn't run; its write-up is under L0b, "Paths not taken".
+
+### R16c step 9 · Graders that see more of each building's surroundings (run 2 Dec, Kaggle account 5; compared on the PC)
+*(Entry added 10 Dec, audit fix D4; the decision row is in §2, 2 Dec.)*
+- **What:** three Siamese ResNet-50 graders (seeds 42, 43, 44) on 160 px crops with 96 px of surroundings (step 5's: ResNet-18, 128 px, 32 px), 10 epochs on SAM 3's outlines in 5,218 training images, each grader's epoch and label biases picked on 580 held-out training images. In the hybrid map their probabilities are averaged per building (E9), as E8 averaged step 5's three (E). [Run](Champion_Task/r16c-step9-grader-sees-more.ipynb), [comparison](Champion_Task/R16c-results/step9/compare/README.md).
+- **Why:** grading, not finding, is the map's weak part, and a collapsed building is easier to grade next to its intact neighbours.
+- **Rule, fixed before the run:** E9 must beat E on the 605 clean validation pairs, then once on the test pairs with the 95% resampling interval above 0.
+- **Result: adopted.** Validation destroyed IoU 0.3626 → **0.3905** (mIoU 0.5938 → 0.6008; the sharper photos 0.2830 → 0.3449); all six graders averaged score 0.3819, so the three new ones are picked. Test: 0.4379 → **0.4477** (+0.0098, 95% interval +0.0013 to +0.0195), Turkey 0.3554 → 0.3760. Grouped by the 28 events, the gain is +0.003 to +0.020 (9 Dec recheck).
+- **What it leads to:** E9 is the final map, in the paper, README and site since 3 Dec.
+
+### R16c steps 10 and 11 · Grading in 8 views, and a ConvNeXt-Tiny grader (run 7 Dec; compared on the PC)
+*(Entry added 10 Dec, audit fix D4; the decision row is in §2, 7 Dec.)*
+- **What:** step 10 grades each crop in the 8 flips and turns with step 9's graders and averages the answers (no training; account 2). Step 11 repeats step 9's recipe with a Siamese ConvNeXt-Tiny, learning rate 1e-4, one seed per account (42 on account 5, 43 on 1, 44 on 4). [Step 10](Champion_Task/R16c-results/step10/README.md), [step 11](Champion_Task/R16c-results/step11/README.md), [comparison](Champion_Task/R16c-results/step11/compare/README.md).
+- **Rule, fixed before the runs:** each candidate must beat E9 by at least +0.005 destroyed IoU on the 605 clean validation pairs (mIoU at most 0.01 lower) before the test pairs are used.
+- **Result: both fail on validation, so E9 stays and the test pairs weren't used.** Step 10: 0.3865 (−0.0040). Step 11: the three ConvNeXt graders averaged 0.3727, all six averaged with E9's 0.3851. Step 10's test grading also crashed (kernel died after about 3 h), which didn't matter once validation failed.
+- **What it leads to:** no further grader changes before the deadline. The paper lists both under "What didn't work"; ConvNeXt graded held-out buildings better yet made the map worse.
 
 ## 7. The 7B and distillation
 
@@ -1465,15 +1481,16 @@ R16c's steps were renumbered 1–5 on 20 Oct (your decision): step 3 was first c
 
   - **Against the frozen 7B:** clearly better (136 buildings only L0b gets right, 60 only the 7B; exact McNemar p < 0.0001).
   - **Against the grader:** clearly below (47 against 83, p = 0.002). On destroyed buildings alone, L0b beats the grader (86 against 66, p = 0.0003). But it calls many intact buildings damaged (44) or destroyed (16).
-  - **Training:** the loss fell from 1.44 to about 0.2. Two of 57 steps were skipped in half precision (a NaN gradient norm), as the scaler allows, and the learning rate rose as planned.
+  - **Training:** the loss fell from 1.44 to about 0.2. Three of 57 steps (1, 6 and 48) were skipped in half precision (a NaN gradient norm), as the scaler allows (corrected 10 Dec from "two", per `train_summary.json`), and the learning rate rose as planned.
 - **Against the expectation:** met (above 100, clearly below 212).
 - **By the rule:** the vision part learns, but the grader keeps the grading. Record that and stop: the 34-GPU-hour full run isn't needed.
 - **What could still be used:** its errors are the grader's opposite. The grader under-calls damage (35 damaged buildings called intact) and L0b over-calls it, and on destroyed buildings it's the better of the two. A second opinion on the grader's "intact" calls is a possible later test, not planned.
-- **Files:** the 805 MB adapter is only on this PC and in the Kaggle run's output; it's git-ignored, since the verdict says stop.
+- **Files:** the 824 MB adapter (824,447,656 bytes; corrected 10 Dec from "805 MB") is only on this PC and in the Kaggle run's output; it's git-ignored, since the verdict says stop.
 - **Step 2, the grader and L0b together (22 Nov, PC, no GPU; Abrar's go):** two rules fixed before scoring, on the same 300 buildings ([notebook](Champion_Task/l0b-step2-grader-combination.ipynb), [results](Champion_Task/L0b-results/step2/README.md)).
-  - **Rule A** (destroyed if L0b says so, otherwise the grader): 207 right; destroyed 91, but intact 76 and damaged 40.
+  - **Rule A** (destroyed if L0b says so, otherwise the grader): 201 right; destroyed 85, but intact 76 and damaged 40 (McNemar against the grader: 19 against 30, p = 0.15).
+    - *Corrected 10 Dec (audit fix C4, recounted on the PC from `per_building.csv`):* the notebook's Cell 2 also turned 11 of the grader's 16 "not a building" answers into "destroyed", which its first cell said must stay as they are, so it reported 207 right, 91 destroyed, accuracy 70.8%, F1 0.35 and p = 0.59. The verdict is the same.
   - **Rule B** (destroyed if L0b says destroyed and the grader says damaged): 211 right.
-  - **At real class shares** (76.7% intact, 17.1% damaged, 6.3% destroyed): accuracy is grader 83.9%, A 70.8%, B 82.3%; destroyed F1 is 0.61, 0.35 and 0.59. L0b's "destroyed" is right only 23% of the time at real shares.
+  - **At real class shares** (76.7% intact, 17.1% damaged, 6.3% destroyed): accuracy is grader 83.9%, A 70.4%, B 82.3%; destroyed F1 is 0.61, 0.34 and 0.59. L0b's "destroyed" is right only 23% of the time at real shares.
   - **Neither earns a confirmation run.** The expectation fixed before scoring was met on every range.
   - **Found on the way:** the grader's calibration (`R16c-results/step5/calibration.json`) subtracts 4.0 from its destroyed score. The bias was chosen to maximise the average grade IoU on held-out buildings, which is part of why it under-calls destroyed. Re-tuning that bias for destroyed IoU, using the saved log-probabilities, is a possible PC-only test. *(Done as R16c step 8, the same day: no shift helps; see there.)*
 - **Paths not taken: fixing L0b itself (recorded 22 Nov in detail, at Abrar's request, in case the hypothesis has to be proved or the choice explained later).** After step 2, three options were put to Abrar: (1) re-tune the grader's destroyed setting; (2) fix L0b; (3) change nothing. He chose (1), which became R16c step 8. Option (2) had two forms, neither run.
@@ -1655,7 +1672,7 @@ R16c's steps were renumbered 1–5 on 20 Oct (your decision): step 3 was first c
       - **Paired over all questions:** (c) beats (b) by 14.2 points (2,428 against 912 questions only one got right, p ≈ 10⁻¹⁵⁶). It beats our 7B by 8.2 points (1,732 against 852, p ≈ 10⁻⁶⁸).
       - **Against the paper's models:** the 3B (c) averages above DisasterM3's own fine-tuned 7B (43.74% against 40.45%), from counting and relational reasoning. It is 21.6 points below it on disaster type.
       - **(b)'s soft labels:** it beats the untrained models (32.47% against 26.25% and 31.17%), but its building counting (19.93%) is below the untrained 3B's (29.9%), as on the held-out questions.
-  - **Session 6 (b), account 2, stalled at step 141 (21 Nov, 18:56):** the two GPUs waited on each other for 30 minutes (an NCCL collective timeout), and the session was killed. It had pushed checkpoints 100–140; checkpoint-140 has the same file sizes as checkpoint-130. The runner stopped (b) at 18:59. On 22 Nov at 12:09 its record was set to step 140 and session 7 started on account 3. The cause is unknown and may recur; each stall costs at most the steps since the last checkpoint (10) and the session's remaining time. (b) is now due about Mon 23 Nov, morning; (c) reached checkpoint-200 of 211 by 22 Nov, 12:30.
+  - **Session 6 (b), account 2, stalled at step 141 (21 Nov, 18:56):** the two GPUs waited on each other for 30 minutes (an NCCL collective timeout), and the session was killed. It had pushed checkpoints 100–140; checkpoint-140 has the same file sizes as checkpoint-130. The runner stopped (b) at 18:59. On 22 Nov at 12:09 its record was set to step 140 and session 7 started on account 3. The cause is unknown and may recur; each stall costs at most the steps since the last checkpoint (10) and the session's remaining time. *Cause found by the 8 Dec audit (fix C5): `Clock.on_step_end` checked the time limit on each GPU separately, so at the 10.5-hour mark one GPU stopped and waited in a collective while the other kept training. The fix, used in every multi-GPU notebook since (B3, B6), broadcasts GPU 0's stop decision. Past results are unaffected (the resume from checkpoint 140 was bit-exact).* (b) is now due about Mon 23 Nov, morning; (c) reached checkpoint-200 of 211 by 22 Nov, 12:30.
 
 ### L2 step 4d · The 3B's counts with no options shown (run 25 Nov, Kaggle account 2, 60 min)
 - **What:** the 3B (c) at normal precision, with the overflow fix, answered the benchmark's 2,002 fair building-counting questions (largest option 20 or less) **with no answer options**, asked for only a number. Then, on the PC, its numbers were compared with C4's counts and the blind rule. [Kaggle notebook](Champion_Task/l2-step4d-counts-without-options.ipynb) (its setup copied from L2 step 4's), [PC comparison](Champion_Task/l2-step4d-compare.ipynb), [results](Champion_Task/L2-step4-results/full/no-options/README.md). A 16-question smoke test ran first.
@@ -1731,7 +1748,7 @@ R16c's steps were renumbered 1–5 on 20 Oct (your decision): step 3 was first c
     | | Weights | Peak | Seconds per question |
     |---|---|---|---|
     | 4-bit 3B | 2.42 GB | **3.03 GB** | 1.72 |
-    | fp16 3B | 7.52 GB | 8.10 GB | 1.62 |
+    | fp16 3B | 7.53 GB | 8.13 GB | 1.62 |
     | 4-bit 7B (full size) | 5.91 GB | 8.64 GB | 4.83 |
 
     The 4-bit 3B is 2.8 times faster than the 4-bit 7B.

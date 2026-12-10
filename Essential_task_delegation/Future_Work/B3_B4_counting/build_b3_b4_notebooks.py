@@ -96,7 +96,7 @@ Copied unchanged from `Champion_Task/l2-step2-train-3b.ipynb` (`MODE = "c"`), ad
     assert 'SMOKE_TEST = False' in c2
     c2 = c2.replace(
         'SMOKE_TEST = False             # True = 16 examples, 2 optimizer steps: memory and time check',
-        'SMOKE_TEST = True              # B3: run 16-example smoke test first, then set False for full run\n'
+        'SMOKE_TEST = False             # B3 smoke passed (9 Dec); running FULL session 1 (auto-resumes from HF)\n'
         'ADD_EXACT_COUNTS = True        # B3 change: append exact number-answer count questions (no options)\n'
         'EXACT_COUNT_MAX = 20           # Train exact counts on fair range 1..20 (plus optional 0 from masks)',
     )
@@ -334,7 +334,7 @@ On the 2,002 fair building-counting questions with no options:
     assert "SMOKE_TEST = False" in c2
     c2 = c2.replace(
         "SMOKE_TEST = False             # True = 8 training questions (2 updates), 16 fair questions plus the unreadable one",
-        'SMOKE_TEST = True              # B4: run smoke test first, then set False for full 9 h run\n'
+        'SMOKE_TEST = False             # B4 smoke passed (9 Dec); running FULL 9 h GRPO v2 run\n'
         'BASE_ADAPTER_SUBDIR = "c/final"  # Set to "b3-exact-count/final" to stack on B3 weights',
     )
     c2 = c2.replace('OUT_DIR = Path("/kaggle/working/L2S5B")', 'OUT_DIR = Path("/kaggle/working/B4-GRPO-v2")')

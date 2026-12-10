@@ -1,0 +1,71 @@
+{
+ "smoke_test": false,
+ "config": {
+  "seed": 42,
+  "group": 8,
+  "temperature": 1.0,
+  "max_new_tokens": 8,
+  "lr": 0.0001,
+  "warmup_updates": 10,
+  "questions_per_update": 4,
+  "max_questions": 4000,
+  "push_every_updates": 25,
+  "train_hours": 9.0,
+  "lora": {
+   "r": 16,
+   "alpha": 32,
+   "dropout": 0.0
+  },
+  "max_count": 20,
+  "clip": 1.0,
+  "eval_batch": 8,
+  "eval_questions": null,
+  "smoke_test": false,
+  "base_adapter_subdir": "c/final",
+  "flat_window": 64,
+  "flat_stop_rate": 0.75,
+  "flat_min_seen": 80
+ },
+ "questions_trained": 80,
+ "updates": 11,
+ "groups_skipped": 49,
+ "non_finite_losses": 0,
+ "train_hours": 0.76,
+ "peak_gpu0_gb": 8.47,
+ "mean_reward_first_200": 0.843,
+ "mean_reward_last_200": 0.843,
+ "before_error": null,
+ "adapter": "AbrarAlam/disasterm3-qwen25vl3b-l2/b4-grpo-v2/final",
+ "before": {
+  "exact_pct": 22.58,
+  "nearest_option_right_pct": 35.56,
+  "mean_abs_error": 4.2,
+  "with_a_number_pct": 99.9
+ },
+ "after": {
+  "exact_pct": 23.08,
+  "nearest_option_right_pct": 33.07,
+  "mean_abs_error": 4.76,
+  "with_a_number_pct": 99.9
+ },
+ "blind_rule_pct": 40.91,
+ "test1_after_vs_blind": {
+  "only_after_right": 533,
+  "only_blind_right": 690,
+  "p": 7.948585672031027e-06,
+  "passes": false
+ },
+ "test2_exact_above_22_6": true,
+ "stopped_flat_early": true,
+ "passes": false,
+ "after_vs_before_snapped": {
+  "only_after_right": 49,
+  "only_before_right": 99,
+  "p": 4.829140790433126e-05
+ },
+ "mean_error_change": {
+  "observed": 0.556,
+  "low_2.5%": 0.352,
+  "high_97.5%": 0.747
+ }
+}

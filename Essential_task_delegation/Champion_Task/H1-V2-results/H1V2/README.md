@@ -34,7 +34,8 @@ Six-task mean: KR2 system 34.22%, 499A fine-tuned 7B 31.39%, base model 31.17%.
 ## Notes
 
 - The 499A references were most likely sampled at temperature 1.0 (a re-run gave Disaster Type 64.05% instead of 68.33%), so compare `facts` with this run's `plain`, not with the references.
-- SAR questions get the fact line of the optical twin of the same tile.
+- ~~SAR questions get the fact line of the optical twin of the same tile.~~ **Corrected 10 Dec (audit fix C3):** only 623 of the 1,399 SAR questions have an optical twin; on the other 776 (480 radar-only tiles) the fact line comes from the optical U-Net run on the radar image itself (0 buildings on 89.2% of them).
+- **10 Dec (audit fix C3):** H1 V1's fact lines contradict themselves in 234 of 2,653 photos (8.8%: counts from the single-view mask, damage location from the 8-view mask). See `../../H1-V1-results/H1/README.md`. Re-run only if these results are ever cited.
 
 ## Files
 

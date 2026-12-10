@@ -35,7 +35,8 @@ Ground-truth masks answer 100.0% of the 1055 tuning questions.
 
 ## Notes
 
-- SAR questions are answered from the optical twin of the same tile; their truth can differ from the optical twin's, so they are reported separately.
+- ~~SAR questions are answered from the optical twin of the same tile; their truth can differ from the optical twin's, so they are reported separately.~~ **Corrected 10 Dec (audit fix C3, recounted on the PC from `H1_v1_per_question.csv`):** only 623 of the 1,399 SAR questions have an optical twin, and on all 623 the true count equals the twin's (only the option letters differ). The other 776 (480 tiles from nine radar-only events: Haiti, La Palma, Marshall, Mexico, Morocco, Myanmar, Rwanda, Spain, Ukraine) have no optical photo, so the optical U-Net was given the radar image itself and counted 0 on 89.2% of them. The SAR rows above therefore measure nothing useful; don't cite them.
+- **Facts that contradict themselves (audit fix C3, recounted 10 Dec from `facts.json`):** Cell 9 takes the counts from the single-view mask (`pred_std`) but the damage location and the saved `masks/*.png` from the 8-view mask (`pred_tta`). In 234 of 2,653 fact lines (8.8%) the two disagree: 170 report damaged or destroyed buildings and then "no damage detected", and 64 report no damage and then "most damage in the ... of the image". H1 V2 and V2b fed these lines to the 7B. Re-run only if those results are ever cited.
 - R9 never trained on benchmark images. A model trained on D5's benchmark tiles (R12 with all 1,007 tiles) must not be scored here without excluding those 741 questions.
 
 ## Files

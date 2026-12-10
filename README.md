@@ -59,7 +59,7 @@ Each point below is new against the DisasterM3 paper (the NeurIPS 2025 benchmark
   - **Not one lucky run:** trained a second time with another seed, it scores **46.81**. The first seed stays the system's model, since every other test used it; across the two seeds the mean is 45.28.
   - **Where the lead comes from:** our "no photo" check (L2 step 7) shows the lead is in the two counting tasks. The 3B answers those as well with its photos taken away, because the options give the answer away (see the benchmark's flaws below).
     - The 806 multiple-choice examples in its training taught it to read them (L2 step 7b). Without photos, on the 2,002 fair counting questions it scores 64.04%. The same recipe without those examples scores 30.22%, the untrained 3B 34.67% and our 7B 48.55%.
-    - On the four tasks that need the photo it scores 41.51, behind GPT-4.1 (50.80) and the paper's fine-tuned 8B (49.10) and 7B (44.75).
+    - On the four non-counting tasks it scores 41.51, behind GPT-4.1 (50.80) and the paper's fine-tuned 8B (49.10) and 7B (44.75).
 
   Sources: [comparison](Essential_task_delegation/Champion_Task/L2-step4-results/full/comparison/README.md), [second seed](Essential_task_delegation/Champion_Task/L2-step4-results/cs7-full/L2S4/README.md), ["no photo" check](Essential_task_delegation/Champion_Task/L2-step7-results/compare/README.md), [why it reads the options](Essential_task_delegation/Champion_Task/L2-step7b-results/compare/README.md).
 - **A student that surpasses its teacher.** Our distillation recipe trains the small model only on the teacher's answers that are verified correct, plus 806 multiple-choice examples. So it inherits the teacher's knowledge without its mistakes. It beat the classic recipe (copying the teacher's probabilities) by **45.12 to 35.95** on held-out questions (p < 0.0001). Source: [L2 step 3](Essential_task_delegation/Champion_Task/L2-step3-results/full/L2S3/README.md).
@@ -436,7 +436,7 @@ A follow-up check suggests our setup of the small models may be at fault, so the
 |---|---|
 | **Our Siamese grader (seed 42)** | **212** |
 | Our 7B as it is (called 298 of 300 intact) | 100 |
-| Our 7B with its upper vision blocks trained (L0b) | 176 (86 destroyed right, against the grader's 66) |
+| Our 7B with all 32 vision blocks adapted (L0b) | 176 (86 destroyed right, against the grader's 66) |
 | The two combined, rule A / rule B | 207 / 211 (no better than the grader: p = 0.59 / 1.0) |
 
 Source: [L0b](Essential_task_delegation/Champion_Task/L0b-results/L0b/README.md).

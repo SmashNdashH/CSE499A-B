@@ -121,7 +121,7 @@ This file explains the whole project from zero: what it is, the data, every part
 | fp32, fp16 | Numbers stored in 32 or 16 bits. fp16 ("half precision") is faster and smaller but can overflow (exceed its largest number, 65,504). |
 | 8-bit (INT8), 4-bit (NF4) | Weights stored in 8 or 4 bits to shrink a model. INT8 is used for the U-Net (ONNX); NF4 (bitsandbytes) for the 3B. |
 | ONNX, ONNX Runtime Web | A portable model file format, and the library that runs it, including in a web browser. |
-| Kaggle, Kaggle account | A website with free GPUs (two NVIDIA T4s per session, about 30 GPU hours a week per account). We use four accounts (Part 4.6). |
+| Kaggle, Kaggle account | A website with free GPUs (two NVIDIA T4s per session, about 30 GPU hours a week per account). We use five accounts (Part 4.6; the fifth since 2 Dec). |
 | Hugging Face (HF) | A website that stores models. Our models and adapters are in private repositories under `AbrarAlam`. |
 | The runner | `Champion_Task/kaggle-runner/runner.ps1`: a script on Abrar's PC that started the 3B's training sessions on Kaggle one after another and checked each one. |
 | Overflow fix | The 3B's vision part overflows in fp16 at one layer (`visual.blocks.31.mlp.down_proj`); running that layer in fp32 fixes it (found 19 Nov, applied to evaluation 23 Nov). |
@@ -284,7 +284,7 @@ All paths below are inside `D:\CSE499AB_project\`. Links in this file are relati
 | Hugging Face, `AbrarAlam/disasterm3-qwen2.5vl7b-mergedFP` | Our first 7B (CSE499A) |
 | Hugging Face, `AbrarAlam/disasterm3-qwen2.5vl7b-l0s2-mergedFP` | Our current 7B (kept 28 Oct) |
 | Hugging Face, `AbrarAlam/disasterm3-qwen25vl3b-l2` | The two 3B adapters (`b/final`, `c/final`) and their checkpoints. Private storage is capped at 100 GB on the free plan |
-| Kaggle accounts | acc1 `abrarmohammedtanzim` (45 GPU h/week; now the statutes project's), acc2 `abrar2222864642`, acc3 `redwannewaz`, acc4 `tamannamou123` (30 h each). Hours reset Saturday 06:00 Dhaka |
+| Kaggle accounts | acc1 `abrarmohammedtanzim` (45 GPU h/week; now the statutes project's), acc2 `abrar2222864642`, acc3 `redwannewaz`, acc4 `tamannamou123`, acc5 `torshaalam` (added 2 Dec) (30 h each). Hours reset Saturday 06:00 Dhaka |
 | A helper folder on Abrar's PC (not on GitHub) | Shared helpers for using the accounts: `kg.ps1` (a Kaggle command as one account), `watch_repush.ps1` (watches a run and pushes it again while it is queued), README |
 | `%LOCALAPPDATA%\cse499-kaggle-runner\` | The accounts' Kaggle tokens, encrypted for Abrar's Windows user |
 
@@ -322,7 +322,7 @@ Three methods were built. The system uses a mix of two.
 | After-only U-Net (R9) | After-photo | U-Net with ResNet-50 encoder; 768 px crops; Focal Tversky loss, then Lovász loss in the last epochs; a sampler that shows images with damage more often; copy-paste of destroyed buildings; 40 epochs | Damage map | Clean validation, TTA: mIoU 0.5402, destroyed 0.2874 | [d4-champion-model-R9.ipynb](Champion_Task/d4-champion-model-R9.ipynb), [R9-results/](Champion_Task/R9-results/) |
 | Before-and-after U-Net (R11) | Both photos, stacked as 6 channels | R5's recipe (the sampler, no copy-paste), both photos cropped and flipped together | Damage map | Clean validation, TTA: mIoU 0.5805, destroyed 0.2692. Test: destroyed 0.3984 (0.4672 without Turkey, 0.0867 on Turkey) | [d4-champion-model-R11.ipynb](Champion_Task/d4-champion-model-R11.ipynb), [R11-results/](Champion_Task/R11-results/) |
 | Find-then-grade (R16c step 5) | Both photos | SAM 3 outlines buildings on the before-photo (no training). The grader, a Siamese ResNet-18 on 128 px crops, was trained on SAM 3's outlines of the training photos (R16c step 4) and labels each outline; its "destroyed" score has a bias of −4.0 chosen on held-out training photos. Three grader seeds (42, 43, 44) | One grade per building, drawn as a map | Clean validation: destroyed 0.3065 (the mean of the three seeds), mIoU 0.5473. Test: destroyed 0.3898, and 0.3233 on Turkey | [r16c-step5-…](Champion_Task/r16c-step5-grader-on-sam3-outlines.ipynb), [R16c-results/step5b/](Champion_Task/R16c-results/step5b/README.md) |
-| **C4, the mix (chosen 19 Nov)** | Both photos | R11 on xBD photos, find-then-grade on the other photos; chosen on validation, confirmed once on test | Damage map and one table | Clean validation: destroyed **0.3501**, mIoU 0.5881. Test: destroyed **0.4296**, mIoU 0.5555 | [E7 step 2c](Champion_Task/E7-results/step2c/README.md) |
+| **C4, the mix (chosen 19 Nov)** | Both photos | R11 on xBD photos, find-then-grade on the other photos; chosen on validation, confirmed once on test | Damage map and one table | **Final (E9, since 2 Dec): clean validation destroyed 0.3905, mIoU 0.6008; test destroyed 0.4477, mIoU 0.5657.** First version (19 Nov): 0.3501 / 0.5881 and 0.4296 / 0.5555 | [E7 step 2c](Champion_Task/E7-results/step2c/README.md) |
 
 **Why the mix works:** the U-Net is better on xBD's overhead photos; find-then-grade is the only method that sees Turkey's collapsed buildings, which are photographed at an angle. On the test pairs, C4 beats the U-Net alone by +0.031 destroyed IoU (95% interval +0.008 to +0.057) and find-then-grade alone by +0.040 (+0.027 to +0.055).
 

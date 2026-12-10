@@ -1,5 +1,7 @@
 # T1 v3 survivability heatmap
 
+> **10 Dec (audit fix C2):** the numbers below are on all 645 validation images, 40 of which share a photo with training. On the 605 clean pairs, marked points on destroyed buildings fall from 28.67% to 23.41% (50.13% to 44.28% on images with destroyed buildings). Quote the clean numbers: [`../T1-v3-clean605/README.md`](../T1-v3-clean605/README.md).
+
 645 validation images, maps from R9's predicted masks (`R9_tta`), run on a PC. Same as v2, plus one rule: a hot spot's marked point stays at least 32 px from the image edge whenever its zone reaches that far inside.
 
 ## The 20 checked images: v1, v2 and v3

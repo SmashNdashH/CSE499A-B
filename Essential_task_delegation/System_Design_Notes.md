@@ -94,6 +94,10 @@ Why the wording matters: an agent told to search, with no search tool, either ca
   - Our 7B in 4-bit got 69.0%. 46 of its 261 answers (17.6%) were wrong numbers, and its RS(10) was −89.6.
   - The best accuracy was Coder-3B in fp16, at 73.9%. Every RS(10) was negative.
 - Full results: [H2b-results/H2b/](Champion_Task/H2b-results/H2b/README.md), and H2b's entry in [Task_Ledger.md](Task_Ledger.md).
+- **Two input problems in the counting tests H1 and H2 (8 Dec audit, recounted on the PC 10 Dec):**
+  - **The fact lines given to the 7B contradict themselves in 8.8% of photos** (234 of 2,653). H1 V1 took the counts from the single-view mask but the damage location from the 8-view mask, so 170 lines say "9 damaged ... no damage detected" and 64 say "0 damaged ... most damage in the north". H1 V2 and V2b used these lines.
+  - **Radar photos went into the optical U-Net.** Only 623 of the benchmark's 1,399 radar counting questions have an optical twin, and on all 623 the true count equals the twin's. The other 776 (480 tiles from nine radar-only events) have no optical photo, so the U-Net read the radar image and counted 0 on 89.2% of them. H2's building table holds rows for those tiles too.
+  - **What it changes:** nothing we report. The paper and site use neither the H1 fact lines nor the radar rows, and H2's 100 scored questions are optical. Re-run H1 (with one mask for counts and location, and radar-only tiles left out) only if its numbers are ever cited. Details in the [H1 V1 README](Champion_Task/H1-V1-results/H1/README.md).
 
 ### 3.2 Why a wrong answer costs 10 points
 
@@ -240,7 +244,7 @@ Both can live in one Next.js project, with a story page and a demo page: one des
   - The 7B needs a GPU with about 6 GB of memory in 4-bit (H2b: 5.8 GB to hold the model, 6.2 GB at peak while answering). Without one, the gallery's reports computed in advance are shown, labelled as such.
   - *(16 Nov)* The guidance step is meant to move to the 3B distilled from the 7B (L2): a 3B of the same family peaked at 2.6 GB in 4-bit (H2b), so a laptop graphics card could hold it. L2's training hasn't run, and no language model has been measured on a laptop, a phone or in a browser (L3 step 6). A browser can't run the 7B, and running even a 3B there is untested.
   - *(23 Nov)* **The 3B is trained and chosen: (c), `AbrarAlam/disasterm3-qwen25vl3b-l2/c/final` on Qwen2.5-VL-3B.**
-    - On one T4, one question at a time: 2.42 GB for its weights in 4 bits, 3.01 GB at peak, 1.8 s per question.
+    - On one T4, one question at a time: 2.42 GB for its weights in 4 bits, 3.01 GB at peak, 1.8 s per question. *(With the overflow fix below, L3's full run, 24 Nov: 3.03 GB at peak in 4 bits, 1.72 s; in fp16, 7.53 GB of weights and 8.13 GB at peak.)*
     - **A requirement for running it anywhere in half precision (fp16, or 4 bits with fp16 compute):** the last block of its vision part, `visual.blocks.31.mlp.down_proj`, must run at full precision. Without that, about 3% of photos make it overflow, and the answer comes out as exclamation marks.
     - The fix is in `l2-step4-winner-benchmark.ipynb`'s cell 2b. The same overflow stopped the 3B's training until L2 step 2b (19 Nov).
     - On a laptop CPU nothing overflows (L3 step 6, 25 Nov: llama.cpp, the language part in 4 bits, the image part in 16 bits). The 3B peaks at 4.67 GB and answers as on the T4 (39.7% against 40.8% on 360 questions), but takes about 84 s per question, mostly reading the photos (about 47 s each). That suits background work, not live answers.
@@ -413,7 +417,7 @@ The day-1 proposal stacked five layers and marked only Layer 1 as this project:
 | 1 | VLM aerial image to textual rescue guidance | this project |
 
 Layer 1 grew well beyond the day-1 arrow (image, VLM, text). The VLM alone couldn't read damage reliably (our 7B counts buildings at about 30–32%), so Layer 1 now includes:
-- the damage segmenter (O1 met on all 645 validation images, but at risk until the leak check, E5, gives the clean score);
+- the damage segmenter (O1 met on all 645 validation images, but at risk until the leak check, E5, gives the clean score; *since 19 Nov met on the 605 clean pairs by the hybrid map, finally E9: 0.3905, and 0.4477 once on test*);
 - per-building counts from a table (H2), and the H2b test of free-form questions;
 - the heatmap (T1) and the edge segmenter (L1b);
 - the stronger 7B and the 3B path (L0, L2).
@@ -460,6 +464,8 @@ Real collapse trajectories (how each building fell) need structural data and sim
 
 - **Why C4.** It's the only option ahead on destroyed buildings on both the validation pairs (0.3501) and the unseen test pairs (0.4296), by more than chance. Each method is used where it's strong: R11 outside Turkey, find-then-grade on Turkey.
   - *(2 Dec) Its grading improved twice, each step picked on validation and confirmed once on the test pairs:* the three graders' probabilities averaged per building (E8: 0.4379), then three graders that see 96 px of each building's surroundings, averaged (R16c step 9: **0.3905** on validation, **0.4477** on the test pairs). The system's find-then-grade now carries SAM 3 and those three graders (100 MB each); the local helper uses them ([step 9](Champion_Task/R16c-results/step9/compare/README.md), [Aryan's brief](Aryan_Task/T3_App_Brief.md)).
+  - *(7 Dec) Two more grader changes failed on validation, so E9 stays:* grading each crop in 8 flips and turns (R16c step 10: 0.3865) and ConvNeXt-Tiny graders (step 11: 0.3727 alone, 0.3851 with E9), against E9's 0.3905 and a +0.005 rule ([comparison](Champion_Task/R16c-results/step11/compare/README.md)).
+  - *(9 Dec, the audit's recheck)* Grouped by the 28 disaster events, the final map's gain over the U-Net alone is not significant (95% interval −0.019 to +0.146): it comes from the Turkey earthquake, and on the eight other non-xBD events routing to find-then-grade loses to the U-Net (0.165 against 0.230). "Ahead by more than chance" above holds only over single test pairs. A routing rule that learns where find-then-grade helps is future work (A2, A3).
 - **What C4 asks of the system:**
   - It must know which kind of photo it has. A real system reads the ground resolution (metres per pixel) that satellite photos come labelled with. E7 step 2c used the file name.
   - It must carry all three models: R11, SAM 3 and the grader. SAM 3 needs a graphics card. The website's "Try it" page keeps running R11 alone in the browser.
@@ -503,10 +509,10 @@ Real collapse trajectories (how each building fell) need structural data and sim
 |---|---|---|---|
 | R11, the damage map (U-Net) | a ResNet-50 encoder pretrained on ImageNet (`encoder_weights="imagenet"`); smp adapts its first layer to our 6 channels (after-photo and before-photo) | the whole network, on 5,798 training pairs, with ImageNet's normalisation | a task different from ImageNet with plenty of data → fine-tune everything |
 | Our 7B and the 3B (Qwen2.5-VL) | the whole model, frozen | small LoRA adapters added to the language layers (the 3B learns from the 7B the same way, L2) | a huge model and little data for its size → freeze the reused layers and train only the new parts |
-| L0b (19 Nov) | the kept 7B, frozen | one LoRA adapter on both its language layers and its upper vision blocks, on 1,800 building crops | step 3: unfreeze upper blocks when the task differs from the original |
+| L0b (19 Nov) | the kept 7B, frozen | one LoRA adapter on both its language layers and all 32 of its vision blocks, on 1,800 building crops | step 3: unfreeze the vision part when the task differs from the original (here all of it, not only the upper blocks; corrected 10 Dec) |
 
 **Two results the lecture explains:**
-- **L0b.** The 7B's vision part was frozen only because the DisasterM3 paper's recipe freezes it. Frozen, the 7B called 298 of Part B's 300 buildings intact (100 of 300 right). With its upper vision blocks trained, it got 176 right, and on destroyed buildings it beat our grader (86 against 66). Satellite damage is far from the everyday photos the vision part was pretrained on, so this is the case where the lecture says to unfreeze.
+- **L0b.** The 7B's vision part was frozen only because the DisasterM3 paper's recipe freezes it. Frozen, the 7B called 298 of Part B's 300 buildings intact (100 of 300 right). With all 32 of its vision blocks given a LoRA adapter (not only the upper ones, as this note first said; corrected 10 Dec), it got 176 right, and on destroyed buildings it beat our grader (86 against 66). Satellite damage is far from the everyday photos the vision part was pretrained on, so this is the case where the lecture says to unfreeze.
 - **Super-resolution (R16c step 7).** The grader learned on ordinary crops. Crops enlarged by Swin2SR or Real-ESRGAN looked different from what it learned on, and it got slightly but surely worse (destroyed IoU 0.3066 → 0.3025 and 0.3006). This is the lecture's warning to feed a pretrained model inputs like the ones it learned from.
 
 **What wasn't tried, and why:** a staged schedule for R11 or the grader (head first, then the top blocks at a 10 times lower rate). The fine-tuning runs R1–R12 had stopped improving beyond noise (about 0.005 mIoU), and the GPU hours went to the system instead.

@@ -1,0 +1,148 @@
+{
+ "task": "Future Work B1 (seed 123, fixed final epoch 40)",
+ "smoke_test": false,
+ "gpu": "Tesla T4",
+ "epochs_run": 40,
+ "epochs_planned": 40,
+ "training_complete": true,
+ "minutes_per_epoch": 1.04,
+ "notebook_minutes": 42.8,
+ "rule_for_the_choice": "fixed final epoch (epoch 40 on full run, D4 E-protocol; 1 in SMOKE_TEST); validation logged for diagnostics only, never used to pick the epoch",
+ "chosen_epoch": 40,
+ "chosen_val": {
+  "std_miou": 0.4565954450678062,
+  "std_building_iou": 0.6361006185413425,
+  "std_intact_iou": 0.4143894947175878,
+  "std_damaged_iou": 0.37650470342646364,
+  "std_destroyed_iou": 0.07592833225047779,
+  "std_destroyed_recall": 0.16324173315062637,
+  "tta_miou": 0.4665605471908599,
+  "tta_building_iou": 0.662703349601698,
+  "tta_intact_iou": 0.42484668883520726,
+  "tta_damaged_iou": 0.40432046541934896,
+  "tta_destroyed_iou": 0.07299829772876026,
+  "tta_destroyed_recall": 0.1278641845971666,
+  "score": 0.3173839031685229
+ },
+ "chosen_val_confusion_tta": [
+  [
+   7457900,
+   21457,
+   63194,
+   19562
+  ],
+  [
+   42323,
+   154976,
+   91890,
+   1794
+  ],
+  [
+   107962,
+   52263,
+   224617,
+   6624
+  ],
+  [
+   23397,
+   78,
+   8992,
+   4760
+  ]
+ ],
+ "r9_unchanged_val": {
+  "epoch": 0,
+  "lr": null,
+  "train_loss": null,
+  "train_min": null,
+  "val_min": 0.62,
+  "std_miou": 0.3870987919772244,
+  "std_building_iou": 0.364313690197892,
+  "std_intact_iou": 0.38446432738152214,
+  "std_damaged_iou": 0.25187687759743826,
+  "std_destroyed_iou": 0.02367147751266249,
+  "std_destroyed_recall": 0.3366911112901022,
+  "tta_miou": 0.4045003533386168,
+  "tta_building_iou": 0.40566508467964435,
+  "tta_intact_iou": 0.4085047760199962,
+  "tta_damaged_iou": 0.27322763261276317,
+  "tta_destroyed_iou": 0.030240178916484367,
+  "tta_destroyed_recall": 0.35522604561196036,
+  "score": 0.13147903876732334
+ },
+ "checkpoint": "/kaggle/working/B1-finetune-s123/b1_s123_epoch40.pth",
+ "checkpoint_bytes": 130441751,
+ "checkpoint_md5": "0fabfb011553fd9213181afb478ec5dc",
+ "zones": {
+  "train": {
+   "photos": 3513,
+   "from_rescuenet_split": {
+    "train": 2807,
+    "val": 359,
+    "test": 347
+   },
+   "photos_holding": {
+    "no damage": 1514,
+    "minor damage": 1317,
+    "major damage": 937,
+    "total destruction": 672
+   }
+  },
+  "val": {
+   "photos": 425,
+   "from_rescuenet_split": {
+    "train": 348,
+    "val": 36,
+    "test": 41
+   },
+   "photos_holding": {
+    "no damage": 246,
+    "minor damage": 238,
+    "major damage": 140,
+    "total destruction": 44
+   }
+  },
+  "test": {
+   "photos": 436,
+   "from_rescuenet_split": {
+    "train": 347,
+    "val": 43,
+    "test": 46
+   },
+   "photos_holding": {
+    "no damage": 102,
+    "minor damage": 118,
+    "major damage": 76,
+    "total destruction": 174
+   }
+  },
+  "gap_test": {
+   "photos": 45,
+   "from_rescuenet_split": {
+    "train": 34,
+    "val": 4,
+    "test": 7
+   },
+   "photos_holding": {
+    "no damage": 20,
+    "minor damage": 16,
+    "major damage": 8,
+    "total destruction": 5
+   }
+  },
+  "gap_val": {
+   "photos": 75,
+   "from_rescuenet_split": {
+    "train": 59,
+    "val": 7,
+    "test": 9
+   },
+   "photos_holding": {
+    "no damage": 20,
+    "minor damage": 22,
+    "major damage": 27,
+    "total destruction": 10
+   }
+  }
+ }
+}

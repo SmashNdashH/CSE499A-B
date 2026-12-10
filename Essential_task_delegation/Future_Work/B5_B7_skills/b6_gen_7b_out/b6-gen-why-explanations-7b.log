@@ -1,0 +1,70 @@
+[{"stream_name":"stderr","time":8.737914895,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.737957732,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.737964665,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.73796903,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.371778752,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.371806918,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.37181201,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.371818933,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":31.477404812,"data":"✓ torch 2.11.0+cu130, transformers 5.20.2, python 3.13.16\n"}
+,{"stream_name":"stdout","time":31.479904545,"data":"  GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":31.503112335,"data":"Teacher: Qwen/Qwen2.5-VL-7B-Instruct\n"}
+,{"stream_name":"stdout","time":31.503129457,"data":"Manifest: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_release.json\n"}
+,{"stream_name":"stdout","time":31.503134246,"data":"The first run's entries, minus road counting\n"}
+,{"stream_name":"stdout","time":31.503144057,"data":"Devices: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":43.494007927,"data":"Loading teacher Qwen/Qwen2.5-VL-7B-Instruct in fp16 across 2 GPUs...\n"}
+,{"stream_name":"stdout","time":150.530793856,"data":"Teacher loaded (dtype=float16), full size checked (1036 px); GPU memory ['8.5 GB', '8.1 GB']\n"}
+,{"stream_name":"stdout","time":152.734244906,"data":"Loaded 92,968 entries from /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_release.json\n"}
+,{"stream_name":"stdout","time":608.091153015,"data":"Eligible entries: 55,759 / 92,968\n"}
+,{"stream_name":"stdout","time":608.228826651,"data":"Selected 2,000 stratified non-held-out entries (0 leaks): {'Building Damage Counting': 400, 'Disaster Scene Recognition': 400, 'Disaster Bearing Bodies Recognition': 400, 'relational reasoning': 400, 'Disaster Type Recognition': 400}\n"}
+,{"stream_name":"stdout","time":608.228860223,"data":"B6 stratified prompt builder and deterministic fact-checker ready.\n"}
+,{"stream_name":"stdout","time":608.807227923,"data":"2,000 entries left to answer.\n"}
+,{"stream_name":"stdout","time":681.018393275,"data":"\n"}
+,{"stream_name":"stdout","time":681.018431308,"data":"[Disaster Bearing Bodies Recognition] label: 'Buildings, Roads, Forest, Farmland, Open-space ground'\n"}
+,{"stream_name":"stdout","time":681.018437793,"data":"  answer (matches the label): 'The before and after satellite images show visible impacts on buildings, with some structures appearing damaged or altered in appearance. Roads show signs of disruption, with some sections appearing uneven or altered. The forest and farmland areas show no significant changes, indicating that the disaster did not affect these natural elements. Open-space ground areas also remain largely unchanged, '\n"}
+,{"stream_name":"stdout","time":681.018444278,"data":"\n"}
+,{"stream_name":"stdout","time":681.018456026,"data":"[Disaster Bearing Bodies Recognition] label: 'Buildings, Roads, Open-space ground'\n"}
+,{"stream_name":"stdout","time":681.018459812,"data":"  answer (matches the label): 'In the before image, 28 buildings are intact, while in the after image, 25 buildings are damaged and 7 are destroyed, indicating significant structural changes. The roads appear intact in the before image but show signs of wear and debris in the after image, suggesting damage. The open space around the buildings shows a significant change, with the after image showing more debris and less open are'\n"}
+,{"stream_name":"stdout","time":681.018491535,"data":"\n"}
+,{"stream_name":"stdout","time":681.018504608,"data":"[Disaster Bearing Bodies Recognition] label: 'Buildings, Roads, Forest, Open-space ground'\n"}
+,{"stream_name":"stdout","time":681.018509027,"data":"  answer (matches the label): 'The before and after images show no visible damage to the forest, which remains intact. However, the roads appear to have some changes, possibly indicating disruption or repair work. The open-space ground, which includes the ponds, shows no significant changes. The buildings, however, show a notable difference: two buildings are marked as damaged, indicating the impact of the hurricane. Therefore,'\n"}
+,{"stream_name":"stdout","time":14929.627570209,"data":"\n"}
+,{"stream_name":"stdout","time":14929.627623716,"data":"Generation pass complete after 4.0 h this session.\n"}
+,{"stream_name":"stdout","time":14930.683849456,"data":"B6 checked explanations summary: {\n"}
+,{"stream_name":"stdout","time":14930.683880663,"data":"  \"smoke_test\": false,\n"}
+,{"stream_name":"stdout","time":14930.683886621,"data":"  \"teacher\": \"Qwen/Qwen2.5-VL-7B-Instruct\",\n"}
+,{"stream_name":"stdout","time":14930.683893439,"data":"  \"generated\": 2000,\n"}
+,{"stream_name":"stdout","time":14930.68390133,"data":"  \"kept\": 1724,\n"}
+,{"stream_name":"stdout","time":14930.683904336,"data":"  \"by_task\": {\n"}
+,{"stream_name":"stdout","time":14930.683907306,"data":"    \"Disaster Bearing Bodies Recognition\": {\n"}
+,{"stream_name":"stdout","time":14930.68391041,"data":"      \"generated\": 400,\n"}
+,{"stream_name":"stdout","time":14930.683913474,"data":"      \"kept\": 371\n"}
+,{"stream_name":"stdout","time":14930.683916426,"data":"    },\n"}
+,{"stream_name":"stdout","time":14930.683919304,"data":"    \"Building Damage Counting\": {\n"}
+,{"stream_name":"stdout","time":14930.683922436,"data":"      \"generated\": 400,\n"}
+,{"stream_name":"stdout","time":14930.683925309,"data":"      \"kept\": 329\n"}
+,{"stream_name":"stdout","time":14930.683928162,"data":"    },\n"}
+,{"stream_name":"stdout","time":14930.683932264,"data":"    \"Disaster Type Recognition\": {\n"}
+,{"stream_name":"stdout","time":14930.683936517,"data":"      \"generated\": 400,\n"}
+,{"stream_name":"stdout","time":14930.683939449,"data":"      \"kept\": 322\n"}
+,{"stream_name":"stdout","time":14930.683942302,"data":"    },\n"}
+,{"stream_name":"stdout","time":14930.683945194,"data":"    \"Disaster Scene Recognition\": {\n"}
+,{"stream_name":"stdout","time":14930.683948144,"data":"      \"generated\": 400,\n"}
+,{"stream_name":"stdout","time":14930.68395102,"data":"      \"kept\": 385\n"}
+,{"stream_name":"stdout","time":14930.683953921,"data":"    },\n"}
+,{"stream_name":"stdout","time":14930.683957432,"data":"    \"relational reasoning\": {\n"}
+,{"stream_name":"stdout","time":14930.683960583,"data":"      \"generated\": 400,\n"}
+,{"stream_name":"stdout","time":14930.683963575,"data":"      \"kept\": 317\n"}
+,{"stream_name":"stdout","time":14930.683966494,"data":"    }\n"}
+,{"stream_name":"stdout","time":14930.683969456,"data":"  }\n"}
+,{"stream_name":"stdout","time":14930.683972309,"data":"}\n"}
+,{"stream_name":"stdout","time":14931.554274197,"data":"Pushed 1724 checked explanations to AbrarAlam/disasterm3-qwen25vl3b-l2/b6-why-explanations/full/\n"}
+,{"stream_name":"stderr","time":14937.397053836,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":14937.397081494,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":14937.582562062,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":14937.582588274,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":14938.401997975,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":14938.499086225,"data":"[NbConvertApp] Writing 199897 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":14941.004889836,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":14941.671695034,"data":"[NbConvertApp] Writing 517218 bytes to __results__.html\n"}
+]

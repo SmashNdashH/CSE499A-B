@@ -1,0 +1,4 @@
+metric,mean,std,bar,mean_met
+building_iou,0.5427,0.0034,0.47,True
+destroyed_iou,0.3985,0.0093,0.23,True
+miou,0.54,0.003,,

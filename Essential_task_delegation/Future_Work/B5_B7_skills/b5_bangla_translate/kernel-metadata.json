@@ -1,0 +1,24 @@
+{
+  "id": "redwannewaz/b5-bangla-translate-probe",
+  "title": "b5-bangla-translate-probe",
+  "code_file": "b5-bangla-translate-probe.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "machine_shape": "NvidiaTeslaT4",
+  "keywords": [],
+  "dataset_sources": [
+    "redwannewaz/offline-rag-kr2",
+    "redwannewaz/disasteller-offline-ten",
+    "redwannewaz/disasterm3-bench-mirror-v2"
+  ],
+  "kernel_sources": [
+    "redwannewaz/t2-prep-model",
+    "redwannewaz/t2-prep-packages"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

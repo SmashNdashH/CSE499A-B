@@ -1,0 +1,59 @@
+[{"stream_name":"stderr","time":10.717915052,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":10.718049427,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":12.113159164,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.113233165,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.11324016,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.113244421,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.982729253,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.982766868,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.982771994,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.982776259,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.73541777,"data":"⏳ Installing pinned versions:\n"}
+,{"stream_name":"stdout","time":14.735454711,"data":"   segmentation-models-pytorch: not installed → 0.3.4\n"}
+,{"stream_name":"stdout","time":31.614944725,"data":"✓ Dependencies installed (background run) — continuing without restart.\n"}
+,{"stream_name":"stdout","time":34.482717946,"data":"  torch 2.11.0+cpu, python 3.13.18\n"}
+,{"stream_name":"stdout","time":39.398825516,"data":"  [PASS] area_split_checked: all 19 of A3-0's checks passed, including zero overlap between the zones\n"}
+,{"stream_name":"stdout","time":39.398868729,"data":"  [PASS] test_data: 436 held-out photos at 0.5 m, the test zone of zones.csv, classes 0-3\n"}
+,{"stream_name":"stdout","time":49.013358252,"data":"  [PASS] b1_s42_is_chosen_epoch: MD5 44e7c2943718283f3fc21bf16bcb778b: B1_s42 fixed epoch 40 of 40, from its full run\n"}
+,{"stream_name":"stdout","time":49.013408082,"data":"  [PASS] b1_s7_is_chosen_epoch: MD5 b07e93c27846c3b91fad2b9d8b91e01b: B1_s7 fixed epoch 40 of 40, from its full run\n"}
+,{"stream_name":"stdout","time":49.013416187,"data":"  [PASS] b1_s123_is_chosen_epoch: MD5 0fabfb011553fd9213181afb478ec5dc: B1_s123 fixed epoch 40 of 40, from its full run\n"}
+,{"stream_name":"stdout","time":49.013420245,"data":"  [PASS] a2_checkpoint: A2's epoch 38: MD5 704f02d36aaca622f73b04fb83df2950\n"}
+,{"stream_name":"stdout","time":49.013424272,"data":"  [PASS] r9_checkpoint: R9: MD5 06222115c3a7c1a819295b6b20031a69\n"}
+,{"stream_name":"stdout","time":49.415159124,"data":"✓ A3-2: 436 held-out photos; models ['B1_s42', 'B1_s7', 'B1_s123', 'A2', 'R9']; device cpu\n"}
+,{"stream_name":"stdout","time":61.666073364,"data":"✓ Prediction code ready (self-checks passed)\n"}
+,{"stream_name":"stdout","time":62.43092904,"data":"  [PASS] B1_s42_loads: B1_s42 loads into a 3-channel U-Net with every key matched\n"}
+,{"stream_name":"stdout","time":441.341348174,"data":"  [PASS] B1_s7_loads: B1_s7 loads into a 3-channel U-Net with every key matched\n"}
+,{"stream_name":"stdout","time":815.527447616,"data":"  [PASS] B1_s123_loads: B1_s123 loads into a 3-channel U-Net with every key matched\n"}
+,{"stream_name":"stdout","time":1189.290752968,"data":"  [PASS] A2_loads: A2 loads into a 3-channel U-Net with every key matched\n"}
+,{"stream_name":"stdout","time":1561.473576623,"data":"  [PASS] R9_loads: R9 loads into a 3-channel U-Net with every key matched\n"}
+,{"stream_name":"stdout","time":1932.386489361,"data":"  [PASS] same_code_as_a22: A2 on the 46 held-out photos from RescueNet's test split: 92 of 92 photo-mode counts identical to A2-2's; 0.00000% of pixels differ\n"}
+,{"stream_name":"stdout","time":1932.386536316,"data":"✓ 5 models on 436 photos in 31.2 min on cpu\n"}
+,{"stream_name":"stdout","time":1932.456437012,"data":"  model mode  photos   miou  building_iou  destroyed_iou  destroyed_recall  intact_iou  damaged_iou\n"}
+,{"stream_name":"stdout","time":1932.456482026,"data":" B1_s42  std     436 0.5199        0.5137         0.3944            0.5536      0.3242       0.4219\n"}
+,{"stream_name":"stdout","time":1932.456487709,"data":" B1_s42  tta     436 0.5387        0.5396         0.4066            0.5413      0.3350       0.4676\n"}
+,{"stream_name":"stdout","time":1932.456491229,"data":"  B1_s7  std     436 0.5258        0.5249         0.3778            0.5174      0.3222       0.4602\n"}
+,{"stream_name":"stdout","time":1932.456494586,"data":"  B1_s7  tta     436 0.5379        0.5420         0.3883            0.4985      0.3300       0.4854\n"}
+,{"stream_name":"stdout","time":1932.456499141,"data":"B1_s123  std     436 0.5254        0.5300         0.3851            0.5162      0.2998       0.4729\n"}
+,{"stream_name":"stdout","time":1932.456503749,"data":"B1_s123  tta     436 0.5434        0.5464         0.4007            0.5052      0.3314       0.4931\n"}
+,{"stream_name":"stdout","time":1932.456508397,"data":"     A2  std     436 0.6598        0.6439         0.5266            0.7488      0.5216       0.6333\n"}
+,{"stream_name":"stdout","time":1932.456513471,"data":"     A2  tta     436 0.6642        0.6546         0.5400            0.7256      0.5159       0.6406\n"}
+,{"stream_name":"stdout","time":1932.456518714,"data":"     R9  std     436 0.3384        0.2283         0.1412            0.6746      0.2622       0.1629\n"}
+,{"stream_name":"stdout","time":1932.456524298,"data":"     R9  tta     436 0.3500        0.2401         0.1481            0.6729      0.2939       0.1531\n"}
+,{"stream_name":"stdout","time":1932.456528991,"data":"\n"}
+,{"stream_name":"stdout","time":1932.456533727,"data":"3-seed summary (TTA, 0.5 m):\n"}
+,{"stream_name":"stdout","time":1932.456538732,"data":"       metric   mean    std  bar mean_met\n"}
+,{"stream_name":"stdout","time":1932.456543617,"data":" building_iou 0.5427 0.0034 0.47     True\n"}
+,{"stream_name":"stdout","time":1932.456548476,"data":"destroyed_iou 0.3985 0.0093 0.23     True\n"}
+,{"stream_name":"stdout","time":1932.45655323,"data":"         miou 0.5400 0.0030  NaN     None\n"}
+,{"stream_name":"stdout","time":1932.456558464,"data":"\n"}
+,{"stream_name":"stdout","time":1932.456562002,"data":"==\u003e B1 PASSES (all 3 seeds and 3-seed mean clear both bars)\n"}
+,{"stream_name":"stdout","time":1932.456566686,"data":"All 13 checks passed. Wrote ['checks.json', 'config.json', 'confusion_A2_tta.csv', 'confusion_B1_s123_tta.csv', 'confusion_B1_s42_tta.csv', 'confusion_B1_s7_tta.csv', 'confusion_R9_tta.csv', 'per_photo.csv', 'scores.csv', 'three_seed_summary.csv'] (numbers only).\n"}
+,{"stream_name":"stderr","time":1938.370642757,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1938.370732746,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1938.572963237,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1938.573010916,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1939.504798594,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1939.608941964,"data":"[NbConvertApp] Writing 88852 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1942.924565025,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1943.685092874,"data":"[NbConvertApp] Writing 425571 bytes to __results__.html\n"}
+]

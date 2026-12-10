@@ -1,0 +1,275 @@
+[{"stream_name":"stderr","time":7.28398161,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.284023219,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.267817132,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.267851048,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.267854646,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.26785729,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.910036506,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.910067816,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.910072823,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.91007634,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":42.100360747,"data":"Internet is OFF: nothing below can download anything. This is the proof run.\n"}
+,{"stream_name":"stdout","time":46.765765113,"data":"RAG_DIR    /kaggle/input/datasets/redwannewaz/offline-rag-kr2\n"}
+,{"stream_name":"stdout","time":46.765804445,"data":"DT_INPUT   /kaggle/input/datasets/redwannewaz/disasteller-offline-ten\n"}
+,{"stream_name":"stdout","time":46.765810853,"data":"MODEL_DIR  /kaggle/input/notebooks/redwannewaz/t2-prep-model/model\n"}
+,{"stream_name":"stdout","time":46.765815604,"data":"WHEELS_DIR /kaggle/input/notebooks/redwannewaz/t2-prep-packages/wheels\n"}
+,{"stream_name":"stdout","time":46.765819968,"data":"\n"}
+,{"stream_name":"stdout","time":46.765825059,"data":"DisasTeller code: packed 2026-12-07 02:36:06 | git commit da65ddd61 | uncommitted changes: True\n"}
+,{"stream_name":"stdout","time":46.765830271,"data":"Model: AbrarAlam/disasterm3-qwen2.5vl7b-l0s2-mergedFP | commit def8f6c81889ffb68904afdc90c3a1389697d73b\n"}
+,{"stream_name":"stdout","time":73.798872836,"data":"DisasterManagement_teamwork_simulation.py     \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/DisasterManagement_teamwork_simulation.py\n"}
+,{"stream_name":"stdout","time":73.79890681,"data":"Disaster_image/Global_image/2.jpg             \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/Disaster_image/Global_image/2.jpg\n"}
+,{"stream_name":"stdout","time":73.798912701,"data":"Disaster_image/Local_image/Picture1.png       \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/Disaster_image/Local_image/Picture1.png\n"}
+,{"stream_name":"stdout","time":73.798917968,"data":"Disaster_image/Local_image/Picture2.png       \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/Disaster_image/Local_image/Picture2.png\n"}
+,{"stream_name":"stdout","time":73.798923106,"data":"Disaster_image/Local_image/Picture3.png       \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/Disaster_image/Local_image/Picture3.png\n"}
+,{"stream_name":"stdout","time":73.79892834,"data":"Disaster_image/Local_image/Picture4.png       \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/Disaster_image/Local_image/Picture4.png\n"}
+,{"stream_name":"stdout","time":73.79894498,"data":"Disaster_image/Local_image/Picture5.png       \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/Disaster_image/Local_image/Picture5.png\n"}
+,{"stream_name":"stdout","time":73.798949416,"data":"Disaster_image/Local_image/Picture6.png       \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/Disaster_image/Local_image/Picture6.png\n"}
+,{"stream_name":"stdout","time":73.798953623,"data":"c4_scenes/buildings_c4_scenes.sqlite          \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/c4_scenes/buildings_c4_scenes.sqlite\n"}
+,{"stream_name":"stdout","time":73.798957755,"data":"c4_scenes/hotspots_c4_scenes.json             \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/c4_scenes/hotspots_c4_scenes.json\n"}
+,{"stream_name":"stdout","time":73.798961953,"data":"c4_scenes/scenes.json                         \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/c4_scenes/scenes.json\n"}
+,{"stream_name":"stdout","time":73.798966137,"data":"check_run.py                                  \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/check_run.py\n"}
+,{"stream_name":"stdout","time":73.79897027,"data":"disasteller_inputs.py                         \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/disasteller_inputs.py\n"}
+,{"stream_name":"stdout","time":73.798974391,"data":"fixed_flow.py                                 \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/fixed_flow.py\n"}
+,{"stream_name":"stdout","time":73.798979446,"data":"fixed_flow_c4.py                              \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/fixed_flow_c4.py\n"}
+,{"stream_name":"stdout","time":73.798983671,"data":"global_annotation_tool.py                     \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/global_annotation_tool.py\n"}
+,{"stream_name":"stdout","time":73.798987825,"data":"global_img_tool.py                            \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/global_img_tool.py\n"}
+,{"stream_name":"stdout","time":73.798991948,"data":"local_img_tool.py                             \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/local_img_tool.py\n"}
+,{"stream_name":"stdout","time":73.798996011,"data":"local_model.py                                \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/local_model.py\n"}
+,{"stream_name":"stdout","time":73.799000061,"data":"number_check.py                               \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/number_check.py\n"}
+,{"stream_name":"stdout","time":73.799004152,"data":"pdf_search_tool.py                            \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/pdf_search_tool.py\n"}
+,{"stream_name":"stdout","time":73.799008253,"data":"run_with_netlog.py                            \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/run_with_netlog.py\n"}
+,{"stream_name":"stdout","time":73.799012278,"data":"t2b_flow.py                                   \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_flow.py\n"}
+,{"stream_name":"stdout","time":73.799015891,"data":"t2b_scenes/buildings_c4_scenes.sqlite         \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/buildings_c4_scenes.sqlite\n"}
+,{"stream_name":"stdout","time":73.799019736,"data":"t2b_scenes/hotspots_c4_scenes.json            \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/hotspots_c4_scenes.json\n"}
+,{"stream_name":"stdout","time":73.799023541,"data":"t2b_scenes/photos/beriut_explosion_post_16.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/beriut_explosion_post_16.png\n"}
+,{"stream_name":"stdout","time":73.799031301,"data":"t2b_scenes/photos/beriut_explosion_pre_16.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/beriut_explosion_pre_16.png\n"}
+,{"stream_name":"stdout","time":73.799035284,"data":"t2b_scenes/photos/hawaii_wildfire_post_646.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/hawaii_wildfire_post_646.png\n"}
+,{"stream_name":"stdout","time":73.799039088,"data":"t2b_scenes/photos/hawaii_wildfire_pre_646.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/hawaii_wildfire_pre_646.png\n"}
+,{"stream_name":"stdout","time":73.799043268,"data":"t2b_scenes/photos/joplin_tornado_00000147_post_disaster.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/joplin_tornado_00000147_post_disaster.png\n"}
+,{"stream_name":"stdout","time":73.799048713,"data":"t2b_scenes/photos/joplin_tornado_00000147_pre_disaster.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/joplin_tornado_00000147_pre_disaster.png\n"}
+,{"stream_name":"stdout","time":73.799052705,"data":"t2b_scenes/photos/libya_flood_post_90.png     \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/libya_flood_post_90.png\n"}
+,{"stream_name":"stdout","time":73.799056484,"data":"t2b_scenes/photos/libya_flood_pre_90.png      \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/libya_flood_pre_90.png\n"}
+,{"stream_name":"stdout","time":73.799060317,"data":"t2b_scenes/photos/moore_tornado_00000045_post_disaster.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/moore_tornado_00000045_post_disaster.png\n"}
+,{"stream_name":"stdout","time":73.799064351,"data":"t2b_scenes/photos/moore_tornado_00000045_pre_disaster.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/moore_tornado_00000045_pre_disaster.png\n"}
+,{"stream_name":"stdout","time":73.799068263,"data":"t2b_scenes/photos/noto_earthquake_post_162.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/noto_earthquake_post_162.png\n"}
+,{"stream_name":"stdout","time":73.799072076,"data":"t2b_scenes/photos/noto_earthquake_pre_162.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/noto_earthquake_pre_162.png\n"}
+,{"stream_name":"stdout","time":73.799075937,"data":"t2b_scenes/photos/palu_tsunami_00000180_post_disaster.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/palu_tsunami_00000180_post_disaster.png\n"}
+,{"stream_name":"stdout","time":73.79907986,"data":"t2b_scenes/photos/palu_tsunami_00000180_pre_disaster.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/palu_tsunami_00000180_pre_disaster.png\n"}
+,{"stream_name":"stdout","time":73.799083741,"data":"t2b_scenes/photos/santa_rosa_wildfire_00000155_post_disaster.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/santa_rosa_wildfire_00000155_post_disaster.png\n"}
+,{"stream_name":"stdout","time":73.799087731,"data":"t2b_scenes/photos/santa_rosa_wildfire_00000155_pre_disaster.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/santa_rosa_wildfire_00000155_pre_disaster.png\n"}
+,{"stream_name":"stdout","time":73.799091914,"data":"t2b_scenes/photos/turkey_earthquake4_post_327.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/turkey_earthquake4_post_327.png\n"}
+,{"stream_name":"stdout","time":73.79909619,"data":"t2b_scenes/photos/turkey_earthquake4_pre_327.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/turkey_earthquake4_pre_327.png\n"}
+,{"stream_name":"stdout","time":73.799103348,"data":"t2b_scenes/photos/tuscaloosa_tornado_00000037_post_disaster.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/tuscaloosa_tornado_00000037_post_disaster.png\n"}
+,{"stream_name":"stdout","time":73.799107389,"data":"t2b_scenes/photos/tuscaloosa_tornado_00000037_pre_disaster.png \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/tuscaloosa_tornado_00000037_pre_disaster.png\n"}
+,{"stream_name":"stdout","time":73.799111375,"data":"t2b_scenes/pip_constraints.txt                \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/pip_constraints.txt\n"}
+,{"stream_name":"stdout","time":73.79911519,"data":"t2b_scenes/scenes.json                        \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/scenes.json\n"}
+,{"stream_name":"stdout","time":73.799118954,"data":"ten_flow.py                                   \u003c- /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/ten_flow.py\n"}
+,{"stream_name":"stdout","time":73.799122685,"data":"\n"}
+,{"stream_name":"stdout","time":73.799125976,"data":"All 48 files are in /kaggle/working/disasteller, each with the sha256 in the manifest.\n"}
+,{"stream_name":"stdout","time":74.069696846,"data":"before /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/libya_flood_pre_90.png\n"}
+,{"stream_name":"stdout","time":74.069725002,"data":"after  /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/libya_flood_post_90.png\n"}
+,{"stream_name":"stdout","time":74.069730121,"data":"before /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/turkey_earthquake4_pre_327.png\n"}
+,{"stream_name":"stdout","time":74.06973491,"data":"after  /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/turkey_earthquake4_post_327.png\n"}
+,{"stream_name":"stdout","time":74.069739769,"data":"before /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/santa_rosa_wildfire_00000155_pre_disaster.png\n"}
+,{"stream_name":"stdout","time":74.069744446,"data":"after  /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/santa_rosa_wildfire_00000155_post_disaster.png\n"}
+,{"stream_name":"stdout","time":74.069748932,"data":"before /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/joplin_tornado_00000147_pre_disaster.png\n"}
+,{"stream_name":"stdout","time":74.069754075,"data":"after  /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/joplin_tornado_00000147_post_disaster.png\n"}
+,{"stream_name":"stdout","time":74.069758364,"data":"before /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/noto_earthquake_pre_162.png\n"}
+,{"stream_name":"stdout","time":74.069762363,"data":"after  /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/noto_earthquake_post_162.png\n"}
+,{"stream_name":"stdout","time":74.069766491,"data":"before /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/hawaii_wildfire_pre_646.png\n"}
+,{"stream_name":"stdout","time":74.069770587,"data":"after  /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/hawaii_wildfire_post_646.png\n"}
+,{"stream_name":"stdout","time":74.069774631,"data":"before /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/beriut_explosion_pre_16.png\n"}
+,{"stream_name":"stdout","time":74.069778711,"data":"after  /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/beriut_explosion_post_16.png\n"}
+,{"stream_name":"stdout","time":74.069792972,"data":"before /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/palu_tsunami_00000180_pre_disaster.png\n"}
+,{"stream_name":"stdout","time":74.069797312,"data":"after  /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/palu_tsunami_00000180_post_disaster.png\n"}
+,{"stream_name":"stdout","time":74.069801406,"data":"before /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/moore_tornado_00000045_pre_disaster.png\n"}
+,{"stream_name":"stdout","time":74.069806595,"data":"after  /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/moore_tornado_00000045_post_disaster.png\n"}
+,{"stream_name":"stdout","time":74.06981063,"data":"before /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/tuscaloosa_tornado_00000037_pre_disaster.png\n"}
+,{"stream_name":"stdout","time":74.069816701,"data":"after  /kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/tuscaloosa_tornado_00000037_post_disaster.png\n"}
+,{"stream_name":"stdout","time":74.069821054,"data":"run_with_netlog.py (this session's copy) knows the flows 'c4' and 'ten': fixed_flow_c4.py, ten_flow.py\n"}
+,{"stream_name":"stdout","time":74.120622685,"data":"['Tesla T4, 15360 MiB', 'Tesla T4, 15360 MiB']\n"}
+,{"stream_name":"stdout","time":192.430512492,"data":".3 lance-namespace-0.13.0 lance-namespace-urllib3-client-0.13.0 lancedb-0.30.0 lark-1.2.2 llguidance-1.7.6 llvmlite-0.47.0 lm-format-enforcer-0.11.3 loguru-0.7.3 mcp-1.26.0 mistral_common-1.13.1 model-hosting-container-standards-0.1.16 msgspec-0.22.0 numba-0.65.0 nvidia-cuda-nvcc-13.2.86 nvidia-cuda-tileiras-13.2.86 nvidia-cudnn-frontend-1.28.0 nvidia-cutlass-dsl-4.5.2 nvidia-cutlass-dsl-libs-base-4.5.2 nvidia-cutlass-dsl-libs-cu13-4.5.2 nvidia-nvvm-13.2.86 nvtx-0.2.15 onnxruntime-1.31.1 openai-harmony-0.0.8 opentelemetry-exporter-otlp-1.42.1 opentelemetry-exporter-otlp-proto-common-1.42.1 opentelemetry-exporter-otlp-proto-grpc-1.42.1 opentelemetry-exporter-otlp-proto-http-1.42.1 opentelemetry-proto-1.42.1 opentelemetry-semantic-conventions-ai-0.5.1 outlines_core-0.2.14 partial-json-parser-0.2.1.1.post7 pdfminer.six-20260107 pdfplumber-0.11.10 pendulum-3.3.0 portalocker-2.7.0 posthog-5.4.0 prometheus-fastapi-instrumentator-8.1.0 protobuf-6.33.6 pybase64-1.5.1 pycountry-26.2.16 pydantic-2.12.5 pydantic-core-2.41.5 pydantic-extra-types-2.11.1 pydantic-settings-2.10.1 pyelftools-0.33 pypdfium2-5.15.0 pypika-0.51.1 quack-kernels-0.5.0 regex-2026.1.15 rich-14.3.4 rich-toolkit-0.20.6 rignore-0.8.1 setproctitle-1.3.8 setuptools-80.10.2 sse-starlette-3.6.0 supervisor-4.3.0 textual-8.2.8 tilelang-0.1.9 tokenspeed-mla-0.1.2 tokenspeed-triton-3.9.10.post20261028 tomli-2.0.2 tomli-w-1.1.0 torch-c-dlpack-ext-0.1.5 torchcodec-0.17.0 uv-0.11.33 vllm-0.25.1 xgrammar-0.2.3 z3-solver-4.15.4.0\n"}
+,{"stream_name":"stdout","time":192.430575499,"data":"\n"}
+,{"stream_name":"stdout","time":192.430580531,"data":"Installed in 2.0 min: {'vllm': '0.25.1', 'crewai': '1.15.2', 'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'openai': '2.54.0', 'numpy': '2.1.3', 'pillow': '13.0.0'}\n"}
+,{"stream_name":"stdout","time":192.488290787,"data":"Architecture: ['Qwen2_5_VLForConditionalGeneration'] | dtype: float16\n"}
+,{"stream_name":"stdout","time":192.488319275,"data":"Chat template: the model's own, in ['chat_template.jinja']\n"}
+,{"stream_name":"stdout","time":192.688826545,"data":"/usr/local/bin/vllm serve /kaggle/input/notebooks/redwannewaz/t2-prep-model/model --served-model-name disasterm3-7b --host 127.0.0.1 --port 8000 --tensor-parallel-size 2 --dtype half --enforce-eager --max-model-len 32768 --gpu-memory-utilization 0.92 --max-num-seqs 8 --limit-mm-per-prompt {\"image\": 1} --mm-processor-kwargs {\"max_pixels\": 1806336}\n"}
+,{"stream_name":"stdout","time":432.568546609,"data":"[  7.0 min] vLLM is ready\n"}
+,{"stream_name":"stdout","time":432.568604614,"data":"   (Worker_TP0 pid=140) INFO 12-09 18:42:22 [gpu_worker.py:538] Available KV cache memory: 5.29 GiB\n"}
+,{"stream_name":"stdout","time":432.568610784,"data":"   (EngineCore pid=114) INFO 12-09 18:42:22 [kv_cache_utils.py:2146] GPU KV cache size: 198,176 tokens\n"}
+,{"stream_name":"stdout","time":432.568615297,"data":"   (EngineCore pid=114) INFO 12-09 18:42:22 [kv_cache_utils.py:2147] Maximum concurrency for 32,768 tokens per request: 6.05x\n"}
+,{"stream_name":"stdout","time":438.147897382,"data":"Server has: ['disasterm3-7b']\n"}
+,{"stream_name":"stdout","time":445.212130842,"data":"text (7 s): A building damage grade refers to the level of structural damage sustained by a building as a result of an event, such as an earthquake or hurricane.\n"}
+,{"stream_name":"stdout","time":448.74085299,"data":"picture (4 s): The Wajima Drama Memorial Hall has sustained no visible damage as a result of the disaster.\n"}
+,{"stream_name":"stdout","time":448.972355956,"data":"crewai (0 s): OK\n"}
+,{"stream_name":"stdout","time":448.972433371,"data":"fixed flow (0 s): OK\n"}
+,{"stream_name":"stdout","time":483.983911516,"data":"\n"}
+,{"stream_name":"stdout","time":483.983982707,"data":"===== turkey_earthquake4_post_327.png (31.5 s | bn_ratio=99.0%) =====\n"}
+,{"stream_name":"stdout","time":483.983994993,"data":"একীভূত ভূমিকম্প স্থানীয় স্থাপত্য নিরাপত্তা উপলব্ধ করার জন্য, 33% ভবন ধ্বংস হয়েছে, 11% ক্ষতিগ্রস্ত হয়েছে এবং 56% স্থায়ী রয়েছে। সর্বোচ্চ ক্ষতিগ্রস্ত অঞ্চল তিনটি প্রাচীন অঞ্চলে দেখা যায়: (320, 32) উত্তর-পশ্চিমে, (48, 593) পশ্চিমে এবং (991, 32) উত্তর-পূর্বে ফটোর মধ্যে। সুরক্ষিত অঞ্চলগুলি অন্য কোনও অনুমানিক ক্ষতিগ্রস্ত অঞ্চল থেকে উত্তরে 254 পিক্সেল দূরে অবস্থিত, যেমন (917, 923), (821, 807) এবং (722, 694)। সব সংখ্যা, শতাংশ এবং স্থানাঙ্ক (x, y) মডেলের আনুমানিক হিসাব।\n"}
+,{"stream_name":"stdout","time":483.984011147,"data":"Check: {\"scene\": \"turkey_earthquake4_post_327.png\", \"disaster\": \"earthquake\", \"seconds\": 31.5, \"bn_chars\": 201, \"en_chars\": 2, \"bengali_letter_ratio\": 0.9901, \"is_bangla_script\": true, \"numbers_checked\": 10, \"wrong\": 0, \"unsourced\": 0, \"misused\": 0, \"passed\": true, \"flagged\": []}\n"}
+,{"stream_name":"stdout","time":509.494776016,"data":"\n"}
+,{"stream_name":"stdout","time":509.494850132,"data":"===== santa_rosa_wildfire_00000155_post_disaster.png (25.7 s | bn_ratio=98.9%) =====\n"}
+,{"stream_name":"stdout","time":509.49485864,"data":"বাংলা: জ্বালানি বিচ্ছিন্নতার কারণে গুরুত্বপূর্ণ ক্ষতি হয়েছে, যার 67% ক্ষতিগ্রস্ত হয়েছে, 31% অবিচ্ছিন্ন রয়েছে, এবং 2% ক্ষতিগ্রস্ত হয়েছে। সর্বোচ্চ ক্ষতির সমষ্টি দক্ষিণ-পূর্বাঞ্চলের অঞ্চলে, পিক্সেল স্থানাঙ্ক (991, 779) কাছে রয়েছে। সুরক্ষিত অঞ্চলগুলি দক্ষিণ-পশ্চিমে অবস্থিত, যেখানে সব অঞ্চল 251 পিক্সেল দূরে অবস্থিত। সব সংখ্যা, শতাংশ (%) এবং স্থানাঙ্ক (x, y) হুবহু অপরিবর্তিত রাখা হয়েছে।\n"}
+,{"stream_name":"stdout","time":509.494891911,"data":"Check: {\"scene\": \"santa_rosa_wildfire_00000155_post_disaster.png\", \"disaster\": \"wildfire\", \"seconds\": 25.7, \"bn_chars\": 178, \"en_chars\": 2, \"bengali_letter_ratio\": 0.9889, \"is_bangla_script\": true, \"numbers_checked\": 5, \"wrong\": 0, \"unsourced\": 0, \"misused\": 0, \"passed\": true, \"flagged\": []}\n"}
+,{"stream_name":"stdout","time":509.494900078,"data":"\n"}
+,{"stream_name":"stdout","time":509.494904299,"data":"B5 Translate Probe Verdict: {\n"}
+,{"stream_name":"stdout","time":509.494908739,"data":"  \"step\": \"b5_translate_probe\",\n"}
+,{"stream_name":"stdout","time":509.494935911,"data":"  \"total_wrong\": 0,\n"}
+,{"stream_name":"stdout","time":509.494940649,"data":"  \"total_unsourced\": 0,\n"}
+,{"stream_name":"stdout","time":509.494945024,"data":"  \"total_misused\": 0,\n"}
+,{"stream_name":"stdout","time":509.49494946,"data":"  \"all_bangla_script\": true,\n"}
+,{"stream_name":"stdout","time":509.494954052,"data":"  \"passes\": true\n"}
+,{"stream_name":"stdout","time":509.494958595,"data":"}\n"}
+,{"stream_name":"stdout","time":509.681855694,"data":"{\n"}
+,{"stream_name":"stdout","time":509.681888569,"data":"  \"step\": \"b5_translate_probe\",\n"}
+,{"stream_name":"stdout","time":509.681895297,"data":"  \"scenes\": {\n"}
+,{"stream_name":"stdout","time":509.681900514,"data":"    \"turkey_earthquake4_post_327.png\": {\n"}
+,{"stream_name":"stdout","time":509.681905834,"data":"      \"scene\": \"turkey_earthquake4_post_327.png\",\n"}
+,{"stream_name":"stdout","time":509.6819112,"data":"      \"disaster\": \"earthquake\",\n"}
+,{"stream_name":"stdout","time":509.68191661,"data":"      \"seconds\": 31.5,\n"}
+,{"stream_name":"stdout","time":509.681921683,"data":"      \"bn_chars\": 201,\n"}
+,{"stream_name":"stdout","time":509.681926694,"data":"      \"en_chars\": 2,\n"}
+,{"stream_name":"stdout","time":509.681931715,"data":"      \"bengali_letter_ratio\": 0.9901,\n"}
+,{"stream_name":"stdout","time":509.681936849,"data":"      \"is_bangla_script\": true,\n"}
+,{"stream_name":"stdout","time":509.681941889,"data":"      \"numbers_checked\": 10,\n"}
+,{"stream_name":"stdout","time":509.681946927,"data":"      \"wrong\": 0,\n"}
+,{"stream_name":"stdout","time":509.681952614,"data":"      \"unsourced\": 0,\n"}
+,{"stream_name":"stdout","time":509.681957632,"data":"      \"misused\": 0,\n"}
+,{"stream_name":"stdout","time":509.681962589,"data":"      \"passed\": true,\n"}
+,{"stream_name":"stdout","time":509.681967627,"data":"      \"flagged\": []\n"}
+,{"stream_name":"stdout","time":509.681972721,"data":"    },\n"}
+,{"stream_name":"stdout","time":509.681977649,"data":"    \"santa_rosa_wildfire_00000155_post_disaster.png\": {\n"}
+,{"stream_name":"stdout","time":509.681982924,"data":"      \"scene\": \"santa_rosa_wildfire_00000155_post_disaster.png\",\n"}
+,{"stream_name":"stdout","time":509.68198819,"data":"      \"disaster\": \"wildfire\",\n"}
+,{"stream_name":"stdout","time":509.681993264,"data":"      \"seconds\": 25.7,\n"}
+,{"stream_name":"stdout","time":509.681998315,"data":"      \"bn_chars\": 178,\n"}
+,{"stream_name":"stdout","time":509.682003345,"data":"      \"en_chars\": 2,\n"}
+,{"stream_name":"stdout","time":509.682008389,"data":"      \"bengali_letter_ratio\": 0.9889,\n"}
+,{"stream_name":"stdout","time":509.682013442,"data":"      \"is_bangla_script\": true,\n"}
+,{"stream_name":"stdout","time":509.682033152,"data":"      \"numbers_checked\": 5,\n"}
+,{"stream_name":"stdout","time":509.682038521,"data":"      \"wrong\": 0,\n"}
+,{"stream_name":"stdout","time":509.682043369,"data":"      \"unsourced\": 0,\n"}
+,{"stream_name":"stdout","time":509.682048326,"data":"      \"misused\": 0,\n"}
+,{"stream_name":"stdout","time":509.682053286,"data":"      \"passed\": true,\n"}
+,{"stream_name":"stdout","time":509.682058273,"data":"      \"flagged\": []\n"}
+,{"stream_name":"stdout","time":509.682063356,"data":"    }\n"}
+,{"stream_name":"stdout","time":509.682068104,"data":"  },\n"}
+,{"stream_name":"stdout","time":509.682072799,"data":"  \"total_wrong\": 0,\n"}
+,{"stream_name":"stdout","time":509.682077985,"data":"  \"total_unsourced\": 0,\n"}
+,{"stream_name":"stdout","time":509.682082925,"data":"  \"total_misused\": 0,\n"}
+,{"stream_name":"stdout","time":509.682087866,"data":"  \"all_bangla_script\": true,\n"}
+,{"stream_name":"stdout","time":509.682092956,"data":"  \"passes\": true\n"}
+,{"stream_name":"stdout","time":509.682097849,"data":"}\n"}
+,{"stream_name":"stdout","time":511.186341373,"data":"{\n"}
+,{"stream_name":"stdout","time":511.18636962,"data":"  \"internet\": \"off\",\n"}
+,{"stream_name":"stdout","time":511.186374266,"data":"  \"flow\": \"ten\",\n"}
+,{"stream_name":"stdout","time":511.18639424,"data":"  \"scenes\": {\n"}
+,{"stream_name":"stdout","time":511.186397891,"data":"    \"turkey_earthquake4_post_327.png\": {\n"}
+,{"stream_name":"stdout","time":511.186401587,"data":"      \"scene\": \"turkey_earthquake4_post_327.png\",\n"}
+,{"stream_name":"stdout","time":511.186405893,"data":"      \"disaster\": \"earthquake\",\n"}
+,{"stream_name":"stdout","time":511.186410079,"data":"      \"seconds\": 31.5,\n"}
+,{"stream_name":"stdout","time":511.186413925,"data":"      \"bn_chars\": 201,\n"}
+,{"stream_name":"stdout","time":511.186417695,"data":"      \"en_chars\": 2,\n"}
+,{"stream_name":"stdout","time":511.186421643,"data":"      \"bengali_letter_ratio\": 0.9901,\n"}
+,{"stream_name":"stdout","time":511.186425632,"data":"      \"is_bangla_script\": true,\n"}
+,{"stream_name":"stdout","time":511.186429903,"data":"      \"numbers_checked\": 10,\n"}
+,{"stream_name":"stdout","time":511.186434038,"data":"      \"wrong\": 0,\n"}
+,{"stream_name":"stdout","time":511.18643758,"data":"      \"unsourced\": 0,\n"}
+,{"stream_name":"stdout","time":511.186441302,"data":"      \"misused\": 0,\n"}
+,{"stream_name":"stdout","time":511.18644514,"data":"      \"passed\": true,\n"}
+,{"stream_name":"stdout","time":511.186449293,"data":"      \"flagged\": []\n"}
+,{"stream_name":"stdout","time":511.186453197,"data":"    },\n"}
+,{"stream_name":"stdout","time":511.186456872,"data":"    \"santa_rosa_wildfire_00000155_post_disaster.png\": {\n"}
+,{"stream_name":"stdout","time":511.186460359,"data":"      \"scene\": \"santa_rosa_wildfire_00000155_post_disaster.png\",\n"}
+,{"stream_name":"stdout","time":511.18646368,"data":"      \"disaster\": \"wildfire\",\n"}
+,{"stream_name":"stdout","time":511.186467025,"data":"      \"seconds\": 25.7,\n"}
+,{"stream_name":"stdout","time":511.186470434,"data":"      \"bn_chars\": 178,\n"}
+,{"stream_name":"stdout","time":511.18647361,"data":"      \"en_chars\": 2,\n"}
+,{"stream_name":"stdout","time":511.186477224,"data":"      \"bengali_letter_ratio\": 0.9889,\n"}
+,{"stream_name":"stdout","time":511.186481216,"data":"      \"is_bangla_script\": true,\n"}
+,{"stream_name":"stdout","time":511.186488253,"data":"      \"numbers_checked\": 5,\n"}
+,{"stream_name":"stdout","time":511.186509404,"data":"      \"wrong\": 0,\n"}
+,{"stream_name":"stdout","time":511.18652584,"data":"      \"unsourced\": 0,\n"}
+,{"stream_name":"stdout","time":511.18652973,"data":"      \"misused\": 0,\n"}
+,{"stream_name":"stdout","time":511.186533119,"data":"      \"passed\": true,\n"}
+,{"stream_name":"stdout","time":511.186537377,"data":"      \"flagged\": []\n"}
+,{"stream_name":"stdout","time":511.186540874,"data":"    }\n"}
+,{"stream_name":"stdout","time":511.186544355,"data":"  },\n"}
+,{"stream_name":"stdout","time":511.18654767,"data":"  \"minutes\": 8.4,\n"}
+,{"stream_name":"stdout","time":511.186551192,"data":"  \"served_name\": \"disasterm3-7b\",\n"}
+,{"stream_name":"stdout","time":511.186554864,"data":"  \"max_model_len\": 32768,\n"}
+,{"stream_name":"stdout","time":511.186558296,"data":"  \"versions\": {\n"}
+,{"stream_name":"stdout","time":511.186561643,"data":"    \"vllm\": \"0.25.1\",\n"}
+,{"stream_name":"stdout","time":511.186565088,"data":"    \"crewai\": \"1.15.2\",\n"}
+,{"stream_name":"stdout","time":511.186568797,"data":"    \"torch\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":511.186572958,"data":"    \"transformers\": \"5.20.2\",\n"}
+,{"stream_name":"stdout","time":511.18657663,"data":"    \"openai\": \"2.54.0\",\n"}
+,{"stream_name":"stdout","time":511.186580408,"data":"    \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":511.186584214,"data":"    \"pillow\": \"13.0.0\"\n"}
+,{"stream_name":"stdout","time":511.186587727,"data":"  },\n"}
+,{"stream_name":"stdout","time":511.186591002,"data":"  \"model\": \"AbrarAlam/disasterm3-qwen2.5vl7b-l0s2-mergedFP\",\n"}
+,{"stream_name":"stdout","time":511.186594627,"data":"  \"model_commit\": \"def8f6c81889ffb68904afdc90c3a1389697d73b\",\n"}
+,{"stream_name":"stdout","time":511.186598329,"data":"  \"code_packed\": \"2026-12-07 02:36:06\",\n"}
+,{"stream_name":"stdout","time":511.186602005,"data":"  \"code_git_commit\": \"da65ddd61\",\n"}
+,{"stream_name":"stdout","time":511.186605333,"data":"  \"code_uncommitted_changes\": true,\n"}
+,{"stream_name":"stdout","time":511.186608894,"data":"  \"code_files_found_at\": {\n"}
+,{"stream_name":"stdout","time":511.1866135,"data":"    \"DisasterManagement_teamwork_simulation.py\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/DisasterManagement_teamwork_simulation.py\",\n"}
+,{"stream_name":"stdout","time":511.186617654,"data":"    \"Disaster_image/Global_image/2.jpg\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/Disaster_image/Global_image/2.jpg\",\n"}
+,{"stream_name":"stdout","time":511.186621736,"data":"    \"Disaster_image/Local_image/Picture1.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/Disaster_image/Local_image/Picture1.png\",\n"}
+,{"stream_name":"stdout","time":511.18662624,"data":"    \"Disaster_image/Local_image/Picture2.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/Disaster_image/Local_image/Picture2.png\",\n"}
+,{"stream_name":"stdout","time":511.186632952,"data":"    \"Disaster_image/Local_image/Picture3.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/Disaster_image/Local_image/Picture3.png\",\n"}
+,{"stream_name":"stdout","time":511.186637267,"data":"    \"Disaster_image/Local_image/Picture4.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/Disaster_image/Local_image/Picture4.png\",\n"}
+,{"stream_name":"stdout","time":511.186641448,"data":"    \"Disaster_image/Local_image/Picture5.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/Disaster_image/Local_image/Picture5.png\",\n"}
+,{"stream_name":"stdout","time":511.186645154,"data":"    \"Disaster_image/Local_image/Picture6.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/Disaster_image/Local_image/Picture6.png\",\n"}
+,{"stream_name":"stdout","time":511.18665503,"data":"    \"c4_scenes/buildings_c4_scenes.sqlite\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/c4_scenes/buildings_c4_scenes.sqlite\",\n"}
+,{"stream_name":"stdout","time":511.186660141,"data":"    \"c4_scenes/hotspots_c4_scenes.json\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/c4_scenes/hotspots_c4_scenes.json\",\n"}
+,{"stream_name":"stdout","time":511.186663834,"data":"    \"c4_scenes/scenes.json\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/c4_scenes/scenes.json\",\n"}
+,{"stream_name":"stdout","time":511.18666762,"data":"    \"check_run.py\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/check_run.py\",\n"}
+,{"stream_name":"stdout","time":511.186671724,"data":"    \"disasteller_inputs.py\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/disasteller_inputs.py\",\n"}
+,{"stream_name":"stdout","time":511.186676001,"data":"    \"fixed_flow.py\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/fixed_flow.py\",\n"}
+,{"stream_name":"stdout","time":511.18667978,"data":"    \"fixed_flow_c4.py\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/fixed_flow_c4.py\",\n"}
+,{"stream_name":"stdout","time":511.186683682,"data":"    \"global_annotation_tool.py\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/global_annotation_tool.py\",\n"}
+,{"stream_name":"stdout","time":511.186687312,"data":"    \"global_img_tool.py\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/global_img_tool.py\",\n"}
+,{"stream_name":"stdout","time":511.186690836,"data":"    \"local_img_tool.py\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/local_img_tool.py\",\n"}
+,{"stream_name":"stdout","time":511.186694574,"data":"    \"local_model.py\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/local_model.py\",\n"}
+,{"stream_name":"stdout","time":511.186698164,"data":"    \"number_check.py\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/number_check.py\",\n"}
+,{"stream_name":"stdout","time":511.186702378,"data":"    \"pdf_search_tool.py\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/pdf_search_tool.py\",\n"}
+,{"stream_name":"stdout","time":511.186706825,"data":"    \"run_with_netlog.py\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/run_with_netlog.py\",\n"}
+,{"stream_name":"stdout","time":511.186710468,"data":"    \"t2b_flow.py\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_flow.py\",\n"}
+,{"stream_name":"stdout","time":511.186714288,"data":"    \"t2b_scenes/buildings_c4_scenes.sqlite\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/buildings_c4_scenes.sqlite\",\n"}
+,{"stream_name":"stdout","time":511.186719097,"data":"    \"t2b_scenes/hotspots_c4_scenes.json\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/hotspots_c4_scenes.json\",\n"}
+,{"stream_name":"stdout","time":511.186722972,"data":"    \"t2b_scenes/photos/beriut_explosion_post_16.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/beriut_explosion_post_16.png\",\n"}
+,{"stream_name":"stdout","time":511.186727026,"data":"    \"t2b_scenes/photos/beriut_explosion_pre_16.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/beriut_explosion_pre_16.png\",\n"}
+,{"stream_name":"stdout","time":511.186731002,"data":"    \"t2b_scenes/photos/hawaii_wildfire_post_646.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/hawaii_wildfire_post_646.png\",\n"}
+,{"stream_name":"stdout","time":511.186734844,"data":"    \"t2b_scenes/photos/hawaii_wildfire_pre_646.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/hawaii_wildfire_pre_646.png\",\n"}
+,{"stream_name":"stdout","time":511.186744565,"data":"    \"t2b_scenes/photos/joplin_tornado_00000147_post_disaster.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/joplin_tornado_00000147_post_disaster.png\",\n"}
+,{"stream_name":"stdout","time":511.18674954,"data":"    \"t2b_scenes/photos/joplin_tornado_00000147_pre_disaster.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/joplin_tornado_00000147_pre_disaster.png\",\n"}
+,{"stream_name":"stdout","time":511.186754118,"data":"    \"t2b_scenes/photos/libya_flood_post_90.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/libya_flood_post_90.png\",\n"}
+,{"stream_name":"stdout","time":511.186758142,"data":"    \"t2b_scenes/photos/libya_flood_pre_90.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/libya_flood_pre_90.png\",\n"}
+,{"stream_name":"stdout","time":511.186762244,"data":"    \"t2b_scenes/photos/moore_tornado_00000045_post_disaster.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/moore_tornado_00000045_post_disaster.png\",\n"}
+,{"stream_name":"stdout","time":511.186767192,"data":"    \"t2b_scenes/photos/moore_tornado_00000045_pre_disaster.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/moore_tornado_00000045_pre_disaster.png\",\n"}
+,{"stream_name":"stdout","time":511.186771038,"data":"    \"t2b_scenes/photos/noto_earthquake_post_162.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/noto_earthquake_post_162.png\",\n"}
+,{"stream_name":"stdout","time":511.186775662,"data":"    \"t2b_scenes/photos/noto_earthquake_pre_162.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/noto_earthquake_pre_162.png\",\n"}
+,{"stream_name":"stdout","time":511.186779355,"data":"    \"t2b_scenes/photos/palu_tsunami_00000180_post_disaster.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/palu_tsunami_00000180_post_disaster.png\",\n"}
+,{"stream_name":"stdout","time":511.186783452,"data":"    \"t2b_scenes/photos/palu_tsunami_00000180_pre_disaster.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/palu_tsunami_00000180_pre_disaster.png\",\n"}
+,{"stream_name":"stdout","time":511.186787824,"data":"    \"t2b_scenes/photos/santa_rosa_wildfire_00000155_post_disaster.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/santa_rosa_wildfire_00000155_post_disaster.png\",\n"}
+,{"stream_name":"stdout","time":511.186792372,"data":"    \"t2b_scenes/photos/santa_rosa_wildfire_00000155_pre_disaster.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/santa_rosa_wildfire_00000155_pre_disaster.png\",\n"}
+,{"stream_name":"stdout","time":511.186796729,"data":"    \"t2b_scenes/photos/turkey_earthquake4_post_327.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/turkey_earthquake4_post_327.png\",\n"}
+,{"stream_name":"stdout","time":511.186804052,"data":"    \"t2b_scenes/photos/turkey_earthquake4_pre_327.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/turkey_earthquake4_pre_327.png\",\n"}
+,{"stream_name":"stdout","time":511.186808887,"data":"    \"t2b_scenes/photos/tuscaloosa_tornado_00000037_post_disaster.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/tuscaloosa_tornado_00000037_post_disaster.png\",\n"}
+,{"stream_name":"stdout","time":511.18681293,"data":"    \"t2b_scenes/photos/tuscaloosa_tornado_00000037_pre_disaster.png\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/photos/tuscaloosa_tornado_00000037_pre_disaster.png\",\n"}
+,{"stream_name":"stdout","time":511.18682018,"data":"    \"t2b_scenes/pip_constraints.txt\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/pip_constraints.txt\",\n"}
+,{"stream_name":"stdout","time":511.186824692,"data":"    \"t2b_scenes/scenes.json\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/t2b_scenes/scenes.json\",\n"}
+,{"stream_name":"stdout","time":511.186828702,"data":"    \"ten_flow.py\": \"/kaggle/input/datasets/redwannewaz/disasteller-offline-ten/ten_flow.py\"\n"}
+,{"stream_name":"stdout","time":511.186832593,"data":"  }\n"}
+,{"stream_name":"stdout","time":511.186836388,"data":"}\n"}
+,{"stream_name":"stdout","time":511.186840907,"data":"Zip: /kaggle/working/t2_step8_ten_internet_off.zip\n"}
+,{"stream_name":"stderr","time":514.951457878,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":514.951507181,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":515.108833073,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":515.108865753,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":516.066417644,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":516.15759974,"data":"[NbConvertApp] Writing 65437 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":519.06033556,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":519.724170969,"data":"[NbConvertApp] Writing 396740 bytes to __results__.html\n"}
+]

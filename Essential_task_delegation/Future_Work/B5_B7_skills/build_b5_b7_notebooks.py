@@ -43,9 +43,10 @@ ETD = HERE.parent.parent
 CT = ETD / "Champion_Task"
 RAG = ETD / "Offline_RAG_KR2"
 
-ACC2_USER = "abrar2222864642"  # 25.96 GPU h remaining
-ACC3_USER = "redwannewaz"      # 28.86 GPU h remaining
-ACC5_USER = "torshaalam"       # 28.19 GPU h remaining
+ACC1_USER = "abrarmohammedtanzim"  # 43.03 GPU h remaining (owns l2-step1-new-teacher)
+ACC2_USER = "abrar2222864642"      # 25.43 GPU h remaining
+ACC3_USER = "redwannewaz"          # 28.55 GPU h remaining
+ACC5_USER = "torshaalam"           # 24.04 GPU h remaining
 
 
 def _clear_outputs(nb: dict) -> dict:
@@ -216,6 +217,147 @@ print("\\nB5 Probe Verdict:", json.dumps({k: v for k, v in probe_summary.items()
         'print(json.dumps(probe_summary, indent=2, ensure_ascii=False))',
     )
     _validate_notebook_python(nb, "b5-bangla-report-probe")
+    return nb
+
+
+def build_b5_bangla_translate() -> dict:
+    """B5 Step 2 fallback probe: translate checked English overviews into Bengali script and verify."""
+    orig = json.loads((RAG / "t2_step8_ten_scenes_run.ipynb").read_text(encoding="utf-8"))
+    nb = _clear_outputs(orig)
+
+    cell0 = """# Future Work B5 (Step 2): Bangla Translation Probe (7B translates checked English -> Bangla + script & number checks)
+
+In B5 Step 1 (direct Bangla generation), our fine-tuned 7B replied in English (0 wrong numbers, 0 Bengali characters) because L0 step 2 fine-tuned it only on English data.
+Following the pre-registered B5 fallback plan, this offline notebook tests whether the same 7B can translate the checked English overview into Bengali script (বাংলা) with a 1-shot Bangla example, checking BOTH:
+1. Bengali script ratio (`>= 50%` Unicode Bengali letters `U+0980..U+09FF`), AND
+2. `number_check.py` rule version 2 (`0 wrong`, `0 misused`, `0 unsourced` after normalizing Bengali digits).
+
+If this also falls back to English or adds wrong numbers, B5 concludes that the fine-tuned 7B is English-locked and A10's deterministic code-written Bangla summary stays the proven offline Bangla path.
+"""
+    _set_src(nb["cells"][0], cell0)
+
+    probe_cell = """# --- B5 Step 2: Translate checked English overview -> Bangla with 1-shot example + Bengali script & number checks ---
+SMOKE_TEST = False
+PROBE_SCENES = [
+    "turkey_earthquake4_post_327.png",
+    "santa_rosa_wildfire_00000155_post_disaster.png",
+]
+
+os.environ["GUIDELINE_INDEX_DIR"] = RAG_DIR
+os.environ["GUIDELINE_BACKEND"] = "numpy"
+sys.path.insert(0, DT_DIR)
+import fixed_flow_c4 as fc4
+import local_model
+import number_check
+local_model.CALL_LOG = f"{WORK}/bangla_translate_llm_calls.jsonl"
+
+BN_TO_ASCII = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+
+def bengali_letter_ratio(text: str) -> tuple[int, int, float]:
+    bn = sum(1 for ch in text if "\\u0980" <= ch <= "\\u09FF" and ch.isalpha())
+    en = sum(1 for ch in text if ("A" <= ch <= "Z") or ("a" <= ch <= "z"))
+    tot = bn + en
+    return bn, en, round(bn / tot, 4) if tot else 0.0
+
+CHECKED_EN = {
+    "turkey_earthquake4_post_327.png": (
+        "The earthquake caused significant structural damage, with 33% of the buildings destroyed, "
+        "11% damaged, and 56% remaining intact. The highest concentration of damage is observed in three "
+        "distinct zones: near (320, 32) in the north-west, near (48, 593) in the west, and near (991, 32) "
+        "in the north-east of the photo. Safe areas are located at least 254 pixels away from any estimated "
+        "damage, including zones near (917, 923), (821, 807), and (722, 694). All counts and locations are "
+        "model estimates to be verified on the ground."
+    ),
+    "santa_rosa_wildfire_00000155_post_disaster.png": (
+        "The wildfire caused significant destruction, with 67% of the damage patches destroyed, "
+        "31% intact, and 2% damaged. The highest concentration of damage is in the south-eastern region, "
+        "near pixel coordinates (991, 779). Safe areas are located in the south-west, including areas "
+        "at least 251 pixels away from the nearest estimated damage. All counts and locations are "
+        "model estimates to be verified on the ground."
+    ),
+}
+
+TRANSLATE_SYSTEM = "আপনি একজন বাংলা অনুবাদক। শুধুমাত্র বাংলা লিপিতে অনুবাদ লিখবেন, ইংরেজিতে নয়। সব সংখ্যা ও স্থানাঙ্ক (x, y) হুবহু ঠিক রাখবেন।"
+TRANSLATE_PROMPT = \"\"\"নিচের ইংরেজি দুর্যোগ প্রতিবেদনটি শুধুমাত্র বাংলায় (বাংলা লিপিতে) অনুবাদ করুন। সব সংখ্যা, শতাংশ (%) এবং স্থানাঙ্ক (x, y) হুবহু অপরিবর্তিত রাখুন।
+
+উদাহরণ:
+ইংরেজি: 10% of the buildings were destroyed near (100, 200). All counts are model estimates.
+বাংলা: (100, 200) এলাকার কাছে 10% ভবন ধ্বংস হয়েছে। সব সংখ্যা মডেলের আনুমানিক হিসাব।
+
+এখন নিচের অংশটি বাংলায় অনুবাদ করুন (শুধু বাংলা অনুবাদ লিখুন):
+ইংরেজি: {english_text}
+বাংলা:\"\"\"
+
+RESULTS = {}
+probe_summary = {"step": "b5_translate_probe", "scenes": {}, "total_wrong": 0, "total_unsourced": 0, "total_misused": 0, "all_bangla_script": True}
+
+for scene in PROBE_SCENES:
+    assert scene in SCENES, f"Scene {scene} not found in SCENES"
+    info = SCENES[scene]
+    fc4.DB = os.path.join(DT_DIR, "t2b_scenes", "buildings_c4_scenes.sqlite")
+    fc4.HOTSPOTS = os.path.join(DT_DIR, "t2b_scenes", "hotspots_c4_scenes.json")
+    c4_text, counts, spots = fc4.c4_facts(scene, info)
+    facts_block = f"=== Facts: {fc4.FACTS_TITLE} ===\\n{c4_text}"
+
+    t_start = time.time()
+    bn_text = local_model.ask_text(
+        TRANSLATE_SYSTEM,
+        TRANSLATE_PROMPT.format(english_text=CHECKED_EN[scene]),
+        max_tokens=500,
+        report="Bangla_translate_overview.txt",
+        section="Overview_BN_Translate",
+    )
+    elapsed_s = round(time.time() - t_start, 1)
+
+    bn_chars, en_chars, bn_ratio = bengali_letter_ratio(bn_text)
+    normalized = bn_text.translate(BN_TO_ASCII)
+    fact_text, passage_text = number_check.sources_of(facts_block)
+    known = number_check.known(fact_text, passage_text)
+    found = number_check.check(normalized, known, version=2)
+    wrong = [n for n in found if n["verdict"] == "wrong"]
+    unsourced = [n for n in found if n["verdict"] == "unsourced"]
+    misused = [n for n in found if n["verdict"] == "misused"]
+
+    run_dir = f"{WORK}/bangla_translate_{os.path.splitext(scene)[0]}"
+    os.makedirs(run_dir, exist_ok=True)
+    with open(os.path.join(run_dir, "overview_bn_translate.txt"), "w", encoding="utf-8") as fh:
+        fh.write(bn_text + "\\n")
+
+    is_bn = bn_ratio >= 0.50 and bn_chars >= 40
+    if not is_bn:
+        probe_summary["all_bangla_script"] = False
+    rec = {
+        "scene": scene,
+        "disaster": info["disaster"],
+        "seconds": elapsed_s,
+        "bn_chars": bn_chars,
+        "en_chars": en_chars,
+        "bengali_letter_ratio": bn_ratio,
+        "is_bangla_script": is_bn,
+        "numbers_checked": len(found),
+        "wrong": len(wrong),
+        "unsourced": len(unsourced),
+        "misused": len(misused),
+        "passed": is_bn and len(wrong) == 0 and len(misused) == 0 and len(unsourced) == 0,
+        "flagged": [{"token": n["token"], "kind": n["kind"], "verdict": n["verdict"]} for n in found if n["verdict"] != "ok"],
+    }
+    RESULTS[scene] = rec
+    probe_summary["scenes"][scene] = rec
+    probe_summary["total_wrong"] += len(wrong)
+    probe_summary["total_unsourced"] += len(unsourced)
+    probe_summary["total_misused"] += len(misused)
+    print(f"\\n===== {scene} ({elapsed_s} s | bn_ratio={bn_ratio:.1%}) =====")
+    print(bn_text)
+    print("Check:", json.dumps(rec, ensure_ascii=False))
+
+probe_summary["passes"] = bool(probe_summary["all_bangla_script"] and probe_summary["total_wrong"] == 0 and probe_summary["total_misused"] == 0 and probe_summary["total_unsourced"] == 0)
+with open(f"{WORK}/b5_bangla_translate_summary.json", "w", encoding="utf-8") as fh:
+    json.dump(probe_summary, fh, indent=2, ensure_ascii=False)
+print("\\nB5 Translate Probe Verdict:", json.dumps({k: v for k, v in probe_summary.items() if k != "scenes"}, indent=2))
+"""
+    _set_src(nb["cells"][17], probe_cell)
+    _set_src(nb["cells"][19], 'print(json.dumps(probe_summary, indent=2, ensure_ascii=False))')
+    _validate_notebook_python(nb, "b5-bangla-translate-probe")
     return nb
 
 
@@ -582,7 +724,7 @@ Copied unchanged from `Champion_Task/l2-step2-train-3b.ipynb` (`MODE = "c"`), ad
     c2 = "".join(nb["cells"][2]["source"])
     c2 = c2.replace(
         'SMOKE_TEST = False             # True = 16 examples, 2 optimizer steps: memory and time check',
-        'SMOKE_TEST = True              # B6: 16-example smoke test first, then set False\n'
+        'SMOKE_TEST = False             # B6 smoke passed (9 Dec); running FULL session 1 (auto-resumes from HF)\n'
         'B6_WHY_HF_FILE = "b6-why-explanations/full/b6_checked_why_explanations.jsonl"',
     )
     c2 = c2.replace('WORK = Path(f"/kaggle/working/L2S2-{MODE}")', 'WORK = Path("/kaggle/working/B6-train-two-skill")')
@@ -592,6 +734,19 @@ Copied unchanged from `Champion_Task/l2-step2-train-3b.ipynb` (`MODE = "c"`), ad
         '    "b6_why_hf_file": B6_WHY_HF_FILE,',
     )
     c2 = c2.replace('path_in_repo=f"{MODE}/config.json"', 'path_in_repo="b6-two-skill/config.json"')
+    c2 = c2.replace(
+        'from huggingface_hub import HfApi, snapshot_download',
+        'from huggingface_hub import HfApi, hf_hub_download, snapshot_download',
+    )
+    c2 = c2.replace(
+        'base = snapshot_download(CFG["base_model"], token=os.environ["HF_TOKEN"])    # both processes load from this cache',
+        'base = snapshot_download(CFG["base_model"], token=os.environ["HF_TOKEN"])    # both processes load from this cache\n'
+        'why_local = hf_hub_download(CFG["adapter_repo"], B6_WHY_HF_FILE, token=os.environ["HF_TOKEN"])\n'
+        'shutil.copy(why_local, WORK / "b6_checked_why_explanations.jsonl")\n'
+        'CFG["b6_why_local_path"] = str(WORK / "b6_checked_why_explanations.jsonl")\n'
+        '(WORK / "config.json").write_text(json.dumps(CFG, indent=1), encoding="utf-8")\n'
+        'print(f"Downloaded B6 checked explanations to {CFG[\'b6_why_local_path\']}")',
+    )
     token_block = """try:
     from kaggle_secrets import UserSecretsClient
     os.environ["HF_TOKEN"] = UserSecretsClient().get_secret("HF_TOKEN")     # the training processes read it too
@@ -619,16 +774,10 @@ if not os.environ.get("HF_TOKEN"):
     why_inject = anchor + '''
 
 # --- B6 addition: checked "Explain your answer." second-skill examples ---
-why_hits = sorted(glob.glob("/kaggle/input/**/b6_checked_why_explanations.jsonl", recursive=True))
-if not why_hits and CFG.get("b6_why_hf_file"):
-    try:
-        from huggingface_hub import hf_hub_download
-        why_hits = [hf_hub_download(CFG["adapter_repo"], CFG["b6_why_hf_file"], token=os.environ.get("HF_TOKEN"))]
-    except Exception as _exc:
-        log(f"Note: could not download B6 why file from HF ({_exc}); attach b6-gen-why-explanations-7b output.")
+why_path = Path(CFG["b6_why_local_path"]) if CFG.get("b6_why_local_path") else None
 why_rows = []
-if why_hits:
-    for line in Path(why_hits[0]).read_text(encoding="utf-8").splitlines():
+if why_path and os.path.isfile(why_path):
+    for line in why_path.read_text(encoding="utf-8").splitlines():
         if line.strip():
             row = json.loads(line)
             if held_out(eligible_entries[row["entry_idx"]]):
@@ -641,6 +790,7 @@ if why_hits:
                     "task": row["task"] + " (why)", "kind": "why_explain",
                 })
 examples += why_rows
+assert len(why_rows) > 0, "Expected non-empty checked Why? explanations from HF"
 log(f"B6 second-skill Why? examples added: {len(why_rows):,} (0 held-out leaks)")
 '''
     c3 = c3.replace(anchor, why_inject)
@@ -648,6 +798,17 @@ log(f"B6 second-skill Why? examples added: {len(why_rows):,} (0 held-out leaks)"
         'special = [x for x in examples if (MODE == "b" and x["eidx"] in SOFT) or x["kind"] == "options"]',
         'special = [x for x in examples if x["kind"] in ("options", "why_explain")]',
     )
+    old_stop = '        if now - self.start > CFG["time_limit_h"] * 3600 and state.global_step < state.max_steps:\n            log(f"⏰ Time limit after step {state.global_step}: saving, pushing and stopping")\n            control.should_save, control.should_training_stop = True, True'
+    if old_stop in c3:
+        c3 = c3.replace(
+            old_stop,
+            '        stop_flag = torch.tensor([1 if (now - self.start > CFG["time_limit_h"] * 3600 and state.global_step < state.max_steps) else 0], device=f"cuda:{RANK}" if CUDA else "cpu")\n'
+            '        if WORLD > 1 and torch.distributed.is_initialized():\n'
+            '            torch.distributed.broadcast(stop_flag, src=0)\n'
+            '        if int(stop_flag.item()) == 1:\n'
+            '            log(f"Time limit after step {state.global_step}: saving, pushing and stopping")\n'
+            '            control.should_save, control.should_training_stop = True, True',
+        )
     _set_src(nb["cells"][3], c3)
     c4 = "".join(nb["cells"][4]["source"]).replace("L2S2-train.py", "B6-train.py")
     _set_src(nb["cells"][4], c4)
@@ -987,6 +1148,9 @@ _orig_llm_init = LLM.__init__
 def _b7_llm_init(self, hf_id, kind, precision):
     base_kind = "vl" if kind == "vl_b7_gate5" else kind
     _orig_llm_init(self, hf_id, base_kind, precision)
+    for _m in self.model.modules():
+        if hasattr(_m, "compute_type_is_set"):
+            _m.compute_type_is_set = True
     self.use_b7_gate5 = (kind == "vl_b7_gate5")
     if self.use_b7_gate5:
         local = snapshot_download(B7_ADAPTER_REPO, allow_patterns=[f"{B7_ADAPTER_SUBDIR}/*"], token=hf_token())
@@ -1101,6 +1265,24 @@ def main() -> None:
     )
 
     write_kernel(
+        folder=HERE / "b5_bangla_translate",
+        user=ACC3_USER,
+        slug="b5-bangla-translate-probe",
+        title="b5-bangla-translate-probe",
+        nb=build_b5_bangla_translate(),
+        enable_internet=False,
+        dataset_sources=[
+            "redwannewaz/offline-rag-kr2",
+            "redwannewaz/disasteller-offline-ten",
+            "redwannewaz/disasterm3-bench-mirror-v2",
+        ],
+        kernel_sources=[
+            "redwannewaz/t2-prep-model",
+            "redwannewaz/t2-prep-packages",
+        ],
+    )
+
+    write_kernel(
         folder=HERE / "b6_gen_7b",
         user=ACC5_USER,
         slug="b6-gen-why-explanations-7b",
@@ -1116,18 +1298,17 @@ def main() -> None:
 
     write_kernel(
         folder=HERE / "b6_train_3b",
-        user=ACC5_USER,
+        user=ACC1_USER,
         slug="b6-train-3b-two-skill",
-        title="B6 Train 3B with Why Explanations as Second Skill",
+        title="b6-train-3b-two-skill",
         nb=build_b6_train_3b(),
         enable_internet=True,
         dataset_sources=[
             "abrarmohammedtanzim/disasterm3-mirror",
-            f"{ACC5_USER}/l2-hf-write-token",
+            f"{ACC1_USER}/l2-hf-write-token",
         ],
         kernel_sources=[
-            f"{ACC5_USER}/b6-gen-why-explanations-7b",
-            "abrarmohammedtanzim/l2-step1-new-teacher",
+            f"{ACC1_USER}/l2-step1-new-teacher",
             "abrar2222864642/l2-step1c-options-rerun",
         ],
     )

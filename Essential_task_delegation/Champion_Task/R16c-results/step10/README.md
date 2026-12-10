@@ -5,7 +5,7 @@
 ## What, and why
 
 - **What:** no training. Step 9's three ResNet-50 graders grade each building's crop in the 8 flips and turns, and the 8 answers are averaged; the label biases are picked again on step 9's held-out buildings. Notebook: [r16c-step10-grading-tta.ipynb](../../r16c-step10-grading-tta.ipynb); executed copy and Kaggle log here.
-- **Why:** grading is the map's weak part (a perfect grader would reach 0.614 on validation). The U-Net gains a little from the same trick, so the graders might too.
+- **Why:** grading is the map's weak part (on the test pairs a perfect grader on SAM 3's outlines would lift the hybrid map to 0.544; corrected 10 Dec from a 0.614 ceiling measured on all 645 validation pairs, leaks included, which isn't comparable with E9). The U-Net gains a little from the same trick, so the graders might too.
 
 ## What happened on Kaggle
 

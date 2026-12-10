@@ -8,7 +8,7 @@ Changes made in the copies ONLY:
 3. Steady epoch selection rule: fixed final epoch (epoch 40 on full runs, matching D4 E-protocol)
    instead of noisy max min(building/0.47, destroyed/0.23).
 4. Three seeds: 42, 7, and 123, each writing to its own output directory (B1-finetune-s{seed}).
-5. Private Hugging Face checkpoint backup BEFORE scoring (AbrarAlam/aftermap-b1-drone-private,
+5. Private Hugging Face checkpoint backup BEFORE scoring (AbrarAlam/disasterm3-qwen25vl3b-l2, folder b1-drone-private/,
    private=True so RescueNet-trained weights never go public; gracefully skips if no HF_TOKEN).
 6. Copied test notebook scoring all 3 B1 seeds (s42, s7, s123) plus A2 and R9 references on the
    exact same 436 held-out north-west photos and checking both per-seed and 3-seed-mean bars.

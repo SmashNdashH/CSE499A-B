@@ -1,0 +1,5 @@
+,predicted Background,predicted Intact,predicted Damaged,predicted Destroyed
+true Background,7689392,12149,64071,91783
+true Intact,20332,51691,45356,5320
+true Damaged,56023,21774,185894,6505
+true Destroyed,179602,0,3334,181865

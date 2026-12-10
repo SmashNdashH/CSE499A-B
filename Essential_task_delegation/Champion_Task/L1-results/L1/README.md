@@ -17,4 +17,4 @@ INT8 counts as usable if Destroyed IoU drops by less than 0.01 against PyTorch F
 
 ![Side by side](side_by_side.png)
 
-Files: `edge_benchmark.csv`, the three `.onnx` models, `config.json`.
+Files: `edge_benchmark.csv`, the three `.onnx` models, `config.json`, and `l1-edge-benchmark.ipynb`, the executed notebook with every cell's output (fetched from the Kaggle run on 10 Dec, audit fix C6; the copy in `Champion_Task/` stops after Cell 4).

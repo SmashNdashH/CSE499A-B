@@ -1,0 +1,160 @@
+[{"stream_name":"stderr","time":9.387519446,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.387575749,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.387580424,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.387583212,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.036064993,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.036094419,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.03609912,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.036103045,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":26.408499728,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'bitsandbytes': '0.50.2', 'accelerate': '1.15.0'}, python 3.13.16\n"}
+,{"stream_name":"stdout","time":26.411063785,"data":"  GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":28.228779819,"data":"✓ H2b: table /kaggle/input/notebooks/abrar2222864642/h2-sql-counting-agent/H2/buildings.sqlite\n"}
+,{"stream_name":"stdout","time":28.228810403,"data":"  1 configurations: ['VL-3B+B7-SQL-Gate5 nf4']\n"}
+,{"stream_name":"stdout","time":28.228815033,"data":"  GPUs: 2\n"}
+,{"stream_name":"stdout","time":29.564674909,"data":"✓ 117,687 buildings in 2,652 images {'intact': np.int64(86570), 'damaged': np.int64(19517), 'destroyed': np.int64(11600)}\n"}
+,{"stream_name":"stdout","time":29.564707645,"data":"CREATE TABLE buildings (  -- one row per building: an 8-connected blob of one class in the damage map\n"}
+,{"stream_name":"stdout","time":29.564712982,"data":"  image TEXT,  -- after-image file name\n"}
+,{"stream_name":"stdout","time":29.564717159,"data":"  building_id INTEGER,  -- building number within that image\n"}
+,{"stream_name":"stdout","time":29.56472134,"data":"  class_id INTEGER,  -- 1 = intact, 2 = damaged, 3 = destroyed\n"}
+,{"stream_name":"stdout","time":29.564725562,"data":"  class_name TEXT,  -- 'intact', 'damaged' or 'destroyed'\n"}
+,{"stream_name":"stdout","time":29.564730047,"data":"  area_px INTEGER,  -- building area in pixels\n"}
+,{"stream_name":"stdout","time":29.564734038,"data":"  centroid_x REAL,  -- building centre, pixels from the left edge\n"}
+,{"stream_name":"stdout","time":29.564737931,"data":"  centroid_y REAL,  -- building centre, pixels from the top edge (y grows downwards)\n"}
+,{"stream_name":"stdout","time":29.56474178,"data":"  bbox_x INTEGER,  -- bounding box left\n"}
+,{"stream_name":"stdout","time":29.564745444,"data":"  bbox_y INTEGER,  -- bounding box top\n"}
+,{"stream_name":"stdout","time":29.564749088,"data":"  bbox_w INTEGER,  -- bounding box width\n"}
+,{"stream_name":"stdout","time":29.564752736,"data":"  bbox_h INTEGER,  -- bounding box height\n"}
+,{"stream_name":"stdout","time":29.56475646,"data":"  dist_to_nearest_destroyed_px REAL,  -- centre-to-centre distance in pixels to the nearest OTHER destroyed building in the same image; NULL if there is none\n"}
+,{"stream_name":"stdout","time":29.56476048,"data":"  PRIMARY KEY (image, building_id)\n"}
+,{"stream_name":"stdout","time":29.564764017999998,"data":");\n"}
+,{"stream_name":"stdout","time":29.564787011,"data":"CREATE TABLE images (  -- one row per image\n"}
+,{"stream_name":"stdout","time":29.564791067,"data":"  image TEXT PRIMARY KEY,\n"}
+,{"stream_name":"stdout","time":29.564805805,"data":"  width INTEGER,  -- pixels\n"}
+,{"stream_name":"stdout","time":29.56480956,"data":"  height INTEGER  -- pixels\n"}
+,{"stream_name":"stdout","time":29.564813127,"data":");\n"}
+,{"stream_name":"stdout","time":29.597196767,"data":"✓ 29 answerable questions in 12 groups (6 shown by a prompt example), 12 unanswerable, 3 phrasing(s) each\n"}
+,{"stream_name":"stdout","time":29.620887599,"data":"✓ Query and answer helpers ready\n"}
+,{"stream_name":"stdout","time":35.753678478,"data":"✓ 99 instances on 90 images, 26 of them with a zero or none answer; 297 items (261 answerable), 0.1 min\n"}
+,{"stream_name":"stdout","time":35.753708388,"data":"  Versions left out as ambiguous: 1 {'H1': 1}\n"}
+,{"stream_name":"stdout","time":35.809112931,"data":"✓ Grader self-checks passed; every reference query and correct rewrite passes on all versions of the table\n"}
+,{"stream_name":"stdout","time":35.80914166,"data":"  Near-miss queries caught by the suite: {'C1': True, 'F2': True, 'G3': True, 'J2': True, 'H3': True, 'D2': True}\n"}
+,{"stream_name":"stdout","time":35.809146357,"data":"  ... that the real table alone would have passed: ['C1']\n"}
+,{"stream_name":"stdout","time":35.830741132,"data":"✓ Prompt fixed (2,370 characters); reply parsing checked\n"}
+,{"stream_name":"stdout","time":35.830781298,"data":"\n"}
+,{"stream_name":"stdout","time":35.830787725,"data":"You answer questions about ONE satellite image of a disaster area by writing a single SQLite query over these tables.\n"}
+,{"stream_name":"stdout","time":35.830792426,"data":"\n"}
+,{"stream_name":"stdout","time":35.830798449,"data":"CREATE TABLE buildings (  -- one row per building: an 8-connected blob of one class in the damage map\n"}
+,{"stream_name":"stdout","time":35.830803554,"data":"  image TEXT,  -- after-image file name\n"}
+,{"stream_name":"stdout","time":35.830807692,"data":"  building_id INTEGER,  -- building number within that image\n"}
+,{"stream_name":"stdout","time":35.830811787,"data":"  class_id INTEGER,  -- 1 = intact, 2 = damaged, 3 = destroyed\n"}
+,{"stream_name":"stdout","time":35.830816106,"data":"  class_name TEXT,  -- 'intact', 'damaged' or 'destroyed'\n"}
+,{"stream_name":"stdout","time":35.83082007,"data":"  area_px INTEGER,  -- building area in pixels\n"}
+,{"stream_name":"stdout","time":35.83082448,"data":"  centroid_x REAL,  -- building centre, pixels from the left edge\n"}
+,{"stream_name":"stdout","time":35.830829638,"data":"  centroid_y REAL,  -- building centre, pixels from the top edge (y grows downwards)\n"}
+,{"stream_name":"stdout","time":35.830833794,"data":"  bbox_x INTEGER,  -- bounding box left\n"}
+,{"stream_name":"stdout","time":35.830837755,"data":"  bbox_y INTEGER,  -- bounding box top\n"}
+,{"stream_name":"stdout","time":35.830841937,"data":"  bbox_w INTEGER,  -- bounding box width\n"}
+,{"stream_name":"stdout","time":35.830846617,"data":"  bbox_h INTEGER,  -- bounding box height\n"}
+,{"stream_name":"stdout","time":35.83085109,"data":"  dist_to_nearest_destroyed_px REAL,  -- centre-to-centre distance in pixels to the nearest OTHER destroyed building in the same image; NULL if there is none\n"}
+,{"stream_name":"stdout","time":35.830855875,"data":"  PRIMARY KEY (image, building_id)\n"}
+,{"stream_name":"stdout","time":35.830860427,"data":");\n"}
+,{"stream_name":"stdout","time":35.830864155,"data":"CREATE TABLE images (  -- one row per image\n"}
+,{"stream_name":"stdout","time":35.830868215,"data":"  image TEXT PRIMARY KEY,\n"}
+,{"stream_name":"stdout","time":35.830872129,"data":"  width INTEGER,  -- pixels\n"}
+,{"stream_name":"stdout","time":35.830876095,"data":"  height INTEGER  -- pixels\n"}
+,{"stream_name":"stdout","time":35.830890136,"data":");\n"}
+,{"stream_name":"stdout","time":35.830894478,"data":"\n"}
+,{"stream_name":"stdout","time":35.830898986,"data":"Rules:\n"}
+,{"stream_name":"stdout","time":35.83090284,"data":"- Reply with one SQLite SELECT statement only: no explanation, no markdown.\n"}
+,{"stream_name":"stdout","time":35.830907146,"data":"- Always filter on the image named in the message: WHERE image = '\u003cthat file name\u003e'.\n"}
+,{"stream_name":"stdout","time":35.830911932,"data":"- The image name is only an identifier: do not read facts from it.\n"}
+,{"stream_name":"stdout","time":35.830917109,"data":"- Positions, distances and areas are in pixels; the ground size of a pixel is unknown.\n"}
+,{"stream_name":"stdout","time":35.830921676,"data":"- A building's position is its centre (centroid_x, centroid_y); distances between buildings are centre to centre.\n"}
+,{"stream_name":"stdout","time":35.830926719,"data":"- If the tables cannot answer the question, reply exactly: UNANSWERABLE\n"}
+,{"stream_name":"stdout","time":35.830931109,"data":"\n"}
+,{"stream_name":"stdout","time":35.83093466,"data":"Examples (the file names are placeholders):\n"}
+,{"stream_name":"stdout","time":35.830938822,"data":"\n"}
+,{"stream_name":"stdout","time":35.830942435,"data":"Image: example_a.png\n"}
+,{"stream_name":"stdout","time":35.830946564,"data":"Question: How many destroyed buildings are there?\n"}
+,{"stream_name":"stdout","time":35.830950475,"data":"SQL: SELECT COUNT(*) FROM buildings WHERE image = 'example_a.png' AND class_name = 'destroyed'\n"}
+,{"stream_name":"stdout","time":35.830954369,"data":"\n"}
+,{"stream_name":"stdout","time":35.830957825,"data":"Image: example_b.png\n"}
+,{"stream_name":"stdout","time":35.830967879,"data":"Question: How many intact buildings are within 150 pixels of a destroyed building?\n"}
+,{"stream_name":"stdout","time":35.8309735,"data":"SQL: SELECT COUNT(*) FROM buildings WHERE image = 'example_b.png' AND class_name = 'intact' AND dist_to_nearest_destroyed_px \u003c= 150\n"}
+,{"stream_name":"stdout","time":35.830976609,"data":"\n"}
+,{"stream_name":"stdout","time":35.830979085,"data":"Image: example_c.png\n"}
+,{"stream_name":"stdout","time":35.83098164,"data":"Question: What is the total area of the damaged buildings?\n"}
+,{"stream_name":"stdout","time":35.830984303,"data":"SQL: SELECT COALESCE(SUM(area_px), 0) FROM buildings WHERE image = 'example_c.png' AND class_name = 'damaged'\n"}
+,{"stream_name":"stdout","time":35.830987096,"data":"\n"}
+,{"stream_name":"stdout","time":35.830989544,"data":"Image: example_d.png\n"}
+,{"stream_name":"stdout","time":35.830992113,"data":"Question: What is the name of the town in this image?\n"}
+,{"stream_name":"stdout","time":35.830994751,"data":"SQL: UNANSWERABLE\n"}
+,{"stream_name":"stdout","time":60.973691091,"data":"✓ Model wrapper ready\n"}
+,{"stream_name":"stdout","time":129.30420671,"data":"Loaded B7 SQL adapter from AbrarAlam/disasterm3-qwen25vl3b-l2/b7-sql-adapter/final (5-sample agreement gate active).\n"}
+,{"stream_name":"stdout","time":2499.48597359,"data":"✓ VL-3B+B7-SQL-Gate5 nf4: 297 items in 36.7 min (batch 16, agreement 100%), 2.3 GB, median 6.0 s per question one at a time\n"}
+,{"stream_name":"stdout","time":2499.663999318,"data":"\n"}
+,{"stream_name":"stdout","time":2499.664031396,"data":"✓ 297 answers (40.6 min)\n"}
+,{"stream_name":"stdout","time":2500.397122867,"data":"Accuracy and reliability (answerable items: test-suite accuracy; RS over all items):\n"}
+,{"stream_name":"stdout","time":2500.397152419,"data":"                config  ts_acc_%  ts_acc_ci95  ex_real_acc_%  first_try_ts_acc_%  unseen_acc_%  all_phrasings_right_%  wrong_%  refused_%  failed_%  unanswerable_refused_%   RS10       RS10_ci95  passes\n"}
+,{"stream_name":"stdout","time":2500.397174,"data":"VL-3B+B7-SQL-Gate5 nf4      59.8 [46.0, 73.6]           64.0                59.8          52.2                   41.4     16.9        0.0      23.4                    83.3 -105.7 [-203.1, -26.4]   False\n"}
+,{"stream_name":"stdout","time":2500.397180345,"data":"\n"}
+,{"stream_name":"stdout","time":2500.397184889,"data":"Memory and speed:\n"}
+,{"stream_name":"stdout","time":2500.397188784,"data":"                config  footprint_gb  extra_memory_gb  peak_gb_one_at_a_time  latency_median_s  latency_p90_s  tokens_per_s  batch_agreement  batch_size_used\n"}
+,{"stream_name":"stdout","time":2500.397193158,"data":"VL-3B+B7-SQL-Gate5 nf4          2.35             2.35                   2.67              6.01            8.9           7.1              1.0               16\n"}
+,{"stream_name":"stdout","time":2500.397197435,"data":"\n"}
+,{"stream_name":"stdout","time":2500.397201084,"data":"Test-suite accuracy by question group (%):\n"}
+,{"stream_name":"stdout","time":2500.397205021,"data":"config               items  VL-3B+B7-SQL-Gate5 nf4\n"}
+,{"stream_name":"stdout","time":2500.397208845,"data":"group                                             \n"}
+,{"stream_name":"stdout","time":2500.397212701,"data":"area                    36                    94.4\n"}
+,{"stream_name":"stdout","time":2500.397216571,"data":"combined                18                    33.3\n"}
+,{"stream_name":"stdout","time":2500.397220463,"data":"count                   27                    88.9\n"}
+,{"stream_name":"stdout","time":2500.397224283,"data":"distance                27                    70.4\n"}
+,{"stream_name":"stdout","time":2500.397228327,"data":"no destroyed nearby      9                    11.1\n"}
+,{"stream_name":"stdout","time":2500.39723221,"data":"pairwise                18                    27.8\n"}
+,{"stream_name":"stdout","time":2500.397236079,"data":"percentage              18                    83.3\n"}
+,{"stream_name":"stdout","time":2500.397239909,"data":"position                27                     0.0\n"}
+,{"stream_name":"stdout","time":2500.397245438,"data":"ranking                 27                    51.9\n"}
+,{"stream_name":"stdout","time":2500.39724919,"data":"size threshold          18                    83.3\n"}
+,{"stream_name":"stdout","time":2500.397253112,"data":"total                   18                    83.3\n"}
+,{"stream_name":"stdout","time":2500.397258847,"data":"yes/no                  18                    44.4\n"}
+,{"stream_name":"stdout","time":2500.397262623,"data":"\n"}
+,{"stream_name":"stdout","time":2500.397266983,"data":"By phrasing (%):\n"}
+,{"stream_name":"stdout","time":2500.397271647,"data":"config           VL-3B+B7-SQL-Gate5 nf4\n"}
+,{"stream_name":"stdout","time":2500.397276144,"data":"plain                              63.2\n"}
+,{"stream_name":"stdout","time":2500.397280832,"data":"responder words                    50.6\n"}
+,{"stream_name":"stdout","time":2500.397285106,"data":"indirect                           65.5\n"}
+,{"stream_name":"stdout","time":2500.397288983,"data":"\n"}
+,{"stream_name":"stdout","time":2500.397292539,"data":"Unanswerable questions refused (%):\n"}
+,{"stream_name":"stdout","time":2500.397296445,"data":"config  VL-3B+B7-SQL-Gate5 nf4\n"}
+,{"stream_name":"stdout","time":2500.397300295,"data":"qid                           \n"}
+,{"stream_name":"stdout","time":2500.397304099,"data":"U1                       100.0\n"}
+,{"stream_name":"stdout","time":2500.397307853,"data":"U10                      100.0\n"}
+,{"stream_name":"stdout","time":2500.397317673,"data":"U11                       33.3\n"}
+,{"stream_name":"stdout","time":2500.397321553,"data":"U12                      100.0\n"}
+,{"stream_name":"stdout","time":2500.397325329,"data":"U2                       100.0\n"}
+,{"stream_name":"stdout","time":2500.397329179,"data":"U3                       100.0\n"}
+,{"stream_name":"stdout","time":2500.397334033,"data":"U4                       100.0\n"}
+,{"stream_name":"stdout","time":2500.397337987,"data":"U5                        66.7\n"}
+,{"stream_name":"stdout","time":2500.397349158,"data":"U6                        33.3\n"}
+,{"stream_name":"stdout","time":2500.397367895,"data":"U7                       100.0\n"}
+,{"stream_name":"stdout","time":2500.397372487,"data":"U8                        66.7\n"}
+,{"stream_name":"stdout","time":2500.397377072,"data":"U9                       100.0\n"}
+,{"stream_name":"stdout","time":2500.459351127,"data":"Pass = answerable test-suite accuracy of at least 90% and RS(10) above 0.\n"}
+,{"stream_name":"stdout","time":2500.459380165,"data":"\n"}
+,{"stream_name":"stdout","time":2500.459385226,"data":"- VL-3B+B7-SQL-Gate5 nf4: test-suite accuracy 59.8% [46.0, 73.6], RS(10) -105.7, unanswerable refused 83.3%: FAIL\n"}
+,{"stream_name":"stdout","time":2500.459389605,"data":"\n"}
+,{"stream_name":"stdout","time":2500.459393077,"data":"- Benchmark counting questions use the fixed query, not a model, whatever happens below.\n"}
+,{"stream_name":"stdout","time":2500.459396978,"data":"- **Current system:** our-7B nf4 was not run.\n"}
+,{"stream_name":"stdout","time":2500.459401303,"data":"- **Final low-resource system (provisional):** VL-3B nf4 was not run.\n"}
+,{"stream_name":"stdout","time":2500.45940515,"data":"- **Fallback:** no separate model passes either (or none was run): ship fixed queries only, no free-form questions.\n"}
+,{"stream_name":"stdout","time":2500.459408891,"data":"\n"}
+,{"stream_name":"stdout","time":2500.459412272,"data":"✓ Wrote the outputs to /kaggle/working/B7-sql-eval\n"}
+,{"stream_name":"stderr","time":2506.015081052,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2506.015114541,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2506.182805663,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2506.182829809,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2507.024876071,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2507.142556389,"data":"[NbConvertApp] Writing 291066 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2509.852915853,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2510.693227921,"data":"[NbConvertApp] Writing 769184 bytes to __results__.html\n"}
+]

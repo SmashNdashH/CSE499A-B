@@ -27,7 +27,7 @@ Derived purely from saved validation logs (`Tamanna_task_2/Plan_4/results/TaskA3
   - **Per seed (42, 7, 123):** building IoU >= **0.47** AND destroyed IoU >= **0.23**.
   - **3-seed mean:** building IoU >= **0.47** AND destroyed IoU >= **0.23**.
 - **Expected before the run:** all three seeds pass both bars (building IoU 0.50 to 0.58, destroyed IoU 0.35 to 0.45), closing the seed-7 epoch-1 failure.
-- **RescueNet privacy rule:** all trained weights stay strictly private (private Kaggle outputs + private HF repo `AbrarAlam/aftermap-b1-drone-private`); only numbers are ever shared.
+- **RescueNet privacy rule:** all trained weights stay strictly private (private Kaggle outputs + the private HF repo `AbrarAlam/disasterm3-qwen25vl3b-l2`, folder `b1-drone-private/`, as the run logs show; this README first named a separate repo, `aftermap-b1-drone-private`, that the runs never used; corrected 10 Dec); only numbers are ever shared.
 
 ## Account assignment & GPU budget
 
@@ -40,7 +40,7 @@ Derived purely from saved validation logs (`Tamanna_task_2/Plan_4/results/TaskA3
    Push `b1_s42/` on `acc4` (`tamannamou123`). Confirm all 5 checks pass, 1 epoch runs in ~1 min, and `B1-finetune-s42/choice.json` writes cleanly.
 2. **Full 40-epoch runs for seeds 42, 7, and 123 (~0.73 GPU h each):**
    Set `SMOKE_TEST = False` in `b1_s42/b1-s42-finetune-r9-area.ipynb`, `b1_s7/b1-s7-finetune-r9-area.ipynb`, and `b1_s123/b1-s123-finetune-r9-area.ipynb`, and push each on `acc4`.
-   Each notebook saves `b1_s{seed}_epoch40.pth` and backs up weights + logs to private Hugging Face repo `AbrarAlam/aftermap-b1-drone-private` (when `HF_TOKEN` is attached) BEFORE any test scoring.
+   Each notebook saves `b1_s{seed}_epoch40.pth` and backs up weights + logs to the private Hugging Face repo `AbrarAlam/disasterm3-qwen25vl3b-l2`, folder `b1-drone-private/` (when `HF_TOKEN` is attached), BEFORE any test scoring.
 3. **Held-out 3-seed test (CPU, once, ~25 min):**
    Once all three training kernels succeed, push `b1_test/` (`b1-test-area-3seeds.ipynb`, `enable_gpu: false`) on `acc4`.
 4. **Verify outputs:**

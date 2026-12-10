@@ -1,0 +1,73 @@
+{
+  "task": "Future Work B1 test (3 seeds, fixed epoch 40, 436 unseen photos)",
+  "smoke_test": false,
+  "photos": 436,
+  "checkpoints": {
+    "B1_s42": {
+      "path": "/kaggle/input/notebooks/tamannamou123/b1-drone-map-fine-tune-seed-42-fixed-epoch-40/B1-finetune-s42/b1_s42_epoch40.pth",
+      "md5": "44e7c2943718283f3fc21bf16bcb778b"
+    },
+    "B1_s7": {
+      "path": "/kaggle/input/notebooks/tamannamou123/b1-drone-map-fine-tune-seed-7-fixed-epoch-40/B1-finetune-s7/b1_s7_epoch40.pth",
+      "md5": "b07e93c27846c3b91fad2b9d8b91e01b"
+    },
+    "B1_s123": {
+      "path": "/kaggle/input/notebooks/tamannamou123/b1-s123-finetune-r9-area/B1-finetune-s123/b1_s123_epoch40.pth",
+      "md5": "0fabfb011553fd9213181afb478ec5dc"
+    },
+    "A2": {
+      "path": "/kaggle/input/notebooks/tamannamou123/taska-a2-1-finetune-r9/TaskA2-finetune/a2_chosen.pth",
+      "md5": "704f02d36aaca622f73b04fb83df2950"
+    },
+    "R9": {
+      "path": "/kaggle/input/datasets/abrarmohammedtanzim/disasterm3-r11-r9-checkpoints/R9/final_model.pth",
+      "md5": "06222115c3a7c1a819295b6b20031a69"
+    }
+  },
+  "device": "cpu",
+  "minutes": 31.2,
+  "scale_m_per_px": 0.5,
+  "rule": {
+    "building_iou": 0.47,
+    "destroyed_iou": 0.23
+  },
+  "per_seed": {
+    "B1_s42": {
+      "building_iou": 0.5396,
+      "destroyed_iou": 0.4066,
+      "miou": 0.5387,
+      "building_met": true,
+      "destroyed_met": true,
+      "passes": true
+    },
+    "B1_s7": {
+      "building_iou": 0.542,
+      "destroyed_iou": 0.3883,
+      "miou": 0.5379,
+      "building_met": true,
+      "destroyed_met": true,
+      "passes": true
+    },
+    "B1_s123": {
+      "building_iou": 0.5464,
+      "destroyed_iou": 0.4007,
+      "miou": 0.5434,
+      "building_met": true,
+      "destroyed_met": true,
+      "passes": true
+    }
+  },
+  "three_seed_mean": {
+    "building_iou": 0.5427,
+    "destroyed_iou": 0.3985,
+    "miou": 0.54
+  },
+  "three_seed_std": {
+    "building_iou": 0.0034,
+    "destroyed_iou": 0.0093,
+    "miou": 0.003
+  },
+  "all_seeds_pass": true,
+  "mean_passes": true,
+  "verdict": "B1 PASSES (all 3 seeds and 3-seed mean clear both bars)"
+}

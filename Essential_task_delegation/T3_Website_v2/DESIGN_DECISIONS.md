@@ -1,5 +1,5 @@
 # Project Design Decisions (Locked Choices)
-> Shared source of truth for Antigravity, Claude Code, Codex, and teammates.
+> Shared source of truth for everyone working on the site.
 > Edit any line below to re-tune that specific module without touching unrelated code.
 
 - **Project:** CSE499B Group 5 offline building-damage assessment: the website (prototype 2, this folder; prototype 1 in `../T3_Website/`) and the laptop helper (`helper/`). Working name "Aftermap" (a placeholder).
