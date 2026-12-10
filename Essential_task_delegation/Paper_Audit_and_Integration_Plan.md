@@ -1,5 +1,12 @@
 # Paper Audit and Integration Plan
 
+> **11 Dec 2026: new sources for the D-track** (the supervisor's questions; [Future_Work_Implementation_Plan.md §D](Future_Work_Implementation_Plan.md)). Not yet audited paper by paper here; each item's README lists them, and they must be checked before citing (§7's rule):
+> - **Dense maps from vision transformers:** DPT (Ranftl et al., ICCV 2021), ViT-Adapter (Chen et al., ICLR 2023).
+> - **Foundation-model change detection:** ChangeCLIP (Dong et al., ISPRS JPRS 2024), BAN (Li et al., IEEE TGRS 2024).
+> - **Models that answer and segment:** LISA (Lai et al., CVPR 2024), GLaMM (Rasheed et al., CVPR 2024), PixelLM (Ren et al., CVPR 2024), GeoPixel (Shabbir et al., ICML 2025).
+> - **Graphs:** GraphRAG (Edge et al., 2024), FactKG (Kim et al., ACL 2023), BLDNet (Ismail and Awad, 2022), GraphSAGE (Hamilton et al., NeurIPS 2017), GAT (Veličković et al., ICLR 2018).
+> - **Footprints:** Google Open Buildings (Sirko et al., 2021), Microsoft's Global ML Building Footprints.
+
 Written 2026-10-17. For each of 11 sources (10 papers plus the BDAChat code repository): what it did, how it did it, and how it can help us reach our CSE499B goals. The audit covers each paper's abstract, method and main results, not every page. The PDFs are in [others/lit review_research papers/](<../others/lit review_research papers/>). A twelfth source, Distilling Step-by-Step (§4.12), was added on 19 October 2026; its PDF is in the same folder.
 
 ## 1. Our goals: the yardstick for everything below

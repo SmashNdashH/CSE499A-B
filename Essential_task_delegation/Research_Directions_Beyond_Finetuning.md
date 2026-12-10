@@ -13,6 +13,15 @@
 > - **2 Dec, the final map:** averaging graders, then step 9's graders, which see 96 px of each building's surroundings (a ResNet-50 on 160 px crops), lifted C4 to 0.3905 on the clean validation pairs and **0.4477 once on the 2,007 test pairs** (0.3760 on Turkey, 0.4686 without Turkey) ([step 9](Champion_Task/R16c-results/step9/compare/README.md)). A perfect grader on SAM 3's outlines would reach 0.604 on test (0.544 used only where the hybrid map grades, and 0.703 on Turkey against our 0.376; rechecked 9 Dec, first quoted as 0.590), so grading is still the weak part.
 > - **6 Dec:** on drone photos of unseen ground (RescueNet, Task A3), the after-photo U-Net fine-tuned on the rest of the town reaches destroyed IoU 0.4115. *(7 Dec: a second seed, A3s7, misses the building bar, 0.3851 against 0.47, though its destroyed IoU, 0.3267, passes; the epoch rule kept epoch 1 of 40 because its validation zone holds little destruction. So drone fine-tuning held on unseen ground for one of two seeds.)* Diffusion (one of §5's six techniques) was tried as Layer 3, generated before-photos: it failed its rule (0.3816 against a bar of 0.5604) and is closed ([Layer 3](Layer3_Task/README.md)).
 > - **7 Dec:** two more tries at the grading run on Kaggle, each with its rule fixed before the run: the 8 flips and turns (R16c step 10) and a ConvNeXt grader (R16c step 11). **Both failed on validation** (0.3865; 0.3727 alone and 0.3851 with E9, against E9's 0.3905), though each graded held-out training buildings better: a better held-out grade didn't mean a better map ([comparison](Champion_Task/R16c-results/step11/compare/README.md)). E9 stays.
+> - **11 Dec, the next research layer (the supervisor's questions): the D-track,** [Future_Work_Implementation_Plan.md §D](Future_Work_Implementation_Plan.md). The reasoning:
+>   - **Fine-tuning plateaued** (this file's §1).
+>   - **Find-then-grade plus the U-Net closed the gap:** the hybrid map.
+>   - **Shallow fusion of the VLM failed:** the 7B grading in words, 176 of 300 against 212 (L0b); facts as text, up to -9.9 points (H1 V2).
+>   - **So the next lever is deep fusion:** the VLM's visual features feed the grader (D1), the dense map (D2), and a model that answers and draws (D3), each against the CNN it would replace and under the same rules.
+>   - **The two graph items:**
+>     - a guideline graph that checks the reports' wording (D4, GraphRAG-style retrieval as its phase 2);
+>     - a graph network over neighbouring buildings (D5, BLDNet-style).
+>   - **Open building footprints** (D8) are the cheap answer to the failed generated before-photos (Layer 3, §5).
 > - The current status is in [Progress_Tracker.md](Progress_Tracker.md).
 
 **Related docs:** [Segmentation_Model_Explained.md](Segmentation_Model_Explained.md) (how our U-Net and dataset work) · [segmentation_improvement_guide.md](Archive/segmentation_improvement_guide.md) (Tiers 1–6; archived) · [team_task_assignments.md](Archive/team_task_assignments.md) (Phase Gate, Task D5; archived) · [Ablation_Study_Reference_and_QA_Prep.md](Ablation_Study_Reference_and_QA_Prep.md) (verified sprint numbers and errata).

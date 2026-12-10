@@ -2,7 +2,20 @@
 
 From Abrar, for Noman, Aryan, Ridita and Tamanna. This puts you where I am: what the system is, every result so far, what's decided, what's still open and what comes next. It includes Aryan's and Ridita's pushes of 17 Nov and Abrar's runs of 17–18 Nov. Your own part is in section 6. Every number links to the file it comes from: quote numbers from those files, not from this page.
 
-> **1 Dec: where things stand now.** This file is the 18 Nov snapshot. What's current:
+> **11 Dec: where things stand now** (this replaces the 1 Dec note below as the current one).
+> - **Delivered 8 to 9 Dec:**
+>   - the paper (rebuilt 10 Dec with every audit fix: `others/CSE499B_Final_report.pdf`);
+>   - the final deck;
+>   - the live site, https://aftermap.vercel.app (since 11 Dec: IoU as percentages with a "how to read it" guide, and a damage-map switch on Explore).
+> - **Due Thursday 17 Dec:** the poster presentation and the course paper's final pass. The CVPR version of the paper waits for the next call for papers.
+> - **Future work, every item with its state:** [Future_Work_Implementation_Plan.md §0b](Future_Work_Implementation_Plan.md).
+>   - **New on 11 Dec, the D-track:** our supervisor's questions (change the VLM inside its architecture to do the U-Net's job; a knowledge graph; maps).
+>   - Each item has a README in `Future_Work/D*/` written so anyone can pick it up.
+>   - Items that need no GPU: D4 (a guideline graph that checks the reports' wording) and D7 (map links).
+>   - Ask Abrar before starting one, so two people don't take the same item.
+> - **Aryan:** the A1 spot-check (`Aryan_Task/A1_wording_spotcheck_10Dec/README.md`): 20 report sentences, labelled by hand, no AI tools.
+>
+> **1 Dec: where things stood then.** This file is the 18 Nov snapshot. What was current on 1 Dec:
 > - **Everything is final on Tue 8 Dec:**
 >   - the paper (CVPR style), printed double-sided and uploaded as a PDF;
 >   - the slides as a PPTX;

@@ -30,6 +30,10 @@ Status is kept in [Progress_Tracker.md](Progress_Tracker.md); the plans are in [
 
 | Date | Decision | Why | What it led to |
 |---|---|---|---|
+| 11 Dec | **The D-track: the supervisor's three questions become items D1 to D9** (Abrar's go: plan all, start the most feasible, use every GPU hour before the reset) | The supervisor asked whether the VLM can be changed inside its architecture to do the U-Net's job, whether a knowledge graph fits, and whether Google Maps fits. Our shallow-fusion tests failed (the 7B grading in words: 176 of 300 against the grader's 212, L0b; facts as text: up to -9.9 points, H1 V2), so the VLM's features, not its words, go to the grader and the map | D1a on acc5 (11 Dec); D4 started on the PC; D6, D7, D8 wait on Abrar's OK. [Plan §D](Future_Work_Implementation_Plan.md), §10 below |
+| 11 Dec | **The site shows IoU as percentages, with a guide card and a "?" beside each number; Explore gets a "Damage map" switch** (Abrar's picks: look B's card with look A's "?", link fallback for old browsers) | General visitors read 0.448 as a grade; the guide says what overlap is and how to judge ours against the numbers beside it | `T3_Website_v2/DESIGN_DECISIONS.md` SDN-3; tracker, 11 Dec |
+| 10 Dec | **Future-work results recorded: B1 passes as a second look; B4 and B7 fail; A2 chooses no rule; A5 keeps the frozen ranges; A3 passes** | Each judged by its own rule fixed before the run (`Future_Work/*/README.md`); the audit (`Champion_Task/Champion_Audit_8Dec/future_work_audit_10dec.md`) found B1's change was prompted by a failure on the same zone | The paper pass by Thu 17 Dec reports B1 as a second look and B4, B7 as negative results; A1 waits on a person's check (Aryan) |
+| 10 Dec | **The audit's minor items, sections C and D, are applied** (Abrar's go) | The four 9 Dec rechecks and the fix plan's notebook and doc items | Paper rebuilt; C1 to C7 and D1 to D5 of the fix plan done (tracker, 10 Dec night) |
 | 7 Dec | **Step 9's graders (E9) stay: R16c steps 10 and 11 both fail on validation** | Rule fixed before the runs: +0.005 destroyed IoU over E9 (0.3905) on the 605 clean pairs, mIoU at most 0.01 lower. 8 flips and turns: 0.3865. ConvNeXt-Tiny graders: 0.3727 alone, 0.3851 averaged with E9. Both graded held-out training buildings better, yet made the map worse | Neither runs on the test pairs; "combine the winners" doesn't run; both enter "What didn't work" and Table 5 ([comparison](Champion_Task/R16c-results/step11/compare/README.md)) |
 | 7 Dec | **A3's pass holds for one of two seeds: A3s7 fails the building bar** | Same recipe, seed 7: building IoU 0.3851 (bar 0.47), destroyed 0.3267 (bar 0.23), mIoU 0.4347. The epoch rule, min(building/0.47, destroyed/0.23) on a low-destruction validation zone, kept epoch 1 of 40 (0.3577 / 0.0905) over epoch 16 (0.6510 / 0.0898) | The paper's Limits and Table 5 say "one of two seeds"; a fairer test needs a new rule fixed before a new run ([A3s7](Tamanna_task_2/Plan_4/results/TaskA3s7-RescueNet-area/README.md)) |
 | 6 Dec | **Layer 3 (generated before-photos) closes as a negative result; step 3b (CraftX GPU) is closed** (Ridita's step 3a + step 3c, finished 4-5 Dec, verified 6 Dec) | InstructPix2Pix fine-tuned for 10 epochs (57,980 pairs, 12.9 h T4) scored mIoU 0.3816 with R11 on the 605 clean pairs, failing all three rule tests (bar 0.5604; -0.1586 vs R9; -0.0230 vs copying the after-photo). Step 3b was conditioned on 3a passing 0.5604 | System stays on R9 when no before-photo exists; Layer 3 enters the paper under "What didn't work" ([step 3c](Layer3_Task/results/step3c-ip2p/rule_tests.csv), [§9](#ridita-layer-3-generated-before-photos-layer3_task-finished-4-5-dec-verified-6-dec)) |
@@ -1999,3 +2003,24 @@ Every push since 22 Oct was read file by file, and each number was checked again
     - **Limits stated by Tamanna:** the grader sees before and after, the 7Bs only the after-crop (a before-and-after version would be H3's V3); one prompt, one crop setting, greedy decoding.
     - Recomputed on your PC from `part_b_answers.csv`: the confusion tables and both McNemar tests match.
   - **Open:** the older part of the audit response quotes what reads as a prompt to an AI assistant ("To answer the prompt's core question…", line 250). Your call, as with Ridita's README.
+
+## 10. Future work and the D-track (9 to 11 Dec)
+
+**Where each item lives:**
+- Every future-work item (A1 to A12, B1 to B8, C1 to C7, D1 to D9) is in [Future_Work_Implementation_Plan.md](Future_Work_Implementation_Plan.md). Its state on 11 Dec is in section 0b, and each item's README is in `Future_Work/<item>/`.
+- The results of 9 to 10 Dec are in the tracker's entries of those days and in the decision table above (10 Dec).
+
+### D-track · The supervisor's three questions (planned and started 11 Dec)
+- **What:** nine items answering three questions:
+  - can the VLM be changed inside its architecture to do the U-Net's job (D1 the grader, D2 the dense map, D3 one model that answers and draws);
+  - can a knowledge graph do real work (D4 the reports' wording, D5 the neighbours of each building);
+  - can Google Maps fit an offline system (D6 an offline OpenStreetMap basemap, D7 a plain link, D8 open footprints as the "find" step);
+  - plus D9, the combination.
+- **Why:** the course asks for research at the level of an A* conference, and these questions are the natural next layer:
+  - our shallow fusion of the VLM failed: words for grades (L0b, 176 of 300 against 212), facts as text (H1 V2, up to -9.9 points);
+  - the reports' wording is the open problem the paper names.
+- **Rules:** the project's own. Choices on the 605 clean validation pairs; margins fixed before each run; the test pairs once, labelled; two seeds for a model claim; intervals over the 28 events.
+- **Started 11 Dec:**
+  - D1a on acc5: Qwen2.5-VL-3B's frozen vision encoder + a small head, in step 9's place. Rule and expectation are in its notebook's first cell; expected below E9 alone, within reach in the six-grader ensemble.
+  - D4 on the PC.
+- **Results:** to be added here as each item reports.

@@ -1,0 +1,25 @@
+{
+  "id": "torshaalam/d1a-vlm-encoder-grader-probe",
+  "title": "d1a-vlm-encoder-grader-probe",
+  "code_file": "d1a-vlm-encoder-grader-probe.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": ["gpu"],
+  "dataset_sources": [
+    "redwannewaz/disasterm3-bench-mirror-v2",
+    "abrarmohammedtanzim/disasterm3-mirror",
+    "torshaalam/l2-hf-write-token",
+    "torshaalam/r16c-step9-test-outlines"
+  ],
+  "kernel_sources": [
+    "abrarmohammedtanzim/e3-sam3-building-finding",
+    "abrarmohammedtanzim/r16c-step4-sam3-training-images"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

@@ -1,6 +1,28 @@
 # CSE499B progress tracker
 
 **Last updated:** 11 Dec 2026.
+- **11 Dec, morning: the D-track, the supervisor's three questions turned into nine items, and an audit of what remains open.** Plan: [Future_Work_Implementation_Plan.md](Future_Work_Implementation_Plan.md), sections 0b (status of every item) and D (the new items), with one README per item in `Future_Work/D*/`.
+  - **The questions** (supervisor, 11 Dec): change the VLM inside its architecture to do the U-Net's job; a knowledge graph; Google Maps; or a combination.
+  - **The items:**
+    - **D1:** the VLM's vision encoder as the building grader. D1a (frozen features + head) was pushed to acc5 at 05:17.
+    - **D2:** the encoder as a change-detection backbone.
+    - **D3:** one model that answers and draws.
+    - **D4:** a guideline graph that checks the reports' wording (CPU; started).
+    - **D5:** a graph network over neighbouring buildings.
+    - **D6:** an offline OpenStreetMap basemap.
+    - **D7:** "Open in Google Maps" links.
+    - **D8:** open building footprints as the "find" step without a before-photo.
+    - **D9:** map, graph and reports combined.
+  - **Deadlines (Abrar, 11 Dec):**
+    - the poster presentation and the course paper pass, Thursday 17 Dec;
+    - the CVPR version waits for the next call for papers.
+  - **GPU (Abrar, 11 Dec):** use every account's hours before the reset (Sat 12 Dec, 06:00 Dhaka). B3 and B6 stay on acc2 and acc1; acc3 to acc5 run the D-track.
+  - **Waiting on Abrar:**
+    - D6 (two packages, the extracts);
+    - D7 (live or with the merge);
+    - D8 (licences, downloads);
+    - E1 (the site's GPT-4.1 caveat);
+    - the site merge.
 - **11 Dec: three live-site changes, at Abrar's go (the mockup stays for the rest of the merge).**
   - **Explore, "Damage map" switch** under the flat map (pushed 04:16). Off greys out the three class checkboxes, ticks kept, with a note; with all three unticked it reads off, and turning it on ticks all three again.
   - **IoU shown as percentages** everywhere on the site: 24 facts (44.8%, not 0.448; the two differences in percentage points), the bar axes, the per-photo IoU table and the How it works line, in English and Bangla. The Results note's stale "which method the system keeps is still open" now says the system uses both.
@@ -1438,6 +1460,8 @@ Kept for Abrar, and updated whenever a task starts running, finishes, or needs a
 |---|---|---|---|---|---|
 | 35 | 1 | 0 | 0 | 0 | 10 |
 
+(11 Dec: this table stopped at 23 Nov and counts only the Phase A to C tasks. For everything since, use [Future_Work_Implementation_Plan.md §0b](Future_Work_Implementation_Plan.md), which lists every future-work item's state, and the dated entries at the top of this file.)
+
 (23 Nov, 07:02: Running = L2, now runs 4 and 5, since both 3B trainings are done.)
 
 (22 Nov, 13:00: Done = 35 with H4 and T2b; Running = L2 run 3.)
@@ -1652,6 +1676,27 @@ Quotas before these runs (reset Sat 5 Dec): acc1 45.00 h, acc2/acc3/acc5 30.00 h
 Read-only checks also ran on your PC: the Turkey and counting breakdowns, dry runs of the new notebooks, the folder audit, and L0 step 2's verdict (28 Oct, from both models' per-question answers). They read the results and write nothing into the project (only to a temporary folder).
 
 ## Needs you now
+
+- **10. Open on 11 Dec** (items 1 to 9 below are closed or superseded; the full status of every future-work item is in [Future_Work_Implementation_Plan.md §0b](Future_Work_Implementation_Plan.md)).
+  - **By Thursday 17 Dec:**
+    - the poster (A0, QR code to the live site);
+    - the course paper's final pass (A3's sentence once you've checked `Future_Work/A3_needs_a_look/`; B1 as a second look; B4 and B7 as negative results; A1 only if Aryan confirms);
+    - the site revamp parts the poster shows.
+  - **Your yes or no:**
+    - E1, the GPT-4.1 caveat on Home stage 04 (wording proposed 11 Dec);
+    - D7, Google Maps links (live now or with the merge);
+    - D6, two packages and the OpenStreetMap extracts;
+    - D8, footprint licences and downloads;
+    - B2, a new drone dataset;
+    - the mockup merge.
+  - **Running:**
+    - B3 (acc2) and B6 (acc1), about 4 more sessions each;
+    - D1a (acc5);
+    - Aryan's A1 spot-check.
+  - **Your own steps:**
+    - the real-phone offline check;
+    - the helper's phone pairing;
+    - a Bangla reader for the site's Bangla.
 
 - **9. Open on 6 Dec.**
   - **Tamanna's Task A3 (CLOSED 6 Dec):** A3-1 (42.0 min T4, epoch 31) and A3-2 (22.3 min CPU, 9/9 checks) completed on `acc4`: **A3 PASSES both bars on unseen ground** (`0.5343` building IoU, `0.4115` destroyed IoU, `0.5246` mIoU). Numbers-only outputs, README, trackers, docs and `tab5_negative_results.tex` are updated; send Tamanna her completion note.

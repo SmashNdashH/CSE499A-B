@@ -12,6 +12,7 @@ Related: [Next_Steps_Roadmap.md](Next_Steps_Roadmap.md) (T2 and H2b), [Task_Ledg
 | 4 | The showcase: what the public sees (T3) | Agreed 24 Oct; all seven pages built 15–16 Nov, not deployed (§4.6) |
 | 5 | Beyond Layer 1: the day-1 Layers 2–5 | Order and the 3D damage city agreed 24 Oct; the rest open |
 | 6 | The one chain, and who writes the report | Agreed 4 Nov; the writer is tested by T2b |
+| 8 | Maps and graphs in an offline system (the D-track) | Planned 11 Dec; D4 started, D6 to D8 wait on Abrar's OK |
 
 ## 1. Agent frameworks: LangChain, LangGraph, LangSmith
 
@@ -516,3 +517,32 @@ Real collapse trajectories (how each building fell) need structural data and sim
 - **Super-resolution (R16c step 7).** The grader learned on ordinary crops. Crops enlarged by Swin2SR or Real-ESRGAN looked different from what it learned on, and it got slightly but surely worse (destroyed IoU 0.3066 → 0.3025 and 0.3006). This is the lecture's warning to feed a pretrained model inputs like the ones it learned from.
 
 **What wasn't tried, and why:** a staged schedule for R11 or the grader (head first, then the top blocks at a 10 times lower rate). The fine-tuning runs R1–R12 had stopped improving beyond noise (about 0.005 mIoU), and the GPU hours went to the system instead.
+
+## 8. Maps and graphs in an offline system (the D-track, planned 11 Dec)
+
+The supervisor asked on 11 Dec whether Google Maps and a knowledge graph fit the project. The design answers, and the reasoning, so the items can be built without the chat. Items and READMEs: [Future_Work_Implementation_Plan.md §D](Future_Work_Implementation_Plan.md).
+
+### 8.1 Maps: offline first, Google as a link
+- **The constraint:** the site loads nothing from another site, so it works at a booth and in the field. `scripts/browser-check.ts` fails the build on any outside request.
+  - Google's map tiles need the internet, an API key and billing, and Google's terms limit storing them offline and deriving data from its imagery.
+  - So Google Maps can't be the basemap.
+- **The design:**
+  - an OpenStreetMap basemap cut to each photo's area and stored with the site as one PMTiles file, drawn by MapLibre GL and loaded only when the Map view opens (D6);
+  - a plain "Open in Google Maps" link with Google's documented Maps URL, which needs no key and loads nothing until clicked (D7).
+- **Which photos:** only photos with coordinates, today three xBD gallery pairs through A4 (the label files' `lng_lat` and pixel outlines fit a transform within 0.017 px).
+  - DisasterM3's other sources (Turkey and the rest) have no coordinates, so they stay in pixels, and the site says so.
+- **Research use:**
+  - open building footprints (Google Open Buildings; Microsoft's) as the "find" step when no before-photo exists (D8);
+  - OpenStreetMap roads and facilities as facts for the reports (D9).
+
+### 8.2 Graphs where they do work
+- **The reports' wording (D4):**
+  - a typed graph of hazards, effects, claim types, evidence sources, EMS-98 grades, INSARAG and Sphere actions and our guideline passages;
+  - a sentence is flagged when no path in the graph allows its claim for the scene's hazard and the evidence we hold;
+  - each flag carries the failing path.
+
+  It keeps A1's bar (78 of 82 marked phrases, at most 0.50 false alarms per report) and adds explanations. Code checks numbers today; the graph checks wording the same way.
+- **The map's grades (D5):** a graph network over each photo's buildings (nearest neighbours) corrects the graders' scores, because destroyed buildings cluster.
+  - Trained on the 580 held-out training images, which the graders never saw.
+  - Chosen on validation by step 9's +0.005 rule.
+- **Not a graph database:** no graph server is added. The graph is a JSON file and plain Python (D4), or PyTorch's `index_add_` (D5), so the system stays one laptop with no services.

@@ -1,0 +1,62 @@
+{
+  "hand_marked": {
+    "total_occurrences": 91,
+    "in_scope_occurrences": 82,
+    "in_scope_caught": 78,
+    "in_scope_catch_rate": 0.9512,
+    "all_caught": 78,
+    "all_catch_rate": 0.8571,
+    "total_flagged_sentences": 87,
+    "strict_false_alarms": 9,
+    "strict_false_alarms_per_report": 0.5,
+    "passes_strict_rule": true
+  },
+  "ten_scene": {
+    "total_flags": 144,
+    "reports_flagged": 42,
+    "unmarked_8_scenes_flags": 88,
+    "unmarked_8_scenes_reports_flagged": 32,
+    "turkey_inundation_flags": 8,
+    "non_turkey_wrong_hazard_flags": 5
+  },
+  "laptop": {
+    "total_flags": 32,
+    "reports_flagged": 9,
+    "turkey_inundation_flags": 0
+  },
+  "rule_counts": {
+    "hand_marked": {
+      "land_cover": 20,
+      "hazard": 17,
+      "count_place": 21,
+      "distance_safety": 4,
+      "as_done": 7,
+      "advice": 1,
+      "contact": 3,
+      "unseeable": 1,
+      "before_photo": 1,
+      "facility": 5,
+      "unit": 2,
+      "role": 9,
+      "no_damage": 5
+    },
+    "ten_scene": {
+      "land_cover": 83,
+      "no_damage": 1,
+      "count_place": 19,
+      "before_photo": 5,
+      "distance_safety": 8,
+      "advice": 4,
+      "as_done": 13,
+      "hazard": 13,
+      "contact": 3,
+      "facility": 3,
+      "unit": 2
+    },
+    "laptop": {
+      "land_cover": 11,
+      "count_place": 20,
+      "as_done": 1
+    }
+  }
+}

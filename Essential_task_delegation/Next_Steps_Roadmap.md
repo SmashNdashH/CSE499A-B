@@ -1,5 +1,7 @@
 # Next Steps Roadmap: delegation-ready tasks
 
+> **11 Dec 2026: this roadmap is a record of October and November.** Its tasks are done or closed, and the chain it planned ran end to end (60 reports on ten test scenes, 7 Dec). The next steps now live in [Future_Work_Implementation_Plan.md](Future_Work_Implementation_Plan.md): A, B and C (9 Dec) and the D-track (11 Dec, the supervisor's questions). Their state is in its section 0b.
+
 Updated 2026-10-18, after the fine-tuning ablation closed. This roadmap turns [Phase2_Plan.md](Phase2_Plan.md), [Research_Directions_Beyond_Finetuning.md](Research_Directions_Beyond_Finetuning.md) and [Paper_Audit_and_Integration_Plan.md](Paper_Audit_and_Integration_Plan.md) into **tasks**. Each task:
 - has an ID in the project's existing naming style (§2);
 - says where the idea comes from and which goal it serves;

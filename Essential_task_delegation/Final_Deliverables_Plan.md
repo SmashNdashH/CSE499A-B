@@ -2,6 +2,14 @@
 
 From Abrar, 30 Nov 2026. **Everything is final on Tue 8 Dec.** The weekly updates are over: update 6 onwards are kept only as records.
 
+> **11 Dec: after 8 Dec.** The paper, the deck and the site were delivered; this file is now a record. What remains:
+> - **By Thursday 17 Dec:**
+>   - the poster presentation (A0 landscape, with the scannable QR code to https://aftermap.vercel.app);
+>   - the course paper's final pass (A3's sentence, B1 as a second look, B4 and B7 as negative results, A1 only if a person confirms it, and a future-work paragraph naming the D-track);
+>   - the site revamp parts the poster shows.
+> - **The CVPR version of the paper** waits for the next call for papers.
+> - The open items and their state are in [Future_Work_Implementation_Plan.md §0b](Future_Work_Implementation_Plan.md); the latest status is in [Progress_Tracker.md](Progress_Tracker.md).
+
 ## What is due on 8 Dec
 
 | Deliverable | Format | Where it goes | Who |

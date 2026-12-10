@@ -1,6 +1,13 @@
-# Future work: implementation plan (9 Dec 2026)
+# Future work: implementation plan (9 Dec 2026; status and the D-track added 11 Dec)
 
-Every "next step", "future work", "not built" and "on hold" item found in the paper, the project docs, the final deck and the website, turned into steps the team can start on. Written 9 Dec 2026, after the final presentation. Nothing here has been run yet.
+Every "next step", "future work", "not built" and "on hold" item found in the paper, the project docs, the final deck and the website, turned into steps the team can start on. Written 9 Dec 2026, after the final presentation.
+
+**11 Dec 2026:**
+- **Status:** most A items are done, and B1, B3 to B7 have run. Each item's state is in section 0b.
+- **The D-track (section 2, D):** the supervisor's three questions on 11 Dec, as items D1 to D9. Can the VLM be changed inside its architecture to do the U-Net's job? Can a knowledge graph fit? Can Google Maps fit?
+- **Deadlines:**
+  - the poster presentation and the course paper pass, **Thursday 17 Dec**;
+  - the CVPR version of the paper waits for the next call for papers, so the D-track feeds that version, not Thursday's.
 
 **How to read it.**
 - Section 1 is the one-screen summary.
@@ -49,6 +56,43 @@ Effort figures are estimates for one person, unless a file is cited.
 
 ---
 
+## 0b. Status on 11 Dec 2026 (audit of the plan and the core docs)
+
+Checked against each item's README and outputs, the 10 Dec audit (`Champion_Task/Champion_Audit_8Dec/future_work_audit_10dec.md`, git-ignored) and the tracker.
+
+| Item | State on 11 Dec | What is still open |
+|---|---|---|
+| A1 wording check | Done; passes after a fix to two patterns | The flags' review was the agent's, so a person checks 20 of them (Aryan, `Aryan_Task/A1_wording_spotcheck_10Dec/`, sent 10 Dec). Confirmed if at least 18 of 20 are wrong or unsupported. D4 builds on it |
+| A2 routing rule | Done: no rule chosen (21 clean validation pairs from the 8 events); today's rule stays | None |
+| A3 "needs a look" | Done, passes: unsure buildings graded right 58.5% against 91.8% (validation), 62.8% against 92.0% (test, once) | The site's dashed, faded outline (revamp, show 2 or 3 looks first); one sentence in the paper (Abrar checks `A3_needs_a_look/` first) |
+| A4 coordinates and metres | Done for 3 gallery pairs (Harvey, Palu, Santa Rosa), GeoJSON exported; 433 of 433 matched test tiles within 0.024 px | Midwest 287 and Moore 120 need xBD tier3 labels (on Kaggle); metres and GeoJSON on the site (revamp); feeds D6, D7, D8 |
+| A5 count ranges | Done: no candidate passed on validation; the frozen ranges stay | None |
+| A6 site truth pass | Done 9 Dec (the four stale About lines, 44 px buttons) | The real-phone offline check (Abrar) |
+| A7 to A12 helper | Done: 37 of 37 tests on fakes | Try it's helper switches on the site (revamp); real-phone pairing test; model download (Abrar) |
+| A8 tiling | Done in the helper (A7 to A12 suite) | In-browser tiling on the site (revamp) |
+| A10 Bangla, phase 1 | Done; whole site in Bangla (commit 428314d58) | A Bangla reader's review before the machine-translation note comes off |
+| B1 drone epoch rule | Passes, as a second look: 3 seeds, building 0.543, destroyed 0.399 on 436 held-out photos | Reported as a second look at the same zone; a first look needs B2's new storm |
+| B2 drone, new storm | Not started | A licence check and Abrar's OK to download a new drone dataset |
+| B3 exact counts | Running: session 2 on acc2 (session 1 reached step 44 of 239) | About 4 more 10.5 h sessions; then `b3-eval-no-options.ipynb` |
+| B4 RL counting, v2 | Fails (stopped after 11 updates; snapped 33.1% against the blind rule's 40.9%) | Rerun only on B3's model, if B3 passes |
+| B5 Bangla reports | The probe passes (0 wrong numbers, 2 scenes, both ways) | The full Bangla report run is not planned in detail |
+| B6 "why?" explanations | 1,724 checked explanations written; the 3B's training is in session 2 on acc1 (session 1 reached step 42 of 217) | About 4 more sessions, then its score |
+| B7 free-form questions | Fails (59.8% against the 90% bar; RS(10) -105.7); fixed questions stay | None |
+| B8 RL for report quality | Not started | Waits on A1's human check |
+| C1 to C7 | Research bets; not started (C7 parked) | C6 and C5 now have A4's coordinates; D9 overlaps C6 |
+| E1 (fix plan) | The paper's GPT-4.1 caveat landed 10 Dec, so the site's is due | Abrar's yes on the wording proposed 11 Dec (Home stage 04) |
+| Site merge | The 8-part mockup (sounds, terrain, CAD controls, tab icon) is kept apart | Abrar's go; the revamp items above |
+| Poster, course paper pass | Due Thursday 17 Dec | Poster (A0, with the QR code to the live site); the paper's final pass (A3's sentence, B1 as a second look, B4 and B7 as negative results, A1 only if Aryan confirms) |
+
+**Stale core docs found (fixed or pointed here on 11 Dec):**
+- `Team_Status.md` reads like mid-November.
+- `Final_Deliverables_Plan.md` ends at 8 Dec.
+- The tracker's "At a glance" (23 Nov) and "Needs you now" (6 Dec).
+- `Task_Ledger.md`'s decision table, which stopped at 7 Dec.
+- `Next_Steps_Roadmap.md` and `Phase2_Plan.md`, which are records of October and November.
+
+---
+
 ## 1. Summary
 
 | # | Item | Goal | From | Runs on | Effort | Start |
@@ -80,6 +124,15 @@ Effort figures are estimates for one person, unless a file is cited.
 | C5 | Where shaking was strongest (one earthquake) | none (research) | site, design notes | CPU | 3 to 4 weeks | research bet, after A4 |
 | C6 | Cleared access routes | O3 | site | CPU | weeks | research bet, after A4 |
 | C7 | Parked map ideas: BRIGHT footprints, rubble crops | O1 | tracker | GPU | about 13 GPU h | parked |
+| D1 | The VLM's eyes as the building grader (frozen, then fine-tuned) | O1 | supervisor, 11 Dec | Kaggle T4 | D1a 3 to 4 GPU h; D1b about 12 | **D1a running 11 Dec** |
+| D2 | The VLM's encoder as a change-detection backbone (dense map) | O1 | supervisor, 11 Dec | Kaggle T4 | 25 to 40 GPU h | after D1a |
+| D3 | One model that answers and draws (a segmentation token, LISA-style) | O1, O2 | supervisor, 11 Dec | Kaggle 2 x T4 | 60 to 100+ GPU h | after D2 |
+| D4 | A guideline knowledge graph that checks the reports' wording | O3 | supervisor, 11 Dec | PC, CPU | 1 to 2 days | **started 11 Dec** |
+| D5 | A grader that looks at its neighbours (graph network) | O1 | supervisor, 11 Dec | Kaggle + CPU | about 2 GPU h + CPU | this week |
+| D6 | Offline basemap: MapLibre + OpenStreetMap in one stored file | O3 | supervisor, 11 Dec | PC | 1 day | **needs go** (packages, downloads) |
+| D7 | "Open in Google Maps" links for photos with coordinates | O3 | supervisor, 11 Dec | PC | 1 to 2 hours | **needs go** (live or with the merge) |
+| D8 | Open building footprints as the "find" step without a before-photo | O1 | supervisor, 11 Dec | PC + Kaggle | 2 to 3 days, about 3 GPU h | **needs go** (licences, downloads) |
+| D9 | Map + graph + reports: checked street-level relations in the reports | O3 | supervisor, 11 Dec | PC | 2 to 3 days | after D4, D6 |
 | X | Not planned: thermal imagery, ground-sensor advice | none | site | n/a | n/a | no data for it |
 
 ---
@@ -354,6 +407,49 @@ Kaggle quotas before the 7 Dec runs: account 1 45.00 h; accounts 2, 3 and 5 30.0
 - **What:** pre-disaster footprints from BRIGHT (about 7 GPU h) and rubble-centred crop mining (about 6 GPU h, optional) for the U-Net (`Progress_Tracker.md`, R13 and R14; `Next_Steps_Roadmap.md`).
 - **Why parked:** the map goal is met by the hybrid map, and extra xBD tiles changed nothing (R12, `Progress_Tracker.md`, Goals). Revisit only if A2 shows the U-Net is the bottleneck on some events.
 
+### D. Deeper integration: the supervisor's three questions (11 Dec 2026)
+
+**The questions** (Dr. Mohammad Shifat-E-Rabbi, 11 Dec; the course asks for research and methods at the level of an A* conference):
+1. Why can't we modify the architecture of our fine-tuned VLM so that it behaves like the CNN U-Net we fine-tuned, at a deeper architectural level?
+2. Can a knowledge graph be integrated into the project?
+3. Can Google Maps be integrated into the web app?
+4. Or a combination of these?
+
+**The answer in short:**
+- All three are possible. Question 1 is the research contribution; question 2 is a strong second one where it does real work; question 3 is engineering, and it breaks the offline rule unless it is done offline.
+- Each item below has its own README with what, why, how, data, cost, the rule fixed before the run, the expectation, risks and related work. Anyone can pick an item up from its README alone.
+
+**Why the VLM doesn't already do the U-Net's job** (the evidence behind D1 to D3):
+- **It answers in words, not pixels:** Qwen2.5-VL has no pixel decoder.
+- **Its grid is coarse:** one token per 28 x 28 pixels, so a 1024 px photo is about 36 x 36 tokens, and many xBD buildings are smaller than one token.
+- **It reads the two photos as separate token streams:** the U-Net stacks them as six channels, so it compares them pixel by pixel.
+- **Shallow fusion failed in our own tests:**
+  - our 7B with all 32 vision blocks adapted graded 176 of 300 buildings in words, against 212 for a 45 MB grader (L0b);
+  - the U-Net's facts given to the 7B as text cost up to 9.9 points on a task (H1 V2).
+
+  So the D-track fuses the VLM's features, not its words.
+
+| # | Item | README | Runs on | Cost | Depends on |
+|---|---|---|---|---|---|
+| D1 | The VLM's vision encoder as the building grader: frozen features + a head (D1a), fine-tuned with LoRA (D1b), other encoders (D1c) | [`Future_Work/D1_vlm_grader/`](Future_Work/D1_vlm_grader/README.md) | Kaggle T4 | D1a 3 to 4 GPU h; D1b about 12; D1c about 5 | none |
+| D2 | The encoder as a Siamese change-detection backbone with a DPT-style decoder and a CNN detail branch; frozen (D2a), fine-tuned (D2b); against the before-and-after U-Net by the keep rule | [`Future_Work/D2_vlm_change_backbone/`](Future_Work/D2_vlm_change_backbone/README.md) | Kaggle T4 | 25 to 40 GPU h | D1a's lessons |
+| D3 | The 3B emits a segmentation token that drives D2's decoder; trained on DisasterM3's referring-segmentation entries and the six tasks | [`Future_Work/D3_talk_and_draw/`](Future_Work/D3_talk_and_draw/README.md) | Kaggle 2 x T4 | 60 to 100+ GPU h | D2 |
+| D4 | A guideline graph (hazards, effects, claims, evidence, EMS-98 grades, INSARAG and Sphere actions, passages) that checks every report sentence and says why it fails | [`Future_Work/D4_wording_graph/`](Future_Work/D4_wording_graph/README.md) | PC, CPU | 1 to 2 days | A1; Aryan's labels for its human check |
+| D5 | A graph network over each photo's buildings (nearest neighbours) that corrects the graders' scores | [`Future_Work/D5_neighbour_graph_grader/`](Future_Work/D5_neighbour_graph_grader/README.md) | Kaggle (export) + CPU | about 2 GPU h + CPU | E9's graders on Hugging Face |
+| D6 | An offline basemap for photos with coordinates: MapLibre + OpenStreetMap PMTiles stored with the site | [`Future_Work/D6_offline_basemap/`](Future_Work/D6_offline_basemap/README.md) | PC | 1 day | A4; Abrar's OK for 2 packages and the downloads |
+| D7 | "Open in Google Maps" links (no API key) for photos with coordinates | [`Future_Work/D7_google_maps_link/`](Future_Work/D7_google_maps_link/README.md) | PC | 1 to 2 hours | A4; Abrar's call, live or with the merge |
+| D8 | Open building footprints (Google Open Buildings, Microsoft's) as the "find" step when no before-photo exists | [`Future_Work/D8_open_footprints/`](Future_Work/D8_open_footprints/README.md) | PC + Kaggle | 2 to 3 days, about 3 GPU h | A4; licences and Abrar's OK to download |
+| D9 | The combination: OpenStreetMap roads, hospitals and shelters as graph nodes linked to buildings, so reports state street-level relations checked by code | in D4's README, "Later" | PC | 2 to 3 days | D4, D6, A4 |
+
+**The rules are the project's own:**
+- choices on the 605 clean validation pairs;
+- a margin fixed before each run (+0.005 destroyed IoU for grader changes; the keep rule +0.013 with mIoU within 0.005 for map models);
+- the test pairs once, labelled as one more use;
+- two seeds for a model claim;
+- intervals over the 28 events.
+
+**What makes it CVPR-grade:** one central claim tested under these rules, "deep fusion of a VLM's features against shallow text fusion and a CNN", with D4 as the second contribution.
+
 ### X. Not planned
 - **Thermal imagery:** our photos have no thermal channel (`AboutSections.tsx`).
 - **Advice on ground sensors:** our data has no information about a building's structure or the spaces inside the rubble (`AboutSections.tsx`).
@@ -377,6 +473,15 @@ Kaggle quotas before the 7 Dec runs: account 1 45.00 h; accounts 2, 3 and 5 30.0
 
 **Research bets (no date):** C1 to C6. C7 stays parked.
 
+**From 11 Dec (the D-track and the deadlines):**
+1. **Thursday 17 Dec comes first:** the poster (A0, QR code to the live site) and the course paper's final pass. The site's revamp items that the poster shows (A3's marking, A4's metres, D7's link if Abrar says go) come before any D-track work that needs Abrar's time.
+2. **GPU, before each weekly reset (Saturday 06:00, Dhaka time):** use every account's hours.
+   - B3 and B6 keep one account each, back to back, until done.
+   - The other three accounts run the D-track in this order: D1a (running), D1c with the 7B's encoder, D5a (the export), then D1b's three seeds; D2a's two seeds after D1a's lesson.
+3. **CPU, in parallel:** D4 (started 11 Dec), then D5b once D5a's export exists.
+4. **Waiting on Abrar's OK:** D6 (two packages, the extracts), D7 (live or with the merge), D8 (licences, downloads).
+5. **The CVPR version of the paper:** after D1 and D2 report; D3 if D2 earns it.
+
 ---
 
 ## 4. What feeds the revamp
@@ -387,6 +492,8 @@ Kaggle quotas before the 7 Dec runs: account 1 45.00 h; accounts 2, 3 and 5 30.0
 | **README** | A1, A2, A4, A7, A9 (how to run the helper offline), B1, B3 |
 | **Poster** | A1 (wording check), A3, A4, B1, B3, plus a scannable QR code linking to the live Vercel web app (`https://aftermap.vercel.app`) |
 | **Final paper pass** | A1 (Limits, Conclusion), A2 (Damage maps, Limits), A3 (one sentence and a number), A5 (Count ranges), B1 and B2 (Limits), B3 and B4 (Counting), plus a future-work paragraph listing C1 to C6 by name |
+| **Course paper pass and poster, by Thu 17 Dec (added 11 Dec)** | The above, plus a future-work paragraph naming the D-track's three answers to the supervisor (deep fusion, the wording graph, offline maps); D-track results only if they finish and pass before then |
+| **CVPR version (next call for papers)** | D1 and D2 as the main experiments, D4 as the second contribution, D3 if it earns it; D5 and D8 as ablations or future work |
 
 ---
 

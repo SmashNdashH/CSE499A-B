@@ -1,0 +1,24 @@
+{
+  "graph": {
+    "nodes": 42,
+    "edges": 27
+  },
+  "hand_marked_18": {
+    "in_scope_caught": 78,
+    "in_scope_total": 82,
+    "false_alarms_per_report": 0.5,
+    "a1": {
+      "in_scope_caught": 78,
+      "false_alarms_per_report": 0.5
+    }
+  },
+  "rule_a_passes": true,
+  "ten_and_laptop": {
+    "flags": 176,
+    "with_a_graph_flag": 0,
+    "graph_only": 0,
+    "by_graph_rule": {}
+  },
+  "explained_by_a_graph_edge": "271 of 302 flag details",
+  "unknown_scene_hazards": []
+}
