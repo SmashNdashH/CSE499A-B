@@ -109,7 +109,7 @@ export function Workspace({ palette, ticks, sweep, own }: WorkspaceProps) {
         {view === '3d'
           ? <DamageCity pair={pair} buildings={drawn} layers={layers} selectedId={selectedId} highlight={highlight} onSelect={select} photoUrl={own?.urls.after} />
           : <OfflineCanvas key={pair.id} pair={pair} methodId={method.id} buildings={drawn} hotspots={data?.hotspots ?? null} palette={palette}
-              layers={layers} selectedId={selectedId} highlight={highlight} onSelect={select} ticks={ticks} sweep={sweep} urls={own?.urls}
+              layers={layers} switches="map" selectedId={selectedId} highlight={highlight} onSelect={select} ticks={ticks} sweep={sweep} urls={own?.urls}
               label={`Damage map of ${own ? 'the picture you chose' : `the ${eventLabel(lang, prettyEvent(pair.info.event))} pair`}. Model output: ${methodLabel}. Buildings are listed in the layers panel.`} />}
         <SplineBottomBar buildings={data?.buildings ?? null} activeClass={activeClass} onPickClass={pickClass} />
         {data && (

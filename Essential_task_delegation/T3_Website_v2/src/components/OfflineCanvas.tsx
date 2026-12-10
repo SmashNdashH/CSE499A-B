@@ -47,8 +47,9 @@ interface OfflineCanvasProps {
   sweep?: boolean;
   /** When set, the slider glides to this share of "before" (0 to 100) each time it changes. */
   position?: number;
-  /** Show on/off switches under the map for the overlays, where no layers panel is beside it. */
-  switches?: boolean;
+  /** Show on/off switches under the map for the overlays, where no layers panel is beside it.
+   *  'map': the damage-map switch only, for a page whose layers panel already has the heatmap checkboxes. */
+  switches?: boolean | 'map';
   /** Fill a wide frame by cropping the top and bottom of the image. */
   cover?: boolean;
   /** Pixel coordinates along the frame: distances on this site are in pixels. */
@@ -380,12 +381,12 @@ export function OfflineCanvas({ pair, methodId, buildings, hotspots, palette, la
           <span>{tx(lang, 'After', 'পরে')}</span>
         </label>
       )}
-      {switches && (mapWanted || heatWanted) && (
+      {switches && (mapWanted || (heatWanted && switches !== 'map')) && (
         <div className="oc-switches">
           {mapWanted && (
             <label><input type="checkbox" role="switch" checked={!mapOff} onChange={() => setMapOff(!mapOff)} /><span>{tx(lang, 'Damage map', 'ক্ষতির মানচিত্র')}</span></label>
           )}
-          {heatWanted && (
+          {heatWanted && switches !== 'map' && (
             <label><input type="checkbox" role="switch" checked={!heatOff} onChange={() => setHeatOff(!heatOff)} /><span>{tx(lang, 'Heatmap and hot spots', 'হিটম্যাপ ও ঝুঁকিপূর্ণ অঞ্চল')}</span></label>
           )}
         </div>
