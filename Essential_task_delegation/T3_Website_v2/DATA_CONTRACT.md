@@ -59,6 +59,7 @@ public/data/
 | `image` | The after-image's file name in DisasterM3. Every row of `buildings.json` repeats it. |
 | `width`, `height` | The image size in pixels. Every mask and both photos must have this size. |
 | `hero` | Optional. `true` on at most one pair: the pair the Home page opens on. Without it, the first pair with both photos is used. |
+| `geo` | Optional. `{ "lat": …, "lng": … }`, the photo's centre in degrees, from A4 (`Future_Work/A4_coordinates_metres/results/gallery_pair_geo_fields.json`, `center_lng_lat`, which stores longitude first). With it, Explore shows an "Open in Google Maps" link; nothing loads until a visitor clicks it. Set on Harvey 472, Palu 122 and Santa Rosa 58 (11 Dec). Optional `geo.affine`, six numbers `[a, b, c, d, e, f]` from A4's `affine_xy_to_lnglat`: a pixel (x, y) is at longitude `a x + b y + c`, latitude `d x + e y + f`. With it, Explore also offers the offline "Street map" (D6), which needs `public/basemap/<pair>.pmtiles`; the validator checks both, and that the transform sends the photo's centre to `lng`, `lat`. |
 
 A `fixture` field is not allowed here: it marks development fixtures, and the validator refuses it in `public/data/`.
 

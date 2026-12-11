@@ -1,0 +1,18 @@
+{
+ "42": [
+  {
+   "epoch": 1,
+   "steps": 14,
+   "loss": 4.049,
+   "held_out_grade_iou": 0.3824,
+   "bias": [
+    0.0,
+    -2.25,
+    0.75,
+    0.0
+   ],
+   "minutes": 2.5,
+   "stopped_by_cap": false
+  }
+ ]
+}

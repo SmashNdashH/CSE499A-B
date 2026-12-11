@@ -1,6 +1,39 @@
 # CSE499B progress tracker
 
 **Last updated:** 11 Dec 2026.
+- **11 Dec, evening.**
+  - **The push didn't happen:** GitHub's `main` is still `5a297bbba`; the site changes wait for Abrar's `git add`, `git commit`, `git push`.
+  - **Moore 120 located** from its tier-3 label on this PC (A4's functions; corner error 0.008 px): the Google Maps link and the street map now cover 4 pairs. Midwest 287 is in no xBD copy we have.
+  - **D8 (a) fails:** footprints 0.438 building IoU against SAM 3's 0.507 on 433 test pairs; a shift check shows 2 to 3 m misregistration explains much of it ([README](Future_Work/D8_open_footprints/README.md)).
+  - **D2a built** (the 3B's encoder, frozen, as the damage map's encoder, R11's recipe): smoke test on acc4, beside D1b (Kaggle runs two GPU sessions per account).
+- **11 Dec, afternoon: Abrar's decisions carried out.**
+  - **Deleted:** `Phase2_Plan.md`, `Next_Steps_Roadmap.md`, `Final_Deliverables_Plan.md` (in git history at `5a297bbba`). The links to them in the README and the live docs were fixed; dated records keep their mentions. Team_Status stays (teammates hold live tasks, including the poster's first draft).
+  - **Live site, with the next push:** the hero's down arrow (the original hero's square button; the scan pulse stays in CAD Inspect); D7's "Open in Google Maps (online)" on Harvey, Palu and Santa Rosa; D6's offline "Street map" on the same three pairs. `npm run deploy:check` and `npm run browser-check` pass, with 0 outside requests.
+  - **D8:** Microsoft's building footprints for all 10 located events downloaded (30 files, 838 MB, git-ignored); experiments (a) and (b) next.
+- **11 Dec, late morning: runs and decisions.**
+  - **B2, the drone models on a new storm (FloodNet, Hurricane Harvey): does not transfer on every seed.** On the 383 test photos with their own scale, building IoU 0.609 and 0.557 pass the 0.47 bar, seed 42 fails at 0.286 (false alarms on wet ground); the mean 0.484 passes; R9 0.527. B1 also calls about half of the undamaged buildings damaged (R9: 8%). Masks are numbered 0 to 9 (checked from all 448). [README](Future_Work/B2_drone_new_storm/README.md), with a proposed Limits sentence.
+  - **D1c, the 7B's frozen vision encoder: fails too.** 0.3164 alone, 0.3717 with E9 (E9 0.3905); a little better than the 3B's encoder (D1a 0.3015, 0.3685).
+  - **D1a, the 3B's frozen vision encoder as the building grader: fails; E9 stays.** On the 605 clean validation pairs: D1a alone 0.3015 destroyed IoU, E9 + D1a 0.3685, against E9's 0.3905; the test pairs were not used. Its held-out grade IoU (0.572 to 0.576) was as expected, but on the sharper photos it reaches 0.150 against E9's 0.345. D1b (fine-tuning the encoder) runs next, as fixed before the run. [README](Future_Work/D1_vlm_grader/README.md).
+  - **D5, the graph network over neighbouring buildings: fails; E9 stays.** D5a's export (acc4) reproduced step 9's validation grades exactly (26,834 of 26,834 outlines). D5b (PC, 6 min) trained three seeds and a no-edges version. On the 605 clean validation pairs "E9 + D5" scores destroyed IoU 0.3722 against E9's 0.3905 (-0.018; the rule needs +0.005), so the test pairs were not used. It calls fewer buildings destroyed (recall 0.553 to 0.490), Turkey falls most, and the no-edges version does the same (-0.016). [README](Future_Work/D5_neighbour_graph_grader/README.md).
+  - **B6 session 2 done:** step 82 of 217 (about 16 min a step), checkpoint-82 on Hugging Face; the local copy deleted. Session 3 runs on acc1 with a 10 h limit (10.8 GPU h left before the reset).
+  - **B2 started** (Abrar's go): FloodNet's test split (Hurricane Harvey drone photos), scored zero-shot with B1's three seeds; building IoU >= 0.47 decides. Smoke test on acc4 (CPU). [README](Future_Work/B2_drone_new_storm/README.md).
+  - **E1 done in the paper only** (rebuilt, 11 pages, copied to `others/CSE499B_Final_report.pdf`); not on the site.
+  - **The Bangla review goes to Tamanna**, by hand: 336 English and Bangla pairs in [Tamanna_task_2/Bangla_review_11Dec/](Tamanna_task_2/Bangla_review_11Dec/README.md).
+  - **Kept for later:** the mockup merge (future work); the real-phone checks.
+- **11 Dec: "Is the low score the dataset's fault?" answered from our own results** ([Research_Directions §9b](Research_Directions_Beyond_Finetuning.md); a short version in [Ablation_Study_Reference_and_QA_Prep.md §6](Ablation_Study_Reference_and_QA_Prep.md)).
+  - **Partly, measurably:**
+    - the "damaged" class merges xBD's minor and major damage (our weakest class, IoU 0.306 on test; the masks otherwise match xBD's outlines on 97.8% of pixels);
+    - destroyed buildings are rare (6.3%) and tiny (62% under 48 px);
+    - the test set holds Turkey's angled photos and five unseen events;
+    - counts are joined blobs;
+    - leaks and copies had to be removed.
+  - **Not mostly:**
+    - with the same labels, a perfect grader on our outlines reaches 0.604 against our 0.448 (Turkey 0.703 against 0.376);
+    - 8,021 extra destroyed buildings changed nothing.
+
+    So grading is the gap.
+  - **Not yet known:** label noise against genuine ambiguity. New item D10 (a human relabelling study, two people, about 200 buildings) would measure it.
+  - **For Thursday's paper pass:** a short dataset-limits paragraph is on the list (plan §4).
 - **11 Dec, morning: the D-track, the supervisor's three questions turned into nine items, and an audit of what remains open.** Plan: [Future_Work_Implementation_Plan.md](Future_Work_Implementation_Plan.md), sections 0b (status of every item) and D (the new items), with one README per item in `Future_Work/D*/`.
   - **The questions** (supervisor, 11 Dec): change the VLM inside its architecture to do the U-Net's job; a knowledge graph; Google Maps; or a combination.
   - **The items:**
@@ -20,9 +53,8 @@
   - **Waiting on Abrar:**
     - D6 (two packages, the extracts);
     - D7 (live or with the merge);
-    - D8 (licences, downloads);
-    - E1 (the site's GPT-4.1 caveat);
-    - the site merge.
+    - D8 (licences, downloads).
+  - **Decided later on 11 Dec:** E1 in the paper only; B2 go; the site merge kept in future work; real-phone checks deferred; the Bangla review to Tamanna. Details under "Needs you now", item 10.
 - **11 Dec: three live-site changes, at Abrar's go (the mockup stays for the rest of the merge).**
   - **Explore, "Damage map" switch** under the flat map (pushed 04:16). Off greys out the three class checkboxes, ticks kept, with a note; with all three unticked it reads off, and turning it on ticks all three again.
   - **IoU shown as percentages** everywhere on the site: 24 facts (44.8%, not 0.448; the two differences in percentage points), the bar axes, the per-photo IoU table and the How it works line, in English and Bangla. The Results note's stale "which method the system keeps is still open" now says the system uses both.
@@ -1450,7 +1482,7 @@
   - Account 3 (30 h) starts with the old 7B's full-size re-score, then L0 step 2's training.
 - **New:** [Task_Ledger.md](Task_Ledger.md) records every finished task and your decisions so far. For each task it gives what it was, why it was planned, how, how it ran, the expectation before the run, the result and what it led to.
 
-Kept for Abrar, and updated whenever a task starts running, finishes, or needs a re-run. The task IDs follow [Next_Steps_Roadmap.md](Next_Steps_Roadmap.md); results come from the folders in [Champion_Task/](Champion_Task/). Why each task ran and what it decided: [Task_Ledger.md](Task_Ledger.md).
+Kept for Abrar, and updated whenever a task starts running, finishes, or needs a re-run. The task IDs follow the roadmap (deleted 11 Dec; in git history at `5a297bbba`); results come from the folders in [Champion_Task/](Champion_Task/). Why each task ran and what it decided: [Task_Ledger.md](Task_Ledger.md).
 
 **Status words:** Done · Running · Ready to run (notebook built, not started) · Needs your decision · Needs rerun · Not started.
 
@@ -1682,21 +1714,23 @@ Read-only checks also ran on your PC: the Turkey and counting breakdowns, dry ru
     - the poster (A0, QR code to the live site);
     - the course paper's final pass (A3's sentence once you've checked `Future_Work/A3_needs_a_look/`; B1 as a second look; B4 and B7 as negative results; A1 only if Aryan confirms);
     - the site revamp parts the poster shows.
+  - **Decided 11 Dec (Abrar):**
+    - E1: done in the paper only (abstract, contributions, conclusion); not on the site's Home page;
+    - B2: go; FloodNet is downloaded and read inside Kaggle only;
+    - the mockup merge: kept in future work;
+    - the real-phone checks: not needed now;
+    - the Bangla review: Tamanna, by hand, like Aryan's spot-check (`Tamanna_task_2/Bangla_review_11Dec/`).
   - **Your yes or no:**
-    - E1, the GPT-4.1 caveat on Home stage 04 (wording proposed 11 Dec);
     - D7, Google Maps links (live now or with the merge);
     - D6, two packages and the OpenStreetMap extracts;
-    - D8, footprint licences and downloads;
-    - B2, a new drone dataset;
-    - the mockup merge.
+    - D8, footprint licences and downloads.
   - **Running:**
-    - B3 (acc2) and B6 (acc1), about 4 more sessions each;
-    - D1a (acc5);
-    - Aryan's A1 spot-check.
-  - **Your own steps:**
+    - B3 (acc2), session 3 from 11 Dec (step 83 of 239 so far); B6 (acc1), session 3 from 11 Dec (step 82 of 217 so far);
+    - D1b, the 3B's encoder fine-tuned with LoRA: smoke test passed; three seeds running from 11 Dec (acc5, acc4, acc3, about 10 h each). D1a, D1c, D5 and B2 finished 11 Dec (above);
+    - Aryan's A1 spot-check; Tamanna's Bangla review.
+  - **Your own steps (deferred, not before Thursday):**
     - the real-phone offline check;
-    - the helper's phone pairing;
-    - a Bangla reader for the site's Bangla.
+    - the helper's phone pairing.
 
 - **9. Open on 6 Dec.**
   - **Tamanna's Task A3 (CLOSED 6 Dec):** A3-1 (42.0 min T4, epoch 31) and A3-2 (22.3 min CPU, 9/9 checks) completed on `acc4`: **A3 PASSES both bars on unseen ground** (`0.5343` building IoU, `0.4115` destroyed IoU, `0.5246` mIoU). Numbers-only outputs, README, trackers, docs and `tab5_negative_results.tex` are updated; send Tamanna her completion note.

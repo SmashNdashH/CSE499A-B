@@ -1,5 +1,5 @@
 // The workspace's top bar: which pair, which method (only when a pair has two), and the two panels.
-import { BarChart3, FileText } from 'lucide-react';
+import { BarChart3, FileText, MapPin } from 'lucide-react';
 import type { PairEntry } from '../types/disaster.ts';
 import { METHOD_LABELS, prettyEvent } from '../core/useGallery.ts';
 import { eventLabel, methodLabelFor, tx, useLang } from '../core/i18n.ts';
@@ -26,6 +26,13 @@ export function SplineTopBar({ pairs, pairId, onSelectPair, methodId, onSelectMe
           </button>
         ))}
       </div>
+      {pair?.info.geo && (   // D7: the photo's place in Google Maps; a plain link, so nothing loads until it is clicked
+        <a className="ws-chip" href={`https://www.google.com/maps/search/?api=1&query=${pair.info.geo.lat},${pair.info.geo.lng}`}
+          target="_blank" rel="noopener noreferrer">
+          <MapPin aria-hidden="true" size={15} /> {tx(lang, 'Open in Google Maps (online)', 'গুগল ম্যাপে খুলুন (অনলাইন)')}
+          <span className="visually-hidden">{tx(lang, ', opens in a new tab', ', নতুন ট্যাবে খোলে')}</span>
+        </a>
+      )}
       {pair && pair.methods.length > 1 && (
         <div className="ws-group" role="group" aria-label={tx(lang, 'Damage-map method', 'ক্ষতি মানচিত্রের পদ্ধতি')}>
           {pair.methods.map((m) => (

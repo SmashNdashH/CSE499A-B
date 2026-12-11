@@ -1,0 +1,59 @@
+{
+ "task": "Future work B2: B1 on FloodNet (Hurricane Harvey), zero-shot",
+ "smoke_test": true,
+ "photos": 8,
+ "data": {
+  "url": "https://www.dropbox.com/scl/fo/k33qdif15ns2qv2jdxvhx/ANGaa8iPRhvlrvcKXjnmNRc?rlkey=ao2493wzl1cltonowjdbrnp7f&dl=1",
+  "zip_bytes": 13057835433,
+  "zip_md5": "65031248e81695b8aa13fcaf872587db",
+  "licence": "CDLA-Permissive-1.0",
+  "citation": "Rahnemoonfar et al., FloodNet, IEEE Access 9:89644-89654, 2021"
+ },
+ "mask_values_seen": [
+  2,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "flooded_id": 2,
+ "not_flooded_id": 3,
+ "gsd_cm": {
+  "min": 1.994,
+  "median": 1.995,
+  "max": 2.027
+ },
+ "scales_m_per_px": [
+  0.5,
+  1.25
+ ],
+ "rule": {
+  "building_iou": 0.47
+ },
+ "expectation": {
+  "building_iou_b1": [
+   0.35,
+   0.55
+  ]
+ },
+ "summary": {
+  "per_seed_building_iou": {
+   "B1_s42": 0.423,
+   "B1_s7": 0.607,
+   "B1_s123": 0.6003
+  },
+  "three_seed_mean_building_iou": 0.5435,
+  "r9_building_iou_reference": 0.6964,
+  "per_seed_passes": {
+   "B1_s42": false,
+   "B1_s7": true,
+   "B1_s123": true
+  },
+  "mean_passes": true
+ },
+ "verdict": "not decided: smoke test",
+ "minutes": 0.8,
+ "device": "cpu"
+}

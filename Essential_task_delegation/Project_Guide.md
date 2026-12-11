@@ -206,12 +206,10 @@ All paths below are inside `D:\CSE499AB_project\`. Links in this file are relati
 |---|---|---|
 | [Progress_Tracker.md](Progress_Tracker.md) | What happened, newest first; the run board (running, done, ready); a table of every task's status | You want the latest state |
 | [Task_Ledger.md](Task_Ledger.md) | Every finished task: what, why, how, the rule fixed before the run, the result, what it led to; plus the table of every decision | You want to know why something was done |
-| [Next_Steps_Roadmap.md](Next_Steps_Roadmap.md) | The plan: every task's design, its rule, and the gates (decision rules) | You want to know what a task was supposed to do |
 | [Team_Status.md](Team_Status.md) | The overview for teammates: glossary, every part's best result, each member's tasks | You want a short overview, or what a teammate owns |
 | [System_Design_Notes.md](System_Design_Notes.md) | How the parts fit together: the chain, the website, the booth setup, the SQL agent's limits | You want the architecture |
 | [Paper_Audit_and_Integration_Plan.md](Paper_Audit_and_Integration_Plan.md) | The research papers read, what each does, and how we use it | You want the literature behind a choice |
 | [Research_Directions_Beyond_Finetuning.md](Research_Directions_Beyond_Finetuning.md) | October's research directions (SAM 3, edge models, agents) | You want the early reasoning for Phase 2 |
-| [Phase2_Plan.md](Phase2_Plan.md) | The 5 Oct plan after fine-tuning stalled: diagnosis, before+after input, extra data, two-step model | You want the plan behind R11, R12, R16 |
 | [Ablation_Study_Reference_and_QA_Prep.md](Ablation_Study_Reference_and_QA_Prep.md) | The October training runs explained, with likely questions and answers | You prepare for a viva on the U-Net runs |
 | [Segmentation_Model_Explained.md](Segmentation_Model_Explained.md) | The U-Net explained step by step | You want to learn the segmentation model |
 | [Manual_Notebook_Renames.md](Manual_Notebook_Renames.md) | Renames you make by hand inside notebooks that already ran | You rename tasks |
@@ -424,7 +422,7 @@ Each line: the date, what was done, and the decision it led to. "Decision" lines
 - **7–13 Oct:** four teammates each changed one thing in the baseline: sampling (Aryan), architecture (Abrar), loss (Noman), resolution and inference (Ridita). Update 1 (13 Oct). Best mIoU 0.5233 with the phased loss (table in Part 7.1).
 - **D4 champion recipe:** the best of each track together: U-Net with ResNet-50, 768 px crops, Focal Tversky then Lovász loss, 40 epochs. This is R1 (mIoU 0.5374, destroyed 0.2686).
 - **R2–R10:** one change each against R1. None beat R1 by more than the noise. **Decision (8 Oct):** R7 = R1's recipe; run two combinations (R9, R10).
-- **R9** (sampler + copy-paste) was best on destroyed buildings (0.3001 with TTA), but its two seeds averaged 0.2971, just under the 0.30 gate. **Decision (18 Oct):** close fine-tuning; start Phase 2 ([Phase2_Plan.md](Phase2_Plan.md)).
+- **R9** (sampler + copy-paste) was best on destroyed buildings (0.3001 with TTA), but its two seeds averaged 0.2971, just under the 0.30 gate. **Decision (18 Oct):** close fine-tuning; start Phase 2 (its plan, Phase2_Plan.md, was deleted 11 Dec; [Task_Ledger.md](Task_Ledger.md) keeps each step).
 
 ### 6.3 Phase 2: diagnose, then change the structure (18–27 Oct)
 

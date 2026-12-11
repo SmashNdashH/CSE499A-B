@@ -1,0 +1,11 @@
+event,pairs,iou_no_shift,best_shift_dx_px,best_shift_dy_px,iou_best_shift
+guatemala_volcano,17,0.453,-4,-4,0.5398
+hurricane_florence,33,0.4099,-4,-6,0.518
+hurricane_harvey,39,0.4531,6,4,0.5679
+hurricane_matthew,37,0.2693,4,6,0.3049
+hurricane_michael,35,0.5436,-5,-1,0.587
+mexico_earthquake,119,0.4201,-6,0,0.4652
+midwest_flooding,29,0.5793,-1,-2,0.5956
+palu_tsunami,74,0.4465,-4,-6,0.4996
+santa_rosa_wildfire,34,0.4684,0,-6,0.5382
+socal_fire,16,0.4896,-6,-6,0.64

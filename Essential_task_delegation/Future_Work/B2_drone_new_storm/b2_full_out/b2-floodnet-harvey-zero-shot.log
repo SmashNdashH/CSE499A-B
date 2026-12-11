@@ -1,0 +1,117 @@
+[{"stream_name":"stderr","time":8.043917638,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.043984263,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.23705932,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.237099314,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.237105197,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.237109309,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.011544523,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.011579447,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.011583716,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.011586518,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.642280762,"data":"⏳ Installing pinned versions:\n"}
+,{"stream_name":"stdout","time":11.642317143,"data":"   segmentation-models-pytorch: not installed → 0.3.4\n"}
+,{"stream_name":"stdout","time":26.944320347,"data":"✓ Dependencies installed (background run) — continuing without restart.\n"}
+,{"stream_name":"stdout","time":29.340732482,"data":"  torch 2.11.0+cpu, python 3.13.18\n"}
+,{"stream_name":"stdout","time":33.08933385,"data":"  [PASS] b1_s42_fixed_epoch: B1 seed 42: epoch 40 of its full run, MD5 matches\n"}
+,{"stream_name":"stdout","time":34.315442362,"data":"  [PASS] b1_s7_fixed_epoch: B1 seed 7: epoch 40 of its full run, MD5 matches\n"}
+,{"stream_name":"stdout","time":35.323905834,"data":"  [PASS] b1_s123_fixed_epoch: B1 seed 123: epoch 40 of its full run, MD5 matches\n"}
+,{"stream_name":"stdout","time":36.027697524,"data":"  [PASS] r9_checkpoint: R9's size and MD5 as in B1's test\n"}
+,{"stream_name":"stdout","time":36.027727147,"data":"  [PASS] disk: 2698 GB free in /tmp for the 13.1 GB zip\n"}
+,{"stream_name":"stdout","time":36.027732039,"data":"✓ B2: models ['B1_s42', 'B1_s7', 'B1_s123', 'R9'] on cpu\n"}
+,{"stream_name":"stdout","time":463.199101397,"data":"  [PASS] zip_complete: 13,057,835,433 of 13,057,835,433 bytes (11 Dec: 13,057,835,433), MD5 65031248e81695b8aa13fcaf872587db, in 7.1 min\n"}
+,{"stream_name":"stdout","time":463.199315425,"data":"  The zip's folders: ['.', '/', 'ColorMasks-FloodNetv1.0', 'ColorMasks-FloodNetv1.0/ColorMasks-TestSet', 'ColorMasks-FloodNetv1.0/ColorMasks-TrainSet', 'ColorMasks-FloodNetv1.0/ColorMasks-ValSet', 'FloodNet-Supervised_v1.0', 'FloodNet-Supervised_v1.0/test', 'FloodNet-Supervised_v1.0/test/test-label-img', 'FloodNet-Supervised_v1.0/test/test-org-img', 'FloodNet-Supervised_v1.0/train', 'FloodNet-Supervised_v1.0/train/train-label-img', 'FloodNet-Supervised_v1.0/train/train-org-img', 'FloodNet-Supervised_v1.0/val', 'FloodNet-Supervised_v1.0/val/val-label-img', 'FloodNet-Supervised_v1.0/val/val-org-img']\n"}
+,{"stream_name":"stdout","time":463.199406496,"data":"  [PASS] test_pairs: 448 test photos, 448 test masks, 448 paired by name\n"}
+,{"stream_name":"stdout","time":521.544279004,"data":"   width  height  orientation  f35_mm  altitude_m  pitch_deg  mask_width  mask_height      photo     gsd_m\n"}
+,{"stream_name":"stdout","time":521.544333064,"data":"0   4000    3000            1    26.0        59.9      -90.0        4000         3000  10163.jpg  0.019937\n"}
+,{"stream_name":"stdout","time":521.544340788,"data":"1   4000    3000            1    26.0        59.9      -89.9        4000         3000  10164.jpg  0.019937\n"}
+,{"stream_name":"stdout","time":521.54434616,"data":"2   4000    3000            1    26.0        60.1      -90.0        4000         3000  10167.jpg  0.020004\n"}
+,{"stream_name":"stdout","time":521.544351243,"data":"3   4000    3000            1    26.0        60.9      -89.9        4000         3000  10174.jpg  0.020270\n"}
+,{"stream_name":"stdout","time":521.544356153,"data":"4   4000    3000            1    26.0        59.9      -89.9        4000         3000  10183.jpg  0.019937\n"}
+,{"stream_name":"stdout","time":521.544360844,"data":"  no scale in 65 headers: flight height missing in 65, focal length missing in 0\n"}
+,{"stream_name":"stdout","time":521.544365711,"data":"  [PASS] flight_data: flight height and focal length in 383 of 448 headers (at least 80% needed)\n"}
+,{"stream_name":"stdout","time":521.544370282,"data":"  [PASS] gsd_range: GSD 1.96 to 3.99 cm per pixel, median 2.00\n"}
+,{"stream_name":"stdout","time":521.544374675,"data":"  header size differs from the mask's in 0 photos (EXIF rotation; Cell 6 checks each photo after cv2 applies it)\n"}
+,{"stream_name":"stdout","time":521.544379304,"data":"  pixels per mask value: {0: 118157225, 1: 102992119, 2: 186987854, 3: 139401224, 4: 325460083, 5: 601659302, 6: 983630984, 7: 9111210, 8: 10583804, 9: 3034946755}\n"}
+,{"stream_name":"stdout","time":521.544383998,"data":"  [PASS] mask_values: mask values seen: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]: exactly one of 0 and 10 must appear\n"}
+,{"stream_name":"stdout","time":521.544388492,"data":"  building flooded = 1, building non-flooded = 2; at 0.5 m a photo is about 160 x 120 px\n"}
+,{"stream_name":"stdout","time":534.292194236,"data":"✓ Prediction code ready (self-checks passed)\n"}
+,{"stream_name":"stdout","time":671.218785739,"data":"✓ 448 photos read at (0.5, 1.25) m per pixel; the zip is deleted\n"}
+,{"stream_name":"stdout","time":672.555008348,"data":"  [PASS] B1_s42_loads: B1_s42 loads into a 3-channel U-Net with every key matched\n"}
+,{"stream_name":"stdout","time":1290.466927601,"data":"  [PASS] B1_s7_loads: B1_s7 loads into a 3-channel U-Net with every key matched\n"}
+,{"stream_name":"stdout","time":1917.909271248,"data":"  [PASS] B1_s123_loads: B1_s123 loads into a 3-channel U-Net with every key matched\n"}
+,{"stream_name":"stdout","time":2546.779169413,"data":"  [PASS] R9_loads: R9 loads into a 3-channel U-Net with every key matched\n"}
+,{"stream_name":"stdout","time":3174.606092412,"data":"✓ 4 models x 448 photos in 41.7 min\n"}
+,{"stream_name":"stdout","time":3174.907476663,"data":"Cross-check, share of each mask value's pixels called building (0.5 m, TTA); values 1 and 2 are the buildings:\n"}
+,{"stream_name":"stdout","time":3174.907522616,"data":"model       pixels_at_0.5m  B1_s123  B1_s42  B1_s7     R9\n"}
+,{"stream_name":"stdout","time":3174.907530371,"data":"mask_value                                               \n"}
+,{"stream_name":"stdout","time":3174.907535457,"data":"0                   283745    0.017   0.090  0.022  0.087\n"}
+,{"stream_name":"stdout","time":3174.907540185,"data":"1                   164090    0.781   0.783  0.781  0.633\n"}
+,{"stream_name":"stdout","time":3174.907544914,"data":"2                   364779    0.651   0.658  0.736  0.842\n"}
+,{"stream_name":"stdout","time":3174.907549716,"data":"3                   222619    0.018   0.015  0.019  0.031\n"}
+,{"stream_name":"stdout","time":3174.907595651,"data":"4                   753302    0.011   0.021  0.019  0.085\n"}
+,{"stream_name":"stdout","time":3174.907601224,"data":"5                  1446255    0.004   0.086  0.006  0.030\n"}
+,{"stream_name":"stdout","time":3174.907605131,"data":"6                  2019829    0.002   0.018  0.003  0.011\n"}
+,{"stream_name":"stdout","time":3174.907608797,"data":"7                    16361    0.247   0.261  0.263  0.284\n"}
+,{"stream_name":"stdout","time":3174.90761217,"data":"8                    18748    0.460   0.497  0.505  0.441\n"}
+,{"stream_name":"stdout","time":3174.907615497,"data":"9                  6542213    0.008   0.039  0.009  0.017\n"}
+,{"stream_name":"stdout","time":3174.907619175,"data":"\n"}
+,{"stream_name":"stdout","time":3174.907623232,"data":"       photo_set   model scored_at mode  photos  building_iou  flooded_called_damaged_or_destroyed  dry_called_damaged_or_destroyed  true_px_flooded_building  true_px_dry_building\n"}
+,{"stream_name":"stdout","time":3174.907627313,"data":"own_header_scale  B1_s42      0.5m  std     383        0.2135                               0.4724                           0.4409                      4740                335147\n"}
+,{"stream_name":"stdout","time":3174.907630986,"data":"own_header_scale  B1_s42      0.5m  tta     383        0.2856                               0.1827                           0.3924                      4740                335147\n"}
+,{"stream_name":"stdout","time":3174.907635235,"data":"own_header_scale  B1_s42     1.25m  std     383        0.2277                               0.4597                           0.3270                       757                 53815\n"}
+,{"stream_name":"stdout","time":3174.907639352,"data":"own_header_scale  B1_s42     1.25m  tta     383        0.3325                               0.2444                           0.2827                       757                 53815\n"}
+,{"stream_name":"stdout","time":3174.907643421,"data":"own_header_scale   B1_s7      0.5m  std     383        0.5624                               0.6245                           0.5407                      4740                335147\n"}
+,{"stream_name":"stdout","time":3174.907651206,"data":"own_header_scale   B1_s7      0.5m  tta     383        0.6085                               0.6667                           0.5603                      4740                335147\n"}
+,{"stream_name":"stdout","time":3174.907655783,"data":"own_header_scale   B1_s7     1.25m  std     383        0.3232                               0.9155                           0.4046                       757                 53815\n"}
+,{"stream_name":"stdout","time":3174.907660196,"data":"own_header_scale   B1_s7     1.25m  tta     383        0.3981                               0.6433                           0.3974                       757                 53815\n"}
+,{"stream_name":"stdout","time":3174.907664464,"data":"own_header_scale B1_s123      0.5m  std     383        0.5452                               0.6162                           0.4897                      4740                335147\n"}
+,{"stream_name":"stdout","time":3174.907668355,"data":"own_header_scale B1_s123      0.5m  tta     383        0.5568                               0.5411                           0.5169                      4740                335147\n"}
+,{"stream_name":"stdout","time":3174.907672974,"data":"own_header_scale B1_s123     1.25m  std     383        0.2790                               0.1189                           0.2841                       757                 53815\n"}
+,{"stream_name":"stdout","time":3174.90767729,"data":"own_header_scale B1_s123     1.25m  tta     383        0.2701                               0.2272                           0.2502                       757                 53815\n"}
+,{"stream_name":"stdout","time":3174.90768753,"data":"own_header_scale      R9      0.5m  std     383        0.4985                               0.6165                           0.1043                      4740                335147\n"}
+,{"stream_name":"stdout","time":3174.907692538,"data":"own_header_scale      R9      0.5m  tta     383        0.5274                               0.3015                           0.0819                      4740                335147\n"}
+,{"stream_name":"stdout","time":3174.907696873,"data":"own_header_scale      R9     1.25m  std     383        0.2135                               0.1836                           0.1483                       757                 53815\n"}
+,{"stream_name":"stdout","time":3174.907701243,"data":"own_header_scale      R9     1.25m  tta     383        0.2646                               0.2616                           0.1523                       757                 53815\n"}
+,{"stream_name":"stdout","time":3174.907705636,"data":"      all_photos  B1_s42      0.5m  std     448        0.2814                               0.5952                           0.4591                    164090                364779\n"}
+,{"stream_name":"stdout","time":3174.907710518,"data":"      all_photos  B1_s42      0.5m  tta     448        0.3665                               0.6399                           0.4157                    164090                364779\n"}
+,{"stream_name":"stdout","time":3174.907715264,"data":"      all_photos  B1_s42     1.25m  std     448        0.1925                               0.0878                           0.3091                     26034                 58524\n"}
+,{"stream_name":"stdout","time":3174.907719885,"data":"      all_photos  B1_s42     1.25m  tta     448        0.2472                               0.0605                           0.2680                     26034                 58524\n"}
+,{"stream_name":"stdout","time":3174.907724534,"data":"      all_photos   B1_s7      0.5m  std     448        0.5842                               0.6733                           0.5518                    164090                364779\n"}
+,{"stream_name":"stdout","time":3174.907728918,"data":"      all_photos   B1_s7      0.5m  tta     448        0.6202                               0.6528                           0.5721                    164090                364779\n"}
+,{"stream_name":"stdout","time":3174.907733179,"data":"      all_photos   B1_s7     1.25m  std     448        0.2611                               0.1225                           0.3823                     26034                 58524\n"}
+,{"stream_name":"stdout","time":3174.907737838,"data":"      all_photos   B1_s7     1.25m  tta     448        0.3009                               0.0968                           0.3762                     26034                 58524\n"}
+,{"stream_name":"stdout","time":3174.907742262,"data":"      all_photos B1_s123      0.5m  std     448        0.5794                               0.7022                           0.5048                    164090                364779\n"}
+,{"stream_name":"stdout","time":3174.907746808,"data":"      all_photos B1_s123      0.5m  tta     448        0.5878                               0.7165                           0.5360                    164090                364779\n"}
+,{"stream_name":"stdout","time":3174.907751307,"data":"      all_photos B1_s123     1.25m  std     448        0.2065                               0.0450                           0.2678                     26034                 58524\n"}
+,{"stream_name":"stdout","time":3174.907755455,"data":"      all_photos B1_s123     1.25m  tta     448        0.1891                               0.0161                           0.2355                     26034                 58524\n"}
+,{"stream_name":"stdout","time":3174.907759955,"data":"      all_photos      R9      0.5m  std     448        0.4856                               0.1130                           0.1031                    164090                364779\n"}
+,{"stream_name":"stdout","time":3174.907769701,"data":"      all_photos      R9      0.5m  tta     448        0.5036                               0.0875                           0.0843                    164090                364779\n"}
+,{"stream_name":"stdout","time":3174.907774346,"data":"      all_photos      R9     1.25m  std     448        0.1806                               0.1215                           0.1375                     26034                 58524\n"}
+,{"stream_name":"stdout","time":3174.907778561,"data":"      all_photos      R9     1.25m  tta     448        0.2134                               0.0911                           0.1406                     26034                 58524\n"}
+,{"stream_name":"stdout","time":3174.90778327,"data":"{\n"}
+,{"stream_name":"stdout","time":3174.907786893,"data":" \"per_seed_building_iou\": {\n"}
+,{"stream_name":"stdout","time":3174.907791367,"data":"  \"B1_s42\": 0.2856,\n"}
+,{"stream_name":"stdout","time":3174.907795676,"data":"  \"B1_s7\": 0.6085,\n"}
+,{"stream_name":"stdout","time":3174.907799456,"data":"  \"B1_s123\": 0.5568\n"}
+,{"stream_name":"stdout","time":3174.907803295,"data":" },\n"}
+,{"stream_name":"stdout","time":3174.907807195,"data":" \"three_seed_mean_building_iou\": 0.4836,\n"}
+,{"stream_name":"stdout","time":3174.907810948,"data":" \"r9_building_iou_reference\": 0.5274,\n"}
+,{"stream_name":"stdout","time":3174.907814908,"data":" \"per_seed_passes\": {\n"}
+,{"stream_name":"stdout","time":3174.907818398,"data":"  \"B1_s42\": false,\n"}
+,{"stream_name":"stdout","time":3174.907822499,"data":"  \"B1_s7\": true,\n"}
+,{"stream_name":"stdout","time":3174.907826163,"data":"  \"B1_s123\": true\n"}
+,{"stream_name":"stdout","time":3174.907829937,"data":" },\n"}
+,{"stream_name":"stdout","time":3174.907833605,"data":" \"mean_passes\": true\n"}
+,{"stream_name":"stdout","time":3174.907837438,"data":"}\n"}
+,{"stream_name":"stdout","time":3174.907841376,"data":"==\u003e B1 does NOT transfer to a new storm on every seed (building finding)\n"}
+,{"stream_name":"stdout","time":3174.90784561,"data":"\n"}
+,{"stream_name":"stdout","time":3174.907849327,"data":"✓ All 14 checks passed. Wrote ['checks.json', 'config.json', 'confusion_B1_s123_tta.csv', 'confusion_B1_s42_tta.csv', 'confusion_B1_s7_tta.csv', 'confusion_R9_tta.csv', 'per_photo.csv', 'scores.csv', 'value_building_share.csv'] (numbers only)\n"}
+,{"stream_name":"stderr","time":3181.507045847,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3181.507086882,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3181.737808599,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3181.737839865,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3182.696206061,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3182.813016591,"data":"[NbConvertApp] Writing 117225 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3186.276811712,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3187.132363266,"data":"[NbConvertApp] Writing 474797 bytes to __results__.html\n"}
+]

@@ -1,0 +1,5 @@
+,predicted Background,predicted Intact,predicted Damaged,predicted Destroyed
+true background,134088,1047,1741,1
+"true building, not flooded",0,0,0,0
+"true building, flooded",4912,1531,10195,169
+true (none),0,0,0,0

@@ -1,0 +1,58 @@
+{
+ "b1_s42_fixed_epoch": {
+  "passed": true,
+  "detail": "B1 seed 42: epoch 40 of its full run, MD5 matches"
+ },
+ "b1_s7_fixed_epoch": {
+  "passed": true,
+  "detail": "B1 seed 7: epoch 40 of its full run, MD5 matches"
+ },
+ "b1_s123_fixed_epoch": {
+  "passed": true,
+  "detail": "B1 seed 123: epoch 40 of its full run, MD5 matches"
+ },
+ "r9_checkpoint": {
+  "passed": true,
+  "detail": "R9's size and MD5 as in B1's test"
+ },
+ "disk": {
+  "passed": true,
+  "detail": "2698 GB free in /tmp for the 13.1 GB zip"
+ },
+ "zip_complete": {
+  "passed": true,
+  "detail": "13,057,835,433 of 13,057,835,433 bytes (11 Dec: 13,057,835,433), MD5 65031248e81695b8aa13fcaf872587db, in 3.9 min"
+ },
+ "test_pairs": {
+  "passed": true,
+  "detail": "448 test photos, 448 test masks, 448 paired by name"
+ },
+ "flight_data": {
+  "passed": true,
+  "detail": "flight height and focal length in 8 of 8 headers"
+ },
+ "gsd_range": {
+  "passed": true,
+  "detail": "GSD 1.99 to 2.03 cm per pixel, median 2.00"
+ },
+ "mask_values": {
+  "passed": true,
+  "detail": "mask values seen: [2, 4, 5, 6, 7, 8, 9]; ids start at 1"
+ },
+ "B1_s42_loads": {
+  "passed": true,
+  "detail": "B1_s42 loads into a 3-channel U-Net with every key matched"
+ },
+ "B1_s7_loads": {
+  "passed": true,
+  "detail": "B1_s7 loads into a 3-channel U-Net with every key matched"
+ },
+ "B1_s123_loads": {
+  "passed": true,
+  "detail": "B1_s123 loads into a 3-channel U-Net with every key matched"
+ },
+ "R9_loads": {
+  "passed": true,
+  "detail": "R9 loads into a 3-channel U-Net with every key matched"
+ }
+}

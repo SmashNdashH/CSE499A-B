@@ -67,29 +67,29 @@ Checked against each item's README and outputs, the 10 Dec audit (`Champion_Task
 | A3 "needs a look" | Done, passes: unsure buildings graded right 58.5% against 91.8% (validation), 62.8% against 92.0% (test, once) | The site's dashed, faded outline (revamp, show 2 or 3 looks first); one sentence in the paper (Abrar checks `A3_needs_a_look/` first) |
 | A4 coordinates and metres | Done for 3 gallery pairs (Harvey, Palu, Santa Rosa), GeoJSON exported; 433 of 433 matched test tiles within 0.024 px | Midwest 287 and Moore 120 need xBD tier3 labels (on Kaggle); metres and GeoJSON on the site (revamp); feeds D6, D7, D8 |
 | A5 count ranges | Done: no candidate passed on validation; the frozen ranges stay | None |
-| A6 site truth pass | Done 9 Dec (the four stale About lines, 44 px buttons) | The real-phone offline check (Abrar) |
-| A7 to A12 helper | Done: 37 of 37 tests on fakes | Try it's helper switches on the site (revamp); real-phone pairing test; model download (Abrar) |
+| A6 site truth pass | Done 9 Dec (the four stale About lines, 44 px buttons) | The real-phone offline check (Abrar): deferred 11 Dec, not needed before Thursday |
+| A7 to A12 helper | Done: 37 of 37 tests on fakes | Try it's helper switches on the site (revamp); real-phone pairing test (deferred 11 Dec); model download (Abrar) |
 | A8 tiling | Done in the helper (A7 to A12 suite) | In-browser tiling on the site (revamp) |
-| A10 Bangla, phase 1 | Done; whole site in Bangla (commit 428314d58) | A Bangla reader's review before the machine-translation note comes off |
+| A10 Bangla, phase 1 | Done; whole site in Bangla (commit 428314d58) | The Bangla reader's review: given to Tamanna 11 Dec, by hand (336 lines, `Tamanna_task_2/Bangla_review_11Dec/`); the machine-translation note comes off after her corrections are in |
 | B1 drone epoch rule | Passes, as a second look: 3 seeds, building 0.543, destroyed 0.399 on 436 held-out photos | Reported as a second look at the same zone; a first look needs B2's new storm |
-| B2 drone, new storm | Not started | A licence check and Abrar's OK to download a new drone dataset |
-| B3 exact counts | Running: session 2 on acc2 (session 1 reached step 44 of 239) | About 4 more 10.5 h sessions; then `b3-eval-no-options.ipynb` |
+| B2 drone, new storm | Done 11 Dec: **does not transfer on every seed.** FloodNet test (Hurricane Harvey), 383 photos with their own scale: B1 building IoU 0.609 and 0.557 pass, seed 42 0.286 fails; mean 0.484 (bar 0.47); R9 0.527. B1 calls about half of the undamaged buildings damaged | The paper's Limits line (proposed in [B2's README](Future_Work/B2_drone_new_storm/README.md)) |
+| B3 exact counts | Running: session 2 reached step 83 of 239 (11 Dec, checkpoint-83 on Hugging Face); session 3 on acc2 from 11 Dec | About 3 to 4 more 10.5 h sessions; then `b3-eval-no-options.ipynb` |
 | B4 RL counting, v2 | Fails (stopped after 11 updates; snapped 33.1% against the blind rule's 40.9%) | Rerun only on B3's model, if B3 passes |
 | B5 Bangla reports | The probe passes (0 wrong numbers, 2 scenes, both ways) | The full Bangla report run is not planned in detail |
-| B6 "why?" explanations | 1,724 checked explanations written; the 3B's training is in session 2 on acc1 (session 1 reached step 42 of 217) | About 4 more sessions, then its score |
+| B6 "why?" explanations | 1,724 checked explanations written; the 3B's training reached step 82 of 217 in session 2 (11 Dec, about 16 min a step); session 3 on acc1 from 11 Dec (10 h limit) | About 3 to 4 more sessions after the 12 Dec reset, then its score |
 | B7 free-form questions | Fails (59.8% against the 90% bar; RS(10) -105.7); fixed questions stay | None |
 | B8 RL for report quality | Not started | Waits on A1's human check |
 | C1 to C7 | Research bets; not started (C7 parked) | C6 and C5 now have A4's coordinates; D9 overlaps C6 |
-| E1 (fix plan) | The paper's GPT-4.1 caveat landed 10 Dec, so the site's is due | Abrar's yes on the wording proposed 11 Dec (Home stage 04) |
-| Site merge | The 8-part mockup (sounds, terrain, CAD controls, tab icon) is kept apart | Abrar's go; the revamp items above |
+| E1 (fix plan) | Done 11 Dec in the paper only (abstract, contributions, conclusion: GPT-4.1 is not trained on the benchmark, our 3B is) | None: Abrar's call 11 Dec, the site's Home page doesn't carry it |
+| Site merge (S1) | The 8-part Home mockup (parts 2, 3, 5, 6, 7, 8, sounds, terrain, CAD controls, tab icon) is kept apart; written up as item S1, with the revamp items A3, A4, A7, A8, A10 ([README](Future_Work/S1_site_merge/README.md)) | Kept in future work (Abrar, 11 Dec); not before Thursday |
 | Poster, course paper pass | Due Thursday 17 Dec | Poster (A0, with the QR code to the live site); the paper's final pass (A3's sentence, B1 as a second look, B4 and B7 as negative results, A1 only if Aryan confirms) |
 
 **Stale core docs found (fixed or pointed here on 11 Dec):**
 - `Team_Status.md` reads like mid-November.
-- `Final_Deliverables_Plan.md` ends at 8 Dec.
+- `Final_Deliverables_Plan.md` ended at 8 Dec (deleted 11 Dec, Abrar; in git history at `5a297bbba`).
 - The tracker's "At a glance" (23 Nov) and "Needs you now" (6 Dec).
 - `Task_Ledger.md`'s decision table, which stopped at 7 Dec.
-- `Next_Steps_Roadmap.md` and `Phase2_Plan.md`, which are records of October and November.
+- `Next_Steps_Roadmap.md` and `Phase2_Plan.md`, records of October and November (deleted 11 Dec, Abrar; in git history at `5a297bbba`; [Task_Ledger.md](Task_Ledger.md) keeps each task's what, why and result).
 
 ---
 
@@ -124,15 +124,17 @@ Checked against each item's README and outputs, the 10 Dec audit (`Champion_Task
 | C5 | Where shaking was strongest (one earthquake) | none (research) | site, design notes | CPU | 3 to 4 weeks | research bet, after A4 |
 | C6 | Cleared access routes | O3 | site | CPU | weeks | research bet, after A4 |
 | C7 | Parked map ideas: BRIGHT footprints, rubble crops | O1 | tracker | GPU | about 13 GPU h | parked |
-| D1 | The VLM's eyes as the building grader (frozen, then fine-tuned) | O1 | supervisor, 11 Dec | Kaggle T4 | D1a 3 to 4 GPU h; D1b about 12 | **D1a running 11 Dec** |
+| D1 | The VLM's eyes as the building grader (frozen, then fine-tuned) | O1 | supervisor, 11 Dec | Kaggle T4 | D1a 3 to 4 GPU h; D1b about 12 | **D1a and D1c fail 11 Dec** (3B's encoder 0.3015 alone, 0.3685 with E9; 7B's 0.3164 and 0.3717; E9 0.3905; test not used); D1b (LoRA) smoke test 11 Dec |
 | D2 | The VLM's encoder as a change-detection backbone (dense map) | O1 | supervisor, 11 Dec | Kaggle T4 | 25 to 40 GPU h | after D1a |
 | D3 | One model that answers and draws (a segmentation token, LISA-style) | O1, O2 | supervisor, 11 Dec | Kaggle 2 x T4 | 60 to 100+ GPU h | after D2 |
 | D4 | A guideline knowledge graph that checks the reports' wording | O3 | supervisor, 11 Dec | PC, CPU | 1 to 2 days | **started 11 Dec** |
-| D5 | A grader that looks at its neighbours (graph network) | O1 | supervisor, 11 Dec | Kaggle + CPU | about 2 GPU h + CPU | this week |
-| D6 | Offline basemap: MapLibre + OpenStreetMap in one stored file | O3 | supervisor, 11 Dec | PC | 1 day | **needs go** (packages, downloads) |
-| D7 | "Open in Google Maps" links for photos with coordinates | O3 | supervisor, 11 Dec | PC | 1 to 2 hours | **needs go** (live or with the merge) |
-| D8 | Open building footprints as the "find" step without a before-photo | O1 | supervisor, 11 Dec | PC + Kaggle | 2 to 3 days, about 3 GPU h | **needs go** (licences, downloads) |
+| D5 | A grader that looks at its neighbours (graph network) | O1 | supervisor, 11 Dec | Kaggle + CPU | about 2 GPU h + CPU | **Done 11 Dec: fails** (validation destroyed IoU 0.3722 against E9's 0.3905; test not used) |
+| D6 | Offline basemap: MapLibre + OpenStreetMap in one stored file | O3 | supervisor, 11 Dec | PC | 1 day | **Built 11 Dec** ("Street map" on Explore for Harvey, Palu, Santa Rosa; 0.76 to 1.40 MB each; 0 outside requests); live with the next push; the 2 m check is still open |
+| D7 | "Open in Google Maps" links for photos with coordinates | O3 | supervisor, 11 Dec | PC | 1 to 2 hours | **Built 11 Dec for the live site** (Harvey, Palu, Santa Rosa); live with the next push |
+| D8 | Open building footprints as the "find" step without a before-photo | O1 | supervisor, 11 Dec | PC + Kaggle | 2 to 3 days, about 3 GPU h | **(a) fails 11 Dec:** footprints 0.438 building IoU against SAM 3's 0.507 on the same 433 test pairs (rule: within 0.05); misregistration of 2 to 3 m or more explains much of it; (b) waits on an alignment step |
 | D9 | Map + graph + reports: checked street-level relations in the reports | O3 | supervisor, 11 Dec | PC | 2 to 3 days | after D4, D6 |
+| D10 | How much of our error is the labels'? A human relabelling study (about 200 buildings, two people) | O1 | supervisor, 11 Dec | PC + two people | half a day + 2 to 3 h each | **needs two people** |
+| S1 | Site merge: the 8-part Home mockup into the live site (proof cards, problem, 3 steps, FAQ, call to action, footer, sounds, terrain, CAD controls, tab icon), with the revamp items A3, A4, A7, A8, A10 ([README](Future_Work/S1_site_merge/README.md)) | O3 | Abrar, 10 to 11 Dec | PC | 2 to 3 days | **kept in future work** (Abrar, 11 Dec); after Thursday 17 Dec |
 | X | Not planned: thermal imagery, ground-sensor advice | none | site | n/a | n/a | no data for it |
 
 ---
@@ -316,6 +318,7 @@ Kaggle quotas before the 7 Dec runs: account 1 45.00 h; accounts 2, 3 and 5 30.0
 - **Expected:** building IoU near the bar at best; destroyed IoU not comparable if the labels differ.
 - **Effort:** 1 to 2 days; under 2 GPU h.
 - **Risks:** label mismatch makes the test weaker than it sounds. State that plainly.
+- **Run (11 Dec):** [`Future_Work/B2_drone_new_storm/`](Future_Work/B2_drone_new_storm/README.md). FloodNet's test split (Hurricane Harvey, the same DJI Mavic Pro drone as RescueNet), downloaded inside a Kaggle CPU notebook on acc4 and deleted after reading; numbers only. FloodNet grades flooding, not structure, so **building IoU decides** (bar 0.47 per B1 seed and for the mean, A1's); flooded buildings as "damaged" is a stand-in that decides nothing. B1's three seeds and R9 (a reference) are scored at 0.5 m with 8-view TTA. Harvey is in xBD, so for R9 this is a new camera, not a new storm; for B1's drone models it is a new storm.
 
 #### B3. Counting in words: train the 3B to give exact counts
 - **What:** teach the 3B to answer "how many buildings are destroyed?" with a number, without answer options.
@@ -437,9 +440,10 @@ Kaggle quotas before the 7 Dec runs: account 1 45.00 h; accounts 2, 3 and 5 30.0
 | D4 | A guideline graph (hazards, effects, claims, evidence, EMS-98 grades, INSARAG and Sphere actions, passages) that checks every report sentence and says why it fails | [`Future_Work/D4_wording_graph/`](Future_Work/D4_wording_graph/README.md) | PC, CPU | 1 to 2 days | A1; Aryan's labels for its human check |
 | D5 | A graph network over each photo's buildings (nearest neighbours) that corrects the graders' scores | [`Future_Work/D5_neighbour_graph_grader/`](Future_Work/D5_neighbour_graph_grader/README.md) | Kaggle (export) + CPU | about 2 GPU h + CPU | E9's graders on Hugging Face |
 | D6 | An offline basemap for photos with coordinates: MapLibre + OpenStreetMap PMTiles stored with the site | [`Future_Work/D6_offline_basemap/`](Future_Work/D6_offline_basemap/README.md) | PC | 1 day | A4; Abrar's OK for 2 packages and the downloads |
-| D7 | "Open in Google Maps" links (no API key) for photos with coordinates | [`Future_Work/D7_google_maps_link/`](Future_Work/D7_google_maps_link/README.md) | PC | 1 to 2 hours | A4; Abrar's call, live or with the merge |
+| D7 | "Open in Google Maps" links (no API key) for photos with coordinates | [`Future_Work/D7_google_maps_link/`](Future_Work/D7_google_maps_link/README.md) | PC | 1 to 2 hours | A4; built 11 Dec for the live site (4 pairs) |
 | D8 | Open building footprints (Google Open Buildings, Microsoft's) as the "find" step when no before-photo exists | [`Future_Work/D8_open_footprints/`](Future_Work/D8_open_footprints/README.md) | PC + Kaggle | 2 to 3 days, about 3 GPU h | A4; licences and Abrar's OK to download |
 | D9 | The combination: OpenStreetMap roads, hospitals and shelters as graph nodes linked to buildings, so reports state street-level relations checked by code | in D4's README, "Later" | PC | 2 to 3 days | D4, D6, A4 |
+| D10 | Is the low score the dataset's fault? Two people relabel about 200 validation buildings blind; agreement with each other and with the dataset, per class, and our map against their consensus. The evidence so far is in `Research_Directions_Beyond_Finetuning.md` §9b | [`Future_Work/D10_label_quality/`](Future_Work/D10_label_quality/README.md) | PC + two people | half a day + 2 to 3 h each | none |
 
 **The rules are the project's own:**
 - choices on the 605 clean validation pairs;
@@ -492,7 +496,7 @@ Kaggle quotas before the 7 Dec runs: account 1 45.00 h; accounts 2, 3 and 5 30.0
 | **README** | A1, A2, A4, A7, A9 (how to run the helper offline), B1, B3 |
 | **Poster** | A1 (wording check), A3, A4, B1, B3, plus a scannable QR code linking to the live Vercel web app (`https://aftermap.vercel.app`) |
 | **Final paper pass** | A1 (Limits, Conclusion), A2 (Damage maps, Limits), A3 (one sentence and a number), A5 (Count ranges), B1 and B2 (Limits), B3 and B4 (Counting), plus a future-work paragraph listing C1 to C6 by name |
-| **Course paper pass and poster, by Thu 17 Dec (added 11 Dec)** | The above, plus a future-work paragraph naming the D-track's three answers to the supervisor (deep fusion, the wording graph, offline maps); D-track results only if they finish and pass before then |
+| **Course paper pass and poster, by Thu 17 Dec (added 11 Dec)** | The above, plus a future-work paragraph naming the D-track's three answers to the supervisor (deep fusion, the wording graph, offline maps); a short dataset-limits paragraph in Limits (the merged "damaged" class at IoU 0.306, rare and tiny destroyed buildings, the shifted test set, and that a perfect grader on our outlines reaches 0.604, so grading is the gap; `Research_Directions_Beyond_Finetuning.md` §9b); D-track results only if they finish and pass before then |
 | **CVPR version (next call for papers)** | D1 and D2 as the main experiments, D4 as the second contribution, D3 if it earns it; D5 and D8 as ablations or future work |
 
 ---

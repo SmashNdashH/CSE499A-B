@@ -1,0 +1,79 @@
+{
+ "task": "Future work B2: B1 on FloodNet (Hurricane Harvey), zero-shot",
+ "smoke_test": false,
+ "photos": 448,
+ "data": {
+  "url": "https://www.dropbox.com/scl/fo/k33qdif15ns2qv2jdxvhx/ANGaa8iPRhvlrvcKXjnmNRc?rlkey=ao2493wzl1cltonowjdbrnp7f&dl=1",
+  "zip_bytes": 13057835433,
+  "zip_md5": "65031248e81695b8aa13fcaf872587db",
+  "licence": "CDLA-Permissive-1.0",
+  "citation": "Rahnemoonfar et al., FloodNet, IEEE Access 9:89644-89654, 2021"
+ },
+ "mask_values_seen": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "mask_pixels_per_value": {
+  "0": 118157225,
+  "1": 102992119,
+  "2": 186987854,
+  "3": 139401224,
+  "4": 325460083,
+  "5": 601659302,
+  "6": 983630984,
+  "7": 9111210,
+  "8": 10583804,
+  "9": 3034946755
+ },
+ "numbering": "0 to 9",
+ "flooded_id": 1,
+ "not_flooded_id": 2,
+ "gsd_cm_measured": {
+  "min": 1.957,
+  "median": 1.997,
+  "max": 3.994
+ },
+ "photos_by_scale_source": {
+  "own_header (the rule)": 383,
+  "median scale (information)": 65
+ },
+ "scales_m_per_px": [
+  0.5,
+  1.25
+ ],
+ "rule": {
+  "building_iou": 0.47
+ },
+ "expectation": {
+  "building_iou_b1": [
+   0.35,
+   0.55
+  ]
+ },
+ "summary": {
+  "per_seed_building_iou": {
+   "B1_s42": 0.2856,
+   "B1_s7": 0.6085,
+   "B1_s123": 0.5568
+  },
+  "three_seed_mean_building_iou": 0.4836,
+  "r9_building_iou_reference": 0.5274,
+  "per_seed_passes": {
+   "B1_s42": false,
+   "B1_s7": true,
+   "B1_s123": true
+  },
+  "mean_passes": true
+ },
+ "verdict": "B1 does NOT transfer to a new storm on every seed (building finding)",
+ "minutes": 41.7,
+ "device": "cpu"
+}

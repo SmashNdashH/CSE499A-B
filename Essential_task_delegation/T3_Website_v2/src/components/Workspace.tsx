@@ -7,6 +7,7 @@ import { METHOD_LABELS, prettyEvent, useGalleryIndex, useMethodData } from '../c
 import { eventLabel, methodLabelFor, tx, useLang } from '../core/i18n.ts';
 import { DEFAULT_LAYERS, OfflineCanvas, type Layers } from './OfflineCanvas.tsx';
 import { DamageCity } from './DamageCity.tsx';
+import { StreetMap } from './StreetMap.tsx';
 import { SplineTopBar } from './SplineTopBar.tsx';
 import { SplineLayersPanel } from './SplineLayersPanel.tsx';
 import { SplineInspectorPanel } from './SplineInspectorPanel.tsx';
@@ -46,7 +47,7 @@ export function Workspace({ palette, ticks, sweep, own }: WorkspaceProps) {
   const [layers, setLayers] = useState<Layers>(DEFAULT_LAYERS);
   const [tab, setTab] = useState<'building' | 'questions'>('building');
   const [modal, setModal] = useState<'reports' | 'benchmark' | null>(null);
-  const [view, setView] = useState<'flat' | '3d'>('flat');
+  const [view, setView] = useState<'flat' | '3d' | 'street'>('flat');
   // Outlines the visitor has hidden, and the number typed into the list's search. Both only change
   // what is shown: counts, answers and the saved picture always use the whole table.
   const [hiddenIds, setHiddenIds] = useState<number[]>([]);
@@ -84,7 +85,9 @@ export function Workspace({ palette, ticks, sweep, own }: WorkspaceProps) {
       if (!off && noClass) setLayers((l) => ({ ...l, classes: { 1: true, 2: true, 3: true } }));
     },
   }), [mapOff, noClass]);
-  const mapPaused = view === 'flat' && mapOff;
+  const hasStreet = !own && !!pair?.info.geo?.affine;   // D6: only pairs with A4's coordinates have a street map
+  const shown = view === 'street' && !hasStreet ? 'flat' : view;
+  const mapPaused = shown === 'flat' && mapOff;
   const pickClass = (c: ClassId | null) => {
     setActiveClass(c);
     setHighlightIds(c && data ? data.buildings.filter((b) => b.class_id === c).map((b) => b.building_id) : null);
@@ -115,10 +118,13 @@ export function Workspace({ palette, ticks, sweep, own }: WorkspaceProps) {
       <div className="ws-map">
         {!own && state.status === 'missing' && <p className="ws-missing">{tx(lang, 'The building table for this pair could not be read, so no building is drawn. Missing data is not zero buildings.', 'এই জোড়ার ভবন সারণি পড়া যায়নি, তাই কোনো ভবন আঁকা হয়নি। অনুপস্থিত ডেটা মানে শূন্য ভবন নয়।')}</p>}
         <div className="ws-view" role="group" aria-label={tx(lang, 'View of the map', 'মানচিত্রের ধরন')}>
-          <button type="button" className="ws-chip" aria-pressed={view === 'flat'} onClick={() => setView('flat')}>{tx(lang, 'Flat map', 'সমতল মানচিত্র')}</button>
-          <button type="button" className="ws-chip" aria-pressed={view === '3d'} onClick={() => setView('3d')}>{tx(lang, '3D damage city', '৩ডি ক্ষতির শহর')}</button>
+          <button type="button" className="ws-chip" aria-pressed={shown === 'flat'} onClick={() => setView('flat')}>{tx(lang, 'Flat map', 'সমতল মানচিত্র')}</button>
+          <button type="button" className="ws-chip" aria-pressed={shown === '3d'} onClick={() => setView('3d')}>{tx(lang, '3D damage city', '৩ডি ক্ষতির শহর')}</button>
+          {hasStreet && <button type="button" className="ws-chip" aria-pressed={shown === 'street'} onClick={() => setView('street')}>{tx(lang, 'Street map', 'রাস্তার মানচিত্র')}</button>}
         </div>
-        {view === '3d'
+        {shown === 'street'
+          ? <StreetMap pair={pair} buildings={drawn} layers={layers} palette={palette} selectedId={selectedId} onSelect={select} />
+          : shown === '3d'
           ? <DamageCity pair={pair} buildings={drawn} layers={layers} selectedId={selectedId} highlight={highlight} onSelect={select} photoUrl={own?.urls.after} />
           : <OfflineCanvas key={pair.id} pair={pair} methodId={method.id} buildings={drawn} hotspots={data?.hotspots ?? null} palette={palette}
               layers={layers} switches="map" mapSwitch={mapSwitch} selectedId={selectedId} highlight={highlight} onSelect={select} ticks={ticks} sweep={sweep} urls={own?.urls}

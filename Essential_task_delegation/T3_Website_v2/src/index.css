@@ -23,6 +23,12 @@ body { margin: 0; }
 .dir button { cursor: pointer; }
 .dir select { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 2px 6px; }
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+/* Text for screen readers only (modern-web-guidance, accessibility: the visually-hidden utility) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important; clip-path: inset(50%) !important; overflow: hidden !important; width: 1px !important; height: 1px !important;
+  margin: -1px !important; padding: 0 !important; border: 0 !important; white-space: nowrap !important;
+}
+.dir a.ws-chip { color: var(--ink); text-decoration: none; }   /* D7's map link looks like the chips beside it */
 
 .swatch { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.45em; border-radius: 2px; background: var(--c); vertical-align: -0.05em; flex: none; }
 .swatch-1 { --c: var(--intact); }
@@ -41,6 +47,8 @@ body { margin: 0; }
 .oc { display: grid; gap: 8px; min-width: 0; }
 .oc-stage { position: relative; isolation: isolate; overflow: hidden; background: var(--map-ground); border-radius: var(--map-radius, 0); border: var(--map-border, none); touch-action: pan-y; }
 .oc-stage > svg { display: block; width: 100%; height: 100%; }
+.street-stage { aspect-ratio: 1; }   /* D6's street map, the flat map's square */
+.street-note { margin: 0; font-size: 0.8125rem; color: var(--muted); }
 .oc-cover .oc-stage { aspect-ratio: 1; }
 @media (min-width: 760px) { .oc-cover .oc-stage { aspect-ratio: var(--cover-ratio, 2 / 1); } }
 .oc-ground { fill: var(--map-ground); }

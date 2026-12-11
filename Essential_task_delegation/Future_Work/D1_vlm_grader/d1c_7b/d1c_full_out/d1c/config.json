@@ -1,0 +1,102 @@
+{
+ "task": "Future work D1c: the VLM's frozen encoder as the building grader",
+ "smoke_test": false,
+ "encoder": "Qwen/Qwen2.5-VL-7B-Instruct vision encoder, frozen (fp16, blocks.31.mlp.down_proj in fp32)",
+ "labels": [
+  "Intact",
+  "Damaged",
+  "Destroyed",
+  "None"
+ ],
+ "crop": 224,
+ "margin": 96,
+ "features_per_photo": 7168,
+ "head_epochs": 30,
+ "head_batch": 1024,
+ "head_lr": 0.0001,
+ "seeds": [
+  42,
+  43,
+  44
+ ],
+ "max_per_image": {
+  "Intact": 12,
+  "None": 4
+ },
+ "min_area": 20,
+ "fit_images": 5218,
+ "held_out_images": 580,
+ "val_images": 645,
+ "fit_buildings": {
+  "Intact": 35259,
+  "Damaged": 32847,
+  "Destroyed": 11725,
+  "None": 9286
+ },
+ "held_out_buildings": {
+  "Intact": 16514,
+  "Damaged": 3475,
+  "Destroyed": 1420,
+  "None": 1750
+ },
+ "chosen": {
+  "42": {
+   "epoch": 21,
+   "held_out_grade_iou": 0.5912,
+   "bias": {
+    "Intact": 0.0,
+    "Damaged": -1.5,
+    "Destroyed": -2.25,
+    "None": -2.5
+   }
+  },
+  "43": {
+   "epoch": 24,
+   "held_out_grade_iou": 0.5864,
+   "bias": {
+    "Intact": 0.0,
+    "Damaged": -1.25,
+    "Destroyed": -2.25,
+    "None": -4.0
+   }
+  },
+  "44": {
+   "epoch": 9,
+   "held_out_grade_iou": 0.5875,
+   "bias": {
+    "Intact": 0.0,
+    "Damaged": -1.0,
+    "Destroyed": -2.25,
+    "None": -2.5
+   }
+  }
+ },
+ "minutes": {
+  "features": 127.1,
+  "heads": 6.0,
+  "validation": 34.7,
+  "test": 172.0
+ },
+ "nonfinite": {
+  "batches": 0,
+  "rows": 0
+ },
+ "e9_reference": {
+  "val_destroyed_iou": 0.3905,
+  "val_miou": 0.6008,
+  "test_destroyed_iou": 0.4477,
+  "test_miou": 0.5657,
+  "held_out_grade_iou": {
+   "42": 0.6312,
+   "43": 0.6258
+  }
+ },
+ "val_outlines": 26834,
+ "test_outlines": 137760,
+ "val_images_skipped": [],
+ "test_pairs_skipped": [],
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2"
+ }
+}

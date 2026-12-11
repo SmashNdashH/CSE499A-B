@@ -1,16 +1,28 @@
 // Home (prototype 3): the headline over the point-cloud city of a real gallery map, then six stages that the camera
 // flies through as the page scrolls (src/site/scene.ts reads the [data-scene-stage] sections). Every number comes
 // from the facts file, each linked to the results file it comes from, or from the building table of the map shown.
-import { useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
+import { useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { DECISION_LINE } from '../site/shared.tsx';
 import { IouHelp } from '../components/IouHelp.tsx';
 import { COURSE_BN, UI, classLabel, tx, useLang } from '../core/i18n.ts';
 import { fact, sourceUrl } from '../core/facts.ts';
-import { SECTORS, sceneStore } from '../site/sceneState.ts';
+import { SECTORS, sceneStore, setScene } from '../site/sceneState.ts';
 import { CLASS_IDS } from '../types/disaster.ts';
 
 const GITHUB = 'https://github.com/SmashNdashH/CSE499A-B';
+
+/** The hero's down arrow (the original hero's square button): the camera back on its scroll path, a smooth scroll to
+ *  stage 01, then focus on its heading. A link, so it also works without script; scroll promises where supported. */
+async function toFirstStage(e: MouseEvent<HTMLAnchorElement>) {
+  const heading = document.getElementById('stage-01');
+  if (!heading) return;
+  e.preventDefault();
+  setScene({ rig: 'scroll' });
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  await heading.closest('section')?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+  heading.focus({ preventScroll: true });
+}
 
 /** Who it is for, inside the hero: each audience gets its own sentence and its own way in. */
 const AUDIENCES = [
@@ -69,6 +81,12 @@ function Hero() {
           <div className="p3-cta">
             <Link className="p3-btn solid" to={a.to}>{tx(lang, a.cta, a.ctaBn)}</Link>
             <Link className="p3-btn" to="/how">{tx(lang, 'See how it works', 'কীভাবে কাজ করে দেখুন')}</Link>
+            <a className="p3-sq" href="#stage-01" onClick={toFirstStage} aria-label={tx(lang, 'Scroll to the first stage', 'প্রথম ধাপে স্ক্রল করুন')}
+              title={tx(lang, 'Scroll to the first stage', 'প্রথম ধাপে স্ক্রল করুন')}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" /><polyline points="19 12 12 19 5 12" />
+              </svg>
+            </a>
           </div>
         </div>
         <p className="p3-hint" aria-hidden="true">
@@ -85,7 +103,7 @@ function Stage({ n, kick, title, right, children }: { n: string; kick: ReactNode
     <section className={`p3-stage${right ? ' right' : ''}`} data-scene-stage aria-labelledby={`stage-${n}`}>
       <div className="p3-card p3-glass">
         <div className="p3-kick">{n} · {kick}</div>
-        <h2 id={`stage-${n}`}>{title}</h2>
+        <h2 id={`stage-${n}`} tabIndex={-1}>{title}</h2>
         {children}
       </div>
     </section>

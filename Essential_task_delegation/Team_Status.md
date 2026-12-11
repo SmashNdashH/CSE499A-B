@@ -22,7 +22,7 @@ From Abrar, for Noman, Aryan, Ridita and Tamanna. This puts you where I am: what
 >   - the A0 poster;
 >   - the website and app.
 >
->   Numbers for the paper come in by Sun 6 Dec. Who does what, and when: [Final_Deliverables_Plan.md](Final_Deliverables_Plan.md).
+>   Numbers for the paper come in by Sun 6 Dec. Who did what, and when, was in Final_Deliverables_Plan.md (deleted 11 Dec; in git history).
 > - **Tamanna:**
 >   - H5's test run is done and both classes are kept (destroyed 0.891, damaged 0.888 overall; Noto fails).
 >   - Task A1 (1 Dec): R9 on RescueNet's drone photos doesn't transfer as it is (building IoU 0.318, destroyed 0.099). Task A2 (2 Dec): fine-tuned on RescueNet it passes both bars (0.738 and 0.559), but A2-3 (3 Dec) found 449 of 450 test photos overlap train or validation (seen ground only). **Task A3 (area split, DONE 6 Dec):** A3-0 (3 Dec, 19/19 checks, 0 overlaps), A3-1 (6 Dec on `acc4`, 2.0 min smoke + 42.0 min full T4, epoch 31 of 40) and A3-2 (22.3 min CPU, 9/9 checks) all completed: **A3 PASSES both bars on unseen ground** (436 held-out north-west photos: TTA building IoU **0.5343** vs bar 0.47, destroyed IoU **0.4115** vs bar 0.23, mIoU **0.5246**; vs R9 zero-shot 0.2401 / 0.1481 and A2 seen ground 0.6546 / 0.5400; [TaskA3_AreaSplit_README.md](Tamanna_task_2/Plan_4/TaskA3_AreaSplit_README.md)). **A3's second seed (7 Dec) fails the building bar** (0.3851 / 0.3267; the epoch rule kept epoch 1 of 40), so the pass holds for one of two seeds ([A3s7](Tamanna_task_2/Plan_4/results/TaskA3s7-RescueNet-area/README.md)). **Plan 5 task 2 (the paper's drone numbers) done 7 Dec:** all 13 numbers match; her fixes are in the paper. **Tasks B and C done 7 Dec** in both website prototypes ([Task B](Tamanna_task_2/Plan_4/TaskB_AfterPhotoOnly_README.md), [Task C](Tamanna_task_2/Plan_4/TaskC_WebsiteIdeas_README.md)); Task D is a note in the paper.
@@ -306,7 +306,7 @@ Every part below has been tested, but until 19 Nov each with its own model and i
 |---|---|
 | [Progress_Tracker.md](Progress_Tracker.md) | The latest state, newest first, and what is waiting on whom |
 | [Task_Ledger.md](Task_Ledger.md) | Every finished task: what, why, how, the expectation fixed before it ran, and the result |
-| [Next_Steps_Roadmap.md](Next_Steps_Roadmap.md) | The plan, every task and its suggested owner |
+| [Future_Work_Implementation_Plan.md](Future_Work_Implementation_Plan.md) | The live plan: every future-work item, its rule and its state |
 | [System_Design_Notes.md](System_Design_Notes.md) | How the parts fit together, and why |
 
 These use the run labels; section 1 explains them.

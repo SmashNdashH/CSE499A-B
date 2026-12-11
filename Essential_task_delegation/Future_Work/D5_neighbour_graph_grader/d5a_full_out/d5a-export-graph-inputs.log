@@ -1,0 +1,51 @@
+[{"stream_name":"stderr","time":6.775395527,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.77544673,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.70122023,"data":"0.01s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.701250138,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.701254631,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.70126151,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.299158858,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.29919031,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.299195136,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.299204777,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":32.291818111,"data":"✓ D5a: SAM 3 maps validation 645, training 5,798; test maps 2,065\n"}
+,{"stream_name":"stdout","time":34.244637575,"data":"Loaded 92,968 entries from manifest\n"}
+,{"stream_name":"stdout","time":34.244672598,"data":"Building Damage Assessment entries: 14,531\n"}
+,{"stream_name":"stdout","time":211.58761317,"data":"Unique images with at least one mask: 6,443\n"}
+,{"stream_name":"stdout","time":1389.750500128,"data":"\n"}
+,{"stream_name":"stdout","time":1389.750530371,"data":"✓ Built 6,443 valid (image, mask) pairs\n"}
+,{"stream_name":"stdout","time":1389.75053646,"data":"  Skipped (image not found): 0\n"}
+,{"stream_name":"stdout","time":1389.750541113,"data":"  Before-image not found: 0 (must be 0 for R11)\n"}
+,{"stream_name":"stdout","time":1389.750545936,"data":"\n"}
+,{"stream_name":"stdout","time":1389.750550028,"data":"  Sample: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":1389.750554939,"data":"  Before: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_pre_0.png\n"}
+,{"stream_name":"stdout","time":1389.75055921,"data":"  Mask saved at: /tmp/combined_masks/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":1394.881153341,"data":"✓ Grader training images: 5,218; held out: 580; validation: 645 (560 xBD, 85 other). Expected 5,218, 580 and 645 (560 xBD, 85 other) for the full run.\n"}
+,{"stream_name":"stdout","time":1394.940652528,"data":"✓ Crop helpers ready (self-checks passed)\n"}
+,{"stream_name":"stdout","time":1404.720956017,"data":"Downloading: \"https://download.pytorch.org/models/resnet50-11ad3fa6.pth\" to /root/.cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth\n"}
+,{"stream_name":"stderr","time":1404.721880877,"data":"\r  0%|          | 0.00/97.8M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":1404.822540196,"data":"\r  0%|          | 0.00/97.8M [00:00\u003c?, ?B/s]\r  5%|▌         | 5.25M/97.8M [00:00\u003c00:01, 55.0MB/s]\n"}
+,{"stream_name":"stderr","time":1404.922363203,"data":"\r  5%|▌         | 5.25M/97.8M [00:00\u003c00:01, 55.0MB/s]\r 26%|██▌       | 25.4M/97.8M [00:00\u003c00:00, 147MB/s] \n"}
+,{"stream_name":"stderr","time":1405.023297345,"data":"\r 26%|██▌       | 25.4M/97.8M [00:00\u003c00:00, 147MB/s] \r 47%|████▋     | 45.9M/97.8M [00:00\u003c00:00, 178MB/s]\n"}
+,{"stream_name":"stderr","time":1405.123373095,"data":"\r 47%|████▋     | 45.9M/97.8M [00:00\u003c00:00, 178MB/s]\r 68%|██████▊   | 66.8M/97.8M [00:00\u003c00:00, 194MB/s]\n"}
+,{"stream_name":"stderr","time":1405.223191657,"data":"\r 68%|██████▊   | 66.8M/97.8M [00:00\u003c00:00, 194MB/s]\r 90%|████████▉ | 87.6M/97.8M [00:00\u003c00:00, 203MB/s]\n"}
+,{"stream_name":"stderr","time":1405.271451729,"data":"\r 90%|████████▉ | 87.6M/97.8M [00:00\u003c00:00, 203MB/s]\r100%|██████████| 97.8M/97.8M [00:00\u003c00:00, 187MB/s]\n"}
+,{"stream_name":"stderr","time":1405.324335345,"data":"\r100%|██████████| 97.8M/97.8M [00:00\u003c00:00, 187MB/s]\n"}
+,{"stream_name":"stderr","time":1405.324362718,"data":"\n"}
+,{"stream_name":"stderr","time":1405.324367722,"data":"\n"}
+,{"stream_name":"stdout","time":1410.428356789,"data":"✓ Loaded E9's graders [42, 43, 44]\n"}
+,{"stream_name":"stdout","time":1410.428390967,"data":"✓ Geometry self-check passed\n"}
+,{"stream_name":"stdout","time":1817.34547978,"data":"✓ Held out: 23,645 outlines on 521 images (6.8 min)\n"}
+,{"stream_name":"stdout","time":2261.980962176,"data":"✓ Validation: 26,834 outlines on 576 images (7.4 min)\n"}
+,{"stream_name":"stdout","time":2497.636146133,"data":"✓ Test geometry: 137,760 outlines on 1,887 pairs (3.9 min). The saved maps may be smaller than the photo; map_h and map_w record their size for the PC to rescale.\n"}
+,{"stream_name":"stdout","time":2499.215356602,"data":"⚠ instances_val_step9.csv isn't attached: the check runs on the PC instead (join on image and id)\n"}
+,{"stream_name":"stdout","time":2499.215389216,"data":"✓ Wrote /kaggle/working/d5a\n"}
+,{"stream_name":"stderr","time":2505.03653324,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2505.036566926,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2505.193844185,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2505.193871921,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2505.983716773,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2506.071732126,"data":"[NbConvertApp] Writing 144963 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2508.505819001,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2509.139257018,"data":"[NbConvertApp] Writing 506448 bytes to __results__.html\n"}
+]

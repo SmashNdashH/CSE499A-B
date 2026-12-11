@@ -32,4 +32,13 @@ The supervisor asked about Google Maps. Embedding it would break the offline rul
 None beyond a wrong coordinate order: A4 stores longitude first, Google wants latitude first. A self-check asserts the latitude is between -90 and 90 and matches the pair's known region.
 
 ## Status
-Planned 11 Dec 2026. Ready to build. Waiting on Abrar's call: the live site now, or with the merge.
+- **Built 11 Dec 2026 for the live site (Abrar: "on the live site rn"); it goes live with the next push to `main`.**
+  - `geo` (`{ lat, lng }`, latitude first) is set in Harvey 472's, Palu 122's and Santa Rosa 58's `pair.json`.
+  - The validator refuses a latitude outside -90 to 90 or a longitude outside -180 to 180; `DATA_CONTRACT.md` has the field.
+  - The link is in `src/components/SplineTopBar.tsx`, after the pair chips, in English and Bangla. It says "(online)" and, for screen readers, that it opens in a new tab (`rel="noopener noreferrer"`).
+- **Checked on the local build:**
+  - `npm run deploy:check` passes;
+  - the link shows on those three pairs only, each with the right centre (Harvey 29.759, -95.589, Houston; Palu -0.886, 119.848, Sulawesi; Santa Rosa 38.473, -122.754, California);
+  - 0 outside requests on load.
+- **Moore 120 added 11 Dec** from its tier-3 label, which is on this PC (`dataset/xView2 Challenge Dataset - Tier 3 Data/`; [`../A4_coordinates_metres/a4_tier3_moore.py`](../A4_coordinates_metres/a4_tier3_moore.py)): centre 35.318, -97.541 (Moore, Oklahoma), largest corner error 0.008 px, photos match the tier-3 tiles (correlation 0.994).
+- **Still open:** Midwest 287 is in neither the train nor the tier-3 labels on this PC; it is likely in xBD's "hold" split, which Kaggle's copies don't have either, so it stays without coordinates. Turkey has none.

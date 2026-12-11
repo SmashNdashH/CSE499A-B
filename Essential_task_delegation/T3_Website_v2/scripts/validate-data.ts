@@ -135,6 +135,18 @@ async function checkPair(id: string) {
   if (!isStr(pair.image)) err('pair.json: image must be the after-image file name in DisasterM3');
   if (!Number.isInteger(pair.width) || !Number.isInteger(pair.height)) { err('pair.json: width and height must be whole numbers of pixels'); return null; }
   if ('hero' in pair && typeof pair.hero !== 'boolean') err('pair.json: hero, if present, must be true or false');
+  if ('geo' in pair && !(Math.abs(pair.geo?.lat) <= 90 && Math.abs(pair.geo?.lng) <= 180))
+    err('pair.json: geo, if present, must be { "lat": -90 to 90, "lng": -180 to 180 } (latitude first; A4 stores longitude first)');
+  if (pair.geo?.affine !== undefined) {
+    const t = pair.geo.affine;
+    if (!Array.isArray(t) || t.length !== 6 || !t.every(Number.isFinite)) err('pair.json: geo.affine must be 6 numbers [a, b, c, d, e, f]');
+    else {   // the transform must send the photo's centre to geo's lng and lat (within about 1 m)
+      const cx = pair.width / 2, cy = pair.height / 2;
+      if (Math.abs(t[0] * cx + t[1] * cy + t[2] - pair.geo.lng) > 1e-5 || Math.abs(t[3] * cx + t[4] * cy + t[5] - pair.geo.lat) > 1e-5)
+        err('pair.json: geo.affine does not send the photo\'s centre to geo.lng, geo.lat');
+    }
+    if (!fs.existsSync(path.join(path.dirname(ROOT), 'basemap', `${id}.pmtiles`))) err(`geo.affine is set but public/basemap/${id}.pmtiles is missing (D6)`);
+  }
   checkFixtureFlag(pair, 'pair.json', err);
 
   const photos: Record<string, boolean> = {};

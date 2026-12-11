@@ -25,6 +25,11 @@
 - Tamanna's Plan 4 tasks B and C (the after-photo-only switch on Try it; "where the model was wrong"; the code-written "look here first" paragraph; our own 12 reports beside their pairs) are built in **both** prototypes. Task D (ground photos) is a future-work note in the paper.
 - **Task B built 7 Dec in both prototypes, all checks pass** ([README](../Tamanna_task_2/Plan_4/TaskB_AfterPhotoOnly_README.md)): the switch "I have only an after-photo" runs R9 in 8 bits; it reuses the map's on/off switch style.
 
+## 11 Dec additions (Abrar, live site)
+- **Hero down arrow:** the original hero's square icon button (Alder & Stone page), only the arrow; the scan pulse already lives in CAD Inspect. A link to `#stage-01` (works without script); on click the camera goes back to its scroll path, the page scrolls smoothly (instantly under reduced motion) and focus moves to stage 01's heading. 44 x 44 px, 10 px corners, the pills' border and hover.
+- **D7, "Open in Google Maps (online)":** a chip after the pair names on Explore, only for pairs with `geo` (Harvey, Palu, Santa Rosa); a plain link in a new tab, so nothing loads until a click.
+- **D6, "Street map":** a third view chip beside "Flat map" and "3D damage city", on the same three pairs. OpenStreetMap data stored with the site (`public/basemap/`), drawn by MapLibre with a small unlabelled style in the palette's ground colours; the damage outlines on top in the damage palette. Attribution on the map, under it and on About.
+
 ## Slice Sign-Off Log
 - [ ] Slice 1 (`SDN-1` Visual Shell / Hero) approved by Abrar
 - [ ] Slice 2 (`SDN-2` + `SDN-3` Core UX, languages and uncertainty) approved by Abrar

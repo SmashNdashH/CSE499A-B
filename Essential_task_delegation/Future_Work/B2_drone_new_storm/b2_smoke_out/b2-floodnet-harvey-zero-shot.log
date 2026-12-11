@@ -1,0 +1,85 @@
+[{"stream_name":"stderr","time":8.861660497999999,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.861725957,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":10.173256014,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.173289488,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.173295015,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.173299273,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.056666755,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.056731878,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.056738752,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.056743709,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.725216311,"data":"⏳ Installing pinned versions:\n"}
+,{"stream_name":"stdout","time":12.725260468,"data":"   segmentation-models-pytorch: not installed → 0.3.4\n"}
+,{"stream_name":"stdout","time":29.313296335,"data":"✓ Dependencies installed (background run) — continuing without restart.\n"}
+,{"stream_name":"stdout","time":31.969685625,"data":"  torch 2.11.0+cpu, python 3.13.18\n"}
+,{"stream_name":"stdout","time":36.710987824,"data":"  [PASS] b1_s42_fixed_epoch: B1 seed 42: epoch 40 of its full run, MD5 matches\n"}
+,{"stream_name":"stdout","time":38.554202221,"data":"  [PASS] b1_s7_fixed_epoch: B1 seed 7: epoch 40 of its full run, MD5 matches\n"}
+,{"stream_name":"stdout","time":40.038152727,"data":"  [PASS] b1_s123_fixed_epoch: B1 seed 123: epoch 40 of its full run, MD5 matches\n"}
+,{"stream_name":"stdout","time":41.296506351,"data":"  [PASS] r9_checkpoint: R9's size and MD5 as in B1's test\n"}
+,{"stream_name":"stdout","time":41.296542323,"data":"  [PASS] disk: 2698 GB free in /tmp for the 13.1 GB zip\n"}
+,{"stream_name":"stdout","time":41.296549047,"data":"✓ B2: models ['B1_s42', 'B1_s7', 'B1_s123', 'R9'] on cpu\n"}
+,{"stream_name":"stdout","time":277.330100182,"data":"  [PASS] zip_complete: 13,057,835,433 of 13,057,835,433 bytes (11 Dec: 13,057,835,433), MD5 65031248e81695b8aa13fcaf872587db, in 3.9 min\n"}
+,{"stream_name":"stdout","time":277.330233087,"data":"  The zip's folders: ['.', '/', 'ColorMasks-FloodNetv1.0', 'ColorMasks-FloodNetv1.0/ColorMasks-TestSet', 'ColorMasks-FloodNetv1.0/ColorMasks-TrainSet', 'ColorMasks-FloodNetv1.0/ColorMasks-ValSet', 'FloodNet-Supervised_v1.0', 'FloodNet-Supervised_v1.0/test', 'FloodNet-Supervised_v1.0/test/test-label-img', 'FloodNet-Supervised_v1.0/test/test-org-img', 'FloodNet-Supervised_v1.0/train', 'FloodNet-Supervised_v1.0/train/train-label-img', 'FloodNet-Supervised_v1.0/train/train-org-img', 'FloodNet-Supervised_v1.0/val', 'FloodNet-Supervised_v1.0/val/val-label-img', 'FloodNet-Supervised_v1.0/val/val-org-img']\n"}
+,{"stream_name":"stdout","time":277.33024854,"data":"  [PASS] test_pairs: 448 test photos, 448 test masks, 448 paired by name\n"}
+,{"stream_name":"stdout","time":280.196574639,"data":"   width  height  orientation  f35_mm  altitude_m  pitch_deg  mask_width  mask_height      photo     gsd_m\n"}
+,{"stream_name":"stdout","time":280.196619779,"data":"0   4000    3000            1    26.0        59.9      -90.0        4000         3000  10163.jpg  0.019937\n"}
+,{"stream_name":"stdout","time":280.196625478,"data":"1   4000    3000            1    26.0        59.9      -89.9        4000         3000  10164.jpg  0.019937\n"}
+,{"stream_name":"stdout","time":280.196630168,"data":"2   4000    3000            1    26.0        60.1      -90.0        4000         3000  10167.jpg  0.020004\n"}
+,{"stream_name":"stdout","time":280.196634191,"data":"3   4000    3000            1    26.0        60.9      -89.9        4000         3000  10174.jpg  0.020270\n"}
+,{"stream_name":"stdout","time":280.196638242,"data":"4   4000    3000            1    26.0        59.9      -89.9        4000         3000  10183.jpg  0.019937\n"}
+,{"stream_name":"stdout","time":280.196643005,"data":"  [PASS] flight_data: flight height and focal length in 8 of 8 headers\n"}
+,{"stream_name":"stdout","time":280.196647586,"data":"  header size differs from the mask's in 0 photos (EXIF rotation; Cell 6 checks each photo after cv2 applies it)\n"}
+,{"stream_name":"stdout","time":280.19665227,"data":"  [PASS] gsd_range: GSD 1.99 to 2.03 cm per pixel, median 2.00\n"}
+,{"stream_name":"stdout","time":280.19665696,"data":"  [PASS] mask_values: mask values seen: [2, 4, 5, 6, 7, 8, 9]; ids start at 1\n"}
+,{"stream_name":"stdout","time":280.196661454,"data":"  building flooded = 2, building non-flooded = 3; at 0.5 m a photo is about 160 x 120 px\n"}
+,{"stream_name":"stdout","time":293.199461885,"data":"✓ Prediction code ready (self-checks passed)\n"}
+,{"stream_name":"stdout","time":296.919077552,"data":"✓ 8 photos read at (0.5, 1.25) m per pixel; the zip is deleted\n"}
+,{"stream_name":"stdout","time":298.715831304,"data":"  [PASS] B1_s42_loads: B1_s42 loads into a 3-channel U-Net with every key matched\n"}
+,{"stream_name":"stdout","time":311.89084014,"data":"  [PASS] B1_s7_loads: B1_s7 loads into a 3-channel U-Net with every key matched\n"}
+,{"stream_name":"stdout","time":323.791473537,"data":"  [PASS] B1_s123_loads: B1_s123 loads into a 3-channel U-Net with every key matched\n"}
+,{"stream_name":"stdout","time":335.375036826,"data":"  [PASS] R9_loads: R9 loads into a 3-channel U-Net with every key matched\n"}
+,{"stream_name":"stdout","time":345.511290547,"data":"✓ 4 models x 8 photos in 0.8 min\n"}
+,{"stream_name":"stdout","time":345.597746702,"data":"  model scored_at mode  photos  building_iou  flooded_called_damaged_or_destroyed dry_called_damaged_or_destroyed  true_px_flooded_building  true_px_dry_building\n"}
+,{"stream_name":"stdout","time":345.597785779,"data":" B1_s42      0.5m  std       8        0.4692                               0.5367                            None                     16807                     0\n"}
+,{"stream_name":"stdout","time":345.597794284,"data":" B1_s42      0.5m  tta       8        0.4230                               0.5795                            None                     16807                     0\n"}
+,{"stream_name":"stdout","time":345.597800311,"data":" B1_s42     1.25m  std       8        0.3254                               0.3829                            None                      2695                     0\n"}
+,{"stream_name":"stdout","time":345.597805595,"data":" B1_s42     1.25m  tta       8        0.3050                               0.3436                            None                      2695                     0\n"}
+,{"stream_name":"stdout","time":345.597811063,"data":"  B1_s7      0.5m  std       8        0.5183                               0.5549                            None                     16807                     0\n"}
+,{"stream_name":"stdout","time":345.597849498,"data":"  B1_s7      0.5m  tta       8        0.6070                               0.6166                            None                     16807                     0\n"}
+,{"stream_name":"stdout","time":345.597855045,"data":"  B1_s7     1.25m  std       8        0.4605                               0.5692                            None                      2695                     0\n"}
+,{"stream_name":"stdout","time":345.597860259,"data":"  B1_s7     1.25m  tta       8        0.4982                               0.6223                            None                      2695                     0\n"}
+,{"stream_name":"stdout","time":345.597865248,"data":"B1_s123      0.5m  std       8        0.5704                               0.5585                            None                     16807                     0\n"}
+,{"stream_name":"stdout","time":345.597869994,"data":"B1_s123      0.5m  tta       8        0.6003                               0.6430                            None                     16807                     0\n"}
+,{"stream_name":"stdout","time":345.597874471,"data":"B1_s123     1.25m  std       8        0.2174                               0.2397                            None                      2695                     0\n"}
+,{"stream_name":"stdout","time":345.597881804,"data":"B1_s123     1.25m  tta       8        0.2191                               0.2397                            None                      2695                     0\n"}
+,{"stream_name":"stdout","time":345.597886242,"data":"     R9      0.5m  std       8        0.7082                               0.0000                            None                     16807                     0\n"}
+,{"stream_name":"stdout","time":345.597891794,"data":"     R9      0.5m  tta       8        0.6964                               0.0000                            None                     16807                     0\n"}
+,{"stream_name":"stdout","time":345.59789682,"data":"     R9     1.25m  std       8        0.4573                               0.2115                            None                      2695                     0\n"}
+,{"stream_name":"stdout","time":345.597901159,"data":"     R9     1.25m  tta       8        0.5453                               0.0000                            None                      2695                     0\n"}
+,{"stream_name":"stdout","time":345.597905413,"data":"{\n"}
+,{"stream_name":"stdout","time":345.597909234,"data":" \"per_seed_building_iou\": {\n"}
+,{"stream_name":"stdout","time":345.597913191,"data":"  \"B1_s42\": 0.423,\n"}
+,{"stream_name":"stdout","time":345.597916884,"data":"  \"B1_s7\": 0.607,\n"}
+,{"stream_name":"stdout","time":345.59792843,"data":"  \"B1_s123\": 0.6003\n"}
+,{"stream_name":"stdout","time":345.597931603,"data":" },\n"}
+,{"stream_name":"stdout","time":345.597934161,"data":" \"three_seed_mean_building_iou\": 0.5435,\n"}
+,{"stream_name":"stdout","time":345.597936988,"data":" \"r9_building_iou_reference\": 0.6964,\n"}
+,{"stream_name":"stdout","time":345.597939619,"data":" \"per_seed_passes\": {\n"}
+,{"stream_name":"stdout","time":345.597942336,"data":"  \"B1_s42\": false,\n"}
+,{"stream_name":"stdout","time":345.597944971,"data":"  \"B1_s7\": true,\n"}
+,{"stream_name":"stdout","time":345.597947561,"data":"  \"B1_s123\": true\n"}
+,{"stream_name":"stdout","time":345.597950166,"data":" },\n"}
+,{"stream_name":"stdout","time":345.597952658,"data":" \"mean_passes\": true\n"}
+,{"stream_name":"stdout","time":345.597955291,"data":"}\n"}
+,{"stream_name":"stdout","time":345.5979588,"data":"==\u003e not decided: smoke test\n"}
+,{"stream_name":"stdout","time":345.597982252,"data":"\n"}
+,{"stream_name":"stdout","time":345.597993592,"data":"✓ All 14 checks passed. Wrote ['checks.json', 'config.json', 'confusion_B1_s123_tta.csv', 'confusion_B1_s42_tta.csv', 'confusion_B1_s7_tta.csv', 'confusion_R9_tta.csv', 'per_photo.csv', 'scores.csv'] (numbers only)\n"}
+,{"stream_name":"stderr","time":352.180762169,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":352.180805527,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":352.407914484,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":352.407945294,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":353.420628733,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":353.539550146,"data":"[NbConvertApp] Writing 109055 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":357.177974049,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":358.039747833,"data":"[NbConvertApp] Writing 456784 bytes to __results__.html\n"}
+]

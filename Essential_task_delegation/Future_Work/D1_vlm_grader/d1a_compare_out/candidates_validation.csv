@@ -1,0 +1,7 @@
+map,graders,destroyed_iou,miou,building_iou,destroyed_recall,destroyed_precision,sharper_photos_destroyed_iou,gain_over_E9
+D1a head seed 42 alone (reported only),1,0.3066,0.5784,0.6811,0.4088,0.5508,0.1587,-0.0839
+D1a head seed 43 alone (reported only),1,0.2946,0.5757,0.6823,0.394,0.5388,0.134,-0.0959
+D1a head seed 44 alone (reported only),1,0.297,0.5753,0.6808,0.4071,0.5233,0.1471,-0.0935
+E9,3,0.3905,0.6008,0.6829,0.5533,0.5703,0.3449,0.0
+D1a,3,0.3015,0.5768,0.6818,0.4048,0.5414,0.15,-0.089
+E9 + D1a,6,0.3685,0.5959,0.6828,0.4922,0.5946,0.2919,-0.022

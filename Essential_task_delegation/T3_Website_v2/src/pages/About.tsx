@@ -10,6 +10,7 @@ const CREDITS: [string, string, string][] = [
   ['SAM 3', 'the model that outlines each building on the before photo in the find-then-grade method', 'খুঁজে-গ্রেড পদ্ধতিতে আগের ছবিতে প্রতিটি ভবনের সীমারেখা আঁকার মডেল'],
   ['DisasTeller', 'the published report system we rewired to run on our own model, offline', 'প্রকাশিত প্রতিবেদন ব্যবস্থা, যা আমরা আমাদের নিজের মডেলে অফলাইনে চালানোর উপযোগী করেছি'],
   ['ONNX Runtime Web', 'the engine that runs the 8-bit before-and-after model inside the visitor\'s browser', 'ইঞ্জিন যা ব্যবহারকারীর ব্রাউজারের ভেতরেই ৮-বিট আগে-ও-পরের মডেল চালায়'],
+  ['OpenStreetMap', 'the street map under the damage outlines on Explore: map data © OpenStreetMap contributors (ODbL), cut from Protomaps\' build and drawn with MapLibre, stored with the site so it works offline', 'Explore-এ ক্ষতির রেখার নিচের রাস্তার মানচিত্র: মানচিত্রের তথ্য © ওপেনস্ট্রিটম্যাপ অবদানকারীরা (ODbL), প্রোটোম্যাপস থেকে নেওয়া এবং MapLibre দিয়ে আঁকা, সাইটের সাথেই রাখা তাই অফলাইনেও চলে'],
 ];
 
 export default function About() {

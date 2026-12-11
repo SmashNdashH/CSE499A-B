@@ -1,0 +1,4 @@
+map,destroyed_iou,miou,building_iou,destroyed_recall,destroyed_precision,sharper_photos_destroyed_iou,turkey_destroyed_iou,gain_over_E9
+E9,0.3905,0.6008,0.6829,0.5533,0.5703,0.3449,0.3954,0.0
+E9 + D5,0.3722,0.5962,0.683,0.4902,0.6073,0.2976,0.3457,-0.0183
+D5 without edges (reported only),0.3745,0.5973,0.6826,0.4869,0.6187,0.3006,0.3493,-0.016

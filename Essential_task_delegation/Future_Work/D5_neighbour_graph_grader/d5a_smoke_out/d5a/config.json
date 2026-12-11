@@ -1,0 +1,13 @@
+{
+ "task": "Future work D5a: graph-network inputs",
+ "smoke_test": true,
+ "graders": "E9 (R16c step 9), seeds 42, 43, 44",
+ "held_out_images": 4,
+ "val_images": 8,
+ "rows": {
+  "held_out": 302,
+  "val": 341,
+  "test": 391
+ },
+ "reproduction_check": "on the PC"
+}

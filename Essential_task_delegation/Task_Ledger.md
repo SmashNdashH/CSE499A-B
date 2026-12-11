@@ -11,7 +11,7 @@ For every task:
 - **Result:** the numbers against the reference.
 - **What it led to:** the decision or notebook that followed.
 
-Status is kept in [Progress_Tracker.md](Progress_Tracker.md); the plans are in [Next_Steps_Roadmap.md](Next_Steps_Roadmap.md) and [Phase2_Plan.md](Phase2_Plan.md). Numbers come from each task's results folder in [Champion_Task/](Champion_Task/).
+Status is kept in [Progress_Tracker.md](Progress_Tracker.md); the live plan is [Future_Work_Implementation_Plan.md](Future_Work_Implementation_Plan.md). The October and November plans (`Phase2_Plan.md`, `Next_Steps_Roadmap.md`) and `Final_Deliverables_Plan.md` were deleted on 11 Dec (Abrar); they are in git history at commit `5a297bbba`, and the mentions of them below refer to those files. Numbers come from each task's results folder in [Champion_Task/](Champion_Task/).
 
 ## 1. Reference points used throughout
 
@@ -30,6 +30,8 @@ Status is kept in [Progress_Tracker.md](Progress_Tracker.md); the plans are in [
 
 | Date | Decision | Why | What it led to |
 |---|---|---|---|
+| 11 Dec | **Three old plans deleted; Team_Status, the tracker and the record kept; D6, D7 (live now), D8 go; the hero gets a scroll-down arrow** (Abrar) | `Phase2_Plan.md`, `Next_Steps_Roadmap.md` and `Final_Deliverables_Plan.md` were closed records the ledger already holds. Team_Status stays because teammates have live tasks (Aryan's spot-check, Tamanna's Bangla review, the poster's first draft). The scan pulse already exists in the CAD inspector, so the hero takes only the arrow | Links fixed in the README and live docs; git history keeps the files (`5a297bbba`) |
+| 11 Dec | **E1 in the paper only; B2 go; the mockup merge and the real-phone checks wait; the Bangla review to Tamanna** (Abrar) | E1: the paper is where the GPT-4.1 comparison is argued; the Home page stays short. B2: the paper's Limits name transfer to a new storm as untested, and FloodNet (CDLA-Permissive-1.0) is the drone set with building labels. The merge and the phone checks are not needed for Thursday's poster and paper. The Bangla needs a native reader, by hand | Paper rebuilt (11 pages); B2's smoke test on acc4 (CPU); `Tamanna_task_2/Bangla_review_11Dec/`; plan §0b |
 | 11 Dec | **The D-track: the supervisor's three questions become items D1 to D9** (Abrar's go: plan all, start the most feasible, use every GPU hour before the reset) | The supervisor asked whether the VLM can be changed inside its architecture to do the U-Net's job, whether a knowledge graph fits, and whether Google Maps fits. Our shallow-fusion tests failed (the 7B grading in words: 176 of 300 against the grader's 212, L0b; facts as text: up to -9.9 points, H1 V2), so the VLM's features, not its words, go to the grader and the map | D1a on acc5 (11 Dec); D4 started on the PC; D6, D7, D8 wait on Abrar's OK. [Plan §D](Future_Work_Implementation_Plan.md), §10 below |
 | 11 Dec | **The site shows IoU as percentages, with a guide card and a "?" beside each number; Explore gets a "Damage map" switch** (Abrar's picks: look B's card with look A's "?", link fallback for old browsers) | General visitors read 0.448 as a grade; the guide says what overlap is and how to judge ours against the numbers beside it | `T3_Website_v2/DESIGN_DECISIONS.md` SDN-3; tracker, 11 Dec |
 | 10 Dec | **Future-work results recorded: B1 passes as a second look; B4 and B7 fail; A2 chooses no rule; A5 keeps the frozen ranges; A3 passes** | Each judged by its own rule fixed before the run (`Future_Work/*/README.md`); the audit (`Champion_Task/Champion_Audit_8Dec/future_work_audit_10dec.md`) found B1's change was prompted by a failure on the same zone | The paper pass by Thu 17 Dec reports B1 as a second look and B4, B7 as negative results; A1 waits on a person's check (Aryan) |
@@ -2023,4 +2025,29 @@ Every push since 22 Oct was read file by file, and each number was checked again
 - **Started 11 Dec:**
   - D1a on acc5: Qwen2.5-VL-3B's frozen vision encoder + a small head, in step 9's place. Rule and expectation are in its notebook's first cell; expected below E9 alone, within reach in the six-grader ensemble.
   - D4 on the PC.
+  - D1a's smoke test passed (05:00): 669 M encoder parameters, the patch order matches the processor's, no non-finite values; the head's learning rate went from 1e-3 to 1e-4 after its loss jumped from 1.41 to 4.04. The full D1a (acc5) and D1c, the 7B's encoder (acc3), run from 05:42.
+  - D5a's smoke test passed (05:50): the reloaded E9 graders give step 9's validation grades exactly (341 of 341 outlines, largest difference 0.0). The full export (acc4) matched all 26,834 validation outlines.
+- **D8 (a) result (11 Dec, PC): fails.** Microsoft's footprints, drawn through each tile's own fitted transform, reach 0.438 building IoU against SAM 3's 0.507 on the same 433 located test pairs (rule: within 0.05). They win only on Mexico City (0.420 against 0.402). A diagnostic after the verdict: shifting them by up to 6 px raises every event's IoU (by 0.02 to 0.15), with event-specific directions, so misregistration of 2 to 3 m or more is much of the gap. [README](Future_Work/D8_open_footprints/README.md).
+- **D1c result (11 Dec, PC): fails, E9 stays.** The 7B's frozen encoder: 0.3164 alone and 0.3717 with E9 (E9 0.3905); held-out grade IoU 0.586 to 0.591 (D1a 0.572 to 0.576). The test pairs were not used. [README](Future_Work/D1_vlm_grader/README.md).
+- **B2 result (11 Dec, acc4 CPU): does not transfer on every seed.**
+  - FloodNet's test split (Hurricane Harvey drone photos, CDLA-Permissive-1.0), downloaded and read inside Kaggle, numbers only.
+  - Two fixes before any full score: the mask numbering is settled from all 448 masks (0 to 9); the rule uses the 383 photos with their own flight height.
+  - B1 at 0.5 m with TTA: 0.2856, 0.6085, 0.5568 (bar 0.47 each); mean 0.4836 passes; R9 0.5274. B1 calls 39% to 56% of the undamaged buildings damaged (R9 8%). [README](Future_Work/B2_drone_new_storm/README.md).
+- **D1a result (11 Dec, PC): fails, E9 stays.**
+  - D1a: Qwen2.5-VL-3B's vision encoder, frozen, reads each building's 224 px before and after crops; three heads (seeds 42, 43, 44) learn the grade from building-weighted and whole-crop token means; epoch and biases picked on step 9's 580 held-out images.
+  - Validation, 605 clean pairs, hybrid map: D1a 0.3015, E9 + D1a 0.3685, against E9's 0.3905; sharper photos 0.150 against 0.345. The test pairs were not used.
+  - Expectation: held-out grade IoU met (0.572 to 0.576); both map scores below their predicted ranges. D1b runs next, as fixed before the run. [README](Future_Work/D1_vlm_grader/README.md).
+- **D5 result (11 Dec, PC): fails, E9 stays.**
+  - D5b: a two-layer graph network (plain PyTorch) over each photo's outlines (8 nearest plus 64 px), correcting E9's averaged log-probabilities. Three seeds, plus a no-edges version. Epoch and biases were picked on 20% of the held-out images, not on validation (the README had said validation; changed so validation stays fair).
+  - Validation, 605 clean pairs, C4: destroyed IoU 0.3722 against 0.3905 (-0.018); mIoU 0.5962 against 0.6008; destroyed recall 0.490 against 0.553; Turkey 0.3457 against 0.3954. No edges: 0.3745. The test pairs were not used.
+  - Reading: the correction learned the training events (0.654 to about 0.70 on the pick photos) and didn't carry over; the neighbours add nothing over the photo's average grade. [README](Future_Work/D5_neighbour_graph_grader/README.md).
+- **D4 v0 (11 Dec, PC):**
+  - A1's bar is kept: 78 of 82 marked phrases caught, 0.50 false alarms per report.
+  - 271 of 302 flag details are explained by a graph edge.
+  - 0 new flags on the 72 other reports, against the expected 5 to 20: the reports never assert facts about people, utilities or water depth.
+  - v1 checks actions against hazards ([README](Future_Work/D4_wording_graph/README.md)).
+- **"Is it the dataset's fault?" (11 Dec):**
+  - **Partly:** a merged "damaged" class (IoU 0.306), rare and tiny destroyed buildings, a shifted test set, joined-blob counts, removed copies.
+  - **Not mostly:** a perfect grader on our outlines reaches 0.604 against 0.448 with the same labels.
+  - Evidence in [Research_Directions §9b](Research_Directions_Beyond_Finetuning.md); D10, a human relabelling study, would separate label noise from ambiguity.
 - **Results:** to be added here as each item reports.

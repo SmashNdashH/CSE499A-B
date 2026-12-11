@@ -100,7 +100,7 @@ NUM_WORKERS = 4
 # D1a: the frozen encoder and the head
 VLM_ID = "Qwen/Qwen2.5-VL-3B-Instruct"   # our 3B's encoder: its LoRA training touched only the language model
 FEAT_BATCH = 48                     # buildings per encoder call (x 2 photos)
-HEAD_EPOCHS, HEAD_BATCH, HEAD_LR, WEIGHT_DECAY = 30, 1024, 1e-3, 1e-4
+HEAD_EPOCHS, HEAD_BATCH, HEAD_LR, WEIGHT_DECAY = 30, 1024, 1e-4, 1e-4   # lr 1e-4 (smoke test 11 Dec: 1e-3 overshot on 12,288 inputs)
 E9_REF = {"val_destroyed_iou": 0.3905, "val_miou": 0.6008, "test_destroyed_iou": 0.4477, "test_miou": 0.5657,
           "held_out_grade_iou": {"42": 0.6312, "43": 0.6258}}   # step 9's files (R16c-results/step9/)
 

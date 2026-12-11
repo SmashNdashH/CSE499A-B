@@ -112,6 +112,12 @@ html:not([data-page="home"]) main .a-page > :is(.a-panel, .ws) { animation-delay
 .dir-a .p3-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; background: transparent; border: 1px solid var(--line2); border-radius: 999px; }
 .dir-a .p3-btn:hover { border-color: var(--acc); }
 .dir-a .p3-btn.solid { color: var(--btn-ink); background: var(--btn); border-color: var(--btn); }
+/* The hero's down arrow: the original hero's square icon button, at the pills' 44 px height */
+.dir a.p3-sq { color: var(--ink); }
+.p3-sq { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 44px; min-block-size: 44px; color: var(--ink); background: transparent; border: 1px solid var(--line2); border-radius: 10px; transition: border-color 0.18s ease, transform 0.15s ease; }
+.p3-sq:hover { border-color: var(--acc); }
+.p3-sq:active { transform: scale(0.95); }
+.p3-stage h2[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 .p3-hint { margin: 26px 0 0; font: 500 12px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .p3-hint-touch { display: none; }
 @media (hover: none), (pointer: coarse) {

@@ -9,7 +9,7 @@
 > - E5 then found leaked validation pairs, Without the 40 leaked pairs, R16c steps 2 and 3 score 0.2838–0.2980, so their claim doesn't hold on clean data. Only R16c step 5's SAM 3-only map passes there (0.3161 and 0.3051), narrowly (26 Oct); with a third grader seed (0.2982), on the three-seed mean only (0.3065, 28 Oct).
 > - **19 Nov:** the damage map is C4, a mix of both levers: R11 (lever 1) on xBD photos, SAM 3 + grader (§7) on the sharper photos. It scores 0.3501 on the clean validation pairs and 0.4296 once on the unseen test pairs. On the test photos, its table and hot spots exist (E7 step 3), and counting from its map reaches 35.34%, above S4's 34.2% bar on accuracy, with the option flaw stated beside it.
 > - **19 Nov, L0b:** training the 7B's vision encoder (LoRA on its vision blocks) on 1,800 building crops lifts it from 100 to 176 of Part B's 300 buildings. That's still clearly below the 45 MB grader's 212, so the grader keeps the grading.
-> - **1 Dec:** reinforcement learning (GRPO) for counting was tried twice on the 3B and failed (§8.8); super-resolution was tried 20 Nov and isn't adopted (§8.8). The final deliverables are due 8 Dec ([Final_Deliverables_Plan.md](Final_Deliverables_Plan.md)).
+> - **1 Dec:** reinforcement learning (GRPO) for counting was tried twice on the 3B and failed (§8.8); super-resolution was tried 20 Nov and isn't adopted (§8.8). The final deliverables were due 8 Dec; the course poster and the paper pass are due 17 Dec.
 > - **2 Dec, the final map:** averaging graders, then step 9's graders, which see 96 px of each building's surroundings (a ResNet-50 on 160 px crops), lifted C4 to 0.3905 on the clean validation pairs and **0.4477 once on the 2,007 test pairs** (0.3760 on Turkey, 0.4686 without Turkey) ([step 9](Champion_Task/R16c-results/step9/compare/README.md)). A perfect grader on SAM 3's outlines would reach 0.604 on test (0.544 used only where the hybrid map grades, and 0.703 on Turkey against our 0.376; rechecked 9 Dec, first quoted as 0.590), so grading is still the weak part.
 > - **6 Dec:** on drone photos of unseen ground (RescueNet, Task A3), the after-photo U-Net fine-tuned on the rest of the town reaches destroyed IoU 0.4115. *(7 Dec: a second seed, A3s7, misses the building bar, 0.3851 against 0.47, though its destroyed IoU, 0.3267, passes; the epoch rule kept epoch 1 of 40 because its validation zone holds little destruction. So drone fine-tuning held on unseen ground for one of two seeds.)* Diffusion (one of §5's six techniques) was tried as Layer 3, generated before-photos: it failed its rule (0.3816 against a bar of 0.5604) and is closed ([Layer 3](Layer3_Task/README.md)).
 > - **7 Dec:** two more tries at the grading run on Kaggle, each with its rule fixed before the run: the 8 flips and turns (R16c step 10) and a ConvNeXt grader (R16c step 11). **Both failed on validation** (0.3865; 0.3727 alone and 0.3851 with E9, against E9's 0.3905), though each graded held-out training buildings better: a better held-out grade didn't mean a better map ([comparison](Champion_Task/R16c-results/step11/compare/README.md)). E9 stays.
@@ -213,7 +213,7 @@ SAM 3 connects four earlier ideas: the pre-disaster image, the find-then-grade p
 
 ### 7.2 Three-layer design
 
-> **4 Nov 2026:** this is the design as first drawn. Tests have since changed the reasoning layer: counts come from fixed queries on a table, not from the model (H2b); the trained grader does the grading (Tamanna's Part B); and whether the writer needs vision at all is open (T2b). The current chain is in [roadmap §1b](Next_Steps_Roadmap.md). *11 Nov: which model finds and grades the buildings is open again after E7's test pairs, and the report writer is a fixed flow on our 7B, which passed its offline proof run.*
+> **4 Nov 2026:** this is the design as first drawn. Tests have since changed the reasoning layer: counts come from fixed queries on a table, not from the model (H2b); the trained grader does the grading (Tamanna's Part B); and whether the writer needs vision at all is open (T2b). The current chain was in the roadmap's §1b (deleted 11 Dec; in git history at `5a297bbba`). *11 Nov: which model finds and grades the buildings is open again after E7's test pairs, and the report writer is a fixed flow on our 7B, which passed its offline proof run.*
 
 ```
                     ┌──────────────── REASONING LAYER ("brain") ────────────────┐
@@ -262,7 +262,7 @@ SAM 3 connects four earlier ideas: the pre-disaster image, the find-then-grade p
 
 E3 takes about two days and needs no training. It decides whether the whole direction is viable.
 
-Step IDs match the task names in [Next_Steps_Roadmap.md](Next_Steps_Roadmap.md). S2 and S4 have no task ID yet: S2 is optional, and S4 is partly covered by tasks H1 and H2.
+Step IDs match the task names in the roadmap (deleted 11 Dec; [Task_Ledger.md](Task_Ledger.md) keeps each task). S2 and S4 have no task ID yet: S2 is optional, and S4 is partly covered by tasks H1 and H2.
 
 ### 7.5 Risks
 1. **Gated access** is denied.
@@ -465,6 +465,66 @@ A caveat: on these questions, a rule that never looks at the image scores 66.98%
 4. **RAG plus the agent layer**, to build the offline DisasTeller (O3).
 5. **Find-then-grade object-level damage** (R16), if E3 passes.
 6. **Diffusion-generated data and PNNs** as future work in the report.
+
+---
+
+## 9b. Is the low score the dataset's fault? (the supervisor's question, 11 Dec)
+
+**Short answer:** partly, and we can say which part.
+- **What the data sets:** it limits and shapes our scores in ways we have measured: its class definitions, rare and tiny targets, a test set unlike the training set, and copies that inflate scores unless removed.
+- **What the data doesn't explain:** our own controlled tests show the largest gap left is our grading, because the same labels allow much higher scores.
+- **What we can't yet separate:** label error from damage that is genuinely ambiguous. That needs a human relabelling study ([Future_Work_Implementation_Plan.md, D10](Future_Work_Implementation_Plan.md)).
+
+Every number below is in the file named beside it.
+
+### What the dataset is responsible for (measured)
+1. **A merged class.**
+   - DisasterM3's masks are a faithful copy of xBD's building outlines: they agree on 97.8% of building pixels (97.2% for xBD's tier3), measured by rasterising xBD's polygons for 1,792 overlapping tiles (D5 and D5b, `Task_Ledger.md` §4).
+   - The one change is a definition: xBD's "minor" and "major" damage both become "damaged" (the mapping `[0, 1, 2, 2, 3, 255]`), and "un-classified" is ignored.
+   - So "damaged" mixes two visual levels, and it is our weakest class: on the 2,007 test pairs the before-and-after U-Net scores IoU 0.944 on background, 0.641 intact, **0.306 damaged** and 0.398 destroyed (`Champion_Task/E7-results/step2/map_scores.csv`, `R11_tta`).
+   - Our grader also under-calls damage: on 300 checked buildings it called 35 damaged buildings intact (Tamanna's Part B, read again in L0b step 2, `Task_Ledger.md` §7).
+2. **Rare, tiny targets.**
+   - Destroyed buildings are 6.3% of validation buildings (intact 76.7%, damaged 17.1%; 25,594 buildings, `Champion_Task/L0b-results/step2/README.md`).
+   - 62% of xBD's buildings are under 48 px on their longest side (R16c step 7). At the tiles' true scale of 0.45 to 0.50 m per pixel (A4, `Future_Work/A4_coordinates_metres/`), that is under about 24 m.
+   - IoU punishes a few pixels of outline error far more on a small building than on a large one.
+3. **A test set unlike the training set.**
+   - **Turkey:** 414 of the 2,007 test pairs come from the 2023 Turkey earthquake, whose sharper photos are taken partly at an angle, so the before- and after-photo don't line up pixel for pixel.
+   - **Unseen events:** five test events have no training pairs at all; the hybrid map scores 0.501 on their 513 pairs and fails on Noto (0.032).
+   - **Too little validation data to tune for them:** validation holds only 21 clean pairs from the 8 other non-xBD events, so no routing rule could be chosen on it (A2).
+4. **A counting truth that is not a building count.**
+   - The benchmark's true count is the number of joined blobs in its masks, so touching buildings count once (E7 step 3b).
+   - On 1,580 of the 3,580 counting questions, the middle of the five options is always right, so a rule that never sees the photo scores 66.98% (E7 step 3c).
+   - Exact counting is therefore ill-posed against this truth, and the accuracy rewards reading the options.
+5. **Copies that inflate scores unless removed** (we removed them):
+   - 40 of the 645 validation pairs share a photo with training (E5);
+   - 57 of the 2,067 optical test pairs copy a training or validation photo, and 3 are broken;
+   - 186 of the 10,675 benchmark questions show a training photo;
+   - 447 of the 1,007 "new" xBD tiles were benchmark images (D5);
+   - 3 test pairs share a before-photo with a pair from another event.
+
+   These raise scores; they don't lower them. They show the dataset needs auditing before use.
+6. **No coordinates outside xBD:** DisasterM3's other sources carry no ground scale, so distances are in pixels.
+
+### What the dataset does not explain (measured)
+1. **Grading is ours.** With the same labels and our own SAM 3 outlines, a perfect grader reaches 0.604 destroyed IoU on the test pairs (0.544 used only where the hybrid map grades), against our 0.448 (`Champion_Task/E7-results/audit_recheck_9dec/ceiling.csv`). That 0.10 to 0.16 is our grader's, not the labels'.
+2. **On Turkey, the method matters more than the data.** On the same labels:
+   - the U-Net scores 0.087;
+   - find-then-grade with our first graders 0.323, and the final map 0.376;
+   - a perfect grader 0.703.
+3. **More data of the same kind didn't help.** Adding 8,021 destroyed buildings from extra xBD tiles (R12) changed nothing (0.588 and 0.295 with TTA). Neither did ten fine-tuning runs (R1 to R8 changing one thing each, R9 and R10 combining two). So the limit is not the amount of labelled data.
+4. **Seed noise sets the floor for claims:** about 0.013 destroyed IoU from the random seed alone (R1 against R1s7). Smaller differences are neither the data's nor the model's.
+5. **Counting below the blind rule without options is the model's.** Our 3B reads the answer options: without the photo it still answers 64.04% of the fair counting questions (L2 step 7b).
+
+### What we can't yet separate, and how we'd measure it
+- **The open question:** how much of the remaining error is label noise (an annotator got a building wrong) and how much is genuine ambiguity (the photo can't show the grade from above)?
+- **A first signal:** the buildings our three graders disagree on are graded right only 58.5% of the time, against 91.8% for the rest (A3, validation). That mixes label noise, ambiguity and model error.
+- **The planned study, D10:** two people relabel about 200 buildings blind, sampled across events and classes.
+  - Their agreement with the dataset (Cohen's kappa), and with each other, gives a human ceiling per class.
+  - Scoring our map against the human consensus where it disagrees with the dataset shows how much of our "error" is the labels'.
+- **What not to claim before it runs:** a label error rate for xBD or DisasterM3. We have not measured one.
+
+### How to say it in one breath
+"The data caps and shapes our scores: it merges two damage levels into one class, its destroyed buildings are rare and tiny, and its test set holds events and camera angles the training set doesn't. But with the same labels, a perfect grader on our own outlines would reach 0.60 against our 0.45, and on Turkey 0.70 against 0.38. So most of the gap left is our grading, which is what our next work (the VLM's features as the grader) targets."
 
 ---
 

@@ -62,4 +62,29 @@ The CVPR version (a graph-based refinement, with its ablation), the paper's "wha
 - **GAT** (Veličković et al., ICLR 2018).
 
 ## Status
-Planned 11 Dec 2026. D5a (the export) can run on a free Kaggle account now.
+- **D5a done (11 Dec, acc4, [`d5a_full_out/`](d5a_full_out/)):**
+  - held-out: 23,645 outlines on 521 of the 580 held-out images;
+  - validation: 26,834 outlines; E9's grades reproduce step 9's file exactly (26,834 of 26,834, largest difference 0.0);
+  - test: 137,760 outline positions, every one matching a row of step 9's test file;
+  - all outline maps are 1024 x 1024, so positions share one scale.
+- **D5b built (11 Dec, PC), [`build_d5b_notebooks.py`](build_d5b_notebooks.py):**
+  - [`d5b-graph-grader.ipynb`](d5b-graph-grader.ipynb) trains three seeds and a no-edges ablation. Node features: E9's calibrated log-probabilities, size and shape, and the photo's average grade. Edges: 8 nearest neighbours plus every outline within 64 px.
+  - [`d5-compare.ipynb`](d5-compare.ipynb) is step 9's comparison, copied with its first two cells unchanged; it applies the rule above.
+  - **One change from "How" step 2, in the safer direction:** each seed's epoch and biases are picked on 20% of the held-out images, not on the validation graphs. Validation stays a fair comparison, because E9's biases also came from held-out images.
+- **D5b result (11 Dec, PC; [`d5b_out/`](d5b_out/), [`d5_compare_out/README.md`](d5_compare_out/README.md)): fails, E9 stays; the test pairs were not used.**
+  - **Training:** 417 photos (18,851 outlines: 13,359 intact, 2,818 damaged, 1,214 destroyed, 1,460 none), 6 networks in 6.1 min on the CPU. On the 104 pick photos the mean grade IoU rose from E9's 0.654 to 0.698, 0.706 and 0.708 (seeds 42, 43, 44). That is optimistic: each seed's epoch and biases were chosen on those photos.
+  - **Before scoring:** the comparison rebuilt all 13 published scores (cell 2) and E9's 0.3905.
+  - **On the 605 clean validation pairs, in C4:**
+
+    | Map | Destroyed IoU | mIoU | Destroyed recall | Destroyed precision | Sharper photos | Turkey |
+    |---|---|---|---|---|---|---|
+    | E9 | 0.3905 | 0.6008 | 0.553 | 0.570 | 0.3449 | 0.3954 |
+    | E9 + D5 | 0.3722 (-0.018) | 0.5962 | 0.490 | 0.607 | 0.2976 | 0.3457 |
+    | D5 without edges (reported only) | 0.3745 (-0.016) | 0.5973 | 0.487 | 0.619 | 0.3006 | 0.3493 |
+
+  - **Against the expectation** (+0.003 to +0.015, mostly on Turkey and wildfire): not met. The change is -0.018, and Turkey falls most (-0.050).
+  - **What it shows:**
+    - the network calls fewer buildings destroyed (recall -0.063, precision +0.037): the over-smoothing risk named above;
+    - the version without edges does about the same, so the neighbours add nothing beyond the photo's average grade;
+    - the gain on held-out training photos doesn't carry over to the validation events (a shift between events, as in the dataset limits of [Research_Directions §9b](../../Research_Directions_Beyond_Finetuning.md)).
+  - **What could still be tried (not planned):** train on graphs from more events (the graders would need cross-fitting on the training images so every image gets an unbiased grade), or add the graph only as an input to the grader rather than as a correction after it. **For the paper:** a negative result for spatial graph refinement on top of strong per-building graders.

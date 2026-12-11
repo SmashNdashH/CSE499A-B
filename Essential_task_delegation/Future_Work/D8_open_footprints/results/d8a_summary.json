@@ -1,0 +1,9 @@
+{
+ "pairs": 433,
+ "footprint_building_iou": 0.438,
+ "sam3_building_iou_same_pairs": 0.5065,
+ "footprint_recall": 0.5399,
+ "footprint_precision": 0.6988,
+ "verdict": "FAILS: footprints more than 0.05 below SAM 3",
+ "minutes": 5.3
+}

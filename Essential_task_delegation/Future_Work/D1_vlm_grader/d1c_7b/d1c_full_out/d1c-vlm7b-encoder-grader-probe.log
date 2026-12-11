@@ -1,0 +1,139 @@
+[{"stream_name":"stderr","time":7.44889445,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.448937787,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.417272529,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.417301775,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.417306569,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.417316669,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.040332006,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.040367386,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.040371088,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.040373564,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.59720201,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2'}, python 3.13.16; GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":34.121841968,"data":"✓ D1c: encoder Qwen/Qwen2.5-VL-7B-Instruct (frozen); 224 px crops, 96 px margin; head 30 epochs; seeds (42, 43, 44)\n"}
+,{"stream_name":"stdout","time":34.121871046,"data":"  SAM 3 maps: validation 645, training 5,798; test outline maps 2,065; test photos 7,278\n"}
+,{"stream_name":"stdout","time":35.878001937,"data":"Loaded 92,968 entries from manifest\n"}
+,{"stream_name":"stdout","time":35.878036233,"data":"Building Damage Assessment entries: 14,531\n"}
+,{"stream_name":"stdout","time":149.997354849,"data":"Unique images with at least one mask: 6,443\n"}
+,{"stream_name":"stdout","time":1039.251412008,"data":"\n"}
+,{"stream_name":"stdout","time":1039.25146712,"data":"✓ Built 6,443 valid (image, mask) pairs\n"}
+,{"stream_name":"stdout","time":1039.251472215,"data":"  Skipped (image not found): 0\n"}
+,{"stream_name":"stdout","time":1039.251475206,"data":"  Before-image not found: 0 (must be 0 for R11)\n"}
+,{"stream_name":"stdout","time":1039.25147814,"data":"\n"}
+,{"stream_name":"stdout","time":1039.251480878,"data":"  Sample: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":1039.251484055,"data":"  Before: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_pre_0.png\n"}
+,{"stream_name":"stdout","time":1039.251486992,"data":"  Mask saved at: /tmp/combined_masks/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":1045.995074915,"data":"✓ Grader training images: 5,218; held out: 580; validation: 645 (560 xBD, 85 other). Expected 5,218, 580 and 645 (560 xBD, 85 other) for the full run.\n"}
+,{"stream_name":"stdout","time":1046.066561532,"data":"✓ Crop helpers ready (self-checks passed)\n"}
+,{"stream_name":"stdout","time":1207.054895642,"data":"✓ Encoder Qwen/Qwen2.5-VL-7B-Instruct: 677 M parameters, frozen; 8 x 8 tokens per 224 px crop; 7168 features per photo; full-precision layer blocks.31.mlp.down_proj; self-checks passed\n"}
+,{"stream_name":"stdout","time":8830.69286588,"data":"✓ Features of 89,117 training and 23,159 held-out buildings in 127.1 min (14.7 buildings/s); non-finite rows 0\n"}
+,{"stream_name":"stdout","time":8830.692931009,"data":"  training (capped): Intact 35,259, Damaged 32,847, Destroyed 11,725, None 9,286\n"}
+,{"stream_name":"stdout","time":8830.692937983,"data":"  held out (all):    Intact 16,514, Damaged 3,475, Destroyed 1,420, None 1,750\n"}
+,{"stream_name":"stdout","time":8835.306877539,"data":"Seed 42 | ep  1/30 | loss 0.8122 | held-out mean grade IoU 0.5717\n"}
+,{"stream_name":"stdout","time":8839.244228099,"data":"Seed 42 | ep  2/30 | loss 0.6962 | held-out mean grade IoU 0.5771\n"}
+,{"stream_name":"stdout","time":8843.1471236,"data":"Seed 42 | ep  3/30 | loss 0.6392 | held-out mean grade IoU 0.5734\n"}
+,{"stream_name":"stdout","time":8846.987779467,"data":"Seed 42 | ep  4/30 | loss 0.5933 | held-out mean grade IoU 0.5870\n"}
+,{"stream_name":"stdout","time":8850.868621886,"data":"Seed 42 | ep  5/30 | loss 0.5583 | held-out mean grade IoU 0.5854\n"}
+,{"stream_name":"stdout","time":8854.749023878,"data":"Seed 42 | ep  6/30 | loss 0.5197 | held-out mean grade IoU 0.5804\n"}
+,{"stream_name":"stdout","time":8858.626565738,"data":"Seed 42 | ep  7/30 | loss 0.4844 | held-out mean grade IoU 0.5899\n"}
+,{"stream_name":"stdout","time":8862.535873522,"data":"Seed 42 | ep  8/30 | loss 0.4503 | held-out mean grade IoU 0.5851\n"}
+,{"stream_name":"stdout","time":8866.413973473,"data":"Seed 42 | ep  9/30 | loss 0.4172 | held-out mean grade IoU 0.5814\n"}
+,{"stream_name":"stdout","time":8870.354405096,"data":"Seed 42 | ep 10/30 | loss 0.3881 | held-out mean grade IoU 0.5845\n"}
+,{"stream_name":"stdout","time":8874.256193498,"data":"Seed 42 | ep 11/30 | loss 0.3608 | held-out mean grade IoU 0.5781\n"}
+,{"stream_name":"stdout","time":8878.163758085,"data":"Seed 42 | ep 12/30 | loss 0.3341 | held-out mean grade IoU 0.5877\n"}
+,{"stream_name":"stdout","time":8882.088574012,"data":"Seed 42 | ep 13/30 | loss 0.3134 | held-out mean grade IoU 0.5800\n"}
+,{"stream_name":"stdout","time":8885.984326251,"data":"Seed 42 | ep 14/30 | loss 0.2985 | held-out mean grade IoU 0.5823\n"}
+,{"stream_name":"stdout","time":8889.852156388,"data":"Seed 42 | ep 15/30 | loss 0.2775 | held-out mean grade IoU 0.5855\n"}
+,{"stream_name":"stdout","time":8893.792173284,"data":"Seed 42 | ep 16/30 | loss 0.2629 | held-out mean grade IoU 0.5858\n"}
+,{"stream_name":"stdout","time":8897.679863459,"data":"Seed 42 | ep 17/30 | loss 0.2519 | held-out mean grade IoU 0.5845\n"}
+,{"stream_name":"stdout","time":8901.637244015,"data":"Seed 42 | ep 18/30 | loss 0.2395 | held-out mean grade IoU 0.5871\n"}
+,{"stream_name":"stdout","time":8905.515890283,"data":"Seed 42 | ep 19/30 | loss 0.2344 | held-out mean grade IoU 0.5900\n"}
+,{"stream_name":"stdout","time":8909.402386993,"data":"Seed 42 | ep 20/30 | loss 0.2234 | held-out mean grade IoU 0.5877\n"}
+,{"stream_name":"stdout","time":8913.311588119,"data":"Seed 42 | ep 21/30 | loss 0.2149 | held-out mean grade IoU 0.5912\n"}
+,{"stream_name":"stdout","time":8917.208991027,"data":"Seed 42 | ep 22/30 | loss 0.2083 | held-out mean grade IoU 0.5881\n"}
+,{"stream_name":"stdout","time":8921.085580441,"data":"Seed 42 | ep 23/30 | loss 0.2022 | held-out mean grade IoU 0.5879\n"}
+,{"stream_name":"stdout","time":8924.958712345,"data":"Seed 42 | ep 24/30 | loss 0.2012 | held-out mean grade IoU 0.5872\n"}
+,{"stream_name":"stdout","time":8928.796717686,"data":"Seed 42 | ep 25/30 | loss 0.1959 | held-out mean grade IoU 0.5892\n"}
+,{"stream_name":"stdout","time":8932.68186884,"data":"Seed 42 | ep 26/30 | loss 0.1928 | held-out mean grade IoU 0.5894\n"}
+,{"stream_name":"stdout","time":8936.557845439,"data":"Seed 42 | ep 27/30 | loss 0.1934 | held-out mean grade IoU 0.5887\n"}
+,{"stream_name":"stdout","time":8940.444690424,"data":"Seed 42 | ep 28/30 | loss 0.1905 | held-out mean grade IoU 0.5910\n"}
+,{"stream_name":"stdout","time":8944.345933345,"data":"Seed 42 | ep 29/30 | loss 0.1920 | held-out mean grade IoU 0.5902\n"}
+,{"stream_name":"stdout","time":8948.232003226,"data":"Seed 42 | ep 30/30 | loss 0.1903 | held-out mean grade IoU 0.5889\n"}
+,{"stream_name":"stdout","time":8951.641218167,"data":"  pushed d1c_head_seed42.pt to Hugging Face\n"}
+,{"stream_name":"stdout","time":8951.64125026,"data":"✓ Seed 42: kept epoch 21 (held-out mean grade IoU 0.5912; step 9's ResNet-50s 0.626 to 0.631), biases {'Intact': 0.0, 'Damaged': -1.5, 'Destroyed': -2.25, 'None': -2.5}\n"}
+,{"stream_name":"stdout","time":8955.644298296,"data":"Seed 43 | ep  1/30 | loss 0.8324 | held-out mean grade IoU 0.5650\n"}
+,{"stream_name":"stdout","time":8959.52512361,"data":"Seed 43 | ep  2/30 | loss 0.6945 | held-out mean grade IoU 0.5633\n"}
+,{"stream_name":"stdout","time":8963.405337117,"data":"Seed 43 | ep  3/30 | loss 0.6472 | held-out mean grade IoU 0.5789\n"}
+,{"stream_name":"stdout","time":8967.315781815,"data":"Seed 43 | ep  4/30 | loss 0.6000 | held-out mean grade IoU 0.5787\n"}
+,{"stream_name":"stdout","time":8971.241821566,"data":"Seed 43 | ep  5/30 | loss 0.5653 | held-out mean grade IoU 0.5805\n"}
+,{"stream_name":"stdout","time":8975.195237338,"data":"Seed 43 | ep  6/30 | loss 0.5225 | held-out mean grade IoU 0.5821\n"}
+,{"stream_name":"stdout","time":8979.111312007,"data":"Seed 43 | ep  7/30 | loss 0.4839 | held-out mean grade IoU 0.5825\n"}
+,{"stream_name":"stdout","time":8983.066433061,"data":"Seed 43 | ep  8/30 | loss 0.4544 | held-out mean grade IoU 0.5773\n"}
+,{"stream_name":"stdout","time":8986.971210655,"data":"Seed 43 | ep  9/30 | loss 0.4179 | held-out mean grade IoU 0.5770\n"}
+,{"stream_name":"stdout","time":8990.851793092,"data":"Seed 43 | ep 10/30 | loss 0.3937 | held-out mean grade IoU 0.5803\n"}
+,{"stream_name":"stdout","time":8994.787669201,"data":"Seed 43 | ep 11/30 | loss 0.3626 | held-out mean grade IoU 0.5769\n"}
+,{"stream_name":"stdout","time":8998.676932269,"data":"Seed 43 | ep 12/30 | loss 0.3404 | held-out mean grade IoU 0.5828\n"}
+,{"stream_name":"stdout","time":9002.623434864,"data":"Seed 43 | ep 13/30 | loss 0.3191 | held-out mean grade IoU 0.5791\n"}
+,{"stream_name":"stdout","time":9006.498990483,"data":"Seed 43 | ep 14/30 | loss 0.3017 | held-out mean grade IoU 0.5827\n"}
+,{"stream_name":"stdout","time":9010.358246044,"data":"Seed 43 | ep 15/30 | loss 0.2829 | held-out mean grade IoU 0.5834\n"}
+,{"stream_name":"stdout","time":9014.261533954,"data":"Seed 43 | ep 16/30 | loss 0.2676 | held-out mean grade IoU 0.5860\n"}
+,{"stream_name":"stdout","time":9018.17772794,"data":"Seed 43 | ep 17/30 | loss 0.2553 | held-out mean grade IoU 0.5820\n"}
+,{"stream_name":"stdout","time":9022.068325893,"data":"Seed 43 | ep 18/30 | loss 0.2454 | held-out mean grade IoU 0.5800\n"}
+,{"stream_name":"stdout","time":9025.945583687,"data":"Seed 43 | ep 19/30 | loss 0.2336 | held-out mean grade IoU 0.5827\n"}
+,{"stream_name":"stdout","time":9029.808366745,"data":"Seed 43 | ep 20/30 | loss 0.2278 | held-out mean grade IoU 0.5834\n"}
+,{"stream_name":"stdout","time":9033.716792863,"data":"Seed 43 | ep 21/30 | loss 0.2168 | held-out mean grade IoU 0.5855\n"}
+,{"stream_name":"stdout","time":9037.6005719,"data":"Seed 43 | ep 22/30 | loss 0.2131 | held-out mean grade IoU 0.5852\n"}
+,{"stream_name":"stdout","time":9041.538960123,"data":"Seed 43 | ep 23/30 | loss 0.2078 | held-out mean grade IoU 0.5837\n"}
+,{"stream_name":"stdout","time":9045.412236546,"data":"Seed 43 | ep 24/30 | loss 0.2033 | held-out mean grade IoU 0.5864\n"}
+,{"stream_name":"stdout","time":9049.313863051,"data":"Seed 43 | ep 25/30 | loss 0.2009 | held-out mean grade IoU 0.5825\n"}
+,{"stream_name":"stdout","time":9053.209597632,"data":"Seed 43 | ep 26/30 | loss 0.1987 | held-out mean grade IoU 0.5863\n"}
+,{"stream_name":"stdout","time":9057.105929017,"data":"Seed 43 | ep 27/30 | loss 0.1995 | held-out mean grade IoU 0.5857\n"}
+,{"stream_name":"stdout","time":9061.02089086,"data":"Seed 43 | ep 28/30 | loss 0.1937 | held-out mean grade IoU 0.5847\n"}
+,{"stream_name":"stdout","time":9064.923640177,"data":"Seed 43 | ep 29/30 | loss 0.1950 | held-out mean grade IoU 0.5842\n"}
+,{"stream_name":"stdout","time":9068.807319366,"data":"Seed 43 | ep 30/30 | loss 0.1935 | held-out mean grade IoU 0.5851\n"}
+,{"stream_name":"stdout","time":9072.114622438,"data":"  pushed d1c_head_seed43.pt to Hugging Face\n"}
+,{"stream_name":"stdout","time":9072.11466503,"data":"✓ Seed 43: kept epoch 24 (held-out mean grade IoU 0.5864; step 9's ResNet-50s 0.626 to 0.631), biases {'Intact': 0.0, 'Damaged': -1.25, 'Destroyed': -2.25, 'None': -4.0}\n"}
+,{"stream_name":"stdout","time":9076.10590155,"data":"Seed 44 | ep  1/30 | loss 0.8282 | held-out mean grade IoU 0.5682\n"}
+,{"stream_name":"stdout","time":9080.001062951,"data":"Seed 44 | ep  2/30 | loss 0.7002 | held-out mean grade IoU 0.5698\n"}
+,{"stream_name":"stdout","time":9083.914046296,"data":"Seed 44 | ep  3/30 | loss 0.6475 | held-out mean grade IoU 0.5771\n"}
+,{"stream_name":"stdout","time":9087.819411562,"data":"Seed 44 | ep  4/30 | loss 0.6049 | held-out mean grade IoU 0.5828\n"}
+,{"stream_name":"stdout","time":9091.794813348,"data":"Seed 44 | ep  5/30 | loss 0.5671 | held-out mean grade IoU 0.5827\n"}
+,{"stream_name":"stdout","time":9095.68775574,"data":"Seed 44 | ep  6/30 | loss 0.5228 | held-out mean grade IoU 0.5765\n"}
+,{"stream_name":"stdout","time":9099.574702995,"data":"Seed 44 | ep  7/30 | loss 0.4889 | held-out mean grade IoU 0.5828\n"}
+,{"stream_name":"stdout","time":9103.499357903,"data":"Seed 44 | ep  8/30 | loss 0.4535 | held-out mean grade IoU 0.5777\n"}
+,{"stream_name":"stdout","time":9107.417297898,"data":"Seed 44 | ep  9/30 | loss 0.4212 | held-out mean grade IoU 0.5875\n"}
+,{"stream_name":"stdout","time":9111.371037393,"data":"Seed 44 | ep 10/30 | loss 0.3952 | held-out mean grade IoU 0.5737\n"}
+,{"stream_name":"stdout","time":9115.254890684,"data":"Seed 44 | ep 11/30 | loss 0.3661 | held-out mean grade IoU 0.5771\n"}
+,{"stream_name":"stdout","time":9119.152018535,"data":"Seed 44 | ep 12/30 | loss 0.3446 | held-out mean grade IoU 0.5780\n"}
+,{"stream_name":"stdout","time":9123.046904342,"data":"Seed 44 | ep 13/30 | loss 0.3218 | held-out mean grade IoU 0.5840\n"}
+,{"stream_name":"stdout","time":9126.932421532,"data":"Seed 44 | ep 14/30 | loss 0.3005 | held-out mean grade IoU 0.5838\n"}
+,{"stream_name":"stdout","time":9130.790090487,"data":"Seed 44 | ep 15/30 | loss 0.2831 | held-out mean grade IoU 0.5797\n"}
+,{"stream_name":"stdout","time":9134.695633863,"data":"Seed 44 | ep 16/30 | loss 0.2670 | held-out mean grade IoU 0.5820\n"}
+,{"stream_name":"stdout","time":9138.561403668,"data":"Seed 44 | ep 17/30 | loss 0.2545 | held-out mean grade IoU 0.5814\n"}
+,{"stream_name":"stdout","time":9142.455611979,"data":"Seed 44 | ep 18/30 | loss 0.2406 | held-out mean grade IoU 0.5831\n"}
+,{"stream_name":"stdout","time":9146.334333452,"data":"Seed 44 | ep 19/30 | loss 0.2304 | held-out mean grade IoU 0.5773\n"}
+,{"stream_name":"stdout","time":9150.21544746,"data":"Seed 44 | ep 20/30 | loss 0.2257 | held-out mean grade IoU 0.5778\n"}
+,{"stream_name":"stdout","time":9154.131639475,"data":"Seed 44 | ep 21/30 | loss 0.2147 | held-out mean grade IoU 0.5752\n"}
+,{"stream_name":"stdout","time":9157.998274618,"data":"Seed 44 | ep 22/30 | loss 0.2083 | held-out mean grade IoU 0.5808\n"}
+,{"stream_name":"stdout","time":9161.881316902,"data":"Seed 44 | ep 23/30 | loss 0.2040 | held-out mean grade IoU 0.5800\n"}
+,{"stream_name":"stdout","time":9165.760520321,"data":"Seed 44 | ep 24/30 | loss 0.2025 | held-out mean grade IoU 0.5837\n"}
+,{"stream_name":"stdout","time":9169.617418861,"data":"Seed 44 | ep 25/30 | loss 0.1996 | held-out mean grade IoU 0.5774\n"}
+,{"stream_name":"stdout","time":9173.520702807,"data":"Seed 44 | ep 26/30 | loss 0.1938 | held-out mean grade IoU 0.5806\n"}
+,{"stream_name":"stdout","time":9177.393457269,"data":"Seed 44 | ep 27/30 | loss 0.1940 | held-out mean grade IoU 0.5791\n"}
+,{"stream_name":"stdout","time":9181.316405376,"data":"Seed 44 | ep 28/30 | loss 0.1909 | held-out mean grade IoU 0.5828\n"}
+,{"stream_name":"stdout","time":9185.21931551,"data":"Seed 44 | ep 29/30 | loss 0.1918 | held-out mean grade IoU 0.5827\n"}
+,{"stream_name":"stdout","time":9189.109485357,"data":"Seed 44 | ep 30/30 | loss 0.1914 | held-out mean grade IoU 0.5828\n"}
+,{"stream_name":"stdout","time":9192.569122877,"data":"  pushed d1c_head_seed44.pt to Hugging Face\n"}
+,{"stream_name":"stdout","time":9192.569166347,"data":"✓ Seed 44: kept epoch 9 (held-out mean grade IoU 0.5875; step 9's ResNet-50s 0.626 to 0.631), biases {'Intact': 0.0, 'Damaged': -1.0, 'Destroyed': -2.25, 'None': -2.5}\n"}
+,{"stream_name":"stdout","time":9192.569173687,"data":"✓ 3 head(s) trained in 6.0 min\n"}
+,{"stream_name":"stdout","time":11272.264074034,"data":"✓ Validation: 26,834 outlines on 576 images in 34.7 min; 0 skipped\n"}
+,{"stream_name":"stdout","time":21592.49894717,"data":"✓ Test: 137,760 outlines on 1,887 pairs in 172.0 min; 0 skipped; non-finite rows overall 0\n"}
+,{"stream_name":"stdout","time":21592.544608767,"data":"✓ Wrote /kaggle/working/d1c\n"}
+,{"stream_name":"stderr","time":21598.784508144,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":21598.78453921,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":21598.967566321,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":21598.967591286,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":21599.786966223,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":21599.910452896,"data":"[NbConvertApp] Writing 369361 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":21602.44965487,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":21603.184939405,"data":"[NbConvertApp] Writing 743882 bytes to __results__.html\n"}
+]

@@ -76,6 +76,9 @@ export interface PairInfo {
   height: number;
   /** Optional: the pair the Home page opens on. Without it, the first pair is used. */
   hero?: boolean;
+  /** Optional: the photo's centre in degrees (A4, from the xBD label's coordinates). Shows "Open in Google Maps".
+   *  `affine` [a, b, c, d, e, f] maps a pixel (x, y) to lng = a x + b y + c, lat = d x + e y + f (D6's street map). */
+  geo?: { lat: number; lng: number; affine?: [number, number, number, number, number, number] };
   fixture?: boolean;
 }
 

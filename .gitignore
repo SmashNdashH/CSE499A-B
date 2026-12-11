@@ -10,6 +10,9 @@ data/aider/
 data/aider_processed_images/
 data/aider_processed_tracker.txt
 
+# Open building footprints for future-work D8 (Microsoft Global ML Building Footprints, ODbL; about 800 MB)
+data/footprints/
+
 # Ignore BRIGHT dataset (raw and processed) and DisasterM3 raw dataset
 data/BRIGHT/
 data/bright_processed/
@@ -191,6 +194,7 @@ SAMPLE_UPDATE-MinhajCSE499A_Literature Review Solution.pdf
 CONVERSATION_SUMMARY.md
 CONTEXT.md
 *.pth
+*.pt
 *.safetensors
 *.onnx
 # ...except the website's two 8-bit field models (33 MB each), so Vercel can build the site from GitHub (9 Dec)

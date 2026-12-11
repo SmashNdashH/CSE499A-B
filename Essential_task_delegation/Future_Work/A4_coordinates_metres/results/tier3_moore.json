@@ -1,0 +1,163 @@
+{
+ "pair": "moore_tornado_00000120",
+ "label": "tier3/labels/moore-tornado_00000120_post_disaster.json",
+ "ok": true,
+ "label_file": "moore-tornado_00000120_post_disaster.json",
+ "n_buildings": 20,
+ "n_vertices": 189,
+ "gsd_metadata_m": 1.72984850406647,
+ "sensor": "GEOEYE01",
+ "capture_date": "2013-05-22T17:26:30.085Z",
+ "center_lng": -97.5408927,
+ "center_lat": 35.3181895,
+ "affine_xy_to_lnglat": {
+  "a": 5.00643268421883e-06,
+  "b": -7.371094257191402e-08,
+  "c": -97.54341821603647,
+  "d": -6.041692675459543e-08,
+  "e": -4.10330586519958e-06,
+  "f": 35.32032132209694
+ },
+ "m_per_px_x": 0.4553,
+ "m_per_px_y": 0.4553,
+ "effective_m_per_px": 0.4553,
+ "area_m2_per_px2": 0.207297,
+ "max_corner_err_px": 0.008033831456883937,
+ "median_corner_err_px": 0.002522655855371855,
+ "per_bld_errors": [
+  {
+   "uid": "3e22b1b5-1f27-42b1-9406-79baff52090e",
+   "n_corners": 16,
+   "max_err_px": 0.00310261494051806,
+   "mean_err_px": 0.0027012593849912794
+  },
+  {
+   "uid": "6f55c927-7108-45be-bef3-692eda901c89",
+   "n_corners": 9,
+   "max_err_px": 0.0023822945967052816,
+   "mean_err_px": 0.0022111064533738615
+  },
+  {
+   "uid": "34d34d99-fcfe-4051-98f6-7328991412e6",
+   "n_corners": 5,
+   "max_err_px": 0.002786175030202275,
+   "mean_err_px": 0.0026587193637998873
+  },
+  {
+   "uid": "55dd2da7-cacd-41eb-b836-f317f29cb431",
+   "n_corners": 4,
+   "max_err_px": 0.0026767564338373026,
+   "mean_err_px": 0.0026480401436110874
+  },
+  {
+   "uid": "bac36a16-fe4d-4370-8620-3d0d49e69ba3",
+   "n_corners": 16,
+   "max_err_px": 0.0027697993669276826,
+   "mean_err_px": 0.0026702953772047033
+  },
+  {
+   "uid": "f565b909-94ad-4b2b-9a63-f2c1eb35fe42",
+   "n_corners": 15,
+   "max_err_px": 0.002462590910153879,
+   "mean_err_px": 0.0022558689064078865
+  },
+  {
+   "uid": "47a0b37d-909c-4489-8ebf-ee475308f63d",
+   "n_corners": 6,
+   "max_err_px": 0.002175180070304207,
+   "mean_err_px": 0.0020236683547851992
+  },
+  {
+   "uid": "1efe1096-f4c2-4d63-a39a-86fa8c1fe1e5",
+   "n_corners": 4,
+   "max_err_px": 0.001987878932765544,
+   "mean_err_px": 0.0018326749829102285
+  },
+  {
+   "uid": "871d3c52-702c-41e3-9bc9-5466476f1c0a",
+   "n_corners": 12,
+   "max_err_px": 0.0015345277122921104,
+   "mean_err_px": 0.0013357187946741102
+  },
+  {
+   "uid": "ff573b52-e812-4d1c-98c9-77a38157b14e",
+   "n_corners": 14,
+   "max_err_px": 0.005622490688535387,
+   "mean_err_px": 0.004841252000315875
+  },
+  {
+   "uid": "addb6bb7-4074-4adc-ba6f-850efe8f10a3",
+   "n_corners": 4,
+   "max_err_px": 0.00497742294831436,
+   "mean_err_px": 0.004499724390362406
+  },
+  {
+   "uid": "a216ce3e-3915-458c-9f0d-738b0c1769d3",
+   "n_corners": 5,
+   "max_err_px": 0.0026141179035303057,
+   "mean_err_px": 0.002174567618081884
+  },
+  {
+   "uid": "b9b01509-b94a-407b-b071-d9ea9d0061c3",
+   "n_corners": 11,
+   "max_err_px": 0.002009207095802509,
+   "mean_err_px": 0.001677431263826016
+  },
+  {
+   "uid": "552c0e14-5c6c-4dee-b233-f4999b583471",
+   "n_corners": 8,
+   "max_err_px": 0.008033831456883937,
+   "mean_err_px": 0.006795955143393616
+  },
+  {
+   "uid": "761aad91-c255-46c0-b042-a4c526e53fc0",
+   "n_corners": 12,
+   "max_err_px": 0.0052436988367501125,
+   "mean_err_px": 0.004228037049316327
+  },
+  {
+   "uid": "e5264bc3-3835-4d84-9e76-d68742f333cd",
+   "n_corners": 12,
+   "max_err_px": 0.002061361751512226,
+   "mean_err_px": 0.001665559119686583
+  },
+  {
+   "uid": "d41078eb-ecfb-464b-ab23-932f537405af",
+   "n_corners": 9,
+   "max_err_px": 0.001584578786908772,
+   "mean_err_px": 0.0014537825272984538
+  },
+  {
+   "uid": "cb7da060-c0ad-4e94-be60-ee9eba675ebc",
+   "n_corners": 9,
+   "max_err_px": 0.0025546121567437225,
+   "mean_err_px": 0.002326614861936256
+  },
+  {
+   "uid": "cbd596f6-0f44-4214-83ad-0d8278f407c1",
+   "n_corners": 10,
+   "max_err_px": 0.0033842227294295533,
+   "mean_err_px": 0.0030703160909172213
+  },
+  {
+   "uid": "00120adb-0bc7-4caa-bfdf-14065f063908",
+   "n_corners": 8,
+   "max_err_px": 0.0038578005452501647,
+   "mean_err_px": 0.003646545305461996
+  }
+ ],
+ "alignment": {
+  "before": {
+   "checked": true,
+   "aligned": true,
+   "mad_rgb": 2.2005,
+   "pearson_r": 0.993915
+  },
+  "after": {
+   "checked": true,
+   "aligned": true,
+   "mad_rgb": 2.4594,
+   "pearson_r": 0.993651
+  }
+ }
+}

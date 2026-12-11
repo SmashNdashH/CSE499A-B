@@ -199,7 +199,34 @@ It passes by 0.0001, while Destroyed IoU moves by about 0.013 from the seed alon
   - a clear answer for our supervisor, decided by a rule written before the run;
   - a dead end recorded, so nobody repeats it;
   - a finding: most buildings in xBD photos are tiny, which explains why grading them is hard.
-- **Not tried:** a grader retrained on enlarged crops. It would need every training photo super-resolved first, about 52 GPU hours with Swin2SR, which the drop doesn't justify.
+- **Not tried:** a grader retrained on enlarged crops.
+
+**Q: Isn't the low score really the dataset's fault?** *(asked 11 Dec; the full evidence is in [Research_Directions_Beyond_Finetuning.md §9b](Research_Directions_Beyond_Finetuning.md))*
+- **Partly, and measurably.** The dataset:
+  - merges xBD's minor and major damage into one "damaged" class, our weakest: IoU 0.306 on test, against 0.398 destroyed. Its masks otherwise match xBD's outlines on 97.8% of pixels;
+  - makes destroyed buildings rare (6.3%) and tiny (62% under 48 px);
+  - puts sharper, angled Turkey photos and five unseen events in the test set;
+  - defines counts as joined blobs, with 1,580 counting questions answerable without the photo;
+  - needed 40 leaked validation pairs and 57 copied test pairs removed.
+- **But not mostly.** With the same labels:
+  - a perfect grader on our outlines reaches 0.604 against our 0.448 (Turkey: 0.703 against 0.376);
+  - 8,021 extra destroyed buildings changed nothing.
+
+  So the largest gap left is our grading.
+
+**Q: Why not change the VLM inside its architecture so it does the U-Net's job?** *(the supervisor, 11 Dec; plan section D, items D1 to D3)*
+- **We first tested the VLM's own eyes as the building grader (D1a, 11 Dec).** Qwen2.5-VL-3B's vision encoder, the one inside our 3B, read each building's before and after crop, frozen; small heads learned the grade. This is deep fusion (the VLM's features), not shallow fusion (its words), which had already failed (L0b, H1 V2).
+- **On the 605 clean validation pairs it lost:** destroyed IoU 0.3015 alone and 0.3685 averaged with E9, against E9's 0.3905. On the sharper photos, where the grader decides, it reached 0.150 against 0.345. The test pairs were not used.
+- **The 7B's encoder (D1c) did a little better but also lost:** 0.3164 alone, 0.3717 with E9.
+- **Why:** an encoder trained on web photos, frozen, sees a small building through a few 28 px tokens; a ResNet-50 trained on our crops sees it better.
+- **Next (pre-registered):** D1b fine-tunes the encoder itself with LoRA, then D2 uses it as the U-Net's change-detection backbone. If D1b also loses, the answer is that a VLM's vision encoder is not yet a better building grader than a small specialist network, measured.
+
+**Q: Can a knowledge graph help the map?** *(the supervisor, 11 Dec; plan section D, items D4 and D5)*
+- **We tested the spatial graph on the map (D5, 11 Dec): it did not help.** Each photo's building outlines became a graph (8 nearest neighbours plus every outline within 64 px). A two-layer graph network corrected E9's grades from the neighbours' evidence.
+- **On the 605 clean validation pairs it lost:** destroyed IoU 0.3722 against E9's 0.3905. It called fewer buildings destroyed (recall 0.553 to 0.490), and Turkey fell most. A version without the neighbour links did the same (0.3745). So the neighbours added nothing over the photo's average grade.
+- **Why:** the correction learned the training events and didn't carry over to new ones, the same shift between events as in the answer above. By the rule, the test pairs were not used.
+- **Where a graph does real work:** D4, a guideline graph that checks the reports' wording; its v0 matches A1's checker and explains 271 of 302 flags with a graph edge ([D4 README](Future_Work/D4_wording_graph/README.md)).
+- **Not yet known:** label noise against genuine ambiguity. A human relabelling study (D10) would measure it. Until then we claim no label error rate. It would need every training photo super-resolved first, about 52 GPU hours with Swin2SR, which the drop doesn't justify.
 
 ---
 

@@ -2,7 +2,7 @@
 
 The reasoning behind design choices for the final system, kept so the team can follow it later without the chat history. Each section says whether it is a decision or still a recommendation.
 
-Related: [Next_Steps_Roadmap.md](Next_Steps_Roadmap.md) (T2 and H2b), [Task_Ledger.md](Task_Ledger.md) (H2b), [H2b's results](Champion_Task/H2b-results/H2b/README.md), and DisasTeller's code in `support/Ridita_Integration_of_VLM__/DisasTeller/`.
+Related: [Task_Ledger.md](Task_Ledger.md) (T2 and H2b), [H2b's results](Champion_Task/H2b-results/H2b/README.md), and DisasTeller's code in `support/Ridita_Integration_of_VLM__/DisasTeller/`.
 
 | Section | Topic | Status |
 |---|---|---|
@@ -455,7 +455,7 @@ Real collapse trajectories (how each building fell) need structural data and sim
 
 ## 6. The one chain, and who writes the report
 
-**Status:** the chain was agreed on 4 Nov ([roadmap §1b](Next_Steps_Roadmap.md)). **Its damage map was settled on 19 Nov: option C4,** Abrar's choice ([every option in plain words](Task_Ledger.md#every-option-in-plain-words-written-19-nov-for-the-decision)). The writer is still open and is tested by T2b. **20 Nov: the chain ran end to end offline for the first time** (T2 step 5, two test pairs; [results](Offline_RAG_KR2/results/t2_step5_c4/README.md)). Both pairs pass the five pass rules, but the 7B turned one count into a wrong percentage, so step 7's number check comes next. *(Later on 20 Nov: with a number check while the model writes, run 2 has 0 wrong and 0 unsourced numbers. The 7B then reused damage counts as staff numbers. **Run 4 passes the stricter rule too, with 0,** once the staffing and shelter requests stopped asking for numbers the facts don't give. For the design, it's the facts and the checks, not the model, that keep the reports' numbers right.)*
+**Status:** the chain was agreed on 4 Nov (the roadmap's §1b, deleted 11 Dec; in git history). **Its damage map was settled on 19 Nov: option C4,** Abrar's choice ([every option in plain words](Task_Ledger.md#every-option-in-plain-words-written-19-nov-for-the-decision)). The writer is still open and is tested by T2b. **20 Nov: the chain ran end to end offline for the first time** (T2 step 5, two test pairs; [results](Offline_RAG_KR2/results/t2_step5_c4/README.md)). Both pairs pass the five pass rules, but the 7B turned one count into a wrong percentage, so step 7's number check comes next. *(Later on 20 Nov: with a number check while the model writes, run 2 has 0 wrong and 0 unsourced numbers. The 7B then reused damage counts as staff numbers. **Run 4 passes the stricter rule too, with 0,** once the staffing and shelter requests stopped asking for numbers the facts don't give. For the design, it's the facts and the checks, not the model, that keep the reports' numbers right.)*
 
 **The chain:** before + after photos → the damage map, made by the method that suits the photo:
 - on the coarser xBD-type photos (1.25–2.8 m per pixel), R11 labels every pixel;

@@ -437,7 +437,7 @@ Across these papers, specialist models are good at finding and counting, VLMs ar
 
 *[Results](Champion_Task/L2-step3-results/full/L2S3/README.md); ledger, L2 step 2.)*
 
-**Update, 4 November 2026: what the 3B is for.** It's there for size and speed, not for running offline: the 7B already runs offline on two T4s. H2b's memory table shows the "about 6 GB" bar is nearly met by the 7B in 4-bit (6.2 GB at peak); a 3B needs 7.7 GB in full precision and pays off only in 4-bit (2.6 GB). So the 3B stays a promised deliverable (O4), but as a side experiment the main report doesn't depend on ([roadmap §1b](Next_Steps_Roadmap.md)). Roadmap T2b tests whether a plain text model writes reports as well as the 7B, and L3 step 6 measures the 3B on a laptop with no GPU.
+**Update, 4 November 2026: what the 3B is for.** It's there for size and speed, not for running offline: the 7B already runs offline on two T4s. H2b's memory table shows the "about 6 GB" bar is nearly met by the 7B in 4-bit (6.2 GB at peak); a 3B needs 7.7 GB in full precision and pays off only in 4-bit (2.6 GB). So the 3B stays a promised deliverable (O4), but as a side experiment the main report doesn't depend on (the roadmap's §1b, deleted 11 Dec; in git history). Roadmap T2b tests whether a plain text model writes reports as well as the 7B, and L3 step 6 measures the 3B on a laptop with no GPU.
 
 ## 6. What not to adopt
 - **GeoPixel's single big model:** too heavy, and it has no before image.
@@ -478,4 +478,4 @@ Across these papers, specialist models are good at finding and counting, VLMs ar
 | DisasterM3 | `NeurIPS-2025-disasterm3-a-remote-sensing-vision-language-dataset-for-disaster-damage-assessment-and-response-Paper-Datasets_and_Benchmarks_Track.pdf` (main paper and checklist; appendices online, arXiv 2505.21089v2) |
 | TimeSpot | `TimeSpot Benchmarking Geo-Temporal Understanding in Vision–Language Models in Real-World Settings.pdf` (arXiv 2603.06687v1, 66 pages with appendices) |
 
-Related documents: [Research_Directions_Beyond_Finetuning.md](Research_Directions_Beyond_Finetuning.md) (SAM 3 plan, positioning against GeoPixel and BDAChat) · [Phase2_Plan.md](Phase2_Plan.md) (E1, R11, R12) · [Next_Steps_Roadmap.md](Next_Steps_Roadmap.md) (order of work).
+Related documents: [Research_Directions_Beyond_Finetuning.md](Research_Directions_Beyond_Finetuning.md) (SAM 3 plan, positioning against GeoPixel and BDAChat) · [Task_Ledger.md](Task_Ledger.md) (E1, R11, R12 and the order of work; Phase2_Plan and the roadmap were deleted 11 Dec and are in git history).

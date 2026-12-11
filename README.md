@@ -1,4 +1,4 @@
-> **Latest:** [What's new: our novelties and innovations](#whats-new-our-novelties-and-innovations) | [Every result, comparison and decision (1 Dec 2026)](#4-results-comparisons-and-decisions-as-of-1-dec-2026) | [Model comparison report](Essential_task_delegation/Model_Comparison_Report.md) | [Final deliverables plan (due 8 Dec)](Essential_task_delegation/Final_Deliverables_Plan.md) | [1-minute video demonstration (1 Dec 2026)](others/CSE499B_1-min_video_demonstration.mp4) | [How to run each part](#how-to-run-each-part) | [Update 5 (18 Nov 2026)](others/CSE499B_update_5.pdf) | [Visual walkthrough & screenshots](Essential_task_delegation/Wireframes/README.md) | [All weekly updates and presentations](#5-weekly-updates-and-presentations) | [Progress tracker](Essential_task_delegation/Progress_Tracker.md) | [CSE499A archive](others/CSE499A/README.md)
+> **Latest:** [What's new: our novelties and innovations](#whats-new-our-novelties-and-innovations) | [Every result, comparison and decision (1 Dec 2026)](#4-results-comparisons-and-decisions-as-of-1-dec-2026) | [Model comparison report](Essential_task_delegation/Model_Comparison_Report.md) | [1-minute video demonstration (1 Dec 2026)](others/CSE499B_1-min_video_demonstration.mp4) | [How to run each part](#how-to-run-each-part) | [Update 5 (18 Nov 2026)](others/CSE499B_update_5.pdf) | [Visual walkthrough & screenshots](Essential_task_delegation/Wireframes/README.md) | [All weekly updates and presentations](#5-weekly-updates-and-presentations) | [Progress tracker](Essential_task_delegation/Progress_Tracker.md) | [CSE499A archive](others/CSE499A/README.md)
 
 ---
 
@@ -224,7 +224,7 @@ The gallery includes six validation pairs, one per disaster type, selected by a 
 
 ## 4. Results, Comparisons and Decisions (as of 1 Dec 2026)
 
-This section is the consolidated record: every step we took, what it scored, what it was compared with, and what we decided. Each overview table is followed by collapsible blocks (click a title) with the full comparison behind each decision; the benchmark ranking is shown in full. The CSE499A experiments are in the [archived CSE499A README](others/CSE499A/README.md). The full tables are in [`Model_Comparison_Report.md`](Essential_task_delegation/Model_Comparison_Report.md), every decision with its reason is in [`Task_Ledger.md`](Essential_task_delegation/Task_Ledger.md), and the day-by-day log is in [`Progress_Tracker.md`](Essential_task_delegation/Progress_Tracker.md). The final paper, slides, poster, website and app are due on 8 Dec ([`Final_Deliverables_Plan.md`](Essential_task_delegation/Final_Deliverables_Plan.md)).
+This section is the consolidated record: every step we took, what it scored, what it was compared with, and what we decided. Each overview table is followed by collapsible blocks (click a title) with the full comparison behind each decision; the benchmark ranking is shown in full. The CSE499A experiments are in the [archived CSE499A README](others/CSE499A/README.md). The full tables are in [`Model_Comparison_Report.md`](Essential_task_delegation/Model_Comparison_Report.md), every decision with its reason is in [`Task_Ledger.md`](Essential_task_delegation/Task_Ledger.md), and the day-by-day log is in [`Progress_Tracker.md`](Essential_task_delegation/Progress_Tracker.md). The final paper, slides, poster, website and app were due on 8 Dec.
 
 ### 4.1 How to read the numbers
 
@@ -1042,7 +1042,6 @@ All Senior Design I deliverables (proposal, updates 1 to 5, [final report (PDF)]
 | [`Essential_task_delegation/Team_Status.md`](Essential_task_delegation/Team_Status.md) | Plain-language overview of the whole project, glossary of terms, current scores, and each team member's active tasks |
 | [`Essential_task_delegation/Progress_Tracker.md`](Essential_task_delegation/Progress_Tracker.md) | Chronological log of every experiment, verification check, and result file |
 | [`Essential_task_delegation/Task_Ledger.md`](Essential_task_delegation/Task_Ledger.md) | Structured ledger of every completed task: hypothesis, pre-registered pass rule, and outcome |
-| [`Essential_task_delegation/Next_Steps_Roadmap.md`](Essential_task_delegation/Next_Steps_Roadmap.md) | Master execution plan and pre-registered decision rules for upcoming runs |
 | [`Essential_task_delegation/System_Design_Notes.md`](Essential_task_delegation/System_Design_Notes.md) | Technical architecture showing how segmentation, tables, heatmaps, RAG, VLM, and website fit together |
 | [`Essential_task_delegation/T3_Website/`](Essential_task_delegation/T3_Website/README.md) | Source code for the 7-page offline showcase website (React 19, TypeScript, Tailwind 4, ONNX Runtime Web) |
 | [`Essential_task_delegation/Wireframes/`](Essential_task_delegation/Wireframes/README.md) | 43 desktop and mobile screenshots of the built showcase website with step-by-step explanations |
@@ -1101,11 +1100,9 @@ npm run dev        # then open http://127.0.0.1:3000
 |---|---|
 | [`Project_Guide.md`](Essential_task_delegation/Project_Guide.md) | The whole project explained from zero: the data, every part of the system, every step and decision, every result in tables, and what remains |
 | [`Model_Comparison_Report.md`](Essential_task_delegation/Model_Comparison_Report.md) | Every model we trained or tested, side by side: damage maps, language models, every format, the paper's models and small open models |
-| [`Final_Deliverables_Plan.md`](Essential_task_delegation/Final_Deliverables_Plan.md) | The 8 Dec deliverables (paper, slides, poster, website and app), who feeds what, and the dates |
 | [`Team_Status.md`](Essential_task_delegation/Team_Status.md) | Plain-language overview for the team: glossary, each part's best result, each member's tasks |
 | [`Progress_Tracker.md`](Essential_task_delegation/Progress_Tracker.md) | What happened, newest first; the run board; every task's status |
 | [`Task_Ledger.md`](Essential_task_delegation/Task_Ledger.md) | Every finished task: why it ran, the rule fixed before it, its result, what it decided |
-| [`Next_Steps_Roadmap.md`](Essential_task_delegation/Next_Steps_Roadmap.md) | The plan: each task's design, its decision rule, and the gates |
 | [`System_Design_Notes.md`](Essential_task_delegation/System_Design_Notes.md) | How the parts fit together: the chain, the website, the booth setup |
 
 **2. Research and planning**
@@ -1114,7 +1111,6 @@ npm run dev        # then open http://127.0.0.1:3000
 |---|---|
 | [`Paper_Audit_and_Integration_Plan.md`](Essential_task_delegation/Paper_Audit_and_Integration_Plan.md) | The research papers we read, what each does, and how we use it |
 | [`Research_Directions_Beyond_Finetuning.md`](Essential_task_delegation/Research_Directions_Beyond_Finetuning.md) | October's research directions: SAM 3, edge models, agents |
-| [`Phase2_Plan.md`](Essential_task_delegation/Phase2_Plan.md) | The 5 Oct plan after fine-tuning stalled: diagnosis, before-and-after input, extra data, a two-step model |
 
 **3. Explainers and preparation**
 

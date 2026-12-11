@@ -103,5 +103,8 @@ Pairs without local xBD label files (non-xBD sources like Turkey, and xBD Tier-3
 ## What could still be done
 
 1. Run `geo_from_xbd.py` against Kaggle's xBD Tier-3 label folder (`/kaggle/input/.../tier3/labels/`) to add verified `geo` blocks for the 2 Tier-3 gallery pairs (`midwest_flooding_00000287` and `moore_tornado_00000120`) and the remaining 835 xBD test pairs.
+   - **11 Dec update:** the tier-3 labels and images are on this PC (`dataset/xView2 Challenge Dataset - Tier 3 Data/tier3/`, 12,738 files each), so no Kaggle run is needed. [`a4_tier3_moore.py`](a4_tier3_moore.py) did Moore 120 with this script's own functions ([`results/tier3_moore.json`](results/tier3_moore.json)): 20 buildings, largest corner error 0.008 px, photos aligned (correlation 0.994), centre 35.318, -97.541. Moore now has `geo` on the site (D6, D7).
+   - **Midwest 287** is in neither folder on this PC; it is likely in xBD's "hold" split, which Kaggle's copies don't have either. It stays pixel-only.
+   - **The other 835 test pairs:** their tier-3 labels are local too; run the same functions over them when D8 needs them.
 2. Open one exported GeoJSON from `results/geojson/` in QGIS on this PC over satellite basemap imagery to visually confirm alignment (screenshot kept local).
 3. Add GeoTIFF world-file/header reading in `helper/ftg.py` so visitors uploading their own georeferenced satellite tiles get metres too.

@@ -100,5 +100,44 @@ D1b is expected to close most of the gap; D1c with the 7B, a little.
 - Qwen2.5-VL's encoder: Bai et al., 2025.
 
 ## Status
-- **11 Dec, 05:40:** D1a smoke test pushed to acc5.
-- **Results:** `d1a_out/` (to come).
+- **11 Dec, 05:40:** D1a smoke test pushed to acc5 ([`d1a_smoke_out/`](d1a_smoke_out/)); it passed: 669 M encoder parameters, the patch order matches the processor's, no non-finite values. The head's learning rate went from 1e-3 to 1e-4 after its loss jumped from 1.41 to 4.04.
+- **D1a full run (11 Dec, acc5, about 5.4 h; [`d1a_full_out/`](d1a_full_out/)):** features 118 min, heads 4 min, grading 194 min; 0 non-finite feature rows. The three heads are on Hugging Face (`d1-vlm-grader/`); the local copies were deleted.
+- **D1a result (11 Dec, PC, [`d1a-compare.ipynb`](d1a-compare.ipynb), [`d1a_compare_out/README.md`](d1a_compare_out/README.md)): fails, E9 stays; the test pairs were not used.** Before scoring, the comparison rebuilt all 13 published scores and E9's 0.3905.
+
+  | Map (605 clean validation pairs, hybrid map) | Destroyed IoU | mIoU | Destroyed recall | Sharper photos' destroyed IoU |
+  |---|---|---|---|---|
+  | E9 (step 9's three ResNet-50 graders) | 0.3905 | 0.6008 | 0.553 | 0.345 |
+  | D1a (three heads on the frozen encoder) | 0.3015 (-0.089) | 0.5768 | 0.405 | 0.150 |
+  | E9 + D1a (six graders averaged) | 0.3685 (-0.022) | 0.5959 | 0.492 | 0.292 |
+  | Single heads (reported only) | 0.2946 to 0.3066 | | | |
+
+  - **Against the expectation:**
+    - held-out mean grade IoU 0.5722 to 0.5757: met (0.55 to 0.62);
+    - D1a alone 0.3015: below the predicted 0.33 to 0.38;
+    - E9 + D1a 0.3685: below the predicted 0.385 to 0.400;
+    - D1a alone is not within 0.02 of E9 (-0.089).
+  - **What it shows:**
+    - the frozen encoder, trained on web photos, grades buildings much worse than a ResNet-50 trained on our crops;
+    - the loss is on the sharper photos, the only ones the grader handles in the hybrid map (0.150 against 0.345);
+    - adding its heads to E9's pulls the average down.
+  - **Next, as fixed in D1a's first cell ("runs next either way"):** D1b fine-tunes the encoder with LoRA.
+- **D1c result (11 Dec; acc3 about 5.7 h; PC [`d1c-compare.ipynb`](d1c-compare.ipynb), [`d1c_compare_out/README.md`](d1c_compare_out/README.md)): fails, E9 stays; the test pairs were not used.** Qwen2.5-VL-7B's frozen encoder, otherwise D1a unchanged. The heads are on Hugging Face (`d1-vlm-grader/d1c_head_seed*.pt`); the local copies were deleted.
+
+  | Map (605 clean validation pairs) | Destroyed IoU | mIoU | Destroyed recall | Sharper photos |
+  |---|---|---|---|---|
+  | E9 | 0.3905 | 0.6008 | 0.553 | 0.345 |
+  | D1c (7B's encoder, three heads) | 0.3164 (-0.074) | 0.5804 | 0.422 | 0.180 |
+  | E9 + D1c | 0.3717 (-0.019) | 0.5959 | 0.498 | 0.299 |
+  | D1a, for comparison (3B's encoder) | 0.3015 | 0.5768 | 0.405 | 0.150 |
+
+  - **Against the expectation:**
+    - held-out grade IoU 0.5864 to 0.5912, not within 0.01 of D1a's 0.5742 (+0.014): the 7B's encoder is a little better;
+    - D1c alone and E9 + D1c fell below D1a's predicted ranges, as D1a's did.
+  - **What it shows:** the larger model's encoder helps a little (+0.015 alone, +0.003 with E9) but is still far below a ResNet-50 trained on our crops.
+- **D1b built and started (11 Dec), [`build_d1b_notebooks.py`](build_d1b_notebooks.py), one notebook per seed in [`d1b/`](d1b/):**
+  - the 3B's encoder with LoRA (rank 16, 159 layers, 11.1 M trainable parameters) trained with the head;
+  - a fixed balanced sample of about 24,000 training buildings, cached on disk;
+  - training capped at 4.5 h; the rule and expectation are in each notebook's first cell.
+  - **Smoke test (acc5) passed:** the adapters leave the features unchanged at the start; 0 non-finite steps; 8.75 s per step, so 3 epochs (5.5 h) will be cut by the cap.
+  - **One change after the smoke test, before the full runs:** the head's learning rate is 1e-4, not the README's 1e-3. The smoke test's loss rose to 4.05, the same overshoot D1a's smoke test showed at 1e-3.
+  - **Full runs from 11 Dec, about 10 h each:** seed 42 on acc5, 43 on acc4, 44 on acc3.

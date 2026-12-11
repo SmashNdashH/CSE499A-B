@@ -1,0 +1,47 @@
+[{"stream_name":"stderr","time":6.800228847,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.80028572,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.687412919,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.68744246,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.687446299,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.687449094,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.307434175,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.307467814,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.30747525,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.307482934,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.514145298,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2'}, python 3.13.16; GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":30.884549834,"data":"✓ D1a  [SMOKE TEST]: encoder Qwen/Qwen2.5-VL-3B-Instruct (frozen); 224 px crops, 96 px margin; head 2 epochs; seeds (42,)\n"}
+,{"stream_name":"stdout","time":30.884584221,"data":"  SAM 3 maps: validation 645, training 5,798; test outline maps 2,065; test photos 7,278\n"}
+,{"stream_name":"stdout","time":32.896939049,"data":"Loaded 92,968 entries from manifest\n"}
+,{"stream_name":"stdout","time":32.896976703,"data":"Building Damage Assessment entries: 14,531\n"}
+,{"stream_name":"stdout","time":161.978212333,"data":"Unique images with at least one mask: 6,443\n"}
+,{"stream_name":"stdout","time":931.93647727,"data":"\n"}
+,{"stream_name":"stdout","time":931.936518589,"data":"✓ Built 6,443 valid (image, mask) pairs\n"}
+,{"stream_name":"stdout","time":931.936526589,"data":"  Skipped (image not found): 0\n"}
+,{"stream_name":"stdout","time":931.936532514,"data":"  Before-image not found: 0 (must be 0 for R11)\n"}
+,{"stream_name":"stdout","time":931.936537852,"data":"\n"}
+,{"stream_name":"stdout","time":931.936543464,"data":"  Sample: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":931.936549343,"data":"  Before: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_pre_0.png\n"}
+,{"stream_name":"stdout","time":931.936556187,"data":"  Mask saved at: /tmp/combined_masks/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":940.755298789,"data":"✓ Grader training images: 20; held out: 4; validation: 8 (6 xBD, 2 other). Expected 5,218, 580 and 645 (560 xBD, 85 other) for the full run.\n"}
+,{"stream_name":"stdout","time":940.819595971,"data":"✓ Crop helpers ready (self-checks passed)\n"}
+,{"stream_name":"stdout","time":1015.270072224,"data":"✓ Encoder Qwen/Qwen2.5-VL-3B-Instruct: 669 M parameters, frozen; 8 x 8 tokens per 224 px crop; 4096 features per photo; full-precision layer blocks.31.mlp.down_proj; self-checks passed\n"}
+,{"stream_name":"stdout","time":1063.75217302,"data":"✓ Features of 471 training and 293 held-out buildings in 0.8 min (15.8 buildings/s); non-finite rows 0\n"}
+,{"stream_name":"stdout","time":1063.752215882,"data":"  training (capped): Intact 84, Damaged 231, Destroyed 118, None 38\n"}
+,{"stream_name":"stdout","time":1063.752220806,"data":"  held out (all):    Intact 272, Damaged 4, Destroyed 3, None 14\n"}
+,{"stream_name":"stdout","time":1063.75222413,"data":"  projected full run: about 4.9 h of feature time\n"}
+,{"stream_name":"stdout","time":1104.534355157,"data":"Seed 42 | ep  1/2 | loss 1.4064 | held-out mean grade IoU 0.0795\n"}
+,{"stream_name":"stdout","time":1104.534394466,"data":"Seed 42 | ep  2/2 | loss 4.0447 | held-out mean grade IoU 0.2170\n"}
+,{"stream_name":"stdout","time":1104.534401822,"data":"✓ Seed 42: kept epoch 2 (held-out mean grade IoU 0.2170; step 9's ResNet-50s 0.626 to 0.631), biases {'Intact': 0.0, 'Damaged': -4.0, 'Destroyed': -4.0, 'None': -4.0}\n"}
+,{"stream_name":"stdout","time":1104.534409276,"data":"✓ 1 head(s) trained in 0.0 min\n"}
+,{"stream_name":"stdout","time":1129.244716905,"data":"✓ Validation: 341 outlines on 7 images in 0.4 min; 0 skipped\n"}
+,{"stream_name":"stdout","time":1157.643505101,"data":"✓ Test: 391 outlines on 6 pairs in 0.5 min; 0 skipped; non-finite rows overall 0\n"}
+,{"stream_name":"stdout","time":1157.667800097,"data":"✓ Wrote /kaggle/working/d1a\n"}
+,{"stream_name":"stderr","time":1163.341556222,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1163.341587406,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1163.489789321,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1163.489814527,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1164.302762514,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1164.419350622,"data":"[NbConvertApp] Writing 256840 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1167.203847883,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1167.964946048,"data":"[NbConvertApp] Writing 652998 bytes to __results__.html\n"}
+]
