@@ -141,3 +141,22 @@ D1b is expected to close most of the gap; D1c with the 7B, a little.
   - **Smoke test (acc5) passed:** the adapters leave the features unchanged at the start; 0 non-finite steps; 8.75 s per step, so 3 epochs (5.5 h) will be cut by the cap.
   - **One change after the smoke test, before the full runs:** the head's learning rate is 1e-4, not the README's 1e-3. The smoke test's loss rose to 4.05, the same overshoot D1a's smoke test showed at 1e-3.
   - **Full runs from 11 Dec, about 10 h each:** seed 42 on acc5, 43 on acc4, 44 on acc3.
+- **D1b result (11 Dec, 23:40; PC [`d1b-compare.ipynb`](d1b-compare.ipynb), [`d1b_compare_out/README.md`](d1b_compare_out/README.md)): fails, E9 stays; the test pairs were not used.**
+  - **Training:** each seed did 2 full epochs over 23,886 cached buildings plus 1 step, cut by the 4.5 h cap; 0 non-finite steps. The adapters are on Hugging Face (`d1-vlm-grader/d1b_s*.pt`); the local copies were deleted.
+  - **Held-out mean grade IoU:** 0.6213, 0.6254, 0.6179, close to step 9's ResNet-50s (0.626 to 0.631) and well above D1a's frozen 0.572 to 0.576.
+
+  | Map (605 clean validation pairs) | Destroyed IoU | mIoU | Destroyed recall | Sharper photos |
+  |---|---|---|---|---|
+  | E9 | 0.3905 | 0.6008 | 0.553 | 0.345 |
+  | D1b (three fine-tuned heads) | 0.3380 (-0.053) | 0.5854 | 0.462 | 0.232 |
+  | E9 + D1b (six graders) | 0.3848 (-0.006) | 0.5998 | 0.526 | 0.330 |
+  | Single seeds (reported only) | 0.3288 to 0.3404 | | | |
+
+  - **Against the expectation (fixed before the run):** all three met: held-out 0.58 to 0.64; D1b alone 0.32 to 0.38 (0.338); E9 + D1b 0.375 to 0.395 (0.385).
+  - **What it shows:**
+    - fine-tuning the encoder closed most of the held-out gap to a ResNet-50 trained on our crops (0.62 against 0.63; frozen: 0.57);
+    - on the map it still lags, most on the sharper photos (0.232 against 0.345);
+    - adding it to E9 is level within noise (-0.006), not better;
+    - as in steps 10 and 11, a better held-out grade doesn't guarantee a better map.
+  - **What could still be tried (not planned):** more training than 2 epochs on 24,000 buildings (the ResNet-50s saw all 89,000 for 10 epochs).
+  - **D2b's condition:** D2b runs only if D2a comes within 0.03 of R11, since D1b did not pass.

@@ -1,0 +1,5 @@
+expectation (fixed before the run),met,result
+each head's held-out mean grade IoU 0.58 to 0.64,True,"0.6213, 0.6254, 0.6179"
+D1b alone on validation 0.32 to 0.38,True,0.3380
+E9 + D1b on validation 0.375 to 0.395,True,0.3848
+D1b alone within 0.02 of E9 (then D1b is likely to pass),False,-0.0525

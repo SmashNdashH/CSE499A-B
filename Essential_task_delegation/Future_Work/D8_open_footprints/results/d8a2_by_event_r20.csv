@@ -1,0 +1,11 @@
+event,pairs,unaligned_iou,aligned_sam3_iou,aligned_edges_iou,sam3_iou,median_shift_sam3,median_shift_edges
+guatemala_volcano,17,0.4530,0.5707,0.5366,0.6378,"-3,-4","-3,-3"
+hurricane_florence,33,0.4099,0.5602,0.5158,0.7256,"-4,-8","-4,-6"
+hurricane_harvey,39,0.4531,0.6476,0.5056,0.7152,"+11,+4","+13,+5"
+hurricane_matthew,37,0.2693,0.3914,0.3555,0.5529,"+0,+0","+1,+2"
+hurricane_michael,35,0.5436,0.6231,0.5728,0.6707,"-6,-1","-3,-1"
+mexico_earthquake,119,0.4201,0.5019,0.4413,0.4021,"-9,+1","-2,+2"
+midwest_flooding,29,0.5793,0.6544,0.6299,0.6036,"-5,+0","-5,+4"
+palu_tsunami,74,0.4465,0.6282,0.5682,0.5501,"-5,-12","-5,-10"
+santa_rosa_wildfire,34,0.4684,0.5717,0.5583,0.7571,"+0,-6","+0,-5"
+socal_fire,16,0.4896,0.6649,0.6285,0.7133,"-6,-4","-5,-4"

@@ -1,0 +1,11 @@
+{
+ "pairs": 433,
+ "unaligned_building_iou": 0.438,
+ "aligned_to_sam3_building_iou": 0.5476,
+ "aligned_to_after_edges_building_iou": 0.4898,
+ "sam3_building_iou_same_pairs": 0.5065,
+ "bar": 0.4565,
+ "shift_at_search_edge_sam3": 192,
+ "shift_at_search_edge_edges": 79,
+ "verdict": "PASSES: aligned footprints beat SAM 3"
+}

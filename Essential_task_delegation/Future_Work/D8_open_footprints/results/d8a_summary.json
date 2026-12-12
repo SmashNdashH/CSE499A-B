@@ -5,5 +5,5 @@
  "footprint_recall": 0.5399,
  "footprint_precision": 0.6988,
  "verdict": "FAILS: footprints more than 0.05 below SAM 3",
- "minutes": 5.3
+ "minutes": 9.3
 }

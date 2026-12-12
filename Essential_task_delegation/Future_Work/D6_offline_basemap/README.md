@@ -74,3 +74,22 @@ MapLibre GL JS; PMTiles and Protomaps; OpenStreetMap (ODbL).
   - Under 1.5 MB per pair: met (0.76 to 1.40 MB).
   - Works offline after one visit: by design (the service worker caches the whole file); not yet tested on a real phone (deferred, Abrar 11 Dec).
   - Outlines within 2 m of OpenStreetMap's buildings on 5 per pair: **not yet measured.** By eye, the outlines sit between OpenStreetMap's streets on all three pairs (Coffey Park's grid, Harvey's cul-de-sacs, Palu's coast road).
+- **The 2 m check, method written before measuring (12 Dec, Abrar's go: item 4 of his list), [`d6_2m_check.mjs`](d6_2m_check.mjs):**
+  - **What is compared:** each pair's buildings from its own xBD label, placed by the same transform the site uses (A4's, within 0.03 px of the label), against OpenStreetMap's buildings in the very basemap file the site ships (`public/basemap/<pair>.pmtiles`, zoom 15, the `buildings` layer). This measures whether the photo, and so every outline the site draws on it, lines up with the street map. No new download.
+  - **Which buildings, fixed before measuring:** the 5 largest label buildings per pair whose nearest OpenStreetMap building centroid lies within 20 m.
+  - **The measure:** the distance in metres between the two centroids; also the median over every matched building in the pair (information).
+  - **The rule (unchanged):** all 5 within 2 m, per pair.
+  - **Expectation:** D8 found Microsoft's footprints 2 to 5 m off these photos, and OpenStreetMap is traced from similar imagery, so offsets of 1 to 4 m are likely; some pairs may fail the 2 m rule. A pair that fails keeps its street map, with a note that outlines can sit a few metres off the streets.
+- **The 2 m check, result (12 Dec, [`results/d6_2m_check.json`](results/d6_2m_check.json)): fails on all four pairs, as written.**
+
+  | Pair | OSM buildings in the file's tiles | Label buildings matched within 20 m | The 5 checked (m) | Median over all matched (m) | Median shift east, north (m) |
+  |---|---|---|---|---|---|
+  | Harvey 472 | 51 | 0 of 108 | none to check | n/a | n/a |
+  | Palu 122 | 1,171 | 185 of 218 | 1.2, 8.1, 11.0, 6.8, 5.6 | 5.7 | +1.0, -1.5 |
+  | Santa Rosa 58 | 1,221 | 216 of 281 | 3.8, 15.1, 14.8, 11.0, 13.1 | 10.8 | -0.5, -0.3 |
+  | Moore 120 | 426 | 10 of 20 | 6.5, 17.4, 7.1, 1.7, 2.9 | 7.1 | -1.6, +2.9 |
+
+  - **Against the expectation:** worse than the 1 to 4 m expected, but for a reason the method didn't foresee. The signed shifts are small (east -1.6 to +1.0 m, north -1.5 to +2.9 m), while single buildings sit 5 to 17 m from their nearest OpenStreetMap building. A misregistered photo would move every building the same way; scattered distances with near-zero shifts mean many matches are different buildings.
+  - **Why:** OpenStreetMap shows today's buildings. Santa Rosa's Coffey Park burned in 2017 and was rebuilt, Moore was rebuilt after its 2013 tornado, and Palu's coast after 2018; the labels outline the buildings in the photos. Harvey's neighbourhood has only 51 buildings mapped in OpenStreetMap, none within 20 m of a label building. Zoom 15 also simplifies the shapes a little.
+  - **What it means for the site:** no evidence of a shift beyond about 3 m between the photos and the street map, but the 2 m rule can't be confirmed with OpenStreetMap's buildings. The street maps stay, with a line under them (Abrar's go, 12 Dec; in [`StreetMap.tsx`](../../T3_Website_v2/src/components/StreetMap.tsx), English and Bangla): "Outlines are from the photo's date; OpenStreetMap shows today's buildings and can differ by a few metres." `npm run deploy:check` and `npm run browser-check` pass (0 outside requests, no console errors); live with the next push.
+  - **A better check, if wanted:** compare streets rather than buildings (roads change less than houses), by a shift search between the photo's road edges and OpenStreetMap's roads in the same file.

@@ -218,6 +218,7 @@ It passes by 0.0001, while Destroyed IoU moves by about 0.013 from the seed alon
 - **We first tested the VLM's own eyes as the building grader (D1a, 11 Dec).** Qwen2.5-VL-3B's vision encoder, the one inside our 3B, read each building's before and after crop, frozen; small heads learned the grade. This is deep fusion (the VLM's features), not shallow fusion (its words), which had already failed (L0b, H1 V2).
 - **On the 605 clean validation pairs it lost:** destroyed IoU 0.3015 alone and 0.3685 averaged with E9, against E9's 0.3905. On the sharper photos, where the grader decides, it reached 0.150 against 0.345. The test pairs were not used.
 - **The 7B's encoder (D1c) did a little better but also lost:** 0.3164 alone, 0.3717 with E9.
+- **Fine-tuning the 3B's encoder with LoRA (D1b) closed most of the gap but still didn't win:** on held-out buildings it grades as well as the ResNet-50 (0.62 against 0.63); on the map, 0.338 alone and 0.385 averaged with E9, against 0.391 (level within noise). The test pairs were not used.
 - **Why:** an encoder trained on web photos, frozen, sees a small building through a few 28 px tokens; a ResNet-50 trained on our crops sees it better.
 - **Next (pre-registered):** D1b fine-tunes the encoder itself with LoRA, then D2 uses it as the U-Net's change-detection backbone. If D1b also loses, the answer is that a VLM's vision encoder is not yet a better building grader than a small specialist network, measured.
 

@@ -4,6 +4,7 @@ Each file is checked against the size in Microsoft's index (rounded there, so wi
 Writes results/microsoft_downloaded.csv (file, bytes, MD5). Run: python d8_download.py
 """
 import hashlib
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -13,7 +14,8 @@ HERE = Path(__file__).resolve().parent
 DEST = HERE.parents[2] / "data" / "footprints" / "microsoft"
 DEST.mkdir(parents=True, exist_ok=True)
 UNITS = {"B": 1, "KB": 2 ** 10, "MB": 2 ** 20, "GB": 2 ** 30}     # the index's sizes are binary (9.0MB = 9,437,184 bytes)
-files = pd.read_csv(HERE / "results" / "microsoft_files.csv", dtype={"QuadKey": str})
+# (b): python d8_download.py results/d8b_files_needed.csv  (all 46 files; the 30 already here are only re-checked)
+files = pd.read_csv(HERE / (sys.argv[1] if len(sys.argv) > 1 else "results/microsoft_files.csv"), dtype={"QuadKey": str})
 rows = []
 for r in files.itertuples():
     out = DEST / f"{r.Location}_{r.QuadKey}.csv.gz"

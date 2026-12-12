@@ -1,0 +1,22 @@
+{
+  "id": "redwannewaz/d2a-vlm-backbone-frozen-seed7",
+  "title": "d2a-vlm-backbone-frozen-seed7",
+  "code_file": "d2a-vlm-backbone-frozen-seed7.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "abrarmohammedtanzim/disasterm3-mirror",
+    "redwannewaz/l2-hf-write-token"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

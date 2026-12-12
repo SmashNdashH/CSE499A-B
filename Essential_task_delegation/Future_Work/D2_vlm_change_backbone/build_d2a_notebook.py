@@ -56,10 +56,15 @@ CONFIG = swap(CONFIG, '    "E0": dict(eval_only=True),',
               '    "E0": dict(eval_only=True),\n'
               '    # D2a (future work, 11 Dec): R11 with the frozen Qwen2.5-VL-3B encoder; 784 px = 28 tokens a side; 15 epochs\n'
               '    "D2a": dict(use_sampler=True, in_channels=6, arch="VLM", encoder="qwen2.5-vl-3b-frozen", crop=784, batch=4, accum=2, epochs=15),\n'
-              '    "D2as7": dict(use_sampler=True, in_channels=6, arch="VLM", encoder="qwen2.5-vl-3b-frozen", crop=784, batch=4, accum=2, epochs=15, seed=7),')
+              '    "D2as7": dict(use_sampler=True, in_channels=6, arch="VLM", encoder="qwen2.5-vl-3b-frozen", crop=784, batch=4, accum=2, epochs=15, seed=7),\n'
+              + (f'    "{EXP}": dict(use_sampler=True, in_channels=6, arch="VLM", encoder="qwen2.5-vl-3b-frozen", crop=784, batch=4, accum=2, epochs=15, seed={args.seed}),   # an extra seed, reported beside the rule\'s two\n'
+                 if args.seed not in (42, 7) else ''))
 CONFIG = swap(CONFIG, '    CFG.update(epochs=1, crop=256, batch=2, accum=1)', '    CFG.update(epochs=1, crop=280, batch=2, accum=1)   # 280 = 10 tokens of 28 px')
 CONFIG = swap(CONFIG, 'TIME_LIMIT_HOURS = 11.3       # stop + push before Kaggle\'s 12 h cap',
               f'TIME_LIMIT_HOURS = {args.hours}       # stop + push before Kaggle\'s 12 h cap or the account\'s GPU hours run out')
+CONFIG = swap(CONFIG, 'HF_REPO_ID = f"AbrarAlam/disasterm3-d4-{EXPERIMENT}"   # one repo per experiment (no overwrites)',
+              'HF_REPO_ID = "AbrarAlam/disasterm3-qwen25vl3b-l2"   # D2a: the repo the accounts\' write tokens are limited to\n'
+              'HF_PREFIX = f"d2a/{EXPERIMENT}/"                    # D2a: its own folder there (no overwrites)')
 CONFIG += '''
 # D2a: the HF token from the account's private dataset (Kaggle gives no secrets to runs started from the command line)
 import glob as _glob
@@ -230,6 +235,10 @@ MODEL = swap(MODEL, 'def build_model(arch, encoder, pretrained=True, in_channels
 MODEL = swap(MODEL, '    ph, pw = (32 - h % 32) % 32, (32 - w % 32) % 32',
              '    pad = UNIT if CFG["arch"] == "VLM" else 32     # D2a: a multiple of the encoder\'s 28 px\n'
              '    ph, pw = (pad - h % pad) % pad, (pad - w % pad) % pad')
+MODEL = swap(MODEL, 'path_in_repo=Path(p).name,', 'path_in_repo=HF_PREFIX + Path(p).name,')
+MODEL = swap(MODEL, 'hf_hub_download(HF_REPO_ID, "last.pth", token=hf_token())', 'hf_hub_download(HF_REPO_ID, HF_PREFIX + "last.pth", token=hf_token())')
+MODEL = swap(MODEL, 'hf_hub_download(HF_REPO_ID, extra, token=hf_token())', 'hf_hub_download(HF_REPO_ID, HF_PREFIX + extra, token=hf_token())')
+MODEL = swap(MODEL, 'print(f"✓ Pushed {[Path(p).name for p in paths]} to {HF_REPO_ID}")', 'print(f"✓ Pushed {[Path(p).name for p in paths]} to {HF_REPO_ID}/{HF_PREFIX}")')
 MODEL += r'''
 # D2a self-checks 2 to 4: the output's shape, finite values, and one training step's memory on the T4.
 if not CFG["eval_only"]:
@@ -263,6 +272,52 @@ TRAIN = swap(TRAIN, "    for epoch in range(start_epoch, CFG[\"epochs\"]):\n",
              "            print(f\"  D2a smoke: one full epoch would be {len(train_pairs):,} pairs; this one is {len(train_loader) * CFG['batch']}\")\n")
 
 
+FINAL = src(17, "# ── Cell 10: Final E-protocol evaluation")
+FINAL = swap(FINAL, '''        m_std = evaluate(model, val_loader, tta=False, desc="Final eval")
+        print_metrics(m_std, f"{EXPERIMENT} — last epoch, full native image")
+        m_tta = evaluate(model, val_loader, tta=True, desc="Final eval + TTA")''',
+'''        m_std, m_tta, PER_IMAGE = evaluate_per_image(model, val_loader, val_pairs)   # D2a: one pass, both modes, per photo
+        PER_IMAGE.to_csv(RUN_DIR / "per_image_counts.csv", index=False)
+        print_metrics(m_std, f"{EXPERIMENT} — last epoch, full native image")''')
+FINAL = swap(FINAL, 'push_to_hf([out_csv, RUN_DIR / "config.json", RUN_DIR / "final_model.pth"], f"{EXPERIMENT}: final eval")',
+             'push_to_hf([out_csv, RUN_DIR / "config.json", RUN_DIR / "final_model.pth", RUN_DIR / "per_image_counts.csv"],\n'
+             '                   f"{EXPERIMENT}: final eval")')
+FINAL = r'''# D2a (12 Dec): the final evaluation keeps each validation photo's 4x4 counts, single view and 8-view TTA, in E5 step 2's
+# format (per_image_counts.csv), so the PC can score the 605 clean pairs and the hybrid map. One pass gives both modes:
+# the identity view of the TTA loop is the single-view prediction.
+@torch.no_grad()
+def evaluate_per_image(model, loader, pairs):
+    import pandas as pd
+    model.eval()
+    cms = {m: torch.zeros(NUM_CLASSES, NUM_CLASSES, dtype=torch.long, device=DEVICE) for m in ("std", "tta")}
+    rows = []
+    for i, (images, masks) in enumerate(tqdm(loader, desc="Final eval, per photo", leave=False)):
+        images, masks = images.to(DEVICE), masks.to(DEVICE)
+        prob_sum, pred_std = 0, None
+        with torch.amp.autocast("cuda", enabled=DEVICE.type == "cuda"):
+            for k, flip in TTA_VIEWS:
+                logits = _forward_once(model, _tta_fwd(images, k, flip))
+                if k == 0 and not flip:
+                    pred_std = logits.argmax(1)
+                prob_sum = prob_sum + torch.softmax(_tta_inv(logits, k, flip), dim=1)
+        name = Path(pairs[i]["image_path"]).name
+        for mode, pred in (("std", pred_std), ("tta", prob_sum.argmax(1))):
+            cm = torch.bincount(masks.view(-1) * NUM_CLASSES + pred.view(-1), minlength=NUM_CLASSES ** 2).view(NUM_CLASSES, NUM_CLASSES)
+            cms[mode] += cm
+            rows.append({"model": EXPERIMENT, "mode": mode, "image": name,
+                         **{f"t{t}_p{p}": int(cm[t, p]) for t in range(NUM_CLASSES) for p in range(NUM_CLASSES)}})
+    out = {}
+    for mode, cm in cms.items():
+        m = metrics_from_confusion(cm)
+        m["miou"] = float(m["iou"].mean())
+        out[mode] = m
+    assert len(rows) == 2 * len(pairs), (len(rows), len(pairs))
+    return out["std"], out["tta"], pd.DataFrame(rows)
+
+
+''' + FINAL
+
+
 def cell(kind, text):
     c = {"cell_type": kind, "metadata": {}, "source": text.splitlines(keepends=True)}
     if kind == "code":
@@ -282,9 +337,13 @@ for i, c in enumerate(cells):
         out_cells.append(cell("code", MODEL))
     elif i == 15:
         out_cells.append(cell("code", TRAIN))
+    elif i == 17:
+        out_cells.append(cell("code", FINAL))
     else:
         out_cells.append(cell(c["cell_type"], text))
-folder = HERE / "d2a" / f"seed{args.seed}"
+# One folder per seed and account: a run continues on another account from Hugging Face (d2a/<run>/), so each account
+# needs its own kernel-metadata.json. The first two (seed42 on acc4, seed7 on acc3, 11 Dec) keep their original folders.
+folder = HERE / "d2a" / (f"seed{args.seed}" if (args.seed, args.owner) in ((42, "tamannamou123"), (7, "redwannewaz")) else f"seed{args.seed}_{args.owner}")
 folder.mkdir(parents=True, exist_ok=True)
 name = f"d2a-vlm-backbone-frozen-seed{args.seed}"
 nb = {"cells": out_cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},

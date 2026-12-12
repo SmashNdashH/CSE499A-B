@@ -1,0 +1,83 @@
+{
+ "task": "Future work D1b: the VLM's encoder fine-tuned with LoRA as the building grader",
+ "smoke_test": false,
+ "encoder": "Qwen/Qwen2.5-VL-3B-Instruct vision encoder + LoRA rank 16 (alpha 16) on 159 layers; blocks.31.mlp.down_proj in fp32",
+ "labels": [
+  "Intact",
+  "Damaged",
+  "Destroyed",
+  "None"
+ ],
+ "crop": 224,
+ "margin": 96,
+ "epochs": 3,
+ "batch": 32,
+ "encoder_lr": 0.0001,
+ "head_lr": 0.0001,
+ "weight_decay": 0.0001,
+ "n_per_label": 6000,
+ "keep": {
+  "Intact": 0.17016931847187952,
+  "Damaged": 0.18266508356927574,
+  "Destroyed": 0.511727078891258,
+  "None": 0.6461339651087659
+ },
+ "train_hours_cap": 4.5,
+ "seed": 42,
+ "fit_images": 5218,
+ "held_out_images": 580,
+ "val_images": 645,
+ "fit_sample": {
+  "Intact": 5967,
+  "Damaged": 6004,
+  "Destroyed": 5940,
+  "None": 5975
+ },
+ "held_out_buildings": {
+  "Intact": 16514,
+  "Damaged": 3475,
+  "Destroyed": 1420,
+  "None": 1750
+ },
+ "chosen": {
+  "42": {
+   "epoch": 2,
+   "held_out_grade_iou": 0.6213,
+   "bias": {
+    "Intact": 0.0,
+    "Damaged": -1.0,
+    "Destroyed": -2.0,
+    "None": -2.5
+   }
+  }
+ },
+ "nonfinite_steps_skipped": 0,
+ "minutes": {
+  "cache": 11.1,
+  "training": 318.6,
+  "validation": 41.2,
+  "test": 202.1
+ },
+ "nonfinite_feature_rows": {
+  "batches": 0,
+  "rows": 0
+ },
+ "e9_reference": {
+  "val_destroyed_iou": 0.3905,
+  "val_miou": 0.6008,
+  "test_destroyed_iou": 0.4477,
+  "test_miou": 0.5657,
+  "held_out_grade_iou": {
+   "42": 0.6312,
+   "43": 0.6258
+  }
+ },
+ "val_outlines": 26834,
+ "test_outlines": 137760,
+ "val_images_skipped": [],
+ "test_pairs_skipped": [],
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2"
+ }
+}

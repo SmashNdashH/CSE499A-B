@@ -1,0 +1,195 @@
+{
+ "hurricane_harvey_00000472": {
+  "basemap_layers": [
+   "buildings",
+   "earth",
+   "landuse",
+   "places",
+   "pois",
+   "roads",
+   "water"
+  ],
+  "label_buildings": 108,
+  "osm_buildings": 51,
+  "matched_within_20m": 0,
+  "checked": [],
+  "passes": false
+ },
+ "palu_tsunami_00000122": {
+  "basemap_layers": [
+   "boundaries",
+   "buildings",
+   "earth",
+   "landuse",
+   "pois",
+   "roads",
+   "water"
+  ],
+  "label_buildings": 218,
+  "osm_buildings": 1171,
+  "matched_within_20m": 185,
+  "checked": [
+   {
+    "uid": "a98f234f-1cf1-49e1-8961-24438c76d325",
+    "area_m2": 1925,
+    "osm_area_m2": 1219,
+    "offset_m": 1.15,
+    "east_m": -1.1,
+    "north_m": -0.32
+   },
+   {
+    "uid": "371bc9de-f10d-449e-a774-40cee225beda",
+    "area_m2": 1516,
+    "osm_area_m2": 390,
+    "offset_m": 8.11,
+    "east_m": -6.79,
+    "north_m": 4.43
+   },
+   {
+    "uid": "e1da93e6-9224-4114-9568-38f2f898b482",
+    "area_m2": 1513,
+    "osm_area_m2": 425,
+    "offset_m": 11.03,
+    "east_m": 9.04,
+    "north_m": -6.33
+   },
+   {
+    "uid": "18b06c96-a4fb-42b3-abce-d0179f54af3b",
+    "area_m2": 1485,
+    "osm_area_m2": 412,
+    "offset_m": 6.83,
+    "east_m": -5.49,
+    "north_m": 4.07
+   },
+   {
+    "uid": "56611886-74fd-4dfa-bb4d-ccdb52346ad1",
+    "area_m2": 1363,
+    "osm_area_m2": 827,
+    "offset_m": 5.58,
+    "east_m": 4.76,
+    "north_m": -2.93
+   }
+  ],
+  "median_offset_all_matched_m": "5.69",
+  "median_east_m": "0.95",
+  "median_north_m": "-1.52",
+  "passes": false
+ },
+ "santa_rosa_wildfire_00000058": {
+  "basemap_layers": [
+   "buildings",
+   "earth",
+   "landuse",
+   "pois",
+   "roads"
+  ],
+  "label_buildings": 281,
+  "osm_buildings": 1221,
+  "matched_within_20m": 216,
+  "checked": [
+   {
+    "uid": "0f1c8d27-2651-40ac-bd57-7ca1dc87cee5",
+    "area_m2": 437,
+    "osm_area_m2": 186,
+    "offset_m": 3.84,
+    "east_m": 3.38,
+    "north_m": 1.83
+   },
+   {
+    "uid": "f649c77d-f7b8-483b-a596-8e7a83ed79d4",
+    "area_m2": 352,
+    "osm_area_m2": 121,
+    "offset_m": 15.06,
+    "east_m": -14.92,
+    "north_m": 2.02
+   },
+   {
+    "uid": "f2b26124-d1e9-4ef3-a065-ad4b079c42f6",
+    "area_m2": 343,
+    "osm_area_m2": 187,
+    "offset_m": 14.8,
+    "east_m": -11.63,
+    "north_m": 9.15
+   },
+   {
+    "uid": "dcb64d18-0536-4a11-ae83-c2161966bca8",
+    "area_m2": 340,
+    "osm_area_m2": 171,
+    "offset_m": 10.98,
+    "east_m": 10.9,
+    "north_m": 1.27
+   },
+   {
+    "uid": "f5d77c10-7568-4b5a-b6c6-e8e6e668abe3",
+    "area_m2": 332,
+    "osm_area_m2": 167,
+    "offset_m": 13.14,
+    "east_m": -7.55,
+    "north_m": 10.76
+   }
+  ],
+  "median_offset_all_matched_m": "10.78",
+  "median_east_m": "-0.46",
+  "median_north_m": "-0.33",
+  "passes": false
+ },
+ "moore_tornado_00000120": {
+  "basemap_layers": [
+   "buildings",
+   "earth",
+   "landuse",
+   "pois",
+   "roads",
+   "water"
+  ],
+  "label_buildings": 20,
+  "osm_buildings": 426,
+  "matched_within_20m": 10,
+  "checked": [
+   {
+    "uid": "871d3c52-702c-41e3-9bc9-5466476f1c0a",
+    "area_m2": 592,
+    "osm_area_m2": 510,
+    "offset_m": 6.48,
+    "east_m": 5.8,
+    "north_m": 2.89
+   },
+   {
+    "uid": "f565b909-94ad-4b2b-9a63-f2c1eb35fe42",
+    "area_m2": 590,
+    "osm_area_m2": 547,
+    "offset_m": 17.37,
+    "east_m": -16.13,
+    "north_m": 6.44
+   },
+   {
+    "uid": "b9b01509-b94a-407b-b071-d9ea9d0061c3",
+    "area_m2": 563,
+    "osm_area_m2": 573,
+    "offset_m": 7.08,
+    "east_m": -6.77,
+    "north_m": 2.08
+   },
+   {
+    "uid": "6f55c927-7108-45be-bef3-692eda901c89",
+    "area_m2": 473,
+    "osm_area_m2": 415,
+    "offset_m": 1.71,
+    "east_m": 1.69,
+    "north_m": 0.28
+   },
+   {
+    "uid": "761aad91-c255-46c0-b042-a4c526e53fc0",
+    "area_m2": 420,
+    "osm_area_m2": 335,
+    "offset_m": 2.92,
+    "east_m": -1.61,
+    "north_m": 2.44
+   }
+  ],
+  "median_offset_all_matched_m": "7.08",
+  "median_east_m": "-1.61",
+  "median_north_m": "2.89",
+  "passes": false
+ }
+}

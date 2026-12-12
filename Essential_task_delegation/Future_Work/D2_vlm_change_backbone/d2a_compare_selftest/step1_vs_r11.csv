@@ -1,0 +1,3 @@
+map,destroyed_iou,miou,building_iou,destroyed_recall,destroyed_precision,xbd_photos_destroyed_iou,turkey_destroyed_iou,gain_over_R11,miou_change
+R11 (TTA),0.2692,0.5805,0.7429,0.3524,0.5327,0.4356,0.0,0.0,0.0
+selftest_R11 (TTA),0.2692,0.5805,0.7429,0.3524,0.5327,0.4356,0.0,0.0,0.0

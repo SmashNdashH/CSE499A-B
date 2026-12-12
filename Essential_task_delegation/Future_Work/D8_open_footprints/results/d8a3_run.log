@@ -1,0 +1,75 @@
+433 pairs with transforms (19 s)
+  Asia_310101012.csv.gz: 74 candidate pairs (19 s)
+  Guatemala_023313132.csv.gz: 17 candidate pairs (44 s)
+  Haiti_032210310.csv.gz: 1 candidate pairs (45 s)
+  Haiti_032210312.csv.gz: 16 candidate pairs (54 s)
+  Haiti_032210313.csv.gz: 20 candidate pairs (67 s)
+  Indonesia_310101012.csv.gz: 74 candidate pairs (90 s)
+  Mexico_023310032.csv.gz: 55 candidate pairs (245 s)
+  Mexico_023310210.csv.gz: 71 candidate pairs (322 s)
+  NorthAmerica_023012311.csv.gz: 13 candidate pairs (322 s)
+  NorthAmerica_023131200.csv.gz: 7 candidate pairs (322 s)
+  NorthAmerica_032003313.csv.gz: 2 candidate pairs (322 s)
+  NorthAmerica_032020132.csv.gz: 4 candidate pairs (322 s)
+  NorthAmerica_032210310.csv.gz: 1 candidate pairs (322 s)
+  NorthAmerica_032210312.csv.gz: 16 candidate pairs (322 s)
+  NorthAmerica_032210313.csv.gz: 20 candidate pairs (322 s)
+  UnitedStates_023010201.csv.gz: 34 candidate pairs (343 s)
+  UnitedStates_023012310.csv.gz: 3 candidate pairs (358 s)
+  UnitedStates_023012311.csv.gz: 13 candidate pairs (430 s)
+  UnitedStates_023112110.csv.gz: 10 candidate pairs (431 s)
+  UnitedStates_023112111.csv.gz: 9 candidate pairs (443 s)
+  UnitedStates_023112113.csv.gz: 4 candidate pairs (448 s)
+  UnitedStates_023113122.csv.gz: 6 candidate pairs (458 s)
+  UnitedStates_023130133.csv.gz: 9 candidate pairs (477 s)
+  UnitedStates_023130311.csv.gz: 3 candidate pairs (480 s)
+  UnitedStates_023131022.csv.gz: 20 candidate pairs (536 s)
+  UnitedStates_023131200.csv.gz: 7 candidate pairs (545 s)
+  UnitedStates_032003313.csv.gz: 2 candidate pairs (548 s)
+  UnitedStates_032012023.csv.gz: 31 candidate pairs (552 s)
+  UnitedStates_032020130.csv.gz: 31 candidate pairs (555 s)
+  UnitedStates_032020132.csv.gz: 4 candidate pairs (556 s)
+                     pairs     true_px  footprints  footprint_iou  sam3_iou  footprint_recall  footprint_precision
+event                                                                                                             
+guatemala_volcano     17.0    345254.0       603.0         0.4530    0.6378            0.5612               0.7015
+hurricane_florence    33.0    574052.0       484.0         0.4099    0.7256            0.5392               0.6307
+hurricane_harvey      39.0   5643475.0      3301.0         0.4531    0.7152            0.5866               0.6655
+hurricane_matthew     37.0    852862.0      1323.0         0.2693    0.5529            0.3490               0.5414
+hurricane_michael     35.0   2429051.0      2020.0         0.5436    0.6707            0.6867               0.7229
+mexico_earthquake    119.0  33627092.0     29809.0         0.4201    0.4021            0.5131               0.6986
+midwest_flooding      29.0   1355877.0       944.0         0.5793    0.6036            0.6609               0.8244
+palu_tsunami          74.0  11240216.0     13082.0         0.4465    0.5501            0.5506               0.7025
+santa_rosa_wildfire   34.0   2851162.0      2074.0         0.4684    0.7571            0.5727               0.7199
+socal_fire            16.0    977377.0       673.0         0.4896    0.7133            0.6034               0.7219
+{
+ "pairs": 433,
+ "footprint_building_iou": 0.438,
+ "sam3_building_iou_same_pairs": 0.5065,
+ "footprint_recall": 0.5399,
+ "footprint_precision": 0.6988,
+ "verdict": "FAILS: footprints more than 0.05 below SAM 3",
+ "minutes": 9.3
+}
+                     pairs  unaligned_iou  aligned_sam3_iou  aligned_edges_iou  sam3_iou median_shift_sam3 median_shift_edges
+event                                                                                                                        
+guatemala_volcano       17         0.4530            0.5707             0.5366    0.6378             -3,-4              -3,-3
+hurricane_florence      33         0.4099            0.5602             0.5158    0.7256             -4,-8              -4,-6
+hurricane_harvey        39         0.4531            0.6476             0.5056    0.7152            +11,+4             +13,+5
+hurricane_matthew       37         0.2693            0.3914             0.3555    0.5529             +0,+0              +1,+2
+hurricane_michael       35         0.5436            0.6231             0.5728    0.6707             -6,-1              -3,-1
+mexico_earthquake      119         0.4201            0.5019             0.4413    0.4021             -9,+1              -2,+2
+midwest_flooding        29         0.5793            0.6544             0.6299    0.6036             -5,+0              -5,+4
+palu_tsunami            74         0.4465            0.6282             0.5682    0.5501            -5,-12             -5,-10
+santa_rosa_wildfire     34         0.4684            0.5717             0.5583    0.7571             +0,-6              +0,-5
+socal_fire              16         0.4896            0.6649             0.6285    0.7133             -6,-4              -5,-4
+{
+ "pairs": 433,
+ "unaligned_building_iou": 0.438,
+ "aligned_to_sam3_building_iou": 0.552,
+ "aligned_to_after_edges_building_iou": 0.4882,
+ "sam3_building_iou_same_pairs": 0.5065,
+ "bar": 0.4565,
+ "shift_at_search_edge_sam3": 19,
+ "shift_at_search_edge_edges": 5,
+ "verdict": "PASSES: aligned footprints beat SAM 3"
+}

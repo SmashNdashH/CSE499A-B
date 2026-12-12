@@ -1,0 +1,3 @@
+map,destroyed_iou,miou,building_iou,destroyed_recall,destroyed_precision,xbd_photos_destroyed_iou,turkey_destroyed_iou,gain_over_E9,miou_change
+E9 hybrid,0.3905,0.6008,0.6829,0.5533,0.5703,0.4356,0.3954,0.0,0.0
+hybrid with selftest_R11,0.3905,0.6008,0.6829,0.5533,0.5703,0.4356,0.3954,0.0,0.0

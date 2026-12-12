@@ -122,6 +122,10 @@ export function StreetMap({ pair, buildings, layers, palette, selectedId, onSele
       <p className="street-note">{tx(lang,
         'Street map stored with the site, so it works offline. Map data © OpenStreetMap contributors (ODbL), cut from Protomaps. The outlines are placed from the photo\'s own coordinates.',
         'রাস্তার মানচিত্রটি সাইটের সাথেই রাখা, তাই অফলাইনেও চলে। মানচিত্রের তথ্য © ওপেনস্ট্রিটম্যাপ অবদানকারীরা (ODbL), প্রোটোম্যাপস থেকে নেওয়া। রেখাগুলো ছবির নিজস্ব স্থানাঙ্ক থেকে বসানো।')}</p>
+      {/* D6's 2 m check (12 Dec): OpenStreetMap shows today's, often rebuilt, buildings; no shift beyond about 3 m was seen */}
+      <p className="street-note">{tx(lang,
+        'Outlines are from the photo\'s date; OpenStreetMap shows today\'s buildings and can differ by a few metres.',
+        'রেখাগুলো ছবি তোলার দিনের; ওপেনস্ট্রিটম্যাপে আজকের ভবন দেখায়, তাই কয়েক মিটার পার্থক্য থাকতে পারে।')}</p>
     </div>
   );
 }

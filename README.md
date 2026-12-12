@@ -1006,13 +1006,24 @@ The five events the segmenter never saw: 0.869 overall, 0.756 on photos with des
 - **The benchmark's counting options:** a blind rule scores 66.98%. We report fair counting and count error beside accuracy.
   - Because whenever the largest option is above 20, the right answer is always the middle of the five values, on all 1,580 such questions. So the option list gives the answer away ([E7 step 3c](Essential_task_delegation/Champion_Task/E7-results/step3c/README.md)).
 
-### 4.7 In progress (7 Dec)
+### 4.7 Future work and what is running (12 Dec)
 
-- **The system on a laptop:** the 4-bit 7B report chain is proved on a laptop CPU (45-50 min per pair, 244 numbers with 0 wrong, unsourced or misused; [t2_laptop](Essential_task_delegation/Offline_RAG_KR2/results/t2_laptop/t2_laptop/README.md)), and the local helper's `/status`, `/map` and `/ask` endpoints work (`249/249` exact grades). Remaining: `/report` background job and the "Try it" switches.
-- **The website's second version:** home page rebuilt with three candidate looks awaiting design pick, plus the helper's switches on "Try it", large photos cut into tiles, and our own 12 reports on the Reports page. The first version stays as it is.
-- **Drone photos on unseen ground (Task A3, DONE 6 Dec):** passed both pre-registered bars on the 436 held-out north-west Mexico Beach photos (0 overlap with train/val): TTA building IoU `0.5343` (bar `0.47`), destroyed IoU `0.4115` (bar `0.23`), mIoU `0.5246` ([TaskA3_AreaSplit_README.md](Essential_task_delegation/Tamanna_task_2/Plan_4/TaskA3_AreaSplit_README.md)). Its second seed (7 Dec) missed the building bar (`0.3851`), so the pass holds for one of two seeds ([A3s7](Essential_task_delegation/Tamanna_task_2/Plan_4/results/TaskA3s7-RescueNet-area/README.md)).
-- **Last Kaggle runs (7 Dec), all finished:** the report chain on ten unseen events passed (1,027 numbers, none wrong); grader steps 10 and 11 failed on validation, so step 9's graders stay. Nothing is running on Kaggle now.
-- **The CVPR-style paper, slides, A0 poster, website and app:** paper numbers close 6 Dec; all final deliverables due 8 Dec.
+Each item has its pass rule written before its run; the full table is in [`Model_Comparison_Report.md` §3.10 and §4.14](Essential_task_delegation/Model_Comparison_Report.md), and every item's plan in [`Future_Work_Implementation_Plan.md`](Essential_task_delegation/Future_Work_Implementation_Plan.md).
+
+| Item | What it tried | Result | Status |
+|---|---|---|---|
+| D1a, D1c, D1b | Vision-language encoders as the building grader: the 3B's frozen, the 7B's frozen, the 3B's fine-tuned with LoRA | With today's graders 0.3685, 0.3717 and 0.3848 destroyed IoU, against today's 0.3905 (clean validation; the rule needs +0.005) | Fail; today's graders stay ([D1](Essential_task_delegation/Future_Work/D1_vlm_grader/README.md)) |
+| D5 | A graph network that grades each building with its neighbours | 0.3722 against 0.3905; without neighbours the same drop | Fails ([D5](Essential_task_delegation/Future_Work/D5_neighbour_graph_grader/README.md)) |
+| D8 (a), (a2) | Open building footprints (Microsoft) as the "find" step; then shifted onto each photo first | Unshifted: building IoU 0.438 against SAM 3's 0.507 on 433 test pairs. Shifted onto SAM 3's outlines: **0.548**; onto the after-photo's edges: 0.490 | (a) fails, (a2) passes: the gap was misregistration ([D8](Essential_task_delegation/Future_Work/D8_open_footprints/README.md)) |
+| A2 | A learned routing rule | 21 clean validation pairs from the 8 non-xBD events: too few to choose one | No rule chosen ([A2](Essential_task_delegation/Future_Work/A2_routing_rule/README.md)) |
+| A3 | "Needs a look": mark buildings the three graders disagree on | Marked buildings right 62.8% against 92.0% for the rest (test, once) | Passes; for the site ([A3](Essential_task_delegation/Future_Work/A3_needs_a_look/README.md)) |
+| B1, B2 | Drone map: a steadier epoch rule and three seeds; then a new storm (FloodNet, Hurricane Harvey) | B1: building 0.543, destroyed 0.399 on unseen ground. B2: building IoU 0.609 and 0.557 pass, one seed 0.286 fails | B1 passes as a second look; B2 does not transfer on every seed ([B1](Essential_task_delegation/Future_Work/B1_drone_epoch/README.md), [B2](Essential_task_delegation/Future_Work/B2_drone_new_storm/README.md)) |
+| B4, B7 | Reinforcement learning for counting, second design; free-form questions, second try | 33.1% against the blind rule's 40.9%; 59.8% against a 90% bar | Fail ([B3, B4](Essential_task_delegation/Future_Work/B3_B4_counting/README.md), [B5 to B7](Essential_task_delegation/Future_Work/B5_B7_skills/README.md)) |
+| D2a | The 3B's vision encoder, frozen, as the damage map's encoder | Interim only: 0.290 at epoch 4 of 15 (one seed, single view) | **Running** on Kaggle, 3 seeds ([D2](Essential_task_delegation/Future_Work/D2_vlm_change_backbone/README.md)) |
+| B3, B6 | The 3B trained to give exact counts; "why?" explanations as its second skill | Step 136 of 239; step 121 of 217 | **Running** on Kaggle |
+| D6, D7 | An offline street map and "Open in Google Maps" links for photos with coordinates | On the live site for 4 photo pairs, with 0 outside requests | Done ([D6](Essential_task_delegation/Future_Work/D6_offline_basemap/README.md), [D7](Essential_task_delegation/Future_Work/D7_google_maps_link/README.md)) |
+
+**Nothing in the system changed:** today's graders, routing and building finder stay. Still to come: the A0 poster and the paper's final pass, due Thursday 17 Dec.
 
 ---
 

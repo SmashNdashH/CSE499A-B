@@ -10,8 +10,11 @@ data/aider/
 data/aider_processed_images/
 data/aider_processed_tracker.txt
 
-# Open building footprints for future-work D8 (Microsoft Global ML Building Footprints, ODbL; about 800 MB)
+# Open building footprints for future-work D8 (Microsoft Global ML Building Footprints, ODbL; about 1.1 GB)
 data/footprints/
+# D8 (b): the footprint outline maps drawn from them (5,919 PNGs and their zips; regenerable with d8b_instances.py)
+Essential_task_delegation/Future_Work/D8_open_footprints/results/d8b_instances/
+Essential_task_delegation/Future_Work/D8_open_footprints/results/d8b_instances_*.zip
 
 # Ignore BRIGHT dataset (raw and processed) and DisasterM3 raw dataset
 data/BRIGHT/

@@ -1,0 +1,46 @@
+{
+ "43": [
+  {
+   "epoch": 1,
+   "steps": 746,
+   "loss": 0.8043,
+   "held_out_grade_iou": 0.5891,
+   "bias": [
+    0.0,
+    -1.25,
+    -2.75,
+    -2.5
+   ],
+   "minutes": 137.3,
+   "stopped_by_cap": false
+  },
+  {
+   "epoch": 2,
+   "steps": 746,
+   "loss": 0.5637,
+   "held_out_grade_iou": 0.6245,
+   "bias": [
+    0.0,
+    -0.5,
+    -2.0,
+    -2.75
+   ],
+   "minutes": 137.1,
+   "stopped_by_cap": false
+  },
+  {
+   "epoch": 3,
+   "steps": 1,
+   "loss": 0.3548,
+   "held_out_grade_iou": 0.6254,
+   "bias": [
+    0.0,
+    -0.5,
+    -2.0,
+    -2.75
+   ],
+   "minutes": 29.8,
+   "stopped_by_cap": true
+  }
+ ]
+}

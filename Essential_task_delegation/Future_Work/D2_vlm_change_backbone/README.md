@@ -95,4 +95,23 @@ The CVPR version (method, main table, ablation of frozen against fine-tuned), D3
 - **xBD** (Gupta et al., CVPRW 2019): the data.
 
 ## Status
-Planned 11 Dec 2026. Not built. Needs GPU (an account per seed) after D1a's result.
+- **D2a built 11 Dec** ([`build_d2a_notebook.py`](build_d2a_notebook.py) from R11's notebook; one notebook per seed in [`d2a/`](d2a/)).
+  - **R11 unchanged:** data, sampler, loss, training loop and E-protocol evaluation.
+  - **New:** the frozen encoder with the window-order restore (self-checked against the encoder's own patch embeddings on a 224 x 280 photo); a DPT-style decoder over blocks 7, 15, 23 and 31; a ResNet-18 detail branch; 9.3 M trainable parameters.
+  - **Smoke tests on acc4, three tries:**
+    - the first stopped at `get_window_index`, which transformers 5 moved to `transformers.vision_utils.get_vision_window_index`;
+    - the second ran, but its validation loss was NaN: summing 3 x 1280 encoder channels in half precision overflows on full-size photos;
+    - **the third passed**, with the 1 x 1 reduce in full precision and a new self-check of finite logits on a 1036 px padded photo. Validation loss 0.427, peak memory 10.1 GB.
+  - **Before the full runs:** checkpoints go to the repo the accounts' write tokens are limited to (`AbrarAlam/disasterm3-qwen25vl3b-l2`, folder `d2a/<run>/`), pushed at every validation epoch. R11's own per-run repo would have failed with those tokens.
+- **Full runs from 11 Dec, 19:00:**
+  - `D2a` (seed 42) on acc4, 10 h this session;
+  - `D2as7` (seed 7) on acc3, 7.5 h this session.
+
+  Both resume from Hugging Face after the 12 Dec reset until their 15 epochs are done, then the final evaluation.
+- **12 Dec, 00:53:** an extra seed, `D2as123`, on acc5, reported beside the rule's two seeds.
+- **Interim, not a result (12 Dec, 02:30), D2as7 session 1** ([`d2a/seed7/session1_out/`](d2a/seed7/session1_out/)):
+  - progress: 4 of 15 epochs, about 90 min per epoch plus 17 min per validation; the checkpoints are on Hugging Face (`d2a/D2as7/`);
+  - in-training validation (all 645 images, single view): epoch 2 mIoU 0.492, destroyed 0.240; **epoch 4 mIoU 0.536, destroyed 0.290**;
+  - R11's training history on the same measure: epoch 4 mIoU 0.500, destroyed 0.206; its final epoch 40 mIoU 0.581, destroyed 0.291. So D2a matches R11's final destroyed IoU at epoch 4, above the expectation fixed before the run (0.20 to 0.27);
+  - **the verdict waits** for the rule's measure (the final epoch, 8-view TTA, the 605 clean pairs, both seeds).
+  - Session 2 starts on acc3 at 06:03 (acc3's 3.3 h left can't reach the next save).

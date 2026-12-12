@@ -1,0 +1,49 @@
+[{"stream_name":"stderr","time":6.179475719,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.179515299,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.005847705,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.00588017,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.005883579,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.005886058,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.557412637,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.557439699,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.557444337,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.557449589,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.130275328,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2'}, python 3.13.16; GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":28.588835745,"data":"✓ D1b: encoder Qwen/Qwen2.5-VL-3B-Instruct + LoRA rank 16; 224 px crops, 96 px margin; 3 epochs of batch 32 (at most 4.5 h); seed 44\n"}
+,{"stream_name":"stdout","time":28.588862319,"data":"  SAM 3 maps: validation 645, training 5,798; test outline maps 2,065; test photos 7,278\n"}
+,{"stream_name":"stdout","time":30.457305036,"data":"Loaded 92,968 entries from manifest\n"}
+,{"stream_name":"stdout","time":30.457337519,"data":"Building Damage Assessment entries: 14,531\n"}
+,{"stream_name":"stdout","time":153.244169026,"data":"Unique images with at least one mask: 6,443\n"}
+,{"stream_name":"stdout","time":1012.913269897,"data":"\n"}
+,{"stream_name":"stdout","time":1012.91343818,"data":"✓ Built 6,443 valid (image, mask) pairs\n"}
+,{"stream_name":"stdout","time":1012.913446689,"data":"  Skipped (image not found): 0\n"}
+,{"stream_name":"stdout","time":1012.913452045,"data":"  Before-image not found: 0 (must be 0 for R11)\n"}
+,{"stream_name":"stdout","time":1012.913456988,"data":"\n"}
+,{"stream_name":"stdout","time":1012.913461099,"data":"  Sample: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":1012.913465729,"data":"  Before: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_pre_0.png\n"}
+,{"stream_name":"stdout","time":1012.913470078,"data":"  Mask saved at: /tmp/combined_masks/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":1018.593775899,"data":"✓ Grader training images: 5,218; held out: 580; validation: 645 (560 xBD, 85 other). Expected 5,218, 580 and 645 (560 xBD, 85 other) for the full run.\n"}
+,{"stream_name":"stdout","time":1018.651835842,"data":"✓ Crop helpers ready (self-checks passed)\n"}
+,{"stream_name":"stdout","time":1094.861658392,"data":"✓ Encoder Qwen/Qwen2.5-VL-3B-Instruct: 669 M parameters, frozen; 8 x 8 tokens per 224 px crop; 4096 features per photo; full-precision layer blocks.31.mlp.down_proj; self-checks passed\n"}
+,{"stream_name":"stdout","time":1660.269396754,"data":"✓ Training sample: 23,886 buildings (Intact 5,967, Damaged 6,004, Destroyed 5,940, None 5,975) cached in 9.4 min (8.4 GB); keep probabilities {'Intact': 0.17, 'Damaged': 0.183, 'Destroyed': 0.512, 'None': 0.646}\n"}
+,{"stream_name":"stdout","time":1681.238293983,"data":"✓ LoRA on 159 layers: 11.1 M trainable parameters; features unchanged at the start\n"}
+,{"stream_name":"stdout","time":8486.849980082,"data":"  9.12 s per step of 32; the full run's epoch (750 steps) about 1.90 h, 3 epochs 5.70 h (cap 4.5 h)\n"}
+,{"stream_name":"stdout","time":10409.291589951,"data":"Seed 44 | epoch 1 | 746 steps | loss 0.8022 | held-out mean grade IoU 0.6085\n"}
+,{"stream_name":"stdout","time":17180.733880482,"data":"  9.08 s per step of 32; the full run's epoch (750 steps) about 1.89 h, 3 epochs 5.67 h (cap 4.5 h)\n"}
+,{"stream_name":"stdout","time":19101.577599531,"data":"Seed 44 | epoch 2 | 746 steps | loss 0.5637 | held-out mean grade IoU 0.6179\n"}
+,{"stream_name":"stdout","time":19110.735684379,"data":"  9.17 s per step of 32; the full run's epoch (750 steps) about 1.91 h, 3 epochs 5.73 h (cap 4.5 h)\n"}
+,{"stream_name":"stdout","time":21029.488502525,"data":"Seed 44 | epoch 3 | 1 steps | loss 0.4712 | held-out mean grade IoU 0.6161 (time cap)\n"}
+,{"stream_name":"stdout","time":21038.773180274,"data":"  pushed d1b_s44.pt to Hugging Face\n"}
+,{"stream_name":"stdout","time":21038.773212439,"data":"✓ Seed 44: kept epoch 2 (held-out mean grade IoU 0.6179; D1a 0.572 to 0.576; step 9 0.626 to 0.631), biases {'Intact': 0.0, 'Damaged': -1.0, 'Destroyed': -2.25, 'None': -2.5}; 0 non-finite steps skipped; 322 min\n"}
+,{"stream_name":"stdout","time":23524.758221812,"data":"✓ Validation: 26,834 outlines on 576 images in 41.4 min; 0 skipped\n"}
+,{"stream_name":"stdout","time":35833.40236523,"data":"✓ Test: 137,760 outlines on 1,887 pairs in 205.1 min; 0 skipped; non-finite rows overall 0\n"}
+,{"stream_name":"stdout","time":35833.424516935,"data":"✓ Wrote /kaggle/working/d1b_s44\n"}
+,{"stream_name":"stderr","time":35839.0886873,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":35839.088716195,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":35839.297817059,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":35839.297842023,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":35840.312483647,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":35840.423691241,"data":"[NbConvertApp] Writing 321413 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":35842.918371684,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":35843.865462595,"data":"[NbConvertApp] Writing 737606 bytes to __results__.html\n"}
+]

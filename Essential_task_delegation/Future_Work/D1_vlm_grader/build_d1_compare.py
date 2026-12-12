@@ -11,9 +11,26 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 D1C = "--d1c" in sys.argv
-TAG = "d1c" if D1C else "d1a"
-NAME = "D1c" if D1C else "D1a"
-OUT_DIR = f"{'d1c_7b/' if D1C else ''}{TAG}_full_out"
+D1B = "--d1b" in sys.argv          # D1b: one seed per account; merged here into one file in D1a's format
+TAG = "d1c" if D1C else "d1b" if D1B else "d1a"
+NAME = TAG.upper()[:1] + TAG[1:]
+OUT_DIR = "d1c_7b/d1c_full_out" if D1C else "d1b/merged" if D1B else "d1a_full_out"
+if D1B:
+    import pandas as pd
+    merged = HERE / OUT_DIR / TAG
+    merged.mkdir(parents=True, exist_ok=True)
+    cal = {}
+    for split in ("val", "test"):
+        frames = [pd.read_csv(HERE / "d1b" / f"seed{s}" / "full_out" / f"d1b_s{s}" / f"instances_{split}_d1b.csv") for s in (42, 43, 44)]
+        out = frames[0]
+        for f in frames[1:]:
+            out = out.merge(f.drop(columns=["area_px"]), on=["image", "id"], how="outer", validate="one_to_one")
+        assert out.notna().all().all() and len(out) == len(frames[0]), f"{split}: the three seeds don't grade the same outlines"
+        out.to_csv(merged / f"instances_{split}_d1b.csv", index=False)
+    for s in (42, 43, 44):
+        cal.update(json.loads((HERE / "d1b" / f"seed{s}" / "full_out" / f"d1b_s{s}" / "calibration.json").read_text(encoding="utf-8")))
+    (merged / "calibration.json").write_text(json.dumps(cal, indent=1), encoding="utf-8")
+    print(f"merged the three D1b seeds into {merged}")
 cmp_cells = json.loads((HERE.parents[1] / "Champion_Task" / "r16c-step9-compare.ipynb").read_text(encoding="utf-8"))["cells"]
 
 
@@ -231,6 +248,9 @@ print(f"\n✓ Wrote {sorted(p.name for p in OUT.iterdir())}")
 # The expectation's numbers, from each notebook's first cell
 EXP = {"d1a": dict(HELD="0.55 to 0.62", LO=0.55, HI=0.62, ALONE="0.33 to 0.38", ALO=0.33, AHI=0.38,
                    BOTH="0.385 to 0.400", BLO=0.385, BHI=0.400),
+       # D1b's first cell: held-out 0.58 to 0.64; alone 0.32 to 0.38; with E9 0.375 to 0.395
+       "d1b": dict(HELD="0.58 to 0.64", LO=0.58, HI=0.64, ALONE="0.32 to 0.38", ALO=0.32, AHI=0.38,
+                   BOTH="0.375 to 0.395", BLO=0.375, BHI=0.395),
        # D1c's note: within 0.01 of D1a's held-out grade IoU (D1a's three heads average 0.5742); the rest as D1a's text
        "d1c": dict(HELD="within 0.01 of D1a's 0.5742 (0.5642 to 0.5842)", LO=0.5642, HI=0.5842, ALONE="0.33 to 0.38", ALO=0.33,
                    AHI=0.38, BOTH="0.385 to 0.400", BLO=0.385, BHI=0.400)}

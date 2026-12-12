@@ -1,0 +1,23 @@
+{
+  "id": "abrarmohammedtanzim/d8b-footprint-after-grader",
+  "title": "d8b-footprint-after-grader",
+  "code_file": "d8b-footprint-after-grader.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "keywords": [],
+  "dataset_sources": [
+    "abrarmohammedtanzim/disasterm3-mirror",
+    "abrarmohammedtanzim/d8b-footprint-outlines",
+    "abrarmohammedtanzim/disasterm3-r11-r9-checkpoints",
+    "redwannewaz/disasterm3-bench-mirror-v2",
+    "abrarmohammedtanzim/l2-hf-write-token"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

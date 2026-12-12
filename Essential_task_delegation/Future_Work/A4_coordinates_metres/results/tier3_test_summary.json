@@ -1,0 +1,22 @@
+{
+ "xbd_test_pairs": 1268,
+ "tier1_located_before": 433,
+ "tier3_matched": 545,
+ "tier3_fittable": 545,
+ "tier3_within_1px": 545,
+ "tier3_max_err_px": 0.026315,
+ "not_fittable_reasons": {},
+ "no_label_on_this_pc": 290,
+ "no_label_by_event": {
+  "mexico_earthquake": 72,
+  "palu_tsunami": 50,
+  "midwest_flooding": 29,
+  "hurricane_florence": 26,
+  "santa_rosa_wildfire": 26,
+  "hurricane_michael": 24,
+  "hurricane_matthew": 21,
+  "hurricane_harvey": 19,
+  "socal_fire": 14,
+  "guatemala_volcano": 9
+ }
+}

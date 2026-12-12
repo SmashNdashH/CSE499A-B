@@ -1,4 +1,4 @@
-# Model comparison report: every model we trained or tested (25 Nov 2026; §4.10 added 1 Dec)
+# Model comparison report: every model we trained or tested (25 Nov 2026; §4.10 added 1 Dec; §3.10 and §4.14 added 12 Dec)
 
 This report puts every model in the project side by side, scored the same way, in two families:
 
@@ -19,6 +19,7 @@ Every number is copied from a results file, linked under its table. Nothing new 
 - **Counting.** The 3B's counting lead on the fair questions holds only while it sees the answer options. Asked for a plain number, it falls below a rule that never looks at the photo: 35.6% against 40.9%.
 - **Number formats.** In 4 bits the 3B needs 3.03 GB of GPU memory at peak, against 8.13 GB at half precision, and it is just as accurate: 439 questions right only in 4 bits, 439 right only at half precision.
   - On a laptop with no GPU it needs 4.67 GB of memory and 84 s per question, with the same accuracy as on the GPU (39.72% against 40.83%, no difference beyond chance).
+- **Since 10 Dec (§3.10, §4.14).** The future-work tests changed nothing in the system: the vision-language encoders as graders (D1a, D1c, D1b), the neighbour graph (D5) and open footprints as the finder (D8 a) all failed their rules, and so did the second reinforcement-learning design (B4) and free-form questions (B7). Shifted onto each photo first, the footprints pass (D8 a2: 0.548 building IoU against SAM 3's 0.507), so the footprint path continues. The drone map passes a second look on unseen ground (B1) but does not transfer to a new storm on every seed (B2). D2a, B3 and B6 are still training.
 
 ## Contents
 
@@ -364,6 +365,31 @@ The paper's Table 3 scores a different task: **referring segmentation**. A VLM i
 | GeoPixel-7B (a remote-sensing model), untrained | 14.3 | 14.2 | 18.1 | 8.5 |
 
 Colour-photo setting, in %. Source: the DisasterM3 paper, Table 3 ([arXiv:2505.21089](https://arxiv.org/abs/2505.21089)).
+
+### 3.10 Added 10–12 Dec: future-work tests of the damage map
+
+Each test had its pass rule written before its run. The map tests were scored on the 605 clean validation pairs; the test pairs were not used unless the table says so. **The reference is E9**, today's hybrid map with step 9's three graders: destroyed IoU **0.3905** on clean validation. To replace a grader, a candidate had to beat E9 by at least +0.005 destroyed IoU while losing at most 0.01 mIoU.
+
+| Item | What it tried | Result | Verdict | Source |
+|---|---|---|---|---|
+| D1a | The 3B's vision encoder, frozen, with a small head trained as the building grader | Alone 0.3015; with E9's graders 0.3685. Sharper photos: 0.150 against E9's 0.345 | Fails; E9 stays | [D1 README](Future_Work/D1_vlm_grader/README.md) |
+| D1c | The same with our 7B's vision encoder, frozen | Alone 0.3164; with E9 0.3717 | Fails | [D1 README](Future_Work/D1_vlm_grader/README.md) |
+| D1b | The 3B's vision encoder fine-tuned with LoRA as the grader (3 seeds) | Grades on held-out buildings 0.618 to 0.625 IoU (E9's ResNet-50s 0.626 to 0.631); alone 0.3380; with E9 **0.3848** | Fails, but level with E9 within noise | [D1 README](Future_Work/D1_vlm_grader/README.md) |
+| D5 | A graph network that grades each building with its neighbours (8 nearest within 64 px), 3 seeds | With E9 0.3722 (−0.018); a version with no edges −0.016, so the neighbours add nothing | Fails; E9 stays | [D5 README](Future_Work/D5_neighbour_graph_grader/README.md) |
+| D8 (a) | Microsoft's open building footprints as the "find" step in place of SAM 3 | Building IoU 0.438 against SAM 3's 0.507 on the same 433 test pairs (rule: within 0.05). A shift check shows the footprints sit 2 to 3 m off the photos | Fails | [D8 README](Future_Work/D8_open_footprints/README.md) |
+| D8 (a2) | The same footprints, each pair's shifted (up to ±10 px) onto SAM 3's before-photo outlines, never the truth | **0.548** against SAM 3's 0.507 (same rule); shifted onto the after-photo's edges instead, 0.490. 192 of 433 shifts at the search edge | Passes; (b) is next, for Abrar's go | [D8 README](Future_Work/D8_open_footprints/README.md) |
+| A2 | A routing rule that learns which photos find-then-grade helps | Only 21 clean validation pairs from the 8 non-xBD events: not enough to choose a rule | No rule chosen; today's routing stays | [A2 README](Future_Work/A2_routing_rule/README.md) |
+| A3 | Mark buildings the three graders disagree on ("needs a look") | Marked buildings graded right 58.5% against 91.8% for the rest (validation); 62.8% against 92.0% (test, once) | Passes all three rules; for the site | [A3 README](Future_Work/A3_needs_a_look/README.md) |
+| D2a | The 3B's vision encoder, frozen, as the U-Net's encoder (a dense change map, R11's recipe) | Running (seeds 42, 7, 123). Interim only: seed 7 at epoch 4 of 15 reached 0.290 destroyed IoU on the 645 validation pairs, single view, against R11's 0.206 at epoch 4 (R11 final: 0.291) | Not a result yet: the verdict needs the final epoch, TTA, the 605 clean pairs and two seeds | [D2 README](Future_Work/D2_vlm_change_backbone/README.md) |
+
+**Drone photos** (the after-only U-Net fine-tuned on RescueNet; bars 0.47 building IoU and 0.23 destroyed IoU, fixed before A1):
+
+| Item | What it tried | Result | Verdict | Source |
+|---|---|---|---|---|
+| B1 | A steadier epoch rule and three seeds, on A3's 436 held-out photos of unseen ground | Building IoU 0.543, destroyed IoU 0.399 (mean of 3 seeds) | Passes, as a second look at the same zone | [B1 README](Future_Work/B1_drone_epoch/README.md) |
+| B2 | B1's three models on a new storm: FloodNet's test photos of Hurricane Harvey, no further training | Building IoU 0.609 and 0.557 pass, seed 42 0.286 fails (false alarms on wet ground); mean 0.484; R9 0.527. About half of the undamaged buildings called damaged (R9: 8%) | Does not transfer on every seed | [B2 README](Future_Work/B2_drone_new_storm/README.md) |
+
+**What changed in the system:** nothing. E9 stays the grader, today's routing stays, SAM 3 stays the finder. A3's marking goes to the site.
 
 ---
 
@@ -735,6 +761,16 @@ Our 3B (c) with its photos taken out of the prompt, and Qwen2.5-3B-Instruct (tex
 
 - **Diagnostics (step 3c):** InstructPix2Pix scored Destroyed IoU 0.0927, Building IoU 0.3316, and Turkey mIoU 0.2221 (vs copy 0.2729, R9 0.3860). Image scores on the 605 clean pairs confirmed distortion across intact areas: L1 share recovered `-0.4526` away from damage (`-0.0332` at damage), LPIPS `-0.1879` at damage (`-0.2027` away), AUC `0.5076`, KID `0.0373` (FID `86.7`, worse than pix2pix `0.0258` / `62.6` and `copy` `0.0030` / `32.5`), and fine-detail log2 ratio `+1.5934`.
 - **Decision (6 Dec):** Layer 3 closes as a negative result; step 3b (paid CraftX GPU) is closed; when no before-photo exists, the system stays on R9.
+
+### 4.14 Added 10–12 Dec: future-work tests of the language models
+
+| Item | What it tried | Result | Verdict | Source |
+|---|---|---|---|---|
+| B3 | Train the 3B to answer counting questions with an exact number, no options | Training: step 136 of 239 after three sessions; scored with no options when it ends | Running | [B3 and B4 README](Future_Work/B3_B4_counting/README.md) |
+| B4 | Reinforcement learning (GRPO) for counting, second design with three fixes | Stopped after 11 updates; snapped to the nearest option 33.1% against the blind rule's 40.9% | Fails; rerun only on B3's model, if B3 passes | [B3 and B4 README](Future_Work/B3_B4_counting/README.md) |
+| B6 | "Why?" explanations as a second skill of the 3B (1,724 checked explanations) | Training: step 121 of 217 after three sessions | Running | [B5 to B7 README](Future_Work/B5_B7_skills/README.md) |
+| B7 | Free-form questions on the building table, second try | 59.8% answerable accuracy against the 90% bar | Fails; the fixed queries stay | [B5 to B7 README](Future_Work/B5_B7_skills/README.md) |
+| B5 | Bangla reports, a probe on 2 scenes | 0 wrong numbers, both ways | The probe passes; no full run planned | [B5 to B7 README](Future_Work/B5_B7_skills/README.md) |
 
 ## 5. What the system uses now
 
