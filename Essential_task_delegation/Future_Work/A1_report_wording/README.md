@@ -104,7 +104,7 @@ A report is split into sentences (headings skipped). Each rule looks at one sent
   1. Proof run: `"the collapsed bridge on South Central Asaichi Street"` (expected miss: real names in the wrong relation).
   2. Proof run: `"In South Central Asaichi Street, deploy"` (expected miss: real names in the wrong relation).
   3. Run 4 Turkey `Reconstruction_plan.txt`: 2 later occurrences of `"in the north-west of the photo"` / `"in the west and north-east of the photo"` in sentences without an explicit building count next to the direction.
-> **Who did this review (corrected 10 Dec):** the two "hand reviews" below were labelled by the AI agent that built the checker, not by a person, so they aren't an independent check. A human spot-check of 20 of the 60 sampled flags, blind to these labels, is with Aryan (`Aryan_Task/A1_wording_spotcheck_10Dec/`); the checker counts as confirmed only if at least 18 of the 20 come back (a) or (b).
+> **Who did this review (corrected 10 Dec):** the two "hand reviews" below were labelled by the AI agent that built the checker, not by a person, so they aren't an independent check. A human spot-check of 20 of the 60 sampled flags, blind to these labels, went to Aryan (`Aryan_Task/A1_wording_spotcheck_10Dec/`); the checker counts as confirmed only if at least 18 of the 20 come back (a) or (b). **Done: 19 of 20, confirmed (section 4 below).**
 
 - **Hand review of all 9 v2 strict false alarms (`results/hand_review_strict_fa.csv`):**
   - `(a) wrong`: **2** (unmarked proof-run repeat `"streets are inundated with water and debris"`, and unmarked proof-run `as_done` `"Emergency services are working to clear debris..."`).
@@ -133,6 +133,25 @@ A report is split into sentences (headings skipped). Each rule looks at one sent
 - Turkey 327 inundation flagged in ten-scene run: **Met** (8 flags).
 - Unmarked 8 scenes: flags in most of 48 reports (`32 / 48 = 66.7%`) and `>=70%` real (`98.3%-100%`): **Met**.
 - Wrong-hazard flags outside Turkey: **Met** (found genuine hurricane-on-tsunami in Palu and flood-on-tornado in Moore).
+
+### 4. A person's spot-check: confirmed (Aryan's labels, pushed 13 Dec; scored 15 Dec)
+
+- **What:** Aryan labelled 20 of the 60 sampled flags by hand, blind to the agent's labels ([his packet](../../Aryan_Task/A1_wording_spotcheck_10Dec/README.md), [his labels](../../Aryan_Task/A1_wording_spotcheck_10Dec/A1_spotcheck_20_flags_aryan.csv)).
+- **Bar, fixed 10 Dec before he started:** at least 18 of 20 labelled (a) wrong or (b) unsupported.
+- **Result: 19 of 20 real problems** (8 wrong, 11 unsupported, 1 misfire). **The checker's flags are confirmed by a person.**
+- **Agreement with the agent's labels on the same 20:** the same letter on 16 of 20; real against misfire on 19 of 20.
+
+  | Aryan \ agent | (a) wrong | (b) unsupported |
+  |---|---:|---:|
+  | (a) wrong | 5 | 3 |
+  | (b) unsupported | 0 | 11 |
+  | (c) misfire | 0 | 1 |
+
+  - The one misfire: row 5, Moore tornado, `land_cover`: "The tornado's path is evident from the disrupted patterns of buildings and open-space ground." Aryan: the photo does show the swath, so the rule is too broad here. The agent had it as (b).
+  - The 3 split cases are all `land_cover` claims about roads or open ground (Beirut row 6, Libya row 11, Joplin row 17), (a) for Aryan and (b) for the agent. Aryan judged them false for the scene; the agent only unsupported. Either way they count as real problems.
+- **Why this check:** the agent that built the checker also labelled its flags, so its 98.3% "real" share was not independent. A blind person on a random 20 is the cheapest independent check. 18 of 20 was set so that two or more misfires (10% or more) would send the checker back for fixing.
+- **What it doesn't show:** 20 flags is a small sample (19 of 20 gives an exact 95% range of 75.1% to 99.9% for the true share of real problems), and a spot-check of flags says nothing about what the checker misses. Misses were measured only on the 18 hand-marked reports (78 of 82 caught).
+- **Script:** the comparison is a merge of `results/unmarked_8_scenes_sample60.csv` (row number = `idx`, counted from 1) and `results/hand_review_unmarked_8_scenes.csv` with Aryan's CSV, on the sentence and the scene.
 
 Facts confirmed while reading the inputs:
 - The 12 site reports of run 4 are the run's own output word for word (only line endings differ). The 6 proof-run reports match `results/t2_proof/t2_run_internet_off/run/reports/offline/`.

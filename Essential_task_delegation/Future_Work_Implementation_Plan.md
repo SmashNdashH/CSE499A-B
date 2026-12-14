@@ -62,7 +62,7 @@ Checked against each item's README and outputs, the 10 Dec audit (`Champion_Task
 
 | Item | State on 11 Dec | What is still open |
 |---|---|---|
-| A1 wording check | Done; passes after a fix to two patterns | The flags' review was the agent's, so a person checks 20 of them (Aryan, `Aryan_Task/A1_wording_spotcheck_10Dec/`, sent 10 Dec). Confirmed if at least 18 of 20 are wrong or unsupported. D4 builds on it |
+| A1 wording check | Done; passes after a fix to two patterns. **Confirmed by a person (15 Dec):** Aryan found 19 of 20 sampled flags wrong or unsupported (bar 18); same letter as the agent on 16 of 20 | The paper's sentence (drafted 15 Dec for Abrar's review); D4 builds on it |
 | A2 routing rule | Done: no rule chosen (21 clean validation pairs from the 8 events); today's rule stays | None |
 | A3 "needs a look" | Done, passes: unsure buildings graded right 58.5% against 91.8% (validation), 62.8% against 92.0% (test, once) | The site's dashed, faded outline (revamp, show 2 or 3 looks first); one sentence in the paper (Abrar checks `A3_needs_a_look/` first) |
 | A4 coordinates and metres | Done for 3 gallery pairs (Harvey, Palu, Santa Rosa), GeoJSON exported; 433 of 433 matched test tiles within 0.024 px | Midwest 287 and Moore 120 need xBD tier3 labels (on Kaggle); metres and GeoJSON on the site (revamp); feeds D6, D7, D8 |
@@ -82,7 +82,7 @@ Checked against each item's README and outputs, the 10 Dec audit (`Champion_Task
 | C1 to C7 | Research bets; not started (C7 parked) | C6 and C5 now have A4's coordinates; D9 overlaps C6 |
 | E1 (fix plan) | Done 11 Dec in the paper only (abstract, contributions, conclusion: GPT-4.1 is not trained on the benchmark, our 3B is) | None: Abrar's call 11 Dec, the site's Home page doesn't carry it |
 | Site merge (S1) | The 8-part Home mockup (parts 2, 3, 5, 6, 7, 8, sounds, terrain, CAD controls, tab icon) is kept apart; written up as item S1, with the revamp items A3, A4, A7, A8, A10 ([README](Future_Work/S1_site_merge/README.md)) | Kept in future work (Abrar, 11 Dec); not before Thursday |
-| Poster, course paper pass | Due Thursday 17 Dec | Poster (A0, with the QR code to the live site); the paper's final pass (A3's sentence, B1 as a second look, B4 and B7 as negative results, A1 only if Aryan confirms) |
+| Poster, course paper pass | Due Thursday 17 Dec | Poster (A0, with the QR code to the live site); the paper's final pass (A3's sentence, B1 as a second look, B4 and B7 as negative results, A1 now confirmed: drafted 15 Dec in the Reports section, the contributions and the next steps, each marked `% DRAFT 15 Dec`) |
 
 **Stale core docs found (fixed or pointed here on 11 Dec):**
 - `Team_Status.md` reads like mid-November.

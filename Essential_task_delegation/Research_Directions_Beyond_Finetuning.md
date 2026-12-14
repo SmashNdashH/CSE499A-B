@@ -456,7 +456,7 @@ A caveat: on these questions, a rule that never looks at the image scores 66.98%
   - **What could still work:** a reward that pays only for exact or within-1 answers, or training on photos with fewer buildings first. Neither fits before 8 Dec; future work.
   - **Both tried after 8 Dec, and a third route ([B3 and B4 README](Future_Work/B3_B4_counting/README.md)):**
     - **B4 (10 Dec), GRPO with both fixes:** stopped flat after 11 updates; snapped 33.1% against the blind rule's 40.9%. Fails.
-    - **B3 (14 Dec), plain fine-tuning on 7,103 exact-count answers, no reinforcement learning:** better than today's 3B on every count measure (mean error 3.52 against 4.12, exact 23.6% against 21.9%, `p ≤ 0.008`; part may be training-seed noise), but snapped 38.2% is still below the blind rule (`p = 0.135`). Fails one of its two tests. It still answers "1" to 1,365 of 2,002 questions.
+    - **B3 (14 Dec), plain fine-tuning on 7,103 exact-count answers, no reinforcement learning:** better than today's 3B on every count measure (mean error 3.52 against 4.12, exact 23.6% against 21.9%, `p ≤ 0.008`; today's recipe with seed 7 counts like seed 42 without options, so the snapped and error gains are B3's own), but snapped 38.2% is still below the blind rule (`p = 0.135`). Fails one of its two tests. It still answers "1" to 1,365 of 2,002 questions.
     - **Left untried:** count-balanced training (fewer 1-building answers) and taking the count from the map's building table instead of the 3B.
 
 ---

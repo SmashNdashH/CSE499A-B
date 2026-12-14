@@ -1,0 +1,23 @@
+{
+ "kept_paths_missing": [
+  "b/checkpoints",
+  "b3-exact-count/checkpoints",
+  "b6-two-skill/checkpoints",
+  "c-s7/checkpoints",
+  "c/checkpoints"
+ ],
+ "checkpoint_paths_left": [],
+ "kept_large_files_lost": [],
+ "large_files_after": 98,
+ "large_gb_after": 9.21,
+ "repo_used_storage_gb": 9.21,
+ "finals": [
+  "b/final/adapter_model.safetensors",
+  "b4-grpo-v2/final/adapter_model.safetensors",
+  "b6-two-skill/final/adapter_model.safetensors",
+  "b7-sql-adapter/final/adapter_model.safetensors",
+  "c-s7/final/adapter_model.safetensors",
+  "c/final/adapter_model.safetensors",
+  "rl-count-b/final/adapter_model.safetensors"
+ ]
+}

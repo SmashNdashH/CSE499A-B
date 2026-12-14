@@ -1,0 +1,111 @@
+[{"stream_name":"stderr","time":7.870770868,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.870816539,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.901923824,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.901957197,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.901968193,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.90197099,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.552420971,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.552451693,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.552460878,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.55246378,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":23.583106964,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'peft': '0.22.0'}, python 3.13.16; torchao: not installed\n"}
+,{"stream_name":"stdout","time":23.58558209,"data":"  GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":51.219590933,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":51.219625968,"data":"\n"}
+,{"stream_name":"stderr","time":51.219631649,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":53.175366744,"data":"✓ L2 step 4d: the winner is (b3-exact-count): B3 exact no-options counting adapter\n"}
+,{"stream_name":"stdout","time":53.204943551,"data":"✓ The fix: visual.blocks.31.mlp.down_proj in fp32, the vision part under fp16 autocast; answering ['b3-exact-count'], one per GPU\n"}
+,{"stream_name":"stdout","time":53.219011334,"data":"✓ Scoring (c-s7); outputs in /kaggle/working/CS7-eval-no-options\n"}
+,{"stream_name":"stdout","time":54.296802901,"data":"✓ 2,002 fair building-counting questions; 0 with an image missing (scored wrong)\n"}
+,{"stream_name":"stdout","time":54.296839582,"data":"Analyze both the pre-disaster and post-disaster images to answer the following question.\n"}
+,{"stream_name":"stdout","time":54.296846551,"data":"\n"}
+,{"stream_name":"stdout","time":54.296852079,"data":"pre-disaster image:\n"}
+,{"stream_name":"stdout","time":54.296856641,"data":"\u003cimage\u003e\n"}
+,{"stream_name":"stdout","time":54.296861787,"data":"\n"}
+,{"stream_name":"stdout","time":54.296866663,"data":"post-disaster image:\n"}
+,{"stream_name":"stdout","time":54.296871073,"data":"\u003cimage\u003e\n"}
+,{"stream_name":"stdout","time":54.296875765,"data":"\n"}
+,{"stream_name":"stdout","time":54.296880784,"data":"Question: Enumerate the total intact buildings that survived the disaster event.\n"}
+,{"stream_name":"stdout","time":54.296885703,"data":"\n"}
+,{"stream_name":"stdout","time":54.296906219,"data":"Your task is to respond with ONLY the number (e.g., 7). Do not include any explanation or other text.\n"}
+,{"stream_name":"stdout","time":3648.727893587,"data":"✓ 2,002 answered in 59.0 min; the first: ['1', '1', '2', '1', 'The number of buildings that remained intact after the disaster is 10.', '11', '1', '2']\n"}
+,{"stream_name":"stdout","time":3648.831909924,"data":"{\n"}
+,{"stream_name":"stdout","time":3648.831941144,"data":" \"questions\": 2002,\n"}
+,{"stream_name":"stdout","time":3648.831948157,"data":" \"asked\": 2002,\n"}
+,{"stream_name":"stdout","time":3648.831953011,"data":" \"smoke_test\": false,\n"}
+,{"stream_name":"stdout","time":3648.83195777,"data":" \"model\": \"c-s7\",\n"}
+,{"stream_name":"stdout","time":3648.831962565,"data":" \"fix\": \"visual.blocks.31.mlp.down_proj\",\n"}
+,{"stream_name":"stdout","time":3648.831967483,"data":" \"with_a_number_pct\": 99.9,\n"}
+,{"stream_name":"stdout","time":3648.831972187,"data":" \"letter_only_answers\": 0,\n"}
+,{"stream_name":"stdout","time":3648.831976945,"data":" \"exact_pct\": 22.63,\n"}
+,{"stream_name":"stdout","time":3648.831981586,"data":" \"within_1_pct\": 40.41,\n"}
+,{"stream_name":"stdout","time":3648.831986183,"data":" \"nearest_option_right_pct\": 35.46,\n"}
+,{"stream_name":"stdout","time":3648.831990859,"data":" \"mean_abs_error\": 4.07,\n"}
+,{"stream_name":"stdout","time":3648.831997112,"data":" \"median_abs_error\": 2.0,\n"}
+,{"stream_name":"stdout","time":3648.832006302,"data":" \"overflowed\": 0,\n"}
+,{"stream_name":"stdout","time":3648.832010364,"data":" \"minutes\": 59.0,\n"}
+,{"stream_name":"stdout","time":3648.832033464,"data":" \"versions\": {\n"}
+,{"stream_name":"stdout","time":3648.832039507,"data":"  \"torch\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":3648.832044997,"data":"  \"transformers\": \"5.20.2\",\n"}
+,{"stream_name":"stdout","time":3648.832050662,"data":"  \"peft\": \"0.22.0\"\n"}
+,{"stream_name":"stdout","time":3648.832055808,"data":" }\n"}
+,{"stream_name":"stdout","time":3648.832060343,"data":"}\n"}
+,{"stream_name":"stdout","time":3648.832064874,"data":"                          id  truth_value                                                                 answer  number  nearest_right\n"}
+,{"stream_name":"stdout","time":3648.832069974,"data":"  building_damage_counting_8          2.0                                                                      1     1.0           True\n"}
+,{"stream_name":"stdout","time":3648.832074886,"data":"  building_damage_counting_9          2.0                                                                      1     1.0           True\n"}
+,{"stream_name":"stdout","time":3648.832079853,"data":" building_damage_counting_13          3.0                                                                      2     2.0           True\n"}
+,{"stream_name":"stdout","time":3648.832084748,"data":" building_damage_counting_15          1.0                                                                      1     1.0           True\n"}
+,{"stream_name":"stdout","time":3648.832089704,"data":" building_damage_counting_17          3.0 The number of buildings that remained intact after the disaster is 10.    10.0          False\n"}
+,{"stream_name":"stdout","time":3648.832094751,"data":" building_damage_counting_21          8.0                                                                     11    11.0          False\n"}
+,{"stream_name":"stdout","time":3648.832099806,"data":" building_damage_counting_25          1.0                                                                      1     1.0           True\n"}
+,{"stream_name":"stdout","time":3648.832104666,"data":"building_damage_counting_121          9.0                                                                      2     2.0          False\n"}
+,{"stream_name":"stdout","time":3648.832142688,"data":"building_damage_counting_122          2.0                                                                     11    11.0          False\n"}
+,{"stream_name":"stdout","time":3648.832148706,"data":"building_damage_counting_124          8.0                                                                      5     5.0          False\n"}
+,{"stream_name":"stdout","time":3648.832154959,"data":"building_damage_counting_125          3.0                                                                      2     2.0          False\n"}
+,{"stream_name":"stdout","time":3648.832159103,"data":"building_damage_counting_127         12.0 The number of buildings that remained intact after the disaster is 10.    10.0          False\n"}
+,{"stream_name":"stdout","time":3648.832163114,"data":"building_damage_counting_129          5.0                                                                      2     2.0          False\n"}
+,{"stream_name":"stdout","time":3648.832167119,"data":"building_damage_counting_131          9.0                                                                     10    10.0           True\n"}
+,{"stream_name":"stdout","time":3648.832171084,"data":"building_damage_counting_132         14.0                                                                     11    11.0          False\n"}
+,{"stream_name":"stdout","time":3648.832175139,"data":"building_damage_counting_135          3.0                                                                      1     1.0          False\n"}
+,{"stream_name":"stdout","time":3648.832179138,"data":"B3's rule applied to seed 7 (reference): {\n"}
+,{"stream_name":"stdout","time":3648.832182818,"data":"  \"blind_rule_pct\": 40.91,\n"}
+,{"stream_name":"stdout","time":3648.832186548,"data":"  \"only_model_right\": 541,\n"}
+,{"stream_name":"stdout","time":3648.832190224,"data":"  \"only_blind_right\": 650,\n"}
+,{"stream_name":"stdout","time":3648.832193873,"data":"  \"mcnemar_p\": 0.0017398681896420606,\n"}
+,{"stream_name":"stdout","time":3648.832197541,"data":"  \"test1_snapped_beats_blind\": false,\n"}
+,{"stream_name":"stdout","time":3648.832201366,"data":"  \"test2_mean_error_below_4_12\": true,\n"}
+,{"stream_name":"stdout","time":3648.832219438,"data":"  \"mean_error_below_c4_3_78\": false,\n"}
+,{"stream_name":"stdout","time":3648.832242498,"data":"  \"passes\": false\n"}
+,{"stream_name":"stdout","time":3648.832246953,"data":"}\n"}
+,{"stream_name":"stdout","time":3650.574005509,"data":"AbrarAlam: private 9.7 GB, public 122.3 GB\n"}
+,{"stream_name":"stdout","time":3650.574039217,"data":" kind                                           repo  private    gb last_modified\n"}
+,{"stream_name":"stdout","time":3650.574043005,"data":"model      AbrarAlam/disasterm3-qwen2.5vl7b-mergedFP    False 33.18    2026-07-21\n"}
+,{"stream_name":"stdout","time":3650.574045973,"data":"model          AbrarAlam/disasterm3-qwen25vl7b-qlora    False 30.75    2026-10-26\n"}
+,{"stream_name":"stdout","time":3650.574048649,"data":"model AbrarAlam/disasterm3-qwen2.5vl7b-l0s2-mergedFP    False 16.60    2026-10-26\n"}
+,{"stream_name":"stdout","time":3650.574051169,"data":"model        AbrarAlam/disasterm3-unet-checkpoints-2    False 11.84    2026-08-01\n"}
+,{"stream_name":"stdout","time":3650.574053563,"data":"model          AbrarAlam/disasterm3-unet-checkpoints    False 11.84    2026-07-31\n"}
+,{"stream_name":"stdout","time":3650.574055975,"data":"model             AbrarAlam/disasterm3-qwen25vl3b-l2     True  9.69    2026-12-14\n"}
+,{"stream_name":"stdout","time":3650.574058729,"data":"model     AbrarAlam/disasterm3-qwen2.5vl7b-l0s2-gguf    False  6.04    2026-12-06\n"}
+,{"stream_name":"stdout","time":3650.574090974,"data":"model         AbrarAlam/disasterm3-qwen25vl3b-c-gguf    False  3.27    2026-12-06\n"}
+,{"stream_name":"stdout","time":3650.574095643,"data":"model                     AbrarAlam/disasterm3-d4-R4    False  0.98    2026-12-01\n"}
+,{"stream_name":"stdout","time":3650.574099573,"data":"model                   AbrarAlam/disasterm3-d4-R1s7    False  0.65    2026-12-01\n"}
+,{"stream_name":"stdout","time":3650.574103191,"data":"model                     AbrarAlam/disasterm3-d4-R1    False  0.65    2026-12-01\n"}
+,{"stream_name":"stdout","time":3650.574107112,"data":"model                     AbrarAlam/disasterm3-d4-R3    False  0.65    2026-12-01\n"}
+,{"stream_name":"stdout","time":3650.574111135,"data":"model                     AbrarAlam/disasterm3-d4-R2    False  0.65    2026-12-01\n"}
+,{"stream_name":"stdout","time":3650.574115168,"data":"model                   AbrarAlam/disasterm3-d4-R9s7    False  0.65    2026-12-01\n"}
+,{"stream_name":"stdout","time":3650.574118672,"data":"model                    AbrarAlam/disasterm3-d4-R10    False  0.65    2026-12-01\n"}
+,{"stream_name":"stdout","time":3650.574122236,"data":"model                     AbrarAlam/disasterm3-d4-R9    False  0.65    2026-12-01\n"}
+,{"stream_name":"stdout","time":3650.574125812,"data":"model                     AbrarAlam/disasterm3-d4-R8    False  0.65    2026-12-01\n"}
+,{"stream_name":"stdout","time":3650.57412944,"data":"model                  AbrarAlam/disasterm3-d4-R11s7    False  0.65    2026-12-01\n"}
+,{"stream_name":"stdout","time":3650.574133063,"data":"model                    AbrarAlam/disasterm3-d4-R12    False  0.65    2026-12-01\n"}
+,{"stream_name":"stdout","time":3650.574136571,"data":"model                    AbrarAlam/disasterm3-d4-R11    False  0.65    2026-12-01\n"}
+,{"stream_name":"stdout","time":3650.574141894,"data":"model AbrarAlam/disasterm3-c4-grader-and-field-model    False  0.60    2026-12-06\n"}
+,{"stream_name":"stderr","time":3655.970555714,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3655.970590788,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3656.140051328,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3656.140085767,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3656.993915466,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3657.103395696,"data":"[NbConvertApp] Writing 249244 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3659.817476198,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3660.514441551,"data":"[NbConvertApp] Writing 586029 bytes to __results__.html\n"}
+]

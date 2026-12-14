@@ -1,0 +1,12 @@
+paired rows 2000 truth equal True
+exact: b3 22.65  c 21.90  only_b3 35 only_c 20 p=0.05806
+nearest_right: b3 35.50  c 35.60  only_b3 33 only_c 35 p=0.9036
+MAE b3 4.069 c 4.125  wilcoxon p=0.495  b3 closer 101 c closer 107 tie 1792
+          n  b3_exact  c_exact  b3_snap  c_snap  b3_mae  c_mae  blind
+band                                                                 
+1-5    1221     0.356    0.347    0.531   0.523   1.803  1.927  0.563
+6-10    406     0.020    0.022    0.086   0.113   5.820  5.685  0.320
+11-20   373     0.027    0.013    0.072   0.075   9.579  9.619  0.000
+signed error b3: mean -2.65 under 1316 over 231
+b3 answer top10: {1.0: 1401, 2.0: 197, 11.0: 187, 10.0: 110, 5.0: 41, 4.0: 16, 3.0: 14, 25.0: 12, 15.0: 7, 12.0: 5}
+no number rows: []

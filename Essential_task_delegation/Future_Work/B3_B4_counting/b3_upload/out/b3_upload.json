@@ -1,0 +1,9 @@
+{
+ "commit": "https://huggingface.co/AbrarAlam/disasterm3-qwen25vl3b-l2/commit/50a0317a777008e7090f9657d96a1ba518dcd9c0",
+ "files": [
+  "b3-exact-count/final/adapter_config.json",
+  "b3-exact-count/final/adapter_model.safetensors"
+ ],
+ "hub_sha256_matches": true,
+ "repo_used_storage_gb": 9.21
+}

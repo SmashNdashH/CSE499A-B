@@ -1,0 +1,28 @@
+[{"stream_name":"stderr","time":9.096669831,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":9.096732779,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":10.497988024,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.498025887,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.49803253,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.498036901,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.412227179,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.412267852,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.412274079,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.412278364,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":27.752653398,"data":"{\n"}
+,{"stream_name":"stdout","time":27.752691844,"data":" \"commit\": \"https://huggingface.co/AbrarAlam/disasterm3-qwen25vl3b-l2/commit/50a0317a777008e7090f9657d96a1ba518dcd9c0\",\n"}
+,{"stream_name":"stdout","time":27.752696715,"data":" \"files\": [\n"}
+,{"stream_name":"stdout","time":27.752699867,"data":"  \"b3-exact-count/final/adapter_config.json\",\n"}
+,{"stream_name":"stdout","time":27.752702733,"data":"  \"b3-exact-count/final/adapter_model.safetensors\"\n"}
+,{"stream_name":"stdout","time":27.752705435,"data":" ],\n"}
+,{"stream_name":"stdout","time":27.752708066,"data":" \"hub_sha256_matches\": true,\n"}
+,{"stream_name":"stdout","time":27.752710899,"data":" \"repo_used_storage_gb\": 9.21\n"}
+,{"stream_name":"stdout","time":27.752713476,"data":"}\n"}
+,{"stream_name":"stderr","time":31.321287367,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":31.321325274,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":31.526392809,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":31.526419253,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":32.456598787,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":32.546162508,"data":"[NbConvertApp] Writing 4696 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":35.891032459,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":36.560488618,"data":"[NbConvertApp] Writing 282223 bytes to __results__.html\n"}
+]

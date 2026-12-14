@@ -14,7 +14,7 @@ From Abrar, for Noman, Aryan, Ridita and Tamanna. This puts you where I am: what
 >   - Each item has a README in `Future_Work/D*/` written so anyone can pick it up.
 >   - Items that need no GPU: D4 (a guideline graph that checks the reports' wording) and D7 (map links).
 >   - Ask Abrar before starting one, so two people don't take the same item.
-> - **Aryan:** the A1 spot-check (`Aryan_Task/A1_wording_spotcheck_10Dec/README.md`): 20 report sentences, labelled by hand, no AI tools.
+> - **Aryan:** the A1 spot-check (`Aryan_Task/A1_wording_spotcheck_10Dec/README.md`): 20 report sentences, labelled by hand, no AI tools. **Done (pushed 13 Dec):** 19 of 20 real problems against a bar of 18, so the wording checker is confirmed by a person ([A1 README](Future_Work/A1_report_wording/README.md), section 4).
 >
 > **1 Dec: where things stood then.** This file is the 18 Nov snapshot. What was current on 1 Dec:
 > - **Everything is final on Tue 8 Dec:**

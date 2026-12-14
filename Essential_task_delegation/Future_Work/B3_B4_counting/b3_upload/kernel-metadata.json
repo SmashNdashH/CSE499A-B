@@ -1,0 +1,19 @@
+{
+  "id": "abrarmohammedtanzim/b3-upload-final",
+  "title": "b3-upload-final",
+  "code_file": "b3-upload-final.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "abrarmohammedtanzim/l2-hf-write-token",
+    "abrarmohammedtanzim/b3-exact-count-final"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

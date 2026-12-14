@@ -1,0 +1,12 @@
+paired rows 2002 truth equal True
+exact: b3 23.63  c 22.63  only_b3 87 only_c 67 p=0.1255
+nearest_right: b3 38.21  c 35.46  only_b3 148 only_c 93 p=0.0004793
+MAE b3 3.520 c 4.069  wilcoxon p=2.08e-08  b3 closer 374 c closer 262 tie 1366
+          n  b3_exact  c_exact  b3_snap  c_snap  b3_mae  c_mae
+band                                                          
+1-5    1223     0.362    0.356    0.528   0.530   1.727  1.803
+6-10    406     0.039    0.020    0.133   0.086   5.424  5.820
+11-20   373     0.038    0.027    0.174   0.072   7.316  9.579
+signed error b3: mean -1.97 under 1172 over 355
+b3 answer top10: {1.0: 1365, 10.0: 290, 2.0: 89, 17.0: 46, 14.0: 35, 18.0: 33, 5.0: 31, 11.0: 30, 15.0: 30, 4.0: 23}
+no number rows: [{'id': 'building_damage_counting_2528', 'answer_b3': nan}, {'id': 'building_damage_counting_3915', 'answer_b3': nan}]
