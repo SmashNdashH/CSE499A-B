@@ -1,0 +1,373 @@
+[{"stream_name":"stderr","time":7.904318295,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.904353016,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.90435925,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.90436344,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.466738313,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.466768674,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.466772189,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.466774738,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":20.170091305,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'peft': '0.22.0', 'bitsandbytes': '0.51.0', 'accelerate': '1.15.0'}, python 3.13.16\n"}
+,{"stream_name":"stdout","time":20.172369792,"data":"  GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":28.26608847,"data":"No files have been modified since last commit. Skipping to prevent empty commit.\n"}
+,{"stream_name":"stderr","time":28.266120541,"data":"\n"}
+,{"stream_name":"stderr","time":28.266123947,"data":"No files have been modified since last commit. Skipping to prevent empty commit.\n"}
+,{"stream_name":"stdout","time":66.962310712,"data":"✓ L2 step 2, option (c): config written and pushed; base cached at /root/.cache/huggingface/hub/models--Qwen--Qwen2.5-VL-3B-Instruct/snapshots/66285546d2b821cf421d4f5eb2576359d3770cd3\n"}
+,{"stream_name":"stdout","time":66.962350591,"data":"  Inputs: {'l2s1_manifest': '/kaggle/input/datasets/abrar2222864642/l2-step1-new-teacher-copy/disasterm3_distillation_cot_train.json', 'options_kept': '/kaggle/input/notebooks/abrar2222864642/l2-step1c-options-rerun/L2S1c/options_kept.jsonl'}\n"}
+,{"stream_name":"stdout","time":73.577395462,"data":"✓ Continuing from checkpoint-136, restored from Hugging Face\n"}
+,{"stream_name":"stdout","time":73.601379082,"data":"Writing /kaggle/working/B3-train.py\n"}
+,{"stream_name":"stdout","time":96.059645096,"data":"The following values were not passed to `accelerate launch` and had defaults used instead:\r\n"}
+,{"stream_name":"stdout","time":96.059671346,"data":"\t`--num_machines` was set to a value of `1`\r\n"}
+,{"stream_name":"stdout","time":96.059677334,"data":"\t`--mixed_precision` was set to a value of `'no'`\r\n"}
+,{"stream_name":"stdout","time":96.059682172,"data":"\t`--dynamo_backend` was set to a value of `'no'`\r\n"}
+,{"stream_name":"stdout","time":96.059686798,"data":"To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.\r\n"}
+,{"stream_name":"stdout","time":121.131236626,"data":"B3 exact-count no-options examples added: 7,103 (0..20, 0 held-out leaks)\r\n"}
+,{"stream_name":"stdout","time":121.180103242,"data":"✓ Data, option (c): 60,941 examples {'train': 53032, 'options': 806, 'exact_count': 7103}; by task {'Disaster Bearing Bodies Recognition': 7381, 'Building Damage Counting': 14332, 'Road Damage Counting': 7227, 'disaster caption': 7381, 'Disaster Type Recognition': 1543, 'disaster restoration advice': 7380, 'Disaster Scene Recognition': 6742, 'relational reasoning': 1852, 'Building Damage Counting (no options)': 7103}; the new 7B's checked answers in 1,079 (772 worded unlike the label)\r\n"}
+,{"stream_name":"stdout","time":135.1647988,"data":"\rLoading weights:   0%|                                  | 0/824 [00:00\u003c?, ?it/s]\rLoading weights:   0%|                                  | 0/824 [00:00\u003c?, ?it/s]\rLoading weights:   0%|                          | 1/824 [00:00\u003c12:22,  1.11it/s]\rLoading weights:   0%|                          | 1/824 [00:00\u003c12:25,  1.10it/s]\rLoading weights:   0%|                          | 3/824 [00:01\u003c04:17,  3.19it/s]\rLoading weights:   0%|                          | 3/824 [00:01\u003c04:17,  3.19it/s]\rLoading weights:   1%|▏                         | 5/824 [00:01\u003c02:31,  5.40it/s]\rLoading weights:   1%|▏                         | 5/824 [00:01\u003c02:31,  5.39it/s]\rLoading weights:   2%|▍                        | 16/824 [00:01\u003c00:38, 20.91it/s]\rLoading weights:   2%|▍                        | 16/824 [00:01\u003c00:38, 20.84it/s]\rLoading weights:   3%|▊                        | 27/824 [00:01\u003c00:23, 33.87it/s]\rLoading weights:   3%|▊                        | 27/824 [00:01\u003c00:23, 33.82it/s]\rLoading weights:   4%|▉                        | 32/824 [00:01\u003c00:22, 34.99it/s]\rLoading weights:   4%|▉                        | 32/824 [00:01\u003c00:22, 34.92it/s]\rLoading weights:   5%|█▏                       | 40/824 [00:01\u003c00:19, 40.07it/s]\rLoading weights:   5%|█▏                       | 40/824 [00:01\u003c00:19, 40.13it/s]\rLoading weights:   6%|█▌                       | 51/824 [00:01\u003c00:15, 49.67it/s]\rLoading weights:   6%|█▌                       | 51/824 [00:01\u003c00:15, 49.59it/s]\rLoading weights:   7%|█▋                       | 57/824 [00:02\u003c00:16, 47.80it/s]\rLoading weights:   7%|█▋                       | 57/824 [00:02\u003c00:16, 47.75it/s]\rLoading weights:   8%|█▉                       | 64/824 [00:02\u003c00:15, 48.76it/s]\rLoading weights:   8%|█▉                       | 64/824 [00:02\u003c00:15, 48.50it/s]\rLoading weights:   9%|██▎                      | 75/824 [00:02\u003c00:13, 56.59it/s]\rLoading weights:   9%|██▎                      | 75/824 [00:02\u003c00:13, 56.18it/s]\rLoading weights:  10%|██▍                      | 81/824 [00:02\u003c00:14, 52.95it/s]\rLoading weights:  10%|██▍                      | 81/824 [00:02\u003c00:14, 52.48it/s]\rLoading weights:  11%|██▋                      | 88/824 [00:02\u003c00:14, 52.53it/s]\rLoading weights:  11%|██▋                      | 88/824 [00:02\u003c00:14, 51.89it/s]\rLoading weights:  12%|███                      | 99/824 [00:02\u003c00:12, 59.10it/s]\rLoading weights:  12%|███                      | 99/824 [00:02\u003c00:12, 58.51it/s]\rLoading weights:  13%|███                     | 105/824 [00:02\u003c00:13, 54.63it/s]\rLoading weights:  13%|███                     | 105/824 [00:02\u003c00:13, 54.09it/s]\rLoading weights:  14%|███▎                    | 112/824 [00:03\u003c00:13, 53.34it/s]\rLoading weights:  14%|███▎                    | 112/824 [00:03\u003c00:13, 52.93it/s]\rLoading weights:  15%|███▌                    | 123/824 [00:03\u003c00:11, 60.11it/s]\rLoading weights:  15%|███▌                    | 123/824 [00:03\u003c00:11, 59.65it/s]\rLoading weights:  16%|███▊                    | 130/824 [00:03\u003c00:12, 57.58it/s]\rLoading weights:  16%|███▊                    | 129/824 [00:03\u003c00:12, 55.12it/s]\rLoading weights:  17%|███▉                    | 136/824 [00:03\u003c00:12, 53.58it/s]\rLoading weights:  17%|███▉                    | 136/824 [00:03\u003c00:12, 53.92it/s]\rLoading weights:  18%|████▎                   | 147/824 [00:03\u003c00:11, 60.40it/s]\rLoading weights:  18%|████▎                   | 147/824 [00:03\u003c00:11, 60.60it/s]\rLoading weights:  19%|████▍                   | 154/824 [00:03\u003c00:11, 57.68it/s]\rLoading weights:  19%|████▍                   | 154/824 [00:03\u003c00:11, 57.64it/s]\rLoading weights:  19%|████▋                   | 160/824 [00:03\u003c00:12, 53.45it/s]\rLoading weights:  19%|████▋                   | 160/824 [00:03\u003c00:12, 53.36it/s]\rLoading weights:  21%|████▉                   | 171/824 [00:04\u003c00:10, 59.94it/s]\rLoading weights:  21%|████▉                   | 171/824 [00:04\u003c00:10, 59.39it/s]\rLoading weights:  21%|█████▏                  | 177/824 [00:04\u003c00:11, 55.22it/s]\rLoading weights:  21%|█████▏                  | 177/824 [00:04\u003c00:11, 54.63it/s]\rLoading weights:  22%|█████▎                  | 184/824 [00:04\u003c00:11, 54.05it/s]\rLoading weights:  22%|█████▎                  | 184/824 [00:04\u003c00:12, 53.23it/s]\rLoading weights:  24%|█████▋                  | 195/824 [00:04\u003c00:10, 60.42it/s]\rLoading weights:  24%|█████▋                  | 195/824 [00:04\u003c00:10, 59.53it/s]\rLoading weights:  24%|█████▊                  | 201/824 [00:04\u003c00:11, 55.48it/s]\rLoading weights:  24%|█████▊                  | 201/824 [00:04\u003c00:11, 54.93it/s]\rLoading weights:  25%|██████                  | 208/824 [00:04\u003c00:11, 54.09it/s]\rLoading weights:  25%|██████                  | 208/824 [00:04\u003c00:11, 53.23it/s]\rLoading weights:  27%|██████▍                 | 219/824 [00:04\u003c00:10, 59.41it/s]\rLoading weights:  27%|██████▍                 | 219/824 [00:04\u003c00:10, 58.69it/s]\rLoading weights:  27%|██████▌                 | 225/824 [00:05\u003c00:10, 54.80it/s]\rLoading weights:  27%|██████▌                 | 225/824 [00:05\u003c00:11, 54.03it/s]\rLoading weights:  28%|██████▊                 | 232/824 [00:05\u003c00:11, 53.44it/s]\rLoading weights:  28%|██████▊                 | 232/824 [00:05\u003c00:11, 52.86it/s]\rLoading weights:  29%|███████                 | 243/824 [00:05\u003c00:09, 60.11it/s]\rLoading weights:  29%|███████                 | 243/824 [00:05\u003c00:09, 59.49it/s]\rLoading weights:  30%|███████▎                | 249/824 [00:05\u003c00:10, 55.01it/s]\rLoading weights:  30%|███████▎                | 249/824 [00:05\u003c00:10, 54.60it/s]\rLoading weights:  31%|███████▍                | 256/824 [00:05\u003c00:10, 53.58it/s]\rLoading weights:  31%|███████▍                | 256/824 [00:05\u003c00:10, 53.31it/s]\rLoading weights:  32%|███████▊                | 267/824 [00:05\u003c00:09, 59.28it/s]\rLoading weights:  32%|███████▊                | 267/824 [00:05\u003c00:09, 58.62it/s]\rLoading weights:  33%|███████▉                | 273/824 [00:05\u003c00:10, 54.05it/s]\rLoading weights:  33%|███████▉                | 273/824 [00:05\u003c00:10, 53.78it/s]\rLoading weights:  34%|████████▏               | 280/824 [00:06\u003c00:10, 52.47it/s]\rLoading weights:  34%|████████▏               | 280/824 [00:06\u003c00:10, 52.22it/s]\rLoading weights:  35%|████████▍               | 291/824 [00:06\u003c00:09, 58.60it/s]\rLoading weights:  35%|████████▍               | 291/824 [00:06\u003c00:09, 58.86it/s]\rLoading weights:  36%|████████▋               | 297/824 [00:06\u003c00:09, 53.68it/s]\rLoading weights:  36%|████████▋               | 297/824 [00:06\u003c00:10, 52.37it/s]\rLoading weights:  37%|████████▊               | 304/824 [00:06\u003c00:10, 50.40it/s]\rLoading weights:  37%|████████▊               | 304/824 [00:06\u003c00:10, 50.99it/s]\rLoading weights:  38%|█████████▏              | 315/824 [00:06\u003c00:08, 57.62it/s]\rLoading weights:  38%|█████████▏              | 315/824 [00:06\u003c00:08, 57.91it/s]\rLoading weights:  39%|█████████▎              | 321/824 [00:06\u003c00:09, 53.46it/s]\rLoading weights:  39%|█████████▎              | 321/824 [00:06\u003c00:09, 53.52it/s]\rLoading weights:  40%|█████████▌              | 328/824 [00:06\u003c00:09, 52.58it/s]\rLoading weights:  40%|█████████▌              | 328/824 [00:07\u003c00:09, 52.47it/s]\rLoading weights:  41%|█████████▊              | 339/824 [00:07\u003c00:08, 58.69it/s]\rLoading weights:  41%|█████████▊              | 339/824 [00:07\u003c00:08, 58.57it/s]\rLoading weights:  42%|██████████              | 345/824 [00:07\u003c00:08, 54.56it/s]\rLoading weights:  42%|██████████              | 345/824 [00:07\u003c00:08, 54.23it/s]\rLoading weights:  43%|██████████▎             | 352/824 [00:07\u003c00:08, 53.44it/s]\rLoading weights:  43%|██████████▎             | 352/824 [00:07\u003c00:08, 53.04it/s]\rLoading weights:  44%|██████████▌             | 363/824 [00:07\u003c00:07, 60.04it/s]\rLoading weights:  44%|██████████▌             | 363/824 [00:07\u003c00:07, 59.37it/s]\rLoading weights:  45%|██████████▋             | 369/824 [00:07\u003c00:08, 55.13it/s]\rLoading weights:  45%|██████████▋             | 369/824 [00:07\u003c00:08, 54.61it/s]\rLoading weights:  46%|██████████▉             | 376/824 [00:07\u003c00:08, 53.96it/s]\rLoading weights:  46%|██████████▉             | 376/824 [00:07\u003c00:08, 53.17it/s]\rLoading weights:  47%|███████████▎            | 387/824 [00:07\u003c00:07, 60.22it/s]\rLoading weights:  47%|███████████▎            | 387/824 [00:08\u003c00:07, 59.50it/s]\rLoading weights:  48%|███████████▍            | 393/824 [00:08\u003c00:07, 55.06it/s]\rLoading weights:  48%|███████████▍            | 393/824 [00:08\u003c00:07, 54.56it/s]\rLoading weights:  49%|███████████▋            | 400/824 [00:08\u003c00:07, 53.72it/s]\rLoading weights:  49%|███████████▋            | 400/824 [00:08\u003c00:07, 53.32it/s]\rLoading weights:  50%|███████████▉            | 411/824 [00:08\u003c00:06, 60.15it/s]\rLoading weights:  50%|███████████▉            | 411/824 [00:08\u003c00:06, 59.58it/s]\rLoading weights:  51%|████████████▏           | 417/824 [00:08\u003c00:07, 55.46it/s]\rLoading weights:  51%|████████████▏           | 417/824 [00:08\u003c00:07, 54.84it/s]\rLoading weights:  51%|████████████▎           | 424/824 [00:08\u003c00:07, 54.00it/s]\rLoading weights:  51%|████████████▎           | 424/824 [00:08\u003c00:07, 53.41it/s]\rLoading weights:  53%|████████████▊           | 440/824 [00:08\u003c00:04, 77.77it/s]\rLoading weights:  53%|████████████▊           | 438/824 [00:08\u003c00:05, 73.40it/s]\rLoading weights:  58%|█████████████▏         | 474/824 [00:08\u003c00:02, 142.01it/s]\rLoading weights:  57%|█████████████▏         | 472/824 [00:08\u003c00:02, 139.63it/s]\rLoading weights:  62%|██████████████▏        | 508/824 [00:08\u003c00:01, 193.59it/s]\rLoading weights:  61%|██████████████         | 504/824 [00:09\u003c00:01, 184.59it/s]\rLoading weights:  66%|███████████████        | 540/824 [00:09\u003c00:01, 225.33it/s]\rLoading weights:  65%|███████████████        | 538/824 [00:09\u003c00:01, 225.47it/s]\rLoading weights:  70%|████████████████       | 574/824 [00:09\u003c00:00, 256.62it/s]\rLoading weights:  69%|███████████████▉       | 572/824 [00:09\u003c00:00, 256.79it/s]\rLoading weights:  74%|█████████████████      | 610/824 [00:09\u003c00:00, 280.09it/s]\rLoading weights:  74%|████████████████▉      | 608/824 [00:09\u003c00:00, 280.21it/s]\rLoading weights:  78%|██████████████████     | 646/824 [00:09\u003c00:00, 297.16it/s]\rLoading weights:  78%|█████████████████▉     | 642/824 [00:09\u003c00:00, 296.02it/s]\rLoading weights:  83%|███████████████████    | 681/824 [00:09\u003c00:00, 312.06it/s]\rLoading weights:  82%|██████████████████▊    | 676/824 [00:09\u003c00:00, 308.46it/s]\rLoading weights:  87%|███████████████████▉   | 714/824 [00:09\u003c00:00, 315.63it/s]\rLoading weights:  86%|███████████████████▊   | 708/824 [00:09\u003c00:00, 306.89it/s]\rLoading weights:  91%|████████████████████▉  | 750/824 [00:09\u003c00:00, 321.79it/s]\rLoading weights:  90%|████████████████████▋  | 742/824 [00:09\u003c00:00, 315.41it/s]\rLoading weights:  95%|█████████████████████▉ | 786/824 [00:09\u003c00:00, 325.94it/s]\rLoading weights:  94%|█████████████████████▋ | 776/824 [00:09\u003c00:00, 321.24it/s]\rLoading weights:  98%|██████████████████████▌| 810/824 [00:09\u003c00:00, 323.95it/s]\rLoading weights: 100%|██████████████████████▉| 821/824 [00:09\u003c00:00, 275.33it/s]\rLoading weights: 100%|████████████████████████| 824/824 [00:10\u003c00:00, 82.32it/s]\r\n"}
+,{"stream_name":"stdout","time":135.266329196,"data":"\rLoading weights: 100%|████████████████████████| 824/824 [00:10\u003c00:00, 81.69it/s]\r\n"}
+,{"stream_name":"stdout","time":136.785295636,"data":"✓ Model: 4-bit on 2 process(es); LoRA on 252 projections (36 layers), 119,734,272 parameters; vision tower untouched\r\n"}
+,{"stream_name":"stdout","time":136.785325185,"data":"✓ Step 2b's fix: base_model.model.model.visual.blocks.31.mlp.down_proj runs in fp32\r\n"}
+,{"stream_name":"stdout","time":138.204205697,"data":"✓ Longest example: 1,852 tokens, 1,458 of them image tokens; the loss covers its last 355; loss self-checks passed\r\n"}
+,{"stream_name":"stdout","time":138.255242344,"data":"⏳ Training 60,941 examples in about 239 optimizer steps of 256, continuing from /kaggle/working/B3-train-exact-counts/checkpoints/checkpoint-136\r\n"}
+,{"stream_name":"stdout","time":180.121363003,"data":"\r  0%|                                                   | 0/239 [00:00\u003c?, ?it/s][transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.\r\n"}
+,{"stream_name":"stdout","time":180.121424952,"data":"[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.\r\n"}
+,{"stream_name":"stdout","time":1058.869774845,"data":"\r 57%|███████████████████████▌                 | 137/239 [15:16\u003c11:21,  6.69s/it]\r                                                                                \r{'loss': '0.6242', 'grad_norm': '0.08439', 'learning_rate': '8.308e-05', 'label_loss': '0.6224', 'epoch': '0.5755'}\r\n"}
+,{"stream_name":"stdout","time":1980.797930285,"data":"\r 57%|███████████████████████▌                 | 137/239 [15:17\u003c11:21,  6.69s/it]\r 58%|███████████████████████▋                 | 138/239 [30:37\u003c27:08, 16.13s/it]\r                                                                                \r{'loss': '0.5946', 'grad_norm': '0.08361', 'learning_rate': '8.174e-05', 'label_loss': '0.6164', 'epoch': '0.5797'}\r\n"}
+,{"stream_name":"stdout","time":2908.79735596,"data":"\r 58%|███████████████████████▋                 | 138/239 [30:39\u003c27:08, 16.13s/it]\r 58%|███████████████████████▊                 | 139/239 [46:05\u003c48:57, 29.38s/it]\r                                                                                \r{'loss': '0.6033', 'grad_norm': '0.08887', 'learning_rate': '8.041e-05', 'label_loss': '0.6256', 'epoch': '0.5839'}\r\n"}
+,{"stream_name":"stdout","time":3819.827045624,"data":"\r 58%|███████████████████████▊                 | 139/239 [46:07\u003c48:57, 29.38s/it]\r 59%|█████████████████████▋               | 140/239 [1:01:16\u003c1:18:03, 47.31s/it]\r                                                                                \r{'loss': '0.6169', 'grad_norm': '0.0943', 'learning_rate': '7.908e-05', 'label_loss': '0.6558', 'epoch': '0.5881'}\r\n"}
+,{"stream_name":"stdout","time":3821.971431206,"data":"\r 59%|█████████████████████▋               | 140/239 [1:01:18\u003c1:18:03, 47.31s/it]Found 10 files to upload\r\n"}
+,{"stream_name":"stdout","time":3822.483772481,"data":"\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3822.483807326,"data":"\r\u001b[K  Uploading   ░░░░░░░░░░░░░░░░░░░░  0 / 7 files\r\n"}
+,{"stream_name":"stdout","time":3822.483814262,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3823.005114874,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3823.005169803,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files\r\n"}
+,{"stream_name":"stdout","time":3823.005178672,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3823.467890152,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3823.467926391,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  2.71MB · 5.42MB/s\r\n"}
+,{"stream_name":"stdout","time":3823.46794998,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3823.981033869,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3823.981069025,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  134MB · 82.6MB/s\r\n"}
+,{"stream_name":"stdout","time":3823.981076531,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3824.497676495,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3824.497736216,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  134MB · 57.8MB/s\r\n"}
+,{"stream_name":"stdout","time":3824.497745197,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3824.97188953,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3824.971919403,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  260MB · 116MB/s\r\n"}
+,{"stream_name":"stdout","time":3824.971924145,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3825.486992196,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3825.487069466,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  295MB · 102MB/s\r\n"}
+,{"stream_name":"stdout","time":3825.487078063,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3826.005742581,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3826.005768619,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  398MB · 133MB/s\r\n"}
+,{"stream_name":"stdout","time":3826.005773727,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3826.46873405,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3826.468783988,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  432MB · 113MB/s\r\n"}
+,{"stream_name":"stdout","time":3826.468790378,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3826.973950499,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3826.973980341,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  473MB · 104MB/s\r\n"}
+,{"stream_name":"stdout","time":3826.973985348,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3827.490920665,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3827.490955223,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  537MB · 111MB/s\r\n"}
+,{"stream_name":"stdout","time":3827.490961408,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3827.995876349,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3827.995906976,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  585MB · 107MB/s\r\n"}
+,{"stream_name":"stdout","time":3827.995912253,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3828.465323405,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3828.465357872,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  608MB · 88.2MB/s\r\n"}
+,{"stream_name":"stdout","time":3828.465378509,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3828.975853841,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3828.975892319,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  715MB · 126MB/s\r\n"}
+,{"stream_name":"stdout","time":3828.975899194,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3829.482588858,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3829.482618305,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  723MB · 92.8MB/s\r\n"}
+,{"stream_name":"stdout","time":3829.482623015,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3829.990030585,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3829.990067134,"data":"\r\u001b[K  Uploading   ████████████████████  7 / 7 files  723MB · 65.0MB/s ✓\r\n"}
+,{"stream_name":"stdout","time":3829.990071841,"data":"\r\u001b[K  Validating  ░░░░░░░░░░░░░░░░░░░░  0%\r\n"}
+,{"stream_name":"stdout","time":3829.99007593,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3830.498513572,"data":"\u001b[4A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3830.499299722,"data":"\r\u001b[K  Uploading   ████████████████████  7 / 7 files  723MB · 45.5MB/s ✓\r\n"}
+,{"stream_name":"stdout","time":3830.499326346,"data":"\r\u001b[K  Validating  ████████████████████  100%\r\n"}
+,{"stream_name":"stdout","time":3830.499330837,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":3830.600876326,"data":"\u001b[4A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3830.600910768,"data":"\r\u001b[K  Uploading   ████████████████████  7 / 7 files  723MB · 45.5MB/s ✓\r\n"}
+,{"stream_name":"stdout","time":3830.600916274,"data":"\r\u001b[K  Validating  ████████████████████  100%\r\n"}
+,{"stream_name":"stdout","time":3830.600920796,"data":"\r\u001b[K  Committing  ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":3830.600925526,"data":"✓ Pushed checkpoint-140 to AbrarAlam/disasterm3-qwen25vl3b-l2/b3-exact-count/checkpoints\r\n"}
+,{"stream_name":"stdout","time":4746.576879427,"data":"\r 59%|█████████████████████▊               | 141/239 [1:16:43\u003c1:57:48, 72.13s/it]\r                                                                                \r{'loss': '0.6282', 'grad_norm': '0.08271', 'learning_rate': '7.775e-05', 'label_loss': '0.6296', 'epoch': '0.5923'}\r\n"}
+,{"stream_name":"stdout","time":5667.570071458,"data":"\r 59%|█████████████████████▊               | 141/239 [1:16:45\u003c1:57:48, 72.13s/it]\r 59%|█████████████████████▍              | 142/239 [1:32:04\u003c2:49:48, 105.03s/it]\r                                                                                \r{'loss': '0.6452', 'grad_norm': '0.09203', 'learning_rate': '7.642e-05', 'label_loss': '0.6133', 'epoch': '0.5965'}\r\n"}
+,{"stream_name":"stdout","time":6581.702425264,"data":"\r 59%|█████████████████████▍              | 142/239 [1:32:06\u003c2:49:48, 105.03s/it]\r 60%|█████████████████████▌              | 143/239 [1:47:18\u003c3:55:58, 147.48s/it]\r                                                                                \r{'loss': '0.6561', 'grad_norm': '0.0915', 'learning_rate': '7.51e-05', 'label_loss': '0.617', 'epoch': '0.6007'}\r\n"}
+,{"stream_name":"stdout","time":7503.880160637,"data":"\r 60%|█████████████████████▌              | 143/239 [1:47:20\u003c3:55:58, 147.48s/it]\r 60%|█████████████████████▋              | 144/239 [2:02:40\u003c5:19:02, 201.50s/it]\r                                                                                \r{'loss': '0.6023', 'grad_norm': '0.1025', 'learning_rate': '7.379e-05', 'label_loss': '0.6394', 'epoch': '0.6049'}\r\n"}
+,{"stream_name":"stdout","time":8425.432638619,"data":"\r 60%|█████████████████████▋              | 144/239 [2:02:42\u003c5:19:02, 201.50s/it]\r 61%|█████████████████████▊              | 145/239 [2:18:02\u003c6:57:52, 266.73s/it]\r                                                                                \r{'loss': '0.622', 'grad_norm': '0.08937', 'learning_rate': '7.248e-05', 'label_loss': '0.5791', 'epoch': '0.6091'}\r\n"}
+,{"stream_name":"stdout","time":9339.826806457,"data":"\r 61%|█████████████████████▊              | 145/239 [2:18:04\u003c6:57:52, 266.73s/it]\r 61%|█████████████████████▉              | 146/239 [2:33:16\u003c8:48:27, 340.94s/it]\r                                                                                \r{'loss': '0.6496', 'grad_norm': '0.09995', 'learning_rate': '7.117e-05', 'label_loss': '0.6311', 'epoch': '0.6133'}\r\n"}
+,{"stream_name":"stdout","time":10254.145381659,"data":"\r 61%|█████████████████████▉              | 146/239 [2:33:18\u003c8:48:27, 340.94s/it]\r 62%|█████████████████████▌             | 147/239 [2:48:31\u003c10:46:27, 421.60s/it]\r                                                                                \r{'loss': '0.653', 'grad_norm': '0.09733', 'learning_rate': '6.988e-05', 'label_loss': '0.6546', 'epoch': '0.6175'}\r\n"}
+,{"stream_name":"stdout","time":11171.20835417,"data":"\r 62%|█████████████████████▌             | 147/239 [2:48:33\u003c10:46:27, 421.60s/it]\r 62%|█████████████████████▋             | 148/239 [3:03:48\u003c12:45:09, 504.50s/it]\r                                                                                \r{'loss': '0.5932', 'grad_norm': '0.08909', 'learning_rate': '6.858e-05', 'label_loss': '0.6097', 'epoch': '0.6217'}\r\n"}
+,{"stream_name":"stdout","time":12077.438269339,"data":"\r 62%|█████████████████████▋             | 148/239 [3:03:50\u003c12:45:09, 504.50s/it]\r 62%|█████████████████████▊             | 149/239 [3:18:54\u003c14:33:00, 582.00s/it]\r                                                                                \r{'loss': '0.6469', 'grad_norm': '0.09434', 'learning_rate': '6.729e-05', 'label_loss': '0.6457', 'epoch': '0.6259'}\r\n"}
+,{"stream_name":"stdout","time":12990.055583908,"data":"\r 62%|█████████████████████▊             | 149/239 [3:18:56\u003c14:33:00, 582.00s/it]\r 63%|█████████████████████▉             | 150/239 [3:34:07\u003c16:09:15, 653.43s/it]\r                                                                                \r{'loss': '0.583', 'grad_norm': '0.08679', 'learning_rate': '6.601e-05', 'label_loss': '0.6038', 'epoch': '0.6301'}\r\n"}
+,{"stream_name":"stdout","time":12992.143076133,"data":"\r 63%|█████████████████████▉             | 150/239 [3:34:08\u003c16:09:15, 653.43s/it]Found 10 files to upload\r\n"}
+,{"stream_name":"stdout","time":12992.659357306,"data":"\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12992.659411226,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files\r\n"}
+,{"stream_name":"stdout","time":12992.659417353,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":12993.120005965,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12993.120057398,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files\r\n"}
+,{"stream_name":"stdout","time":12993.1200645,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":12993.631919714,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12993.631953305,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  52.8MB · 105MB/s\r\n"}
+,{"stream_name":"stdout","time":12993.631979629,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":12994.144169298,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12994.14422325,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  135MB · 123MB/s\r\n"}
+,{"stream_name":"stdout","time":12994.144230997,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":12994.654533762,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12994.654564419,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  226MB · 141MB/s\r\n"}
+,{"stream_name":"stdout","time":12994.654570124,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":12995.115499268,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12995.115535479,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  278MB · 130MB/s\r\n"}
+,{"stream_name":"stdout","time":12995.115563487,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":12995.627281631,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12995.627333079,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  392MB · 159MB/s\r\n"}
+,{"stream_name":"stdout","time":12995.627339964,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":12996.140471465,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12996.140501911,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  409MB · 121MB/s\r\n"}
+,{"stream_name":"stdout","time":12996.140525404,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":12996.657186881,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12996.657223851,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  469MB · 121MB/s\r\n"}
+,{"stream_name":"stdout","time":12996.657249891,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":12997.163393581,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12997.163431402,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  522MB · 116MB/s\r\n"}
+,{"stream_name":"stdout","time":12997.163438221,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":12997.62584474,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12997.625922014,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  551MB · 99.1MB/s\r\n"}
+,{"stream_name":"stdout","time":12997.625930298,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":12998.139402795,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12998.139435952,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  603MB · 101MB/s\r\n"}
+,{"stream_name":"stdout","time":12998.139441207,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":12998.6471225,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12998.647164555,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  706MB · 132MB/s\r\n"}
+,{"stream_name":"stdout","time":12998.647169842,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":12999.154952549,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12999.154981662,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  723MB · 102MB/s\r\n"}
+,{"stream_name":"stdout","time":12999.154986925,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":12999.662202368,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12999.662236618,"data":"\r\u001b[K  Uploading   ████████████████████  7 / 7 files  723MB · 71.7MB/s ✓\r\n"}
+,{"stream_name":"stdout","time":12999.662241791,"data":"\r\u001b[K  Validating  ████████████████████  100%\r\n"}
+,{"stream_name":"stdout","time":12999.662245661,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":12999.969755233,"data":"\u001b[4A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12999.969796157,"data":"\r\u001b[K  Uploading   ████████████████████  7 / 7 files  723MB · 71.7MB/s ✓\r\n"}
+,{"stream_name":"stdout","time":12999.969801503,"data":"\r\u001b[K  Validating  ████████████████████  100%\r\n"}
+,{"stream_name":"stdout","time":12999.969805137,"data":"\r\u001b[K  Committing  ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":12999.970155792,"data":"✓ Pushed checkpoint-150 to AbrarAlam/disasterm3-qwen25vl3b-l2/b3-exact-count/checkpoints\r\n"}
+,{"stream_name":"stdout","time":13896.129390657,"data":"\r 63%|██████████████████████             | 151/239 [3:49:13\u003c17:25:45, 713.02s/it]\r                                                                                \r{'loss': '0.593', 'grad_norm': '0.09328', 'learning_rate': '6.474e-05', 'label_loss': '0.6035', 'epoch': '0.6343'}\r\n"}
+,{"stream_name":"stdout","time":14823.42533453,"data":"\r 63%|██████████████████████             | 151/239 [3:49:15\u003c17:25:45, 713.02s/it]\r 64%|██████████████████████▎            | 152/239 [4:04:40\u003c18:32:02, 766.93s/it]\r                                                                                \r{'loss': '0.6126', 'grad_norm': '0.08473', 'learning_rate': '6.347e-05', 'label_loss': '0.5724', 'epoch': '0.6385'}\r\n"}
+,{"stream_name":"stdout","time":15744.517543989,"data":"\r 64%|██████████████████████▎            | 152/239 [4:04:42\u003c18:32:02, 766.93s/it]\r 64%|██████████████████████▍            | 153/239 [4:20:01\u003c19:17:54, 807.84s/it]\r                                                                                \r{'loss': '0.6017', 'grad_norm': '0.08998', 'learning_rate': '6.22e-05', 'label_loss': '0.5881', 'epoch': '0.6427'}\r\n"}
+,{"stream_name":"stdout","time":16668.655810285,"data":"\r 64%|██████████████████████▍            | 153/239 [4:20:03\u003c19:17:54, 807.84s/it]\r 64%|██████████████████████▌            | 154/239 [4:35:25\u003c19:49:38, 839.75s/it]\r                                                                                \r{'loss': '0.5385', 'grad_norm': '0.1021', 'learning_rate': '6.095e-05', 'label_loss': '0.5594', 'epoch': '0.6469'}\r\n"}
+,{"stream_name":"stdout","time":17577.490393704,"data":"\r 64%|██████████████████████▌            | 154/239 [4:35:27\u003c19:49:38, 839.75s/it]\r 65%|██████████████████████▋            | 155/239 [4:50:34\u003c20:02:53, 859.21s/it]\r                                                                                \r{'loss': '0.5805', 'grad_norm': '0.09333', 'learning_rate': '5.97e-05', 'label_loss': '0.5804', 'epoch': '0.6511'}\r\n"}
+,{"stream_name":"stdout","time":18500.186306434,"data":"\r 65%|██████████████████████▋            | 155/239 [4:50:36\u003c20:02:53, 859.21s/it]\r 65%|██████████████████████▊            | 156/239 [5:05:57\u003c20:13:46, 877.43s/it]\r                                                                                \r{'loss': '0.5995', 'grad_norm': '0.0884', 'learning_rate': '5.846e-05', 'label_loss': '0.6073', 'epoch': '0.6553'}\r\n"}
+,{"stream_name":"stdout","time":19415.347391359,"data":"\r 65%|██████████████████████▊            | 156/239 [5:05:59\u003c20:13:46, 877.43s/it]\r 66%|██████████████████████▉            | 157/239 [5:21:12\u003c20:14:08, 888.40s/it]\r                                                                                \r{'loss': '0.6318', 'grad_norm': '0.107', 'learning_rate': '5.723e-05', 'label_loss': '0.6522', 'epoch': '0.6595'}\r\n"}
+,{"stream_name":"stdout","time":20337.490733582,"data":"\r 66%|██████████████████████▉            | 157/239 [5:21:14\u003c20:14:08, 888.40s/it]\r 66%|███████████████████████▏           | 158/239 [5:36:34\u003c20:12:41, 898.29s/it]\r                                                                                \r{'loss': '0.6266', 'grad_norm': '0.08907', 'learning_rate': '5.6e-05', 'label_loss': '0.6762', 'epoch': '0.6637'}\r\n"}
+,{"stream_name":"stdout","time":21254.016444482,"data":"\r 66%|███████████████████████▏           | 158/239 [5:36:36\u003c20:12:41, 898.29s/it]\r 67%|███████████████████████▎           | 159/239 [5:51:51\u003c20:04:54, 903.68s/it]\r                                                                                \r{'loss': '0.606', 'grad_norm': '0.08357', 'learning_rate': '5.478e-05', 'label_loss': '0.6439', 'epoch': '0.6679'}\r\n"}
+,{"stream_name":"stdout","time":22162.68591618,"data":"\r 67%|███████████████████████▎           | 159/239 [5:51:52\u003c20:04:54, 903.68s/it]\r 67%|███████████████████████▍           | 160/239 [6:06:59\u003c19:51:47, 905.15s/it]\r                                                                                \r{'loss': '0.5841', 'grad_norm': '0.09585', 'learning_rate': '5.357e-05', 'label_loss': '0.5988', 'epoch': '0.6721'}\r\n"}
+,{"stream_name":"stdout","time":22164.721325169,"data":"\r 67%|███████████████████████▍           | 160/239 [6:07:01\u003c19:51:47, 905.15s/it]Found 10 files to upload\r\n"}
+,{"stream_name":"stdout","time":22165.238759151,"data":"\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22165.238793913,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files\r\n"}
+,{"stream_name":"stdout","time":22165.238799815,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":22165.747641986,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22165.747719186,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files\r\n"}
+,{"stream_name":"stdout","time":22165.747728897,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":22166.23053358,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22166.230602321,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  29.8MB · 59.4MB/s\r\n"}
+,{"stream_name":"stdout","time":22166.230608861,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":22166.741791221,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22166.741821642,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  134MB · 104MB/s\r\n"}
+,{"stream_name":"stdout","time":22166.741826861,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":22167.259128957,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22167.259160938,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  176MB · 97.9MB/s\r\n"}
+,{"stream_name":"stdout","time":22167.259166747,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":22167.718519724,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22167.718557267,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  268MB · 124MB/s\r\n"}
+,{"stream_name":"stdout","time":22167.718562815,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":22168.236898449,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22168.236957491,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  329MB · 123MB/s\r\n"}
+,{"stream_name":"stdout","time":22168.236963298,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":22168.751683953,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22168.751720566,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  402MB · 130MB/s\r\n"}
+,{"stream_name":"stdout","time":22168.751726009,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":22169.26230374,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22169.262333825,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  469MB · 131MB/s\r\n"}
+,{"stream_name":"stdout","time":22169.2623386,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":22169.727154015,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22169.727189855,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  518MB · 121MB/s\r\n"}
+,{"stream_name":"stdout","time":22169.727194838,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":22170.237776317,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22170.2378093,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  549MB · 103MB/s\r\n"}
+,{"stream_name":"stdout","time":22170.237814374,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":22170.745768586,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22170.74580603,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  604MB · 105MB/s\r\n"}
+,{"stream_name":"stdout","time":22170.745812084,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":22171.258414664,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22171.258452152,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  704MB · 134MB/s\r\n"}
+,{"stream_name":"stdout","time":22171.258457727,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":22171.726430385,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22171.726459332,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  723MB · 105MB/s\r\n"}
+,{"stream_name":"stdout","time":22171.726464698,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":22172.235411875,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22172.235445267,"data":"\r\u001b[K  Uploading   ████████████████████  7 / 7 files  723MB · 73.3MB/s ✓\r\n"}
+,{"stream_name":"stdout","time":22172.235451423,"data":"\r\u001b[K  Validating  ████████████████████  100%\r\n"}
+,{"stream_name":"stdout","time":22172.23545602,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":22172.74554443,"data":"\u001b[4A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22172.745579818,"data":"\r\u001b[K  Uploading   ████████████████████  7 / 7 files  723MB · 51.3MB/s ✓\r\n"}
+,{"stream_name":"stdout","time":22172.745586292,"data":"\r\u001b[K  Validating  ████████████████████  100%\r\n"}
+,{"stream_name":"stdout","time":22172.745591883,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":22172.798870707,"data":"\u001b[4A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22172.798905419,"data":"\r\u001b[K  Uploading   ████████████████████  7 / 7 files  723MB · 51.3MB/s ✓\r\n"}
+,{"stream_name":"stdout","time":22172.798912489,"data":"\r\u001b[K  Validating  ████████████████████  100%\r\n"}
+,{"stream_name":"stdout","time":22172.798931957,"data":"\r\u001b[K  Committing  ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":22172.798938021,"data":"✓ Pushed checkpoint-160 to AbrarAlam/disasterm3-qwen25vl3b-l2/b3-exact-count/checkpoints\r\n"}
+,{"stream_name":"stdout","time":23079.721833871,"data":"\r 67%|███████████████████████▌           | 161/239 [6:22:16\u003c19:41:18, 908.70s/it]\r                                                                                \r{'loss': '0.6485', 'grad_norm': '0.09257', 'learning_rate': '5.237e-05', 'label_loss': '0.6707', 'epoch': '0.6763'}\r\n"}
+,{"stream_name":"stdout","time":23987.637144712,"data":"\r 67%|███████████████████████▌           | 161/239 [6:22:18\u003c19:41:18, 908.70s/it]\r 68%|███████████████████████▋           | 162/239 [6:37:24\u003c19:25:42, 908.35s/it]\r                                                                                \r{'loss': '0.6254', 'grad_norm': '0.09332', 'learning_rate': '5.118e-05', 'label_loss': '0.5786', 'epoch': '0.6805'}\r\n"}
+,{"stream_name":"stdout","time":24905.898504852,"data":"\r 68%|███████████████████████▋           | 162/239 [6:37:26\u003c19:25:42, 908.35s/it]\r 68%|███████████████████████▊           | 163/239 [6:52:42\u003c19:14:28, 911.43s/it]\r                                                                                \r{'loss': '0.5959', 'grad_norm': '0.08702', 'learning_rate': '5e-05', 'label_loss': '0.5859', 'epoch': '0.6847'}\r\n"}
+,{"stream_name":"stdout","time":25823.2324188,"data":"\r 68%|███████████████████████▊           | 163/239 [6:52:44\u003c19:14:28, 911.43s/it]\r 69%|████████████████████████           | 164/239 [7:08:00\u003c19:01:28, 913.18s/it]\r                                                                                \r{'loss': '0.6196', 'grad_norm': '0.1055', 'learning_rate': '4.883e-05', 'label_loss': '0.5659', 'epoch': '0.6889'}\r\n"}
+,{"stream_name":"stdout","time":26742.571448509,"data":"\r 69%|████████████████████████           | 164/239 [7:08:02\u003c19:01:28, 913.18s/it]\r 69%|████████████████████████▏          | 165/239 [7:23:19\u003c18:48:32, 915.04s/it]\r                                                                                \r{'loss': '0.6193', 'grad_norm': '0.09937', 'learning_rate': '4.766e-05', 'label_loss': '0.6415', 'epoch': '0.6931'}\r\n"}
+,{"stream_name":"stdout","time":27650.612892239,"data":"\r 69%|████████████████████████▏          | 165/239 [7:23:21\u003c18:48:32, 915.04s/it]\r 69%|████████████████████████▎          | 166/239 [7:38:27\u003c18:30:45, 912.95s/it]\r                                                                                \r{'loss': '0.6223', 'grad_norm': '0.09133', 'learning_rate': '4.651e-05', 'label_loss': '0.6544', 'epoch': '0.6973'}\r\n"}
+,{"stream_name":"stdout","time":28567.316381083,"data":"\r 69%|████████████████████████▎          | 166/239 [7:38:29\u003c18:30:45, 912.95s/it]\r 70%|████████████████████████▍          | 167/239 [7:53:44\u003c18:16:52, 914.06s/it]\r                                                                                \r{'loss': '0.6274', 'grad_norm': '0.08758', 'learning_rate': '4.537e-05', 'label_loss': '0.5976', 'epoch': '0.7015'}\r\n"}
+,{"stream_name":"stdout","time":29482.74549758,"data":"\r 70%|████████████████████████▍          | 167/239 [7:53:46\u003c18:16:52, 914.06s/it]\r 70%|████████████████████████▌          | 168/239 [8:08:59\u003c18:02:07, 914.47s/it]\r                                                                                \r{'loss': '0.5536', 'grad_norm': '0.1053', 'learning_rate': '4.423e-05', 'label_loss': '0.5472', 'epoch': '0.7057'}\r\n"}
+,{"stream_name":"stdout","time":30415.917751336,"data":"\r 70%|████████████████████████▌          | 168/239 [8:09:01\u003c18:02:07, 914.47s/it]\r 71%|████████████████████████▋          | 169/239 [8:24:32\u003c17:53:26, 920.09s/it]\r                                                                                \r{'loss': '0.6441', 'grad_norm': '0.1063', 'learning_rate': '4.311e-05', 'label_loss': '0.6083', 'epoch': '0.7099'}\r\n"}
+,{"stream_name":"stdout","time":31335.479025955,"data":"\r 71%|████████████████████████▋          | 169/239 [8:24:34\u003c17:53:26, 920.09s/it]\r 71%|████████████████████████▉          | 170/239 [8:39:52\u003c17:37:54, 919.92s/it]\r                                                                                \r{'loss': '0.6235', 'grad_norm': '0.0951', 'learning_rate': '4.199e-05', 'label_loss': '0.5674', 'epoch': '0.7141'}\r\n"}
+,{"stream_name":"stdout","time":31337.615085037,"data":"\r 71%|████████████████████████▉          | 170/239 [8:39:54\u003c17:37:54, 919.92s/it]Found 10 files to upload\r\n"}
+,{"stream_name":"stdout","time":31338.135895575,"data":"\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31338.135933715,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files\r\n"}
+,{"stream_name":"stdout","time":31338.135939655,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":31338.597204754,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31338.597237893,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files\r\n"}
+,{"stream_name":"stdout","time":31338.597244377,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":31339.114681837,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31339.114739874,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  3.76MB · 7.51MB/s\r\n"}
+,{"stream_name":"stdout","time":31339.114747056,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":31339.634339436,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31339.634395644,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  131MB · 81.7MB/s\r\n"}
+,{"stream_name":"stdout","time":31339.634405582,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":31340.097304693,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31340.097346915,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  178MB · 85.4MB/s\r\n"}
+,{"stream_name":"stdout","time":31340.097367221,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":31340.61675749,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31340.616817622,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  268MB · 114MB/s\r\n"}
+,{"stream_name":"stdout","time":31340.616823281,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":31341.130123978,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31341.130199691,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  312MB · 106MB/s\r\n"}
+,{"stream_name":"stdout","time":31341.130206691,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":31341.599296612,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31341.599338792,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  402MB · 128MB/s\r\n"}
+,{"stream_name":"stdout","time":31341.599344544,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":31342.118979369,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31342.119035208,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  428MB · 105MB/s\r\n"}
+,{"stream_name":"stdout","time":31342.119041531,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":31342.630066506,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31342.630096098,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  469MB · 98.4MB/s\r\n"}
+,{"stream_name":"stdout","time":31342.6301015,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":31343.147162604,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31343.147214449,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  537MB · 109MB/s\r\n"}
+,{"stream_name":"stdout","time":31343.147220328,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":31343.607795379,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31343.607828506,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  587MB · 106MB/s\r\n"}
+,{"stream_name":"stdout","time":31343.60783357,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":31344.120403465,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31344.12045854,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  608MB · 87.1MB/s\r\n"}
+,{"stream_name":"stdout","time":31344.120465151,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":31344.632414942,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31344.63244869,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  723MB · 130MB/s\r\n"}
+,{"stream_name":"stdout","time":31344.632454015,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":31345.139744044,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31345.139771223,"data":"\r\u001b[K  Uploading   █████████████████░░░  6 / 7 files  723MB · 90.9MB/s\r\n"}
+,{"stream_name":"stdout","time":31345.139775924,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":31345.647360937,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31345.647395003,"data":"\r\u001b[K  Uploading   ████████████████████  7 / 7 files  723MB · 63.7MB/s ✓\r\n"}
+,{"stream_name":"stdout","time":31345.647400675,"data":"\r\u001b[K  Validating  ████████████████████  100%\r\n"}
+,{"stream_name":"stdout","time":31345.647405383,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":31346.004979692,"data":"\u001b[4A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31346.005043973,"data":"\r\u001b[K  Uploading   ████████████████████  7 / 7 files  723MB · 63.7MB/s ✓\r\n"}
+,{"stream_name":"stdout","time":31346.005051195,"data":"\r\u001b[K  Validating  ████████████████████  100%\r\n"}
+,{"stream_name":"stdout","time":31346.005054816,"data":"\r\u001b[K  Committing  ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":31346.005058454,"data":"✓ Pushed checkpoint-170 to AbrarAlam/disasterm3-qwen25vl3b-l2/b3-exact-count/checkpoints\r\n"}
+,{"stream_name":"stdout","time":32262.508132063,"data":"\r 72%|█████████████████████████          | 171/239 [8:55:19\u003c17:24:59, 922.06s/it]\r                                                                                \r{'loss': '0.618', 'grad_norm': '0.08812', 'learning_rate': '4.089e-05', 'label_loss': '0.6212', 'epoch': '0.7183'}\r\n"}
+,{"stream_name":"stdout","time":33184.452206569,"data":"\r 72%|█████████████████████████          | 171/239 [8:55:21\u003c17:24:59, 922.06s/it]\r 72%|█████████████████████████▏         | 172/239 [9:10:41\u003c17:09:36, 922.03s/it]\r                                                                                \r{'loss': '0.5883', 'grad_norm': '0.1076', 'learning_rate': '3.98e-05', 'label_loss': '0.599', 'epoch': '0.7225'}\r\n"}
+,{"stream_name":"stdout","time":34099.402987919,"data":"\r 72%|█████████████████████████▏         | 172/239 [9:10:43\u003c17:09:36, 922.03s/it]\r 72%|█████████████████████████▎         | 173/239 [9:25:56\u003c16:51:53, 919.91s/it]\r                                                                                \r{'loss': '0.5632', 'grad_norm': '0.08588', 'learning_rate': '3.872e-05', 'label_loss': '0.5653', 'epoch': '0.7267'}\r\n"}
+,{"stream_name":"stdout","time":35011.710725009,"data":"\r 72%|█████████████████████████▎         | 173/239 [9:25:58\u003c16:51:53, 919.91s/it]\r 73%|█████████████████████████▍         | 174/239 [9:41:08\u003c16:34:04, 917.61s/it]\r                                                                                \r{'loss': '0.6015', 'grad_norm': '0.103', 'learning_rate': '3.765e-05', 'label_loss': '0.5712', 'epoch': '0.7309'}\r\n"}
+,{"stream_name":"stdout","time":35921.350689011,"data":"\r 73%|█████████████████████████▍         | 174/239 [9:41:10\u003c16:34:04, 917.61s/it]\r 73%|█████████████████████████▋         | 175/239 [9:56:18\u003c16:16:14, 915.23s/it]\r                                                                                \r{'loss': '0.6107', 'grad_norm': '0.09227', 'learning_rate': '3.659e-05', 'label_loss': '0.6004', 'epoch': '0.7351'}\r\n"}
+,{"stream_name":"stdout","time":36836.656865066,"data":"\r 73%|█████████████████████████▋         | 175/239 [9:56:20\u003c16:16:14, 915.23s/it]\r 74%|█████████████████████████         | 176/239 [10:11:33\u003c16:01:00, 915.25s/it]\r                                                                                \r{'loss': '0.5595', 'grad_norm': '0.08884', 'learning_rate': '3.555e-05', 'label_loss': '0.5727', 'epoch': '0.7393'}\r\n"}
+,{"stream_name":"stdout","time":37762.372361203,"data":"\r 74%|█████████████████████████         | 176/239 [10:11:35\u003c16:01:00, 915.25s/it]\r 74%|█████████████████████████▏        | 177/239 [10:26:58\u003c15:48:52, 918.27s/it]\r                                                                                \r{'loss': '0.6438', 'grad_norm': '0.08189', 'learning_rate': '3.451e-05', 'label_loss': '0.5849', 'epoch': '0.7435'}\r\n"}
+,{"stream_name":"stdout","time":38671.778078625,"data":"\r 74%|█████████████████████████▏        | 177/239 [10:27:01\u003c15:48:52, 918.27s/it]Time limit after step 178: saving, pushing and stopping\r\n"}
+,{"stream_name":"stdout","time":38673.729515727,"data":"\r 74%|█████████████████████████▎        | 178/239 [10:42:10\u003c15:31:34, 916.31s/it]\r                                                                                \r{'loss': '0.5683', 'grad_norm': '0.09471', 'learning_rate': '3.349e-05', 'label_loss': '0.571', 'epoch': '0.7477'}\r\n"}
+,{"stream_name":"stdout","time":38675.450333744,"data":"\r 74%|█████████████████████████▎        | 178/239 [10:42:12\u003c15:31:34, 916.31s/it]Found 10 files to upload\r\n"}
+,{"stream_name":"stdout","time":38675.962248791,"data":"\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":38675.962310477,"data":"\r\u001b[K  Uploading   ██░░░░░░░░░░░░░░░░░░  1 / 7 files\r\n"}
+,{"stream_name":"stdout","time":38675.962316568,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":38676.473562388,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":38676.473598039,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files\r\n"}
+,{"stream_name":"stdout","time":38676.473603745,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":38676.936730646,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":38676.936782282,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  49.8MB · 99.4MB/s\r\n"}
+,{"stream_name":"stdout","time":38676.936789011,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":38677.452421054,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":38677.452458418,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  143MB · 126MB/s\r\n"}
+,{"stream_name":"stdout","time":38677.452464367,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":38677.97089233,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":38677.970927784,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  229MB · 139MB/s\r\n"}
+,{"stream_name":"stdout","time":38677.970936708,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":38678.481305891,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":38678.481341154,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  335MB · 161MB/s\r\n"}
+,{"stream_name":"stdout","time":38678.481346247,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":38678.93839098,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":38678.938427792,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  402MB · 153MB/s\r\n"}
+,{"stream_name":"stdout","time":38678.938433804,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":38679.44882223,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":38679.448903735,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  469MB · 147MB/s\r\n"}
+,{"stream_name":"stdout","time":38679.448914753,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":38679.956529242,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":38679.95656284,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  529MB · 139MB/s\r\n"}
+,{"stream_name":"stdout","time":38679.956579915,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":38680.462452986,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":38680.462501067,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  576MB · 125MB/s\r\n"}
+,{"stream_name":"stdout","time":38680.462506992,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":38680.971676904,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":38680.971714163,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  629MB · 119MB/s\r\n"}
+,{"stream_name":"stdout","time":38680.971719441,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":38681.478094656,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":38681.478128527,"data":"\r\u001b[K  Uploading   █████░░░░░░░░░░░░░░░  2 / 7 files  723MB · 140MB/s\r\n"}
+,{"stream_name":"stdout","time":38681.478134056,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":38681.935077652,"data":"\u001b[3A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":38681.935107505,"data":"\r\u001b[K  Uploading   ████████████████████  7 / 7 files  723MB · 98.0MB/s ✓\r\n"}
+,{"stream_name":"stdout","time":38681.935113417,"data":"\r\u001b[K  Validating  ░░░░░░░░░░░░░░░░░░░░  0%\r\n"}
+,{"stream_name":"stdout","time":38681.93511804,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":38682.442200991,"data":"\u001b[4A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":38682.442228295,"data":"\r\u001b[K  Uploading   ████████████████████  7 / 7 files  723MB · 68.6MB/s ✓\r\n"}
+,{"stream_name":"stdout","time":38682.442233677,"data":"\r\u001b[K  Validating  ████████████████████  100%\r\n"}
+,{"stream_name":"stdout","time":38682.442237566,"data":"\r\u001b[K  Committing  ░░░░░░░░░░░░░░░░░░░░  0 / 10\r\n"}
+,{"stream_name":"stdout","time":38682.544340693,"data":"\u001b[4A\r\u001b[K  Preparing   ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":38682.544362859,"data":"\r\u001b[K  Uploading   ████████████████████  7 / 7 files  723MB · 68.6MB/s ✓\r\n"}
+,{"stream_name":"stdout","time":38682.544367669,"data":"\r\u001b[K  Validating  ████████████████████  100%\r\n"}
+,{"stream_name":"stdout","time":38682.544371444,"data":"\r\u001b[K  Committing  ████████████████████  10 / 10 ✓\r\n"}
+,{"stream_name":"stdout","time":38682.544375022,"data":"✓ Pushed checkpoint-178 to AbrarAlam/disasterm3-qwen25vl3b-l2/b3-exact-count/checkpoints\r\n"}
+,{"stream_name":"stdout","time":38682.696138418,"data":"\r                                                                                \r{'train_runtime': '3.854e+04', 'train_samples_per_second': '0.278', 'train_steps_per_second': '0.001', 'train_loss': '0.6101', 'epoch': '0.7477'}\r\n"}
+,{"stream_name":"stdout","time":38682.696170959,"data":"\r 74%|█████████████████████████▎        | 178/239 [10:42:21\u003c15:31:34, 916.31s/it][process 1] peak GPU memory 5.9 GB\r\n"}
+,{"stream_name":"stdout","time":38682.69617773,"data":"\r 74%|██████████████████████████         | 178/239 [10:42:21\u003c3:40:08, 216.53s/it]\r\n"}
+,{"stream_name":"stdout","time":38682.696181728,"data":"[process 0] peak GPU memory 5.9 GB\r\n"}
+,{"stream_name":"stdout","time":38682.696185068,"data":"✓ Step 178 of 239; 3.56 s per example on the last step\r\n"}
+,{"stream_name":"stdout","time":38683.864601722,"data":"[rank0]:[W1212 10:50:25.881295985 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())\r\n"}
+,{"stream_name":"stdout","time":38693.17337331,"data":"- Steps: 178 of 239 (not complete: run the notebook again to continue)\n"}
+,{"stream_name":"stdout","time":38693.173404866,"data":"- Examples: 60,941 (full run: 60,941, {'train': 53032, 'options': 806, 'exact_count': 7103}); by task {'Disaster Bearing Bodies Recognition': 7381, 'Building Damage Counting': 14332, 'Road Damage Counting': 7227, 'disaster caption': 7381, 'Disaster Type Recognition': 1543, 'disaster restoration advice': 7380, 'Disaster Scene Recognition': 6742, 'relational reasoning': 1852, 'Building Damage Counting (no options)': 7103}\n"}
+,{"stream_name":"stdout","time":38693.173411904,"data":"- The new 7B's answers used: 1,079\n"}
+,{"stream_name":"stdout","time":38693.173416154,"data":"- Longest example: 1,852 tokens; peak GPU memory, process 0: 5.91 GB\n"}
+,{"stream_name":"stdout","time":38693.173424411,"data":"- Losses: [1.667, 1.648, 1.685, 1.599, 1.577, 1.461, 1.405, 1.393, 1.393, 1.32, 1.185, 1.176, 1.133, 1.095, 1.077, 1.05, 1.035, 1.037, 0.963, 0.938, 0.881, 0.918, 0.844, 0.916, 0.882, 0.829, 0.811, 0.832, 0.8, 0.814, 0.805, 0.77, 0.806, 0.769, 0.744, 0.766, 0.79, 0.735, 0.691, 0.724, 0.721, 0.758, 0.729, 0.658, 0.713, 0.648, 0.66, 0.68, 0.683, 0.722, 0.679, 0.643, 0.682, 0.621, 0.639, 0.68, 0.699, 0.672, 0.652, 0.697, 0.624, 0.641, 0.674, 0.739, 0.707, 0.697, 0.688, 0.603, 0.659, 0.611, 0.621, 0.684, 0.676, 0.676, 0.696, 0.661, 0.705, 0.641, 0.615, 0.609, 0.651, 0.673, 0.601, 0.724, 0.584, 0.679, 0.604, 0.635, 0.614, 0.644, 0.644, 0.597, 0.673, 0.613, 0.653, 0.635, 0.617, 0.629, 0.663, 0.63, 0.618, 0.655, 0.677, 0.65, 0.58, 0.593, 0.693, 0.615, 0.644, 0.589, 0.661, 0.62, 0.576, 0.657, 0.593, 0.631, 0.629, 0.65, 0.649, 0.572, 0.658, 0.569, 0.621, 0.616, 0.614, 0.592, 0.599, 0.588, 0.668, 0.647, 0.609, 0.641, 0.613, 0.606, 0.621, 0.649, 0.624, 0.595, 0.603, 0.617, 0.628, 0.645, 0.656, 0.602, 0.622, 0.65, 0.653, 0.593, 0.647, 0.583, 0.593, 0.613, 0.602, 0.538, 0.581, 0.599, 0.632, 0.627, 0.606, 0.584, 0.649, 0.625, 0.596, 0.62, 0.619, 0.622, 0.627, 0.554, 0.644, 0.624, 0.618, 0.588, 0.563, 0.601, 0.611, 0.559, 0.644, 0.568]\n"}
+,{"stream_name":"stdout","time":38693.173445152,"data":"- Last step: 3.56 s per example on both GPUs; projected for all 60,941 examples: 60.3 h\n"}
+,{"stream_name":"stdout","time":38693.17345,"data":"- Versions: {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'peft': '0.22.0', 'accelerate': '1.15.0'}\n"}
+,{"stream_name":"stdout","time":38693.173455137,"data":"\n"}
+,{"stream_name":"stdout","time":38693.17346075,"data":"✓ Wrote README.md and loss_curve.png to /kaggle/working/B3-train-exact-counts\n"}
+,{"stream_name":"stderr","time":38696.850036774,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":38696.850092836,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":38697.086590281,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":38697.086613301,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":38698.103256912,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":38698.227103941,"data":"[NbConvertApp] Writing 192563 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":38700.72279269,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":38701.587452046,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":38701.587487829,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":38701.587800287,"data":"[NbConvertApp] Writing 561188 bytes to __results__.html\n"}
+]

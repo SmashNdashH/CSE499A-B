@@ -1,0 +1,40 @@
+{
+ "smoke_test": true,
+ "part1_accuracy": {
+  "six_task_mean_%": {
+   "b6-two-skill": 35.71,
+   "c": 33.34
+  },
+  "stored_3b_c_%": 43.74,
+  "pooled_correct": {
+   "b6-two-skill": 15,
+   "c": 14
+  },
+  "questions": 42,
+  "only_b6_right": 2,
+  "only_c_right": 1,
+  "mcnemar_p": 1.0,
+  "passes": true,
+  "mean_answer_words": {
+   "b6-two-skill": 1.55,
+   "c": 1.5
+  },
+  "answers_over_5_words": {
+   "b6-two-skill": 0,
+   "c": 0
+  }
+ },
+ "part2_explanations": {
+  "explanations": 5,
+  "image_missing": 0,
+  "fact_check_passed": 3,
+  "by_task": {
+   "Building Damage Counting": "0 of 1",
+   "Disaster Bearing Bodies Recognition": "0 of 1",
+   "Disaster Scene Recognition": "1 of 1",
+   "Disaster Type Recognition": "1 of 1",
+   "relational reasoning": "1 of 1"
+  },
+  "teacher_7b_pass_rate_%": 86.2
+ }
+}

@@ -91,21 +91,33 @@ def key(name):
     \"\"\"'hurricane-harvey_00000472_post_disaster.png' / 'hurricane_harvey_00000472.png' -> 'hurricane_harvey_00000472'.\"\"\"
     return re.sub(r"(_post_disaster)?\\.png$", "", Path(name).name).replace("-", "_")
 
-class Outlines:
-    \"\"\"The PC's footprint outline maps (16-bit PNG, 0 = nothing, 1..N = one footprint each), read from a zip.\"\"\"
-    def __init__(self, path):
-        self.zf = zipfile.ZipFile(path)
-        self.names = {{key(n): n for n in self.zf.namelist() if n.endswith(".png")}}
+class PngSet:
+    \"\"\"PNGs uploaded as <name>.zip: Kaggle keeps the zip, or unpacks it into a folder <name>/ (as step 9 found).\"\"\"
+    def __init__(self, name, keyed=True):
+        zips = sorted(glob.glob(f"/kaggle/input/**/{{name}}.zip", recursive=True))
+        if zips:
+            self.zf = zipfile.ZipFile(zips[0])
+            files = [n for n in self.zf.namelist() if n.endswith(".png")]
+        else:
+            self.zf = None
+            files = sorted(glob.glob(f"/kaggle/input/**/{{name}}/**/*.png", recursive=True))
+        assert files, f"No {{name}} (zip or folder) under /kaggle/input: attach abrarmohammedtanzim/d8b-footprint-outlines"
+        self.names = {{(key(f) if keyed else Path(f).name): f for f in files}}
     def __contains__(self, k):
         return k in self.names
+    def raw(self, k):
+        return self.zf.read(self.names[k]) if self.zf else Path(self.names[k]).read_bytes()
+
+class Outlines(PngSet):
+    \"\"\"The PC's footprint outline maps (16-bit PNG, 0 = nothing, 1..N = one footprint each).\"\"\"
     def read(self, k, shape):
-        m = cv2.imdecode(np.frombuffer(self.zf.read(self.names[k]), np.uint8), cv2.IMREAD_UNCHANGED).astype(np.int32)
+        m = cv2.imdecode(np.frombuffer(self.raw(k), np.uint8), cv2.IMREAD_UNCHANGED).astype(np.int32)
         return m if m.shape == shape else cv2.resize(m, (shape[1], shape[0]), interpolation=cv2.INTER_NEAREST)
 
 import cv2
-FP = {{s: Outlines(found_file(f"d8b_instances_{{s}}.zip", "attach abrarmohammedtanzim/d8b-footprint-outlines")) for s in ("train", "val", "test")}}
+FP = {{s: Outlines(f"d8b_instances_{{s}}") for s in ("train", "val", "test")}}
 TEST_PAIRS_CSV = found_file("test_pairs.csv", "attach abrarmohammedtanzim/d8b-footprint-outlines")
-TEST_MASKS = zipfile.ZipFile(found_file("test_masks_4class.zip", "attach abrarmohammedtanzim/d8b-footprint-outlines"))
+TEST_MASKS = PngSet("test_masks_4class", keyed=False)          # E7's 4-class test masks, by the pair's after-photo name
 LEAKED = {{key(n) for n in __import__("pandas").read_csv(found_file("leaked_pairs_40.csv", "attach abrarmohammedtanzim/d8b-footprint-outlines")).iloc[:, 0]}}
 R9_CKPT = found_file("R9/final_model.pth", "attach abrarmohammedtanzim/disasterm3-r11-r9-checkpoints")
 BENCH_INDEX = {{}}
@@ -460,7 +472,7 @@ if PASSES and not SMOKE_TEST:
     cm_t_fp, cm_t_r9, rows = np.zeros((4, 4)), np.zeros((4, 4)), []
     for r in tqdm(list(tp.itertuples()), desc="Test"):
         post = cv2.imread(BENCH_INDEX[r.after_image])
-        gt = cv2.imdecode(np.frombuffer(TEST_MASKS.read(r.after_image), np.uint8), cv2.IMREAD_GRAYSCALE)
+        gt = cv2.imdecode(np.frombuffer(TEST_MASKS.raw(r.after_image), np.uint8), cv2.IMREAD_GRAYSCALE) if r.after_image in TEST_MASKS else None
         if post is None or gt is None:
             continue
         post = cv2.cvtColor(post, cv2.COLOR_BGR2RGB)

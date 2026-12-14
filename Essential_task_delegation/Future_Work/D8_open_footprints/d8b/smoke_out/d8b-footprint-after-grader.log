@@ -1,0 +1,62 @@
+[{"stream_name":"stderr","time":6.20666103,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.206708908,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.02397213,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.024011779,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.024016213,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.02402017,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.580098567,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.580128608,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.580133391,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.580136844,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.851480074,"data":"⏳ Installing pinned versions:\n"}
+,{"stream_name":"stdout","time":8.851511869,"data":"   segmentation-models-pytorch: not installed → 0.3.4\n"}
+,{"stream_name":"stdout","time":20.787385615,"data":"✓ Dependencies installed (background run) — continuing without restart.\n"}
+,{"stream_name":"stdout","time":24.330438931,"data":"  torch 2.11.0+cu130, python 3.13.16\n"}
+,{"stream_name":"stdout","time":71.015128194,"data":"✓ D8 (b)  [SMOKE TEST]: outlines train 4,566, val 375, test 978; R9 /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-r11-r9-checkpoints/R9/final_model.pth; Tesla T4\n"}
+,{"stream_name":"stdout","time":72.979862151,"data":"Loaded 92,968 entries from manifest\n"}
+,{"stream_name":"stdout","time":72.979897964,"data":"Building Damage Assessment entries: 14,531\n"}
+,{"stream_name":"stdout","time":266.325642,"data":"Unique images with at least one mask: 6,443\n"}
+,{"stream_name":"stdout","time":1086.620432526,"data":"\n"}
+,{"stream_name":"stdout","time":1086.620497729,"data":"✓ Built 6,443 valid (image, mask) pairs\n"}
+,{"stream_name":"stdout","time":1086.62050512,"data":"  Skipped (image not found): 0\n"}
+,{"stream_name":"stdout","time":1086.620510249,"data":"  Before-image not found: 0 (must be 0 for R11)\n"}
+,{"stream_name":"stdout","time":1086.620514647,"data":"\n"}
+,{"stream_name":"stdout","time":1086.620518647,"data":"  Sample: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":1086.620523064,"data":"  Before: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_pre_0.png\n"}
+,{"stream_name":"stdout","time":1086.620527348,"data":"  Mask saved at: /tmp/combined_masks/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":1088.231976643,"data":"✓ Grader training tiles 20, held out 4; clean validation pairs 8 (R9's self-check), of them with outlines 8. Expected about 4,100 + 450 tiles, 605 and 375.\n"}
+,{"stream_name":"stdout","time":1090.753074546,"data":"✓ 255 training outlines and 115 held-out ones in 0.0 min\n"}
+,{"stream_name":"stdout","time":1090.753126901,"data":"  training (capped): Intact 91, Damaged 109, Destroyed 23, None 32\n"}
+,{"stream_name":"stdout","time":1090.753134146,"data":"  held out (all):    Intact 87, Damaged 3, Destroyed 9, None 16\n"}
+,{"stream_name":"stdout","time":1137.333182914,"data":"Downloading: \"https://download.pytorch.org/models/resnet50-11ad3fa6.pth\" to /root/.cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth\n"}
+,{"stream_name":"stderr","time":1137.334467515,"data":"\r  0%|          | 0.00/97.8M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":1137.431325402,"data":"\r  0%|          | 0.00/97.8M [00:00\u003c?, ?B/s]\r 24%|██▍       | 23.5M/97.8M [00:00\u003c00:00, 246MB/s]\n"}
+,{"stream_name":"stderr","time":1137.531763847,"data":"\r 24%|██▍       | 23.5M/97.8M [00:00\u003c00:00, 246MB/s]\r 49%|████▉     | 48.0M/97.8M [00:00\u003c00:00, 252MB/s]\n"}
+,{"stream_name":"stderr","time":1137.634381708,"data":"\r 49%|████▉     | 48.0M/97.8M [00:00\u003c00:00, 252MB/s]\r 74%|███████▍  | 72.1M/97.8M [00:00\u003c00:00, 249MB/s]\n"}
+,{"stream_name":"stderr","time":1137.734454174,"data":"\r 74%|███████▍  | 72.1M/97.8M [00:00\u003c00:00, 249MB/s]\r 99%|█████████▉| 96.6M/97.8M [00:00\u003c00:00, 252MB/s]\n"}
+,{"stream_name":"stderr","time":1137.740081737,"data":"\r 99%|█████████▉| 96.6M/97.8M [00:00\u003c00:00, 252MB/s]\r100%|██████████| 97.8M/97.8M [00:00\u003c00:00, 250MB/s]\n"}
+,{"stream_name":"stderr","time":1137.834847766,"data":"\r100%|██████████| 97.8M/97.8M [00:00\u003c00:00, 250MB/s]\n"}
+,{"stream_name":"stderr","time":1137.834882836,"data":"\n"}
+,{"stream_name":"stderr","time":1137.83488794,"data":"\n"}
+,{"stream_name":"stderr","time":1143.401660048,"data":"/tmp/ipykernel_24/1533262287.py:49: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stderr","time":1143.401697667,"data":"  out.append(torch.log_softmax(model(to_inputs(torch.from_numpy(np.ascontiguousarray(crops[i:i + 512])))).float(), 1).cpu())\n"}
+,{"stream_name":"stderr","time":1143.401703541,"data":"\n"}
+,{"stream_name":"stderr","time":1143.40170859,"data":"/tmp/ipykernel_24/1533262287.py:49: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stderr","time":1143.401714485,"data":"  out.append(torch.log_softmax(model(to_inputs(torch.from_numpy(np.ascontiguousarray(crops[i:i + 512])))).float(), 1).cpu())\n"}
+,{"stream_name":"stdout","time":1143.476501215,"data":"Seed 42 | ep  1/2 | loss 1.2843 | held-out mean grade IoU 0.3942 | 0.1 min\n"}
+,{"stream_name":"stdout","time":1144.254178046,"data":"Seed 42 | ep  2/2 | loss 1.0607 | held-out mean grade IoU 0.3713 | 0.1 min\n"}
+,{"stream_name":"stdout","time":1144.25421075,"data":"✓ Seed 42: kept epoch 1 (held-out mean grade IoU 0.3942), biases {'Intact': 0.0, 'Damaged': 0.25, 'Destroyed': -0.25, 'None': -4.0}\n"}
+,{"stream_name":"stdout","time":1154.263248405,"data":"R9 with TTA, 8 clean pairs: mIoU 0.5546, destroyed 0.1227 (published (0.5402, 0.2874)); 0.1 min\n"}
+,{"stream_name":"stdout","time":1154.263286891,"data":"On the 3 pairs with outlines: footprint map mIoU 0.2878, destroyed 0.0000, building 0.6154; R9 mIoU 0.5205, destroyed 0.0000, building 0.6260; footprints' finding alone, building IoU 0.6154\n"}
+,{"stream_name":"stdout","time":1154.263304975,"data":"FAILS: destroyed +0.0000 (needs \u003e +0.013), mIoU -0.2327 (at most -0.005)\n"}
+,{"stream_name":"stdout","time":1154.285677871,"data":"Validation did not pass (or smoke test): the test pairs are not used.\n"}
+,{"stream_name":"stdout","time":1154.302417517,"data":"✓ Wrote /kaggle/working/d8b\n"}
+,{"stream_name":"stderr","time":1159.818329863,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1159.818367384,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1159.954254262,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1159.954286391,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1160.699959661,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1160.788116124,"data":"[NbConvertApp] Writing 109872 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1163.37601146,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1164.047671445,"data":"[NbConvertApp] Writing 529205 bytes to __results__.html\n"}
+]

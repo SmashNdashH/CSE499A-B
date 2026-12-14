@@ -23,6 +23,59 @@ Future-work items B5, B6 (roadmap L2b), and B7 (roadmap H2c) of [Future_Work_Imp
 - **Account & compute:** `acc5` (`torshaalam`, **28.19 GPU h remaining**); ~3 to 5 GPU h on 2 x T4 (`SMOKE_TEST = True` on both notebooks first).
   - *Note on `acc5` attachments:* attach `l2-step1-new-teacher`, `l2-step1c-options-rerun`, and `l2-hf-write-token` (or `HF_TOKEN` secret) before pushing `b6_train_3b/` on `acc5`.
 
+### B6 progress and score (14 Dec)
+
+- **Training done (14 Dec, 18:57):** six sessions on acc1, step 217 of 217. The mix was 53,032 normal examples, 806 options examples and 1,650 checked explanations (of the 7B's 1,724 that passed the fact-check). Loss fell from 1.72 to about 0.6. `b6-two-skill/final` is on Hugging Face; outputs in `b6_train_3b/session6_out/`.
+- **Score notebook:** `b6_score/b6-score-six-tasks.ipynb`, built by `build_b6_score_notebook.py` from `Champion_Task/l2-step4-winner-benchmark.ipynb` (untouched), on acc1, T4 x2.
+  - **Part 1:** B6 and today's 3B (c) answer the same 10,675 benchmark questions, one per T4. Running (c) again in the same session controls for library changes since 23 Nov (transformers 5.16 then, 5.20 now).
+  - **Part 2:** B6 explains 50 held-out training questions (10 per task, after-photos held out of its training by the MD5 rule). Each explanation goes through the same code fact-checker; `explanations_review.csv` has a `human_faithful` column for the 50-sample human check.
+- **How "within noise" is read (written 14 Dec, before the run):** pooled over all questions, B6 is not worse than the (c) rerun by an exact McNemar test at p < 0.05. Why this test: the two models answer the same questions, so a paired test is the fair one; the six-task means are reported beside it. Alternative not used: a fixed margin on the mean (for example 0.5 points), because the rule named no margin and the McNemar test also uses the per-question pairing.
+- **Part 2 has no number in the rule.** The fact-check pass rate is reported against the 7B teacher's 86.2% (1,724 of 2,000); Abrar's human check decides the rest.
+- **Expectation, before the run (14 Dec):**
+  - (c) rerun: within about 0.5 points of 43.74% on each task (same code; only library versions differ).
+  - B6: six-task mean within about 1 point of (c), McNemar p ≥ 0.05, since explanations are 3% of the mix and use a different prompt ending.
+  - Normal answers stay short: mean answer length about 1 word for both, almost no answers over 5 words.
+  - Explanations: fact-check pass rate below the teacher's 86%, roughly 50 to 80%, with counting the hardest (every number must match the mask facts).
+
+### B6 result (15 Dec, 00:30): accuracy passes, and B6 beats today's 3B; explanations wait for the human check
+
+- **What ran:** `b6_score/b6-score-six-tasks.ipynb` on acc1 (T4 x2, 19:50 to about 00:30). Outputs: [`b6_score/full_out/`](b6_score/full_out/) (`B6-score/b6_verdict.json`, `results.csv`, `per_question.csv`, `answers.jsonl`, `explanations_review.csv`, the log and the executed notebook).
+
+**Part 1: the six benchmark tasks (10,675 questions, same session, one model per T4)**
+
+| Task | Questions | B6 | Today's 3B (c), rerun | B6 alone right / c alone right | Paired p |
+|---|---:|---:|---:|---|---:|
+| Disaster type (DTR) | 353 | 62.32% | 62.04% | 5 / 4 | 1.0 |
+| Bearing bodies (BBR) | 2,006 | 19.74% | 16.65% | 128 / 66 | 1e-5 |
+| Damage counting (BDC) | 3,583 | 51.35% | 49.79% | 116 / 60 | 3e-5 |
+| Damage report (DRE) | 1,868 | 45.72% | 46.63% | 26 / 43 | 0.053 |
+| Scene (DSR) | 2,007 | 35.58% | 35.38% | 117 / 113 | 0.84 |
+| Relations (ORR) | 858 | 58.28% | 51.98% | 70 / 16 | 3e-9 |
+| **Mean of six** | | **45.50%** | **43.74%** | pooled 462 / 302 | **8e-9** |
+
+- **Part 1 passes:** B6 is not worse than today's 3B; it is better (exact McNemar pooled, `p = 8e-9`). The rerun of today's 3B landed on its stored 43.74% exactly, so the library change since 23 Nov moved nothing.
+- **"Better" is within seed noise:** today's recipe retrained with seed 7 scored 46.81% (2 Dec, [Model_Comparison_Report §4.12](../../Model_Comparison_Report.md)), 3.07 points above seed 42's 43.74%, with the gain in the same tasks (counting, relations, damage reports). B6's 45.50% sits between the two seeds, next to their mean (45.28%). So B6 is better than the seed-42 model we compared it with, but not better than the recipe: the explanations cost nothing and add nothing to accuracy. The only task that dropped (damage reports, −0.9) is not significant.
+- **Normal answers stay short:** mean 1.80 words (c 1.71); 58 answers over 5 words (c 39) out of 10,675.
+
+**Part 2: 50 explanations of held-out training questions**
+
+| Task | Passed the code fact-check |
+|---|---:|
+| Damage counting | 1 of 10 |
+| Bearing bodies | 9 of 10 |
+| Scene | 9 of 10 |
+| Disaster type | 7 of 10 |
+| Relations | 6 of 10 |
+| **All** | **32 of 50 (64%)**, against the 7B teacher's 86.2% |
+
+- **Counting fails** because B6 names a count that differs from the answer's verified count (for example "40 buildings" when the mask says 53), or leaves the count out.
+- **A faithfulness problem the code check can't see:** 23 of the 50 explanations say things like "the verified mask facts confirm…". The 7B teacher was given the mask facts in its prompt; B6 never sees them, so it copied the teacher's wording and claims a check it didn't make. The human check should mark these unfaithful.
+- **Still to do (Abrar):** fill the `human_faithful` column of `full_out/B6-score/explanations_review.csv` (yes/no per row; question, correct answer, mask facts and the code check's reasons are beside each explanation). B6's verdict waits on it.
+
+**Against the expectation:** the (c) rerun hit (43.74% exactly). B6 within about 1 point with `p ≥ 0.05`: missed, B6 came in 1.76 points higher with `p = 8e-9`. Short answers: hit (1.8 words, 0.5% over 5 words). Explanations 50 to 80% with counting hardest: hit (64%, counting 1 of 10).
+
+**What it could change:** accuracy alone is no reason to switch (B6 is level with the recipe's two-seed mean). The reason would be the explanations, and they need two things first: Abrar's human check, and the "verified mask" wording gone (for example by removing that phrase from the teacher's examples and retraining). A switch would also need B6's 4-bit (NF4) and laptop (GGUF) versions re-made and re-measured, since today's 44.49% (NF4) and 39.72% (laptop) are for (c).
+
 ## 3. B7: Free-form questions over the building table, second try (Roadmap H2c)
 
 - **What:** Trains a separate lightweight text-to-SQL LoRA adapter (`r=16, alpha=32`) on 4-bit `Qwen/Qwen2.5-VL-3B-Instruct` (language layers only, keeping the main VLM untouched) and evaluates it with TrustSQL's **5-sample agreement gate** on H2b's 5-table test suite.

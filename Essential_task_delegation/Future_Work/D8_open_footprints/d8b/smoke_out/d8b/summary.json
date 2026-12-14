@@ -1,0 +1,70 @@
+{
+ "task": "D8 (b): footprints + after-only grader vs R9 with TTA",
+ "smoke_test": true,
+ "rule": {
+  "min_destroyed_gain": 0.013,
+  "max_miou_drop": 0.005
+ },
+ "r9_self_check": {
+  "pairs": 8,
+  "miou": 0.5545945060070896,
+  "intact": 0.5848211289348278,
+  "damaged": 0.5886352993871775,
+  "destroyed": 0.12270966390953827,
+  "building": 0.5875476300307739,
+  "published": [
+   0.5402,
+   0.2874
+  ],
+  "passed": true
+ },
+ "validation": {
+  "pairs": 3,
+  "footprint_map": {
+   "miou": 0.2878243280383769,
+   "intact": 0.15829238047122582,
+   "damaged": 0.0,
+   "destroyed": 0.0,
+   "building": 0.6154145237969001
+  },
+  "r9_tta": {
+   "miou": 0.5205484829732843,
+   "intact": 0.387089242981381,
+   "damaged": 0.7022846670739157,
+   "destroyed": 0.0,
+   "building": 0.6260388739946381
+  },
+  "footprint_finding_building_iou": 0.6154145237969001,
+  "destroyed_gain": 0.0,
+  "miou_drop": 0.2327241549349074,
+  "passes": false
+ },
+ "test": null,
+ "graders": {
+  "42": {
+   "epoch": 1,
+   "held_out_grade_iou": 0.3942,
+   "bias": {
+    "Intact": 0.0,
+    "Damaged": 0.25,
+    "Destroyed": -0.25,
+    "None": -4.0
+   }
+  }
+ },
+ "grader_minutes": 0.1,
+ "fit_tiles": 20,
+ "held_out_tiles": 4,
+ "fit_outlines": {
+  "Intact": 91,
+  "Damaged": 109,
+  "Destroyed": 23,
+  "None": 32
+ },
+ "held_out_outlines": {
+  "Intact": 87,
+  "Damaged": 3,
+  "Destroyed": 9,
+  "None": 16
+ }
+}

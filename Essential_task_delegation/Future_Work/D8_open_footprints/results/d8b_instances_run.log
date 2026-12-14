@@ -45,3 +45,9 @@
   UnitedStates_032020121.csv.gz: 2 tiles (1064 s)
   UnitedStates_032020130.csv.gz: 325 tiles (1068 s)
   UnitedStates_032020132.csv.gz: 35 tiles (1069 s)
+       tiles  footprints  at_edge  no_photo
+split                                      
+test     978       89177      168         0
+train   4566      178809      721         0
+val      375       19734       77         0
+done in 101.1 min

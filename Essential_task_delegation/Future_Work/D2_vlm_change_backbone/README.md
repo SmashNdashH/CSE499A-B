@@ -115,3 +115,29 @@ The CVPR version (method, main table, ablation of frozen against fine-tuned), D3
   - R11's training history on the same measure: epoch 4 mIoU 0.500, destroyed 0.206; its final epoch 40 mIoU 0.581, destroyed 0.291. So D2a matches R11's final destroyed IoU at epoch 4, above the expectation fixed before the run (0.20 to 0.27);
   - **the verdict waits** for the rule's measure (the final epoch, 8-view TTA, the 605 clean pairs, both seeds).
   - Session 2 starts on acc3 at 06:03 (acc3's 3.3 h left can't reach the next save).
+- **12 Dec, sessions 2 and 3:** D2as7 reached epoch 10 (in-training destroyed 0.330 at epoch 8, single view), D2as123 epoch 10 (0.321 at epoch 8); both continue on acc3 and acc5. Local checkpoints deleted after each Hugging Face push.
+- **13 Dec, 00:18: D2a (seed 42) finished all 15 epochs and its final evaluation** ([`d2a/seed42/final_out/d4_D2a/`](d2a/seed42/final_out/d4_D2a/): `D4_D2a.csv`, `per_image_counts.csv`, `history.json`; the model on Hugging Face, `d2a/D2a/`). **One seed, not yet the verdict:**
+
+  | Seed 42, last epoch, full photos | mIoU | Destroyed IoU |
+  |---|---|---|
+  | All 645 validation pairs, single view / TTA | 0.5964 / 0.6087 | 0.3606 / 0.3798 |
+  | **605 clean pairs, TTA (the rule's measure)** | **0.6043** | **0.3628** |
+  | R11 with TTA on the same 605 clean pairs | 0.5805 | 0.2692 |
+
+  - On the rule's measure seed 42 is +0.094 destroyed IoU and +0.024 mIoU above R11 (the rule needs more than +0.013 and at most -0.005), far above the expectation fixed before the run (0.20 to 0.27 destroyed IoU on the clean pairs, below R11).
+  - **The verdict waits for D2as7's final evaluation** (both seeds or their mean, through [`d2a-compare.ipynb`](d2a-compare.ipynb)); then step 2 (the hybrid with D2a in R11's place against E9 on validation) and, only if both pass, the test pairs once.
+- **14 Dec: verdict, all three seeds ([`d2a-compare.ipynb`](d2a-compare.ipynb), [`d2a_compare_out/README.md`](d2a_compare_out/README.md)): step 1 passes, step 2 fails; E9's hybrid stays and the test pairs were not used.** Every rebuilt reference score reproduced its published value first.
+
+  | 605 clean validation pairs, TTA | Destroyed IoU | mIoU | xBD photos, destroyed | Turkey, destroyed |
+  |---|---|---|---|---|
+  | R11 | 0.2692 | 0.5805 | 0.4356 | 0.0000 |
+  | D2a, seed 42 | 0.3628 | 0.6043 | 0.4292 | 0.3363 |
+  | D2a, seed 7 | 0.3538 | 0.6032 | 0.4335 | 0.3084 |
+  | D2a, seed 123 (reported only) | 0.3434 | 0.5996 | 0.4336 | 0.2755 |
+  | E9 hybrid (today's map) | **0.3905** | 0.6008 | 0.4356 | 0.3954 |
+  | Hybrid with D2a (seed 42 / 7) in R11's place | 0.3873 / 0.3884 | 0.5947 / 0.5969 | | |
+
+  - **Step 1 (against R11): passes on both seeds**, +0.094 and +0.085 destroyed IoU, mIoU +0.024 and +0.023 (rule: more than +0.013, mIoU at most -0.005). Far above the expectation (0.20 to 0.27).
+  - **Step 2 (in the hybrid against E9): fails**, -0.003 and -0.002 destroyed IoU, mIoU -0.006 and -0.004 (rule: +0.005).
+  - **Why:** D2a's whole gain is on the sharper, partly angled photos (Turkey 0.31 to 0.34 against R11's 0.00); on xBD photos it is level with R11 (0.429 to 0.434 against 0.436). The hybrid sends those sharper photos to find-then-grade already (Turkey 0.395), and uses R11 only on xBD photos, where D2a adds nothing.
+  - **What it means:** as one model, the 3B's frozen encoder with a small decoder is a much better map than the CNN U-Net (0.36 against 0.27) and needs no building finder, though it stays below the two-path hybrid (0.39). A stand-alone D2a map is a simpler option for a site or device that can't run SAM 3, if it fits; not planned. The models are on Hugging Face (`d2a/D2a/`, `d2a/D2as7/`, `d2a/D2as123/`); local checkpoints deleted.

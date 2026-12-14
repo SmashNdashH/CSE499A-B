@@ -1,0 +1,87 @@
+[{"stream_name":"stderr","time":6.826641048,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.826680381,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.727744624,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.727777694,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.727781745,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.727784366,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.313776672,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.313830721,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.31383718,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.313841343,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":20.558706971,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'peft': '0.22.0'}, python 3.13.16; torchao: not installed\n"}
+,{"stream_name":"stdout","time":20.561590635,"data":"  GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":45.31770119,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":45.317731632,"data":"\n"}
+,{"stream_name":"stderr","time":45.317743972,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":46.918411523,"data":"✓ L2 step 4d  [SMOKE TEST]: the winner is (b3-exact-count): B3 exact no-options counting adapter\n"}
+,{"stream_name":"stdout","time":46.944039046,"data":"✓ The fix: visual.blocks.31.mlp.down_proj in fp32, the vision part under fp16 autocast; answering ['b3-exact-count'], one per GPU\n"}
+,{"stream_name":"stdout","time":48.221312514,"data":"✓ 16 fair building-counting questions [SMOKE TEST]; 0 with an image missing (scored wrong)\n"}
+,{"stream_name":"stdout","time":48.221348969,"data":"Analyze both the pre-disaster and post-disaster images to answer the following question.\n"}
+,{"stream_name":"stdout","time":48.221354849,"data":"\n"}
+,{"stream_name":"stdout","time":48.221359106,"data":"pre-disaster image:\n"}
+,{"stream_name":"stdout","time":48.221363037,"data":"\u003cimage\u003e\n"}
+,{"stream_name":"stdout","time":48.221368048,"data":"\n"}
+,{"stream_name":"stdout","time":48.221372651,"data":"post-disaster image:\n"}
+,{"stream_name":"stdout","time":48.221377337,"data":"\u003cimage\u003e\n"}
+,{"stream_name":"stdout","time":48.221381371,"data":"\n"}
+,{"stream_name":"stdout","time":48.221385551,"data":"Question: Enumerate the total intact buildings that survived the disaster event.\n"}
+,{"stream_name":"stdout","time":48.22138982,"data":"\n"}
+,{"stream_name":"stdout","time":48.221393901,"data":"Your task is to respond with ONLY the number (e.g., 7). Do not include any explanation or other text.\n"}
+,{"stream_name":"stdout","time":132.525058451,"data":"✓ 16 answered in 0.5 min; the first: ['1', '1', '1', '1', '10', '11', '10', '10']\n"}
+,{"stream_name":"stdout","time":132.5802503,"data":"{\n"}
+,{"stream_name":"stdout","time":132.580277861,"data":" \"questions\": 16,\n"}
+,{"stream_name":"stdout","time":132.580284388,"data":" \"asked\": 16,\n"}
+,{"stream_name":"stdout","time":132.580290026,"data":" \"smoke_test\": true,\n"}
+,{"stream_name":"stdout","time":132.580295017,"data":" \"model\": \"b3-exact-count\",\n"}
+,{"stream_name":"stdout","time":132.580299728,"data":" \"fix\": \"visual.blocks.31.mlp.down_proj\",\n"}
+,{"stream_name":"stdout","time":132.580304418,"data":" \"with_a_number_pct\": 100.0,\n"}
+,{"stream_name":"stdout","time":132.580308597,"data":" \"letter_only_answers\": 0,\n"}
+,{"stream_name":"stdout","time":132.580312896,"data":" \"exact_pct\": 6.25,\n"}
+,{"stream_name":"stdout","time":132.580317143,"data":" \"within_1_pct\": 37.5,\n"}
+,{"stream_name":"stdout","time":132.58032147,"data":" \"nearest_option_right_pct\": 37.5,\n"}
+,{"stream_name":"stdout","time":132.580325552,"data":" \"mean_abs_error\": 3.5,\n"}
+,{"stream_name":"stdout","time":132.580330084,"data":" \"median_abs_error\": 2.0,\n"}
+,{"stream_name":"stdout","time":132.580334155,"data":" \"overflowed\": 0,\n"}
+,{"stream_name":"stdout","time":132.580338781,"data":" \"minutes\": 0.5,\n"}
+,{"stream_name":"stdout","time":132.580343162,"data":" \"versions\": {\n"}
+,{"stream_name":"stdout","time":132.580347602,"data":"  \"torch\": \"2.11.0+cu130\",\n"}
+,{"stream_name":"stdout","time":132.580352211,"data":"  \"transformers\": \"5.20.2\",\n"}
+,{"stream_name":"stdout","time":132.580356519,"data":"  \"peft\": \"0.22.0\"\n"}
+,{"stream_name":"stdout","time":132.580361335,"data":" }\n"}
+,{"stream_name":"stdout","time":132.580366074,"data":"}\n"}
+,{"stream_name":"stdout","time":132.58037028,"data":"                          id  truth_value answer  number  nearest_right\n"}
+,{"stream_name":"stdout","time":132.58037512800001,"data":"  building_damage_counting_8          2.0      1     1.0           True\n"}
+,{"stream_name":"stdout","time":132.580379418,"data":"  building_damage_counting_9          2.0      1     1.0           True\n"}
+,{"stream_name":"stdout","time":132.580384638,"data":" building_damage_counting_13          3.0      1     1.0           True\n"}
+,{"stream_name":"stdout","time":132.580390112,"data":" building_damage_counting_15          1.0      1     1.0           True\n"}
+,{"stream_name":"stdout","time":132.580395297,"data":" building_damage_counting_17          3.0     10    10.0          False\n"}
+,{"stream_name":"stdout","time":132.58040007,"data":" building_damage_counting_21          8.0     11    11.0          False\n"}
+,{"stream_name":"stdout","time":132.580404476,"data":" building_damage_counting_25          1.0     10    10.0          False\n"}
+,{"stream_name":"stdout","time":132.580408968,"data":"building_damage_counting_121          9.0     10    10.0           True\n"}
+,{"stream_name":"stdout","time":132.580413544,"data":"building_damage_counting_122          2.0     15    15.0          False\n"}
+,{"stream_name":"stdout","time":132.580418438,"data":"building_damage_counting_124          8.0     10    10.0           True\n"}
+,{"stream_name":"stdout","time":132.580423472,"data":"building_damage_counting_125          3.0      4     4.0          False\n"}
+,{"stream_name":"stdout","time":132.580428583,"data":"building_damage_counting_127         12.0     10    10.0          False\n"}
+,{"stream_name":"stdout","time":132.5804329,"data":"building_damage_counting_129          5.0      4     4.0          False\n"}
+,{"stream_name":"stdout","time":132.580447095,"data":"building_damage_counting_131          9.0     12    12.0          False\n"}
+,{"stream_name":"stdout","time":132.580450778,"data":"building_damage_counting_132         14.0     17    17.0          False\n"}
+,{"stream_name":"stdout","time":132.580454318,"data":"building_damage_counting_135          3.0     10    10.0          False\n"}
+,{"stream_name":"stdout","time":132.580457759,"data":"B3 pass rule verdict: {\n"}
+,{"stream_name":"stdout","time":132.58046267,"data":"  \"blind_rule_pct\": 25.0,\n"}
+,{"stream_name":"stdout","time":132.580470883,"data":"  \"only_b3_right\": 6,\n"}
+,{"stream_name":"stdout","time":132.580473378,"data":"  \"only_blind_right\": 4,\n"}
+,{"stream_name":"stdout","time":132.580475818,"data":"  \"mcnemar_p\": 0.75390625,\n"}
+,{"stream_name":"stdout","time":132.580478224,"data":"  \"test1_snapped_beats_blind\": false,\n"}
+,{"stream_name":"stdout","time":132.580480649,"data":"  \"test2_mean_error_below_4_12\": true,\n"}
+,{"stream_name":"stdout","time":132.580483063,"data":"  \"mean_error_below_c4_3_78\": true,\n"}
+,{"stream_name":"stdout","time":132.580485532,"data":"  \"passes\": false\n"}
+,{"stream_name":"stdout","time":132.580487927,"data":"}\n"}
+,{"stream_name":"stderr","time":138.187190311,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":138.187232872,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":138.323903055,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":138.323931369,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":139.056704815,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":139.150643882,"data":"[NbConvertApp] Writing 205873 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":141.692831488,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":142.300355069,"data":"[NbConvertApp] Writing 540958 bytes to __results__.html\n"}
+]

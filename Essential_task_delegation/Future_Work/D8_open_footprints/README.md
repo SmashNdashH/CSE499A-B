@@ -98,4 +98,22 @@ The CVPR version (a "no before-photo" experiment), the site (an option in Try it
   - **The map:** each outline painted with its grade. The reference is the after-only U-Net with TTA (today's fallback without a before-photo) on the same pairs.
   - **The rule (README's, made exact):** decided on the 375 clean validation pairs: destroyed IoU above the after-only U-Net's by more than 0.013, and mIoU not lower by more than 0.005. Only if it passes, the 978 test pairs once.
   - **Expectation:** the footprints' building IoU after edge alignment (0.49) is below the after-only U-Net's (0.59 on clean validation), so mIoU is likely lower by more than 0.005 and (b) likely fails on mIoU. Destroyed IoU could come close to or above the U-Net's (about 0.25 to 0.32 against its 0.29), because a destroyed building's footprint still marks where it stood.
+  - **Progress (12 Dec):**
+    - 16 more Microsoft files downloaded (46 in all, 1.1 GB, sizes checked against the index; [`d8_download.py`](d8_download.py) now takes the file list as an argument).
+    - The outlines ([`d8b_instances.py`](d8b_instances.py), 101 min on the PC, ±10 px): 5,919 tiles, 288,000 footprints (training 178,809 on 4,566 tiles, validation 19,734 on 375, test 89,177 on 978); 16% of the shifts sit at the ±10 px edge. **Cross-check:** on (a)'s 433 test pairs these maps give building IoU 0.4898, exactly (a2)'s edge-aligned figure. The maps are git-ignored (regenerable).
+    - Uploaded as the private dataset `abrarmohammedtanzim/d8b-footprint-outlines` (with E6's test list and masks and E5's 40 leaked pairs). Kaggle unpacked the zips into folders, so the notebook reads either.
+    - The notebook ([`build_d8b_notebook.py`](build_d8b_notebook.py) builds [`d8b/d8b-footprint-after-grader.ipynb`](d8b/d8b-footprint-after-grader.ipynb) from step 9's; its environment and data cells verbatim): smoke test passed end to end, full run on acc1 17:22 to 19:00.
+- **(b) result (12 Dec, acc1, 1.6 GPU h; [`d8b/full_out/d8b/summary.json`](d8b/full_out/d8b/summary.json), [`README`](d8b/full_out/d8b/README.md), [`val_per_pair.csv`](d8b/full_out/d8b/val_per_pair.csv)): fails. The test pairs were not used.**
+  - **Self-check passed:** R9 with TTA on the 605 clean validation pairs gave mIoU 0.5402 and destroyed IoU 0.2874, exactly its published scores, so the reference is loaded and fed as before.
+  - **Graders:** trained on 52,662 footprint outlines of 3,588 tiles (383 held out); held-out mean grade IoU 0.589, 0.593 and 0.598 for seeds 42, 43, 44 (step 9's two-photo graders: 0.626 to 0.631). All three pushed to Hugging Face (`d8b/`); local copies deleted.
+
+    | 375 clean validation pairs | mIoU | Destroyed IoU | Building IoU |
+    |---|---|---|---|
+    | Footprints + after-only grader | 0.5362 | 0.2647 | 0.5704 |
+    | After-only U-Net (R9) with TTA | **0.5872** | **0.3645** | **0.6282** |
+
+  - **Against the rule:** destroyed -0.100 (needed above +0.013), mIoU -0.051 (allowed -0.005). Fails on both.
+  - **Against the expectation:** mIoU failed as expected; destroyed IoU (0.265) landed inside the expected 0.25 to 0.32, but R9 scores 0.365 on these 375 pairs (0.287 on all 605), so the gap is much larger than expected.
+  - **Where it loses (destroyed IoU, footprints against R9):** the wildfires, Portugal (94 pairs) 0.035 against 0.279, Pinery 0.000 against 0.277, Santa Rosa 0.275 against 0.579, Woolsey 0.420 against 0.665. The footprints were traced from imagery taken after these fires, so burned houses often have no footprint and can't be found. It wins only on Lower Puna (0.461 against 0.000) and Michael (0.131 against 0.081).
+  - **What it means:** footprints line up with the photos once shifted ((a2)), but as the only "find" step without a before-photo they miss exactly the buildings that matter most, those the disaster removed. The after-only U-Net stays the fallback. Footprints could still help where they predate the disaster (their imagery dates aren't in Microsoft's files), or as a check beside the U-Net; neither is planned.
 - **The downsides, as weighed 11 Dec:** disk space (838 MB of D:'s 18 GB); footprint dates, which may be later than the disaster, so results are reported by event; and the ODbL terms above. None is a risk to the site or the data.

@@ -1,0 +1,31 @@
+{
+  "questions": 16,
+  "asked": 16,
+  "smoke_test": true,
+  "model": "b3-exact-count",
+  "fix": "visual.blocks.31.mlp.down_proj",
+  "with_a_number_pct": 100.0,
+  "letter_only_answers": 0,
+  "exact_pct": 6.25,
+  "within_1_pct": 37.5,
+  "nearest_option_right_pct": 37.5,
+  "mean_abs_error": 3.5,
+  "median_abs_error": 2.0,
+  "overflowed": 0,
+  "minutes": 0.5,
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.22.0"
+  },
+  "b3_pass_rule": {
+    "blind_rule_pct": 25.0,
+    "only_b3_right": 6,
+    "only_blind_right": 4,
+    "mcnemar_p": 0.75390625,
+    "test1_snapped_beats_blind": false,
+    "test2_mean_error_below_4_12": true,
+    "mean_error_below_c4_3_78": true,
+    "passes": false
+  }
+}
