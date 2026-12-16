@@ -1,0 +1,58 @@
+[
+ {
+  "image": "hurricane_florence_00000315_post_disaster.png",
+  "source": "xBD",
+  "shift_x_px": 14.0,
+  "shift_y_px": 21.0,
+  "response": 0.113
+ },
+ {
+  "image": "nepal_flooding_00000278_post_disaster.png",
+  "source": "xBD",
+  "shift_x_px": 67.9,
+  "shift_y_px": -31.3,
+  "response": 0.006
+ },
+ {
+  "image": "santa_rosa_wildfire_00000201_post_disaster.png",
+  "source": "xBD",
+  "shift_x_px": 1.6,
+  "shift_y_px": 1.1,
+  "response": 0.051
+ },
+ {
+  "image": "hurricane_michael_00000224_post_disaster.png",
+  "source": "xBD",
+  "shift_x_px": -3.0,
+  "shift_y_px": -0.6,
+  "response": 0.097
+ },
+ {
+  "image": "hurricane_matthew_00000217_post_disaster.png",
+  "source": "xBD",
+  "shift_x_px": 65.7,
+  "shift_y_px": -135.8,
+  "response": 0.003
+ },
+ {
+  "image": "hurricane_michael_00000530_post_disaster.png",
+  "source": "xBD",
+  "shift_x_px": 0.3,
+  "shift_y_px": -2.3,
+  "response": 0.102
+ },
+ {
+  "image": "turkey_earthquake3_post_692.png",
+  "source": "other",
+  "shift_x_px": 87.0,
+  "shift_y_px": 104.0,
+  "response": -0.009
+ },
+ {
+  "image": "turkey_earthquake5_post_884.png",
+  "source": "other",
+  "shift_x_px": -6.3,
+  "shift_y_px": -7.9,
+  "response": 0.122
+ }
+]

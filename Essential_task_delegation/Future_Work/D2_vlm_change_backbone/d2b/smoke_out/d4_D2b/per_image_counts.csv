@@ -1,0 +1,17 @@
+model,mode,image,t0_p0,t0_p1,t0_p2,t0_p3,t1_p0,t1_p1,t1_p2,t1_p3,t2_p0,t2_p1,t2_p2,t2_p3,t3_p0,t3_p1,t3_p2,t3_p3
+D2b,std,turkey_earthquake3_post_692.png,337114,123811,0,3819,42557,526279,0,14996,0,0,0,0,0,0,0,0
+D2b,tta,turkey_earthquake3_post_692.png,345970,117372,0,1402,36019,539905,0,7908,0,0,0,0,0,0,0,0
+D2b,std,hurricane_florence_00000315_post_disaster.png,1046439,730,0,0,98,1309,0,0,0,0,0,0,0,0,0,0
+D2b,tta,hurricane_florence_00000315_post_disaster.png,1046521,648,0,0,78,1329,0,0,0,0,0,0,0,0,0,0
+D2b,std,nepal_flooding_00000278_post_disaster.png,1046871,0,690,0,0,0,0,0,68,0,217,0,392,0,338,0
+D2b,tta,nepal_flooding_00000278_post_disaster.png,1046887,0,674,0,0,0,0,0,105,0,180,0,318,0,412,0
+D2b,std,santa_rosa_wildfire_00000201_post_disaster.png,1042491,0,0,2169,0,0,0,0,190,0,0,1379,792,0,0,1555
+D2b,tta,santa_rosa_wildfire_00000201_post_disaster.png,1042858,0,0,1802,0,0,0,0,735,0,0,834,569,0,0,1778
+D2b,std,hurricane_michael_00000224_post_disaster.png,1004355,7955,2078,156,1799,9056,292,127,2905,7253,8989,0,3486,125,0,0
+D2b,tta,hurricane_michael_00000224_post_disaster.png,1005329,7195,1817,203,1843,9305,0,126,2721,6702,9724,0,3484,127,0,0
+D2b,std,hurricane_matthew_00000217_post_disaster.png,1043243,0,513,1615,0,0,0,0,405,0,660,1248,328,0,199,365
+D2b,tta,hurricane_matthew_00000217_post_disaster.png,1043277,0,347,1747,0,0,0,0,369,0,638,1306,375,0,131,386
+D2b,std,turkey_earthquake5_post_884.png,702636,59368,0,0,24512,258801,0,69,171,3019,0,0,0,0,0,0
+D2b,tta,turkey_earthquake5_post_884.png,704130,57874,0,0,21109,262273,0,0,168,3022,0,0,0,0,0,0
+D2b,std,hurricane_michael_00000530_post_disaster.png,1029484,1743,926,0,0,0,0,0,542,118,15763,0,0,0,0,0
+D2b,tta,hurricane_michael_00000530_post_disaster.png,1031425,318,410,0,0,0,0,0,655,317,15451,0,0,0,0,0

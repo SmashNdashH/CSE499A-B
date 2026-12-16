@@ -1,0 +1,7 @@
+map,destroyed_iou,miou,building_iou,destroyed_recall,destroyed_precision,xbd_photos_destroyed_iou,turkey_destroyed_iou,gain_over_E9,miou_change
+E9 hybrid,0.3905,0.6008,0.6829,0.5533,0.5703,0.4356,0.3954,0.0,0.0
+hybrid with D2as123,0.3889,0.5965,0.678,0.5437,0.5773,0.4336,0.3954,-0.0016,-0.0043
+hybrid with D2a,0.3873,0.5947,0.6784,0.5489,0.5681,0.4292,0.3954,-0.0032,-0.0061
+hybrid with D2as7,0.3884,0.5969,0.6769,0.5377,0.5832,0.4335,0.3954,-0.0021,-0.0039
+hybrid with D2b,0.3871,0.5999,0.6816,0.5465,0.5702,0.4291,0.3954,-0.0034,-0.0009
+hybrid with D2bs7,0.39,0.6013,0.6796,0.5543,0.5681,0.4342,0.3954,-0.0005,0.0005

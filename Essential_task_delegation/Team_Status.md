@@ -10,6 +10,7 @@ From Abrar, for Noman, Aryan, Ridita and Tamanna. This puts you where I am: what
 > - **Due Thursday 17 Dec:** the poster presentation and the course paper's final pass. The CVPR version of the paper waits for the next call for papers.
 > - **Future work, every item with its state:** [Future_Work_Implementation_Plan.md §0b](Future_Work_Implementation_Plan.md).
 >   - **14–15 Dec, the 3B's two retrainings scored:** trained on exact counts (B3), it cuts the mean count error from 4.12 to 3.52 buildings but still doesn't beat the no-photo rule (38.2% against 40.9%), so it fails. With "why?" explanations as a second skill (B6), it keeps its accuracy (45.50%, between the two training seeds' 43.74% and 46.81%); its explanations pass the code check 32 of 50 times and wait for a human check. Today's 3B stays.
+>   - **16 Dec, D2b:** the 3B's vision encoder fine-tuned with LoRA, as the damage map's encoder, scores 0.367 / 0.368 destroyed IoU on two seeds (R11 0.269; the frozen encoder D2a 0.363 / 0.354), but adds nothing inside today's hybrid map (0.387 / 0.390 against 0.3905). Today's map stays.
 >   - **New on 11 Dec, the D-track:** our supervisor's questions (change the VLM inside its architecture to do the U-Net's job; a knowledge graph; maps).
 >   - Each item has a README in `Future_Work/D*/` written so anyone can pick it up.
 >   - Items that need no GPU: D4 (a guideline graph that checks the reports' wording) and D7 (map links).

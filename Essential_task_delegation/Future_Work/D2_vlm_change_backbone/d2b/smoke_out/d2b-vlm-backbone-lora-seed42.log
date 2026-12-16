@@ -1,0 +1,123 @@
+[{"stream_name":"stderr","time":8.090427592,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.090472341,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":9.141813015,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.141868945,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.141875156,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.141879858,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.805984387,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.806020725,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.806024553,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.806027028,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.558007291,"data":"⏳ Installing pinned versions:\n"}
+,{"stream_name":"stdout","time":12.558036119,"data":"   segmentation-models-pytorch: not installed → 0.3.4\n"}
+,{"stream_name":"stdout","time":12.558041951,"data":"   albumentations: 2.0.8 → 1.4.21\n"}
+,{"stream_name":"stdout","time":27.370558653,"data":"✓ Dependencies installed (background run) — continuing without restart.\n"}
+,{"stream_name":"stdout","time":32.718767771,"data":"  torch 2.11.0+cu130, python 3.13.16\n"}
+,{"stream_name":"stdout","time":33.012039577,"data":"✓ Experiment D2b  [SMOKE TEST]\n"}
+,{"stream_name":"stdout","time":33.012072353,"data":"  arch               VLM\n"}
+,{"stream_name":"stdout","time":33.012076972,"data":"  encoder            qwen2.5-vl-3b-lora16\n"}
+,{"stream_name":"stdout","time":33.012080699,"data":"  crop               280\n"}
+,{"stream_name":"stdout","time":33.012090381,"data":"  batch              2\n"}
+,{"stream_name":"stdout","time":33.012092995,"data":"  accum              1\n"}
+,{"stream_name":"stdout","time":33.012095355,"data":"  ft_alpha           0.3\n"}
+,{"stream_name":"stdout","time":33.012097625,"data":"  ft_beta            0.7\n"}
+,{"stream_name":"stdout","time":33.012099865,"data":"  ft_gamma           2.0\n"}
+,{"stream_name":"stdout","time":33.012102132,"data":"  lovasz_start_frac  0.8\n"}
+,{"stream_name":"stdout","time":33.012104559,"data":"  lovasz_weight      0.4\n"}
+,{"stream_name":"stdout","time":33.012106837,"data":"  use_copy_paste     False\n"}
+,{"stream_name":"stdout","time":33.012109099,"data":"  paste_prob         0.5\n"}
+,{"stream_name":"stdout","time":33.012111329,"data":"  max_paste          3\n"}
+,{"stream_name":"stdout","time":33.012113647,"data":"  use_sampler        True\n"}
+,{"stream_name":"stdout","time":33.012115936,"data":"  sampler_weights    (1.0, 1.0, 5.0, 10.0)\n"}
+,{"stream_name":"stdout","time":33.012118267,"data":"  use_enhanced_aug   False\n"}
+,{"stream_name":"stdout","time":33.012120541,"data":"  in_channels        6\n"}
+,{"stream_name":"stdout","time":33.012132131,"data":"  seed               42\n"}
+,{"stream_name":"stdout","time":33.012134697,"data":"  epochs             1\n"}
+,{"stream_name":"stdout","time":33.012136969,"data":"  lr                 0.0001\n"}
+,{"stream_name":"stdout","time":33.01213928,"data":"  weight_decay       1e-05\n"}
+,{"stream_name":"stdout","time":33.012141548,"data":"  eval_only          False\n"}
+,{"stream_name":"stdout","time":33.012143874,"data":"  lr_decoder         2e-05\n"}
+,{"stream_name":"stdout","time":33.012146137,"data":"  lora_r             16\n"}
+,{"stream_name":"stdout","time":33.012148463,"data":"  warm_start         d2a/D2a/final_model.pth\n"}
+,{"stream_name":"stdout","time":33.212456654,"data":"  Device: Tesla T4\n"}
+,{"stream_name":"stdout","time":37.719068862,"data":"✓ Seeded with 42\n"}
+,{"stream_name":"stdout","time":40.147003625,"data":"Loaded 92,968 entries from manifest\n"}
+,{"stream_name":"stdout","time":40.147041765,"data":"Building Damage Assessment entries: 14,531\n"}
+,{"stream_name":"stdout","time":198.111851434,"data":"Unique images with at least one mask: 6,443\n"}
+,{"stream_name":"stdout","time":1404.295493745,"data":"\n"}
+,{"stream_name":"stdout","time":1404.295553718,"data":"✓ Built 6,443 valid (image, mask) pairs\n"}
+,{"stream_name":"stdout","time":1404.295565168,"data":"  Skipped (image not found): 0\n"}
+,{"stream_name":"stdout","time":1404.295568376,"data":"  Before-image not found: 0 (must be 0 for R11)\n"}
+,{"stream_name":"stdout","time":1404.295571321,"data":"\n"}
+,{"stream_name":"stdout","time":1404.295574095,"data":"  Sample: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_post_0.png\n"}
+,{"stream_name":"stdout","time":1404.295577136,"data":"  Before: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_images/train_images/bata_explosion_pre_0.png\n"}
+,{"stream_name":"stdout","time":1404.29558015,"data":"  Mask saved at: /tmp/combined_masks/bata_explosion_post_0.png\n"}
+,{"stream_name":"stderr","time":1406.789889037,"data":"/usr/local/lib/python3.13/dist-packages/albumentations/__init__.py:24: UserWarning: A new version of Albumentations is available: 2.0.8 (you have 1.4.21). Upgrade using: pip install -U albumentations. To disable automatic update checks, set the environment variable NO_ALBUMENTATIONS_UPDATE to 1.\n"}
+,{"stream_name":"stderr","time":1406.789920801,"data":"  check_for_updates()\n"}
+,{"stream_name":"stderr","time":1406.789925944,"data":"\n"}
+,{"stream_name":"stderr","time":1406.789930067,"data":"/usr/local/lib/python3.13/dist-packages/albumentations/__init__.py:24: UserWarning: A new version of Albumentations is available: 2.0.8 (you have 1.4.21). Upgrade using: pip install -U albumentations. To disable automatic update checks, set the environment variable NO_ALBUMENTATIONS_UPDATE to 1.\n"}
+,{"stream_name":"stderr","time":1406.789934951,"data":"  check_for_updates()\n"}
+,{"stream_name":"stdout","time":1409.688519845,"data":"✓ Train: 16 images (random 280×280 native crops)\n"}
+,{"stream_name":"stdout","time":1409.688554019,"data":"✓ Val:   8 images (full native resolution, batch 1)\n"}
+,{"stream_name":"stdout","time":1409.688558783,"data":"✓ Input: 6 channels (0-2 after-image, 3-5 before-image), e.g. (6, 1024, 1024)\n"}
+,{"stream_name":"stdout","time":1414.460397573,"data":"  xBD   hurricane_florence_00000315_post_disaster. shift ( +14.0,  +21.0) px  response 0.11\n"}
+,{"stream_name":"stdout","time":1414.46044295,"data":"  xBD   nepal_flooding_00000278_post_disaster.png  shift ( +67.9,  -31.3) px  response 0.01\n"}
+,{"stream_name":"stdout","time":1414.460449853,"data":"  xBD   santa_rosa_wildfire_00000201_post_disaster shift (  +1.6,   +1.1) px  response 0.05\n"}
+,{"stream_name":"stdout","time":1414.460467341,"data":"  xBD   hurricane_michael_00000224_post_disaster.p shift (  -3.0,   -0.6) px  response 0.10\n"}
+,{"stream_name":"stdout","time":1414.460471707,"data":"  xBD   hurricane_matthew_00000217_post_disaster.p shift ( +65.7, -135.8) px  response 0.00\n"}
+,{"stream_name":"stdout","time":1414.460475477,"data":"  xBD   hurricane_michael_00000530_post_disaster.p shift (  +0.3,   -2.3) px  response 0.10\n"}
+,{"stream_name":"stdout","time":1414.460479184,"data":"  other turkey_earthquake3_post_692.png            shift ( +87.0, +104.0) px  response -0.01\n"}
+,{"stream_name":"stdout","time":1414.460482993,"data":"  other turkey_earthquake5_post_884.png            shift (  -6.3,   -7.9) px  response 0.12\n"}
+,{"stream_name":"stdout","time":1414.460486626,"data":"\n"}
+,{"stream_name":"stdout","time":1414.460490312,"data":"⚠ 2 of 8 pairs shifted by more than 5 px (with a clear correlation peak). Overlays: /kaggle/working/d4_D2b/alignment_check.png\n"}
+,{"stream_name":"stdout","time":1414.879701966,"data":"✓ WeightedRandomSampler: 8 images at top weight\n"}
+,{"stream_name":"stdout","time":1414.879730849,"data":"✓ train_loader: 8 batches of 2 (effective batch 2)\n"}
+,{"stream_name":"stdout","time":1423.972200154,"data":"✓ Phased loss: FT(α=0.3, β=0.7, γ=2.0), Lovász from epoch 1\n"}
+,{"stream_name":"stdout","time":1498.932907153,"data":"✓ Encoder Qwen/Qwen2.5-VL-3B-Instruct: 673 M parameters, frozen, + LoRA on 64 layers (3.93 M); depths (7, 15, 23, 31); window-order restore checked on a 224 x 280 photo\n"}
+,{"stream_name":"stdout","time":1499.275837416,"data":"Downloading: \"https://download.pytorch.org/models/resnet18-f37072fd.pth\" to /root/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth\n"}
+,{"stream_name":"stderr","time":1499.276797459,"data":"\r  0%|          | 0.00/44.7M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":1499.37796923,"data":"\r  0%|          | 0.00/44.7M [00:00\u003c?, ?B/s]\r 45%|████▍     | 19.9M/44.7M [00:00\u003c00:00, 207MB/s]\n"}
+,{"stream_name":"stderr","time":1499.478673278,"data":"\r 45%|████▍     | 19.9M/44.7M [00:00\u003c00:00, 207MB/s]\r 92%|█████████▏| 41.0M/44.7M [00:00\u003c00:00, 215MB/s]\n"}
+,{"stream_name":"stderr","time":1499.496192582,"data":"\r 92%|█████████▏| 41.0M/44.7M [00:00\u003c00:00, 215MB/s]\r100%|██████████| 44.7M/44.7M [00:00\u003c00:00, 214MB/s]\n"}
+,{"stream_name":"stderr","time":1499.579157017,"data":"\r100%|██████████| 44.7M/44.7M [00:00\u003c00:00, 214MB/s]\n"}
+,{"stream_name":"stderr","time":1499.579177503,"data":"\n"}
+,{"stream_name":"stderr","time":1499.579180954,"data":"\n"}
+,{"stream_name":"stdout","time":1506.809057551,"data":"✓ Warm start from AbrarAlam/disasterm3-qwen25vl3b-l2/d2a/D2a/final_model.pth: 74 tensors loaded; 128 LoRA tensors start at their initial values (B = 0)\n"}
+,{"stream_name":"stdout","time":1562.022106284,"data":"✓ D2b full-batch step: 12.5 s for 4 pairs; peak GPU memory 8.6 GB; projected epoch (5,798 pairs): 5.04 h\n"}
+,{"stream_name":"stdout","time":1564.901615849,"data":"✓ D2b: output (2, 4, 280, 280), finite; peak GPU memory so far: 8.6 GB; 13.2 M trainable parameters\n"}
+,{"stream_name":"stdout","time":1564.950836886,"data":"  D2a smoke: one full epoch would be 16 pairs; this one is 16\n"}
+,{"stream_name":"stdout","time":1599.428839333,"data":"Ep  1/1 | lr 2.00e-05 | train 0.2272 | val_loss 0.2223 | mIoU 0.5721 | Destroyed 0.0579 | 0.6 min | ETA 0:00:00\n"}
+,{"stream_name":"stdout","time":1599.428874697,"data":"\n"}
+,{"stream_name":"stdout","time":1599.428895078,"data":"✓ Training complete — 0.01 h total. Best val mIoU (reference only): 0.5721\n"}
+,{"stream_name":"stdout","time":1711.953861266,"data":"\n"}
+,{"stream_name":"stdout","time":1711.953902391,"data":"D2b — last epoch, full native image\n"}
+,{"stream_name":"stdout","time":1711.953907585,"data":"Class             IoU  Precision   Recall       F1       F2\n"}
+,{"stream_name":"stdout","time":1711.953929766,"data":"Background     0.9623     0.9893   0.9724   0.9808   0.9758\n"}
+,{"stream_name":"stdout","time":1711.953934591,"data":"Intact         0.7338     0.7958   0.9040   0.8465   0.8801\n"}
+,{"stream_name":"stdout","time":1711.953938351,"data":"Damaged        0.5343     0.8358   0.5970   0.6965   0.6332\n"}
+,{"stream_name":"stdout","time":1711.953942246,"data":"Destroyed      0.0579     0.0698   0.2533   0.1095   0.1660\n"}
+,{"stream_name":"stdout","time":1711.953946728,"data":"Macro          0.5721     0.6727   0.6817   0.6583   0.6638\n"}
+,{"stream_name":"stdout","time":1711.953951321,"data":"\n"}
+,{"stream_name":"stdout","time":1711.953966689,"data":"D2b — last epoch, full native image + 8-view TTA\n"}
+,{"stream_name":"stdout","time":1711.953972313,"data":"Class             IoU  Precision   Recall       F1       F2\n"}
+,{"stream_name":"stdout","time":1711.95397698,"data":"Background     0.9654     0.9907   0.9743   0.9824   0.9775\n"}
+,{"stream_name":"stdout","time":1711.953981716,"data":"Intact         0.7572     0.8077   0.9238   0.8618   0.8979\n"}
+,{"stream_name":"stdout","time":1711.953986532,"data":"Damaged        0.5564     0.8727   0.6055   0.7150   0.6450\n"}
+,{"stream_name":"stdout","time":1711.953990678,"data":"Destroyed      0.0945     0.1237   0.2855   0.1726   0.2263\n"}
+,{"stream_name":"stdout","time":1711.953995091,"data":"Macro          0.5934     0.6987   0.6973   0.6830   0.6867\n"}
+,{"stream_name":"stdout","time":1711.95399993,"data":"\n"}
+,{"stream_name":"stdout","time":1711.954004396,"data":"TTA delta: mIoU +0.0213 | Destroyed IoU +0.0366\n"}
+,{"stream_name":"stdout","time":1711.954008866,"data":"Phase Gate [standard]: mIoU 0.5721 ✓ (\u003e0.52) | Destroyed IoU 0.0579 ✗ (\u003e0.30) → FAIL → Phase 2 (D5) / two-stage pipeline\n"}
+,{"stream_name":"stdout","time":1711.954013979,"data":"Phase Gate [TTA]: mIoU 0.5934 ✓ (\u003e0.52) | Destroyed IoU 0.0945 ✗ (\u003e0.30) → FAIL → Phase 2 (D5) / two-stage pipeline\n"}
+,{"stream_name":"stdout","time":1711.954018471,"data":"✓ Wrote /kaggle/working/d4_D2b/D4_D2b.csv\n"}
+,{"stream_name":"stderr","time":1728.138184055,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1728.138239541,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1728.296937475,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1728.29698048,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1729.094018375,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1729.210342986,"data":"[NbConvertApp] Writing 371505 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1731.784874167,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1732.640873119,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":1732.640902425,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1732.641287658,"data":"[NbConvertApp] Writing 800382 bytes to __results__.html\n"}
+]

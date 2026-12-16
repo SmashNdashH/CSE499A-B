@@ -1,0 +1,29 @@
+[{"stream_name":"stderr","time":8.811264511,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":8.81130769,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":10.046397889,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.046435827,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.046441347,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.046445589,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.824136838,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.82417348,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.824177564,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.824180308,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.64390249,"data":"nothing under d2b yet: RemoteEntryNotFoundError\n"}
+,{"stream_name":"stdout","time":14.105407274,"data":"2026-12-14 19:46:37 B3: the finished adapter (step 239 of 239), from the Kaggle copy, SHA-256 checked\n"}
+,{"stream_name":"stdout","time":14.105439366,"data":"2026-12-14 19:43:36 Remove 122 training checkpoints of five finished runs (finals kept)\n"}
+,{"stream_name":"stdout","time":14.105443343,"data":"2026-12-14 12:59:26 L2 step 2 (c): checkpoint-230\n"}
+,{"stream_name":"stdout","time":14.105446109,"data":"2026-12-14 12:56:01 L2 step 2 (c): the finished adapter\n"}
+,{"stream_name":"stdout","time":14.105448864,"data":"2026-12-14 12:55:56 L2 step 2 (c): checkpoint-217\n"}
+,{"stream_name":"stdout","time":14.105451316,"data":"2026-12-14 11:14:33 L2 step 2 (c): checkpoint-210\n"}
+,{"stream_name":"stdout","time":14.105453729,"data":"2026-12-14 10:25:02 L2 step 2 (c): checkpoint-220\n"}
+,{"stream_name":"stdout","time":14.105456069,"data":"2026-12-13 05:22:11 D2as123: training plot\n"}
+,{"stream_name":"stdout","time":14.105458984,"data":"repo storage: 9.69 GB\n"}
+,{"stream_name":"stderr","time":17.531959732,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":17.531988131,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":17.725466302,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":17.725493153,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":18.599182275,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":18.685763351,"data":"[NbConvertApp] Writing 4203 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":21.793173643,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":22.399158597,"data":"[NbConvertApp] Writing 280844 bytes to __results__.html\n"}
+]

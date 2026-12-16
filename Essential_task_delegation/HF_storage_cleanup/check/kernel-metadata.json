@@ -1,0 +1,18 @@
+{
+  "id": "abrarmohammedtanzim/hf-check-d2b",
+  "title": "hf-check-d2b",
+  "code_file": "hf-check-d2b.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "abrarmohammedtanzim/l2-hf-write-token"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}
