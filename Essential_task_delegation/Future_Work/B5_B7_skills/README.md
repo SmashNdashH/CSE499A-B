@@ -10,6 +10,19 @@ Future-work items B5, B6 (roadmap L2b), and B7 (roadmap H2c) of [Future_Work_Imp
 - **Fallback:** If direct Bangla writing fails, test English-to-Bangla translation with the 7B + `number_check.py`; if that fails, ship A10's deterministic code-written Bangla summary only.
 - **Account & compute:** `acc3` (`redwannewaz`, **28.86 GPU h remaining**, owns `offline-rag-kr2`, `disasteller-offline-ten`, `t2-prep-model`, `t2-prep-packages`); ~0.5 GPU h total (`SMOKE_TEST = True` runs Turkey 327 only first).
 
+### B5 full run: all 60 reports of the ten held-out test pairs, translated into Bangla (Abrar's "start these", 17 Dec)
+
+- **What:** the probe's working route, scaled up. Our fine-tuned 7B (the report writer) translates every paragraph of the 60 checked English reports of the ten-scene run (7 Dec, `Offline_RAG_KR2/results/t2_step8_ten/t2_step8_ten_internet_off/`, 6 reports for each of 10 test pairs, one per disaster event): 430 paragraphs, 31,452 words, 1,446 numbers, 280 guideline citation IDs. Same model, prompt and 1-shot example as the translate probe, plus "keep text in square brackets and file names unchanged"; internet off; 8 paragraphs at a time to the vLLM server.
+- **Why translate, not write in Bangla:** the probe showed the 7B, fine-tuned on English only, answers in English when asked to write Bangla (0 Bengali letters), but translates its own checked English into Bangla script (99% Bengali letters, 0 wrong numbers on 2 overviews).
+- **Pass rule (fixed 17 Dec, before the run):**
+  1. **No new numbers:** 0 numbers in a Bangla paragraph (Bengali digits read as digits) that are not in its English paragraph. A changed or invented number counts here.
+  2. **Bangla script:** every paragraph with at least 40 letters is at least 50% Bengali letters, citation IDs and file names excluded (the probe's bar).
+  3. **Citations kept:** every guideline citation ID (`[...]`) of an English paragraph appears unchanged in its Bangla paragraph.
+  - **Reported, not gating:** numbers dropped (an incomplete translation loses information but states nothing false), minutes, and a Bangla reader's fluency check later (Tamanna, by hand, as the site review).
+  - **Why these rules:** they are the probe's rules (0 wrong numbers, Bangla script) made exact for whole reports; the English reports already passed the number check against the facts, so any number not in the English paragraph is one the translation added. Citation IDs are what the ID guard of the report flow protects.
+- **Expectation (17 Dec, before the run):** rule 2 passes (the 7B stayed in Bangla on both probe overviews), with perhaps 1 to 3 list-like paragraphs left mostly English. Rule 1 is the risk: across 1,446 numbers I expect 0 to 5 added or changed (coordinates and percentages are where a translation slips). Rule 3: 0 to 10 of 280 IDs altered or dropped. Numbers dropped: 1 to 5%. Overall, about even odds of passing all three.
+- **Run:** `b5_bangla_full/` (built by `build_b5_full_notebook.py` from `b5_bangla_translate/b5-bangla-translate-probe.ipynb`, untouched), on acc3 (owns the report chain's model, packages and data; 2.7 GPU h left this week). The 60 English reports travel inside the notebook. Outputs: the Bangla reports, `b5_full_summary.json`, `b5_full_paragraphs.csv`.
+
 ## 2. B6: "Why?" explanations as a second skill of the 3B (Roadmap L2b)
 
 - **What:** Teaches Qwen2.5-VL-3B to stay brief and fast on normal prompts while producing 2 to 3 sentence grounded explanations when the user appends `"Explain your answer."`.
@@ -75,6 +88,14 @@ Future-work items B5, B6 (roadmap L2b), and B7 (roadmap H2c) of [Future_Work_Imp
 **Against the expectation:** the (c) rerun hit (43.74% exactly). B6 within about 1 point with `p ≥ 0.05`: missed, B6 came in 1.76 points higher with `p = 8e-9`. Short answers: hit (1.8 words, 0.5% over 5 words). Explanations 50 to 80% with counting hardest: hit (64%, counting 1 of 10).
 
 **What it could change:** accuracy alone is no reason to switch (B6 is level with the recipe's two-seed mean). The reason would be the explanations, and they need two things first: Abrar's human check, and the "verified mask" wording gone (for example by removing that phrase from the teacher's examples and retraining). A switch would also need B6's 4-bit (NF4) and laptop (GGUF) versions re-made and re-measured, since today's 44.49% (NF4) and 39.72% (laptop) are for (c).
+
+### B6b: the "why?" skill again, without naming hidden sources (Abrar's "start these", 17 Dec)
+
+- **Why:** B6's 3B wrote "the verified mask facts confirm..." in 23 of 50 held-out explanations. The cause is in its training data: **942 of the 1,724** teacher explanations it learnt from name the masks or the verified facts (the 7B was shown the true mask counts, to get its numbers right, and said so). The new check below rejects 947 of them.
+- **Step 1, the teacher's explanations again (this week, acc1, about 4.2 GPU h):** `b6b_gen_7b/` (built by [`build_b6b_gen_notebook.py`](build_b6b_gen_notebook.py) from `b6_gen_7b/`, untouched). Same 2,000 prompts, model and settings, with two changes: one more prompt rule ("write only about what the two photos show; never mention masks, facts, metadata, ground truth or verification"; the 7B still sees the counts, so its numbers stay right), and the code fact-check also rejects an explanation that names such a hidden source. Outputs to Hugging Face `b6b-why-explanations/`.
+- **Step 2, the 3B trained again (after the 19 Dec reset, about 58 GPU h, like B6):** B6's training notebook with step 1's explanations in place of B6's.
+- **Rule (fixed 17 Dec, before step 1 ran):** B6's rule (six-task accuracy not worse than today's 3B by the paired test; explanations through the code fact-check and a 50-sample human check), plus **at most 2 of the 50 held-out explanations name a hidden source** (B6: 23).
+- **Expectation (17 Dec):** step 1: the new rule cuts hidden-source wording to about 5 to 20% of raw explanations, so about 65 to 80% are kept (B6: 86.2%). Step 2: 0 to 3 of 50 name a hidden source; 30 to 40 of 50 pass the code fact-check (B6: 32); six-task accuracy level with B6's 45.50%.
 
 ## 3. B7: Free-form questions over the building table, second try (Roadmap H2c)
 

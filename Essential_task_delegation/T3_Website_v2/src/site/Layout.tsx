@@ -72,6 +72,42 @@ export function Layout() {
     };
   }, [lang, installPrompt, updateReg]);
 
+  // The bar tucks away once the page is scrolled past it. It comes back while the pointer is over its place, while
+  // keyboard focus is inside it, and, on touch screens (no hover), when the reader scrolls back up.
+  useEffect(() => {
+    const el = header.current;
+    if (!el) return;
+    const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let lastY = window.scrollY, over = false;
+    const update = () => {
+      // clamped, so a phone's elastic overscroll at the top or bottom doesn't count as scrolling up
+      const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
+      const up = y < lastY;
+      lastY = y;
+      const show = y <= el.offsetHeight || over || el.contains(document.activeElement) || (!hover.matches && up);
+      el.toggleAttribute('data-tucked', !show);
+    };
+    const onMove = (e: PointerEvent) => {
+      const now = e.clientY <= el.offsetTop + el.offsetHeight + 8;     // the bar's own place, even while it is tucked
+      if (now !== over) { over = now; update(); }
+    };
+    const onLeave = () => { if (over) { over = false; update(); } };
+    const onFocus = () => requestAnimationFrame(update);
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onLeave);
+    el.addEventListener('focusin', onFocus);
+    el.addEventListener('focusout', onFocus);
+    update();
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('pointermove', onMove);
+      document.documentElement.removeEventListener('pointerleave', onLeave);
+      el.removeEventListener('focusin', onFocus);
+      el.removeEventListener('focusout', onFocus);
+    };
+  }, [page]);
+
   useEffect(() => {
     const onUpdate = (e: Event) => setUpdateReg((e as CustomEvent<ServiceWorkerRegistration>).detail);
     const onInstall = (e: Event) => {

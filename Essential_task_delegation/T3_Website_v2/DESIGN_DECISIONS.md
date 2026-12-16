@@ -4,7 +4,7 @@
 
 - **Project:** CSE499B Group 5 offline building-damage assessment: the website (prototype 2, this folder; prototype 1 in `../T3_Website/`) and the laptop helper (`helper/`). Working name "Aftermap" (a placeholder).
 - **Constraints:** academic capstone, final on Tue 8 Dec 2026. The site's own rules stay: no AI chatbot or online service, no real-world maps, GPS or metres, no rescue orders the system didn't produce, every number from the facts file or the building table. RescueNet numbers only (no RescueNet photos, masks or derived pictures).
-- **Last Updated:** 2026-12-09
+- **Last Updated:** 2026-12-17
 
 ## Locked Module Picks
 - **SDN-1 (Frontend Visuals & Layout):** `1.1=[open: looks A, B or C of 4 Dec, or a mockup set]`, `1.2=B` (a rich procedural 3D damage scene: windows, rubble, embers, glow, fly-in; picked 4 Dec), `1.3=A` (tile-free 3D blocks, in place), `1.4=[open]` | Custom notes: `phones checked by emulation only for now (7 Dec); look C's legend card renders blurred (to fix)`
@@ -29,6 +29,11 @@
 - **Hero down arrow:** the original hero's square icon button (Alder & Stone page), only the arrow; the scan pulse already lives in CAD Inspect. A link to `#stage-01` (works without script); on click the camera goes back to its scroll path, the page scrolls smoothly (instantly under reduced motion) and focus moves to stage 01's heading. 44 x 44 px, 10 px corners, the pills' border and hover.
 - **D7, "Open in Google Maps (online)":** a chip after the pair names on Explore, only for pairs with `geo` (Harvey, Palu, Santa Rosa); a plain link in a new tab, so nothing loads until a click.
 - **D6, "Street map":** a third view chip beside "Flat map" and "3D damage city", on the same three pairs. OpenStreetMap data stored with the site (`public/basemap/`), drawn by MapLibre with a small unlabelled style in the palette's ground colours; the damage outlines on top in the damage palette. Attribution on the map, under it and on About.
+
+## 17 Dec additions (Abrar, live site)
+- **Top bar tucks away on scroll, on every page (option A, "disappear"; option B was "turn to glass"):** once the page is scrolled past the bar's own height, it leaves; it comes back while the pointer is over its place (desktop), when the page is scrolled up (touch screens), and stays while keyboard focus is inside it. `Layout.tsx` sets `data-tucked`; `site.css` does the motion.
+- **The tuck is elastic (Abrar: "smooth and elastic with squishing"):** going, the bar widens 4%, squashes to 78% height, dips about 3 px and shoots up as it fades (0.4 s, a back-in curve). Coming back, it drops about 9% past its place and settles (a damped spring, damping ratio 0.6, 0.7 s) while the squash wobbles out, stretching about 7% then settling (damping ratio 0.35, 0.8 s). Both springs are sampled into CSS `linear()` stops. Only `translate`, `scale` and `opacity` move, so nothing else on the page shifts, and opacity never overshoots. The bar is now centred with `inset-inline: 0; margin-inline: auto` so the squash can't push it sideways. Reduced motion: no movement, a fade only.
+- **Tab icon from the 10 Dec home-page mockup** (`aftermap_home_8part_restructure_mockup.html`, kept outside the repository): the plain isometric cube, light faces with the orange side, no background tile. Only the tab icon changed. The installed-app and home-screen icons (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`) and the brand mark inside the bar are unchanged. The PNG is now listed first with `sizes="192x192"` and the SVG last with `sizes="any"`, so browsers that can show the SVG pick it. On a light tab strip the cube's pale faces almost vanish (the mockup's icon was drawn for dark backgrounds); a light-scheme version is one rule in the SVG if wanted.
 
 ## Slice Sign-Off Log
 - [ ] Slice 1 (`SDN-1` Visual Shell / Hero) approved by Abrar

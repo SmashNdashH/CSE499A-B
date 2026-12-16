@@ -56,6 +56,30 @@ Uncertain. Write it into the notebook's first cell after D2's results, before th
 - **Answers degrade:** lower the mask-loss weight (fix the weight before the run).
 - **Too slow:** a single-task run (segmentation only) first, reported as such.
 
+## Build (17 Dec, Abrar's "D3 first"; the full run after the 19 Dec reset)
+
+- **What changed from the plan above, and why:**
+  - **Start from what is trained.** The LoRA continues from today's 3B (`c/final`) and the decoder starts from D2a's (`d2a/D2a/final_model.pth`; D2a's encoder is the frozen base encoder, which is what the 3B's vision tower is). Data: the 10,160 building-mask requests plus a replay of 10,000 of the 3B's own examples, so it keeps answering. About 79 optimizer steps of 256, roughly 20 GPU h, against 60 to 100+ from scratch.
+  - **No new vocabulary.** The SEG token is `<|quad_start|>`, a grounding token Qwen2.5-VL already has, so the 151k-row embedding and output layer don't have to train.
+  - **What D3 can show.** DisasterM3's building requests only name a damage class ("segment the destroyed buildings"; 10,160 of the 30,156 usable requests; 18,411 are roads, about 1,600 flooding, lava or "buildings near the flood"). Drawing them is mostly picking the class our damage map already draws, so the real question is the README's: does training the 3B to draw make its counting and answers better? Roads and the "near the flood" requests are left for later.
+- **Design:** [`d3_head.py`](d3_head.py): forward hooks keep the vision tower's blocks 7, 15, 23 and 31 from the 3B's own forward pass, restored to image order per photo; D2a's decoder with a FiLM scale-and-shift per depth from the SEG token's last hidden state (zero-initialised) and a new 1-channel head. **Checked on a tiny random Qwen2.5-VL on the PC** ([`d3_tiny_test.py`](d3_tiny_test.py), CPU, a few seconds): the window-order restore is exact for two photos of different sizes; a mask comes out; gradients reach the head and FiLM, and after one step the language model through the SEG hidden state; none reach the frozen vision tower through the hooks.
+- **Notebook:** [`build_d3_notebook.py`](build_d3_notebook.py) builds `d3_train_<account>/d3-train-talk-draw.ipynb` from B3's training notebook (untouched): the start points, the data, the loss (answer loss + 2 x BCE + 0.5 x Dice on drawing requests; LISA's weights), learning rate 1e-4, folders `d3-talk-draw/`, the head saved with every checkpoint and restored on resume. Smoke test on acc2 this week; the full run on acc1 after the reset.
+- **Rule (the plan's, fixed before the run):** (1) the six tasks: mean of six at most 1 point below 43.74%; (2) counting with no options from the drawn mask (8-connected parts) beats the blind rule's 40.9% beyond chance (exact McNemar, p < 0.05) on the 2,002 fair questions; (3) referring segmentation gIoU and cIoU reported. Plus, reported: the 3B's own counting answers (with options and without), against today's 3B and its seed 7, which is the research question.
+- **Expectation (17 Dec, before the smoke test):**
+  - Six tasks: 42.5 to 45.5%, so rule 1 likely passes (the replay keeps the answers; one training run, so within the two seeds' 43.74 to 46.81 counts as no change).
+  - Counting from the drawn mask: snapped 38 to 44%, mean error 3.5 to 4.5; beating the blind rule beyond chance about one chance in four (the hybrid map's own counts were level with it, 42.2%, p = 0.46).
+  - gIoU on building requests: 0.35 to 0.45 (D2a's destroyed IoU is 0.36 on clean validation pairs).
+  - The 3B's own counting answers: no change beyond the seed noise; a gain would be the interesting result.
+  - Smoke test: the mask loss falls over 16 examples; peak memory under 15 GB per T4.
+
+### Smoke tests (17 Dec, acc2)
+- **Smoke 1** ([output](d3_train_abrar2222864642/smoke1_out/)): ran end to end (16 examples, 2 optimizer steps of 8); loss 6.04 then 5.84, but the gradient norm was `nan` on both steps. Read then as the decoder overflowing in fp16, so `D3Head.forward` now runs entirely in fp32 (autocast off); the tiny test still passes.
+- **Smoke 2** ([output](d3_train_abrar2222864642/smoke2_out/)): the same, with the fp32 head. Loss 6.35 then 6.21 (mask BCE 0.92 and 1.15, Dice 0.89 and 1.00, answer loss 5.15 and 4.81), gradient norm `nan` on both steps again, learning rate still 0 at both. Peak memory 6.0 GB on GPU 0 (under 15 GB: passes). Projected full run 18.6 GPU h.
+- **What the two smokes show:** the loss is finite, so the forward pass is sound; the `nan` is in the backward pass. The learning rate stayed at its warm-up start (0) because the trainer moves the schedule only when an optimizer step really ran, so fp16's loss scaler skipped both steps. That happens when scaled gradients overflow fp16 (largest value 65,504) at the scaler's starting scale of 65,536; it then halves the scale and tries again. B3's smoke test had the same on one of its two steps and trained normally. Two steps can't tell "the scale is settling" from "the gradient is always inf or nan".
+- **Smoke 3 (running):** 96 examples, 12 optimizer steps, half of them drawing, options or exact-count requests ([`build_d3_notebook.py`](build_d3_notebook.py)), output to `d3_train_abrar2222864642/smoke3_out/`.
+  - **Rule:** if the gradient norm turns finite within the 12 steps and the learning rate leaves 0, the scaler settled: go to the full run. If it is `nan` on all 12 (a scale down to 16), it is a real fault: find the layer with the first inf before any full run.
+  - **Expectation (before the run):** 3 to 6 skipped steps, then finite gradient norms of about 0.3 to 3 (B3's was 0.38), and the mask loss starting to fall on the last steps. Each skipped step in the full run costs one of its about 79 steps (about 15 minutes of two T4s), so 3 to 6 would waste 1 to 2 GPU h; if more, start the full run's scaler lower.
+
 ## Feeds
 The CVPR version's main contribution (if it passes), or its future work.
 
@@ -67,4 +91,4 @@ The CVPR version's main contribution (if it passes), or its future work.
 - **DisasterM3** (Wang et al., 2025): the data and the benchmark.
 
 ## Status
-Planned 11 Dec 2026. Not built. Starts after D2.
+Planned 11 Dec 2026. Built 17 Dec (Abrar's "D3 first"). Smokes 1 and 2 ran with both steps skipped by fp16's loss scaler; smoke 3 (12 steps) is running on acc2 to tell a settling scale from a fault. The full run (about 18.6 GPU h) goes on acc1 after the 19 Dec 06:00 reset, then the scoring notebook (to build: gIoU and cIoU, counting from the drawn mask against the blind rule, the six tasks).

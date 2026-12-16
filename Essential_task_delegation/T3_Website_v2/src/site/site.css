@@ -36,7 +36,26 @@ html[data-model-running] .scene-canvas { visibility: hidden; }
 /* ===== The cockpit bar ===== */
 .dir-a .skip { position: absolute; left: 12px; top: -60px; z-index: 40; padding: 8px 14px; color: var(--btn-ink); background: var(--btn); border-radius: var(--radius-sm); }
 .dir-a .skip:focus { top: 8px; }
-.cockpit { position: fixed; z-index: 30; top: max(14px, env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); width: min(1400px, calc(100vw - 28px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))); padding: 12px 18px; background: rgba(var(--glass-rgb), max(var(--glass-a), 0.94)); }
+.cockpit { position: fixed; z-index: 30; top: max(14px, env(safe-area-inset-top, 0px)); inset-inline: 0; margin-inline: auto; width: min(1400px, calc(100vw - 28px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))); padding: 12px 18px; background: rgba(var(--glass-rgb), max(var(--glass-a), 0.94)); }
+/* The bar tucks up out of view while the page is scrolled (Layout.tsx sets data-tucked; Abrar's pick A, 17 Dec). It
+   comes back while the pointer is over its place, and stays while keyboard focus is inside it.
+   Going: it dips a little, squashes and shoots up (a back-in curve). Coming back: it drops about 9% past its place and
+   settles (a damped spring, damping ratio 0.6), while the squash wobbles out, stretching about 7% then settling
+   (a looser spring, damping ratio 0.35). Both springs are sampled into linear() stops. Only translate, scale and
+   opacity animate, so nothing else on the page moves, and opacity never overshoots. */
+.cockpit {
+  --spring-drop: linear(0, 0.009 1.2%, 0.033 2.5%, 0.127 5.2%, 0.651 15.5%, 0.851 20.2%, 0.988 25%, 1.035 27.5%, 1.067 30%, 1.091 33.8%, 1.093 38.2%, 1.016 56%, 0.994 66.2%, 1);
+  --spring-wobble: linear(0, 0.042 1.8%, 0.173 3.8%, 1.095 13.2%, 1.235 15.8%, 1.304 18.5%, 1.307 20.2%, 1.28 22.2%, 0.983 32.2%, 0.932 35%, 0.906 38%, 0.905 40%, 0.915 42%, 1.003 51.5%, 1.028 57%, 1.027 61.5%, 0.999 71%, 0.992 76%, 1.002 94.2%, 1);
+  transform-origin: 50% 0;
+  transition: translate 0.7s var(--spring-drop), scale 0.8s var(--spring-wobble), opacity 0.18s ease-out;
+}
+.cockpit[data-tucked]:not(:focus-within) {
+  translate: 0 calc(-100% - 24px); scale: 1.04 0.78; opacity: 0; pointer-events: none;
+  transition: translate 0.4s cubic-bezier(0.5, -0.18, 0.75, 0.05), scale 0.16s ease-out, opacity 0.18s ease-in 0.18s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cockpit, .cockpit[data-tucked]:not(:focus-within) { translate: none; scale: none; transition: opacity 0.15s linear; }
+}
 .cockpit .hrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .dir-a .cockpit .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
 .dir-a .cockpit .brand .brand-mark { flex: none; display: block; }

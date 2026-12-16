@@ -1,0 +1,70 @@
+[{"stream_name":"stderr","time":8.530338406,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.530401594,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.530408632,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.53041314,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.164100067,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.164129162,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.164135326,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.164139232,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":31.400124416,"data":"✓ torch 2.11.0+cu130, transformers 5.20.2, python 3.13.16\n"}
+,{"stream_name":"stdout","time":31.404232909,"data":"  GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":31.426891656,"data":"Teacher: Qwen/Qwen2.5-VL-7B-Instruct\n"}
+,{"stream_name":"stdout","time":31.426913526,"data":"Manifest: /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_release.json\n"}
+,{"stream_name":"stdout","time":31.426919223,"data":"[SMOKE TEST] 16 entries\n"}
+,{"stream_name":"stdout","time":31.426923543,"data":"Devices: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":43.241578728,"data":"Loading teacher Qwen/Qwen2.5-VL-7B-Instruct in fp16 across 2 GPUs...\n"}
+,{"stream_name":"stdout","time":167.8774239,"data":"Teacher loaded (dtype=float16), full size checked (1036 px); GPU memory ['8.5 GB', '8.1 GB']\n"}
+,{"stream_name":"stdout","time":169.950580082,"data":"Loaded 92,968 entries from /kaggle/input/datasets/abrarmohammedtanzim/disasterm3-mirror/DisasterM3_Instruct/train_release.json\n"}
+,{"stream_name":"stdout","time":770.573843248,"data":"Eligible entries: 55,759 / 92,968\n"}
+,{"stream_name":"stdout","time":770.698766649,"data":"Selected 16 stratified non-held-out entries (0 leaks): {'Disaster Scene Recognition': 6, 'Disaster Bearing Bodies Recognition': 5, 'Disaster Type Recognition': 1, 'Building Damage Counting': 3, 'relational reasoning': 1}\n"}
+,{"stream_name":"stdout","time":770.698793718,"data":"B6 stratified prompt builder and deterministic fact-checker ready.\n"}
+,{"stream_name":"stdout","time":771.560318845,"data":"16 entries left to answer.\n"}
+,{"stream_name":"stdout","time":831.836197276,"data":"\n"}
+,{"stream_name":"stdout","time":831.836240013,"data":"[Disaster Bearing Bodies Recognition] label: 'Buildings, Roads, Farmland'\n"}
+,{"stream_name":"stdout","time":831.83624663,"data":"  answer (matches the label): 'In the before and after images, no buildings show signs of damage, but the roads appear to have been affected, with some changes in their appearance. The farmland also shows some variation, indicating possible changes due to the hurricane.'\n"}
+,{"stream_name":"stdout","time":831.836252565,"data":"\n"}
+,{"stream_name":"stdout","time":831.836256635,"data":"[Disaster Bearing Bodies Recognition] label: 'Buildings, Roads, Open-space ground, Farmland, Forest'\n"}
+,{"stream_name":"stdout","time":831.836263088,"data":"  answer (matches the label): 'In the before and after images, the buildings show signs of damage, with some structures appearing altered or missing. Roads and open spaces, including farmland and forested areas, also appear affected, with changes in their appearance suggesting the impact of the tsunami.'\n"}
+,{"stream_name":"stdout","time":831.836283637,"data":"\n"}
+,{"stream_name":"stdout","time":831.836286091,"data":"[Disaster Bearing Bodies Recognition] label: 'Forest, Roads, Open-space ground'\n"}
+,{"stream_name":"stdout","time":831.83628853,"data":"  answer (matches the label): 'In the before image, there is a single intact building surrounded by scattered trees and a dirt road. In the after image, the same area shows signs of forest damage, with some trees appearing scorched or missing. The dirt road also shows signs of wear, possibly from vehicles or foot traffic. The open space around the building remains largely unchanged, indicating no damage to the open ground.'\n"}
+,{"stream_name":"stdout","time":888.854802927,"data":"\n"}
+,{"stream_name":"stdout","time":888.854839164,"data":"Generation pass complete after 0.0 h this session.\n"}
+,{"stream_name":"stdout","time":889.046807084,"data":"B6 checked explanations summary: {\n"}
+,{"stream_name":"stdout","time":889.046845275,"data":"  \"smoke_test\": true,\n"}
+,{"stream_name":"stdout","time":889.046850062,"data":"  \"teacher\": \"Qwen/Qwen2.5-VL-7B-Instruct\",\n"}
+,{"stream_name":"stdout","time":889.046871135,"data":"  \"generated\": 16,\n"}
+,{"stream_name":"stdout","time":889.046875943,"data":"  \"kept\": 15,\n"}
+,{"stream_name":"stdout","time":889.046879577,"data":"  \"by_task\": {\n"}
+,{"stream_name":"stdout","time":889.046882801,"data":"    \"Disaster Bearing Bodies Recognition\": {\n"}
+,{"stream_name":"stdout","time":889.046886177,"data":"      \"generated\": 5,\n"}
+,{"stream_name":"stdout","time":889.046889335,"data":"      \"kept\": 5\n"}
+,{"stream_name":"stdout","time":889.046892436,"data":"    },\n"}
+,{"stream_name":"stdout","time":889.04689548,"data":"    \"Building Damage Counting\": {\n"}
+,{"stream_name":"stdout","time":889.046898675,"data":"      \"generated\": 3,\n"}
+,{"stream_name":"stdout","time":889.046901723,"data":"      \"kept\": 2\n"}
+,{"stream_name":"stdout","time":889.046904702,"data":"    },\n"}
+,{"stream_name":"stdout","time":889.046907749,"data":"    \"Disaster Type Recognition\": {\n"}
+,{"stream_name":"stdout","time":889.046910855,"data":"      \"generated\": 1,\n"}
+,{"stream_name":"stdout","time":889.046913893,"data":"      \"kept\": 1\n"}
+,{"stream_name":"stdout","time":889.046916842,"data":"    },\n"}
+,{"stream_name":"stdout","time":889.046919781,"data":"    \"Disaster Scene Recognition\": {\n"}
+,{"stream_name":"stdout","time":889.046922805,"data":"      \"generated\": 6,\n"}
+,{"stream_name":"stdout","time":889.046925807,"data":"      \"kept\": 6\n"}
+,{"stream_name":"stdout","time":889.046928774,"data":"    },\n"}
+,{"stream_name":"stdout","time":889.046931715,"data":"    \"relational reasoning\": {\n"}
+,{"stream_name":"stdout","time":889.046934728,"data":"      \"generated\": 1,\n"}
+,{"stream_name":"stdout","time":889.046937753,"data":"      \"kept\": 1\n"}
+,{"stream_name":"stdout","time":889.046940746,"data":"    }\n"}
+,{"stream_name":"stdout","time":889.046944031,"data":"  }\n"}
+,{"stream_name":"stdout","time":889.046947085,"data":"}\n"}
+,{"stream_name":"stdout","time":890.020929226,"data":"Pushed 15 checked explanations to AbrarAlam/disasterm3-qwen25vl3b-l2/b6b-why-explanations/smoke/\n"}
+,{"stream_name":"stderr","time":895.597773791,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":895.597820309,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":895.773398223,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":895.773453588,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":896.575877621,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":896.671662224,"data":"[NbConvertApp] Writing 200637 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":899.209237689,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":899.819058924,"data":"[NbConvertApp] Writing 519007 bytes to __results__.html\n"}
+]

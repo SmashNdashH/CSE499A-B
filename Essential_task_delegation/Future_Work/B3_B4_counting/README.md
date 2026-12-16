@@ -88,6 +88,14 @@ Run on Abrar's PC (CPU only, 0 downloads):
 - **B3's adapter, 15 Dec:** on Hugging Face as `b3-exact-count/final` (uploaded from the Kaggle copy after the storage clean-up; SHA-256 matches the PC's, `b3_upload/out/b3_upload.json`). The PC's large copies (`checkpoint-239`'s weights and optimizer, `b3_final_dataset/adapter_model.safetensors`) are deleted; the Kaggle dataset `abrarmohammedtanzim/b3-exact-count-final` stays as a second copy.
 - **B3's adapter, 14 Dec (before the clean-up):** it lived on the PC (`b3_train_acc2/b3_final_dataset/`) and as the private Kaggle dataset `abrarmohammedtanzim/b3-exact-count-final`. It is not on Hugging Face (storage full).
 
+## B3b: count-balanced exact-count training (Abrar's "start these", 17 Dec; runs after the 19 Dec reset)
+
+- **Why:** B3 still answered "1" to 1,365 of 2,002 questions; "1" was 1,662 of its 7,103 exact-count targets (23%; then 2: 993, 3: 684, 4: 517, 5: 456; 6 to 20: 101 to 313 each). The other next step named above, counting from the map's building table, is already measured: the hybrid map's raw counts have a mean error of 3.78 on these questions, and the site's counts come from that table.
+- **What:** B3's training with the exact-count examples capped at **300 per count** (a seeded draw): 4,278 examples, "1" at 7%. Everything else is B3's. Built by [`build_b3b_notebook.py`](build_b3b_notebook.py) from `b3_train/` (untouched) into `b3b_train/`; Hugging Face folders `b3b-balanced-count/`. About 50 to 60 GPU h, like B3 (fewer exact-count examples, the same option (c) mix).
+- **Alternatives, and why not:** weighting the loss per count (one more setting to tune and explain); oversampling large counts to keep 7,103 examples (repeats the same photos); dropping counts 1 to 5 (the test has 1,221 of its 2,002 questions there).
+- **Rule (fixed 17 Dec, before any run):** B3's: snapped accuracy above the blind rule's 40.9% with exact McNemar `p < 0.05`, and mean error below 4.12, on the same 2,002 fair questions with no options. B3b against B3 and today's 3B (both seeds) reported beside it.
+- **Expectation (17 Dec):** "1" answers fall from 1,365 to about 600 to 900; exact answers on 1 to 5 buildings fall a little, on 6 to 20 rise; snapped 37 to 41%, mean error 3.3 to 3.8. Test 1 (beating the blind rule) is still unlikely, about one chance in four: the rule is strongest on 1 to 5 buildings, where B3b gives up some of the prior B3 leaned on.
+
 ## Account assignment & GPU budget (live 9 Dec quotas)
 
 | Kernel folder | Account slot | Kaggle username | Live remaining GPU h | Estimated compute |

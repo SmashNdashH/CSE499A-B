@@ -1,0 +1,15 @@
+{
+  "smoke_test": true,
+  "paragraphs": 6,
+  "reports": 1,
+  "minutes": 0.8,
+  "numbers_en": 30,
+  "rule1_numbers_added": 0,
+  "rule2_script_failures": 0,
+  "rule3_ids_missing": 0,
+  "ids_en": 5,
+  "numbers_dropped": 0,
+  "numbers_dropped_pct": 0.0,
+  "median_bengali_ratio": 0.991,
+  "passes": true
+}
