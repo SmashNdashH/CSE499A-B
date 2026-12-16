@@ -64,6 +64,12 @@ The CSE499A final presentation ended with a Future Work list (slide 22 of [CSE49
 >   - **Reinforcement learning didn't teach the 3B to count** (L2 step 5b): snapped 34.2%, against the blind rule's 40.9%.
 >   - **Against small open models, untrained** (L2 step 6): our 3B (c) 43.74 on the six tasks, Qwen3-VL-4B 33.37, InternVL3-2B 26.97, Qwen3-VL-2B 26.50, Qwen2.5-VL-3B 26.55 (with the overflow fix; the paper: 26.25). Ours is ahead of all four beyond chance, question by question.
 
+> **10 to 16 Dec, the future-work tests (each against a rule fixed before its run; Table 6 of the 17 Dec paper draft):**
+> - **O1:** the 3B's vision encoder as the damage map's encoder beats R11 alone, frozen (D2a: 0.363 / 0.354 destroyed IoU) and fine-tuned with LoRA (D2b: 0.367 / 0.368), but adds nothing inside C4's hybrid (0.387 to 0.390 against 0.3905); the VLM encoders as graders (D1) and a neighbour graph (D5) fail too. C4 with E9's graders stays the chosen map.
+> - **O2:** exact-count training (B3) cuts the 3B's mean count error from 4.12 to 3.52 without options but stays below the blind rule (38.2% against 40.9%); GRPO's second design (B4) and free-form queries (B7) fail. A "why?" skill (B6) keeps the 3B's six-task accuracy (45.50%, within its two seeds' 43.74 to 46.81).
+> - **O3:** the reports' wording is now checked in code (A1: 78 of 82 hand-marked problems caught, 0.50 false alarms per report), confirmed by a person on 19 of 20 sampled flags.
+> - **O4:** no change.
+
 | Goal | Deliverable | Status | Where to look |
 |---|---|---|---|
 | O1 | Phase Gate | **Not met; fine-tuning closed (18 Oct).** mIoU passes in every run. R9 (sampler + copy-paste) is the best Destroyed recipe: 0.3001 with TTA on seed 42, but 0.2941 on its seed-7 repeat (R9s7), so the two-seed mean is 0.2971. Next is the E1 diagnosis, then R11 (before + after input). | `Champion_Task/R9-results/`, `Champion_Task/R9s7-results/`, [Ablation_Study_Reference_and_QA_Prep.md](Ablation_Study_Reference_and_QA_Prep.md) §7 |

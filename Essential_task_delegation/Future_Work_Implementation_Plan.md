@@ -82,7 +82,7 @@ Checked against each item's README and outputs, the 10 Dec audit (`Champion_Task
 | C1 to C7 | Research bets; not started (C7 parked) | C6 and C5 now have A4's coordinates; D9 overlaps C6 |
 | E1 (fix plan) | Done 11 Dec in the paper only (abstract, contributions, conclusion: GPT-4.1 is not trained on the benchmark, our 3B is) | None: Abrar's call 11 Dec, the site's Home page doesn't carry it |
 | Site merge (S1) | The 8-part Home mockup (parts 2, 3, 5, 6, 7, 8, sounds, terrain, CAD controls, tab icon) is kept apart; written up as item S1, with the revamp items A3, A4, A7, A8, A10 ([README](Future_Work/S1_site_merge/README.md)) | Kept in future work (Abrar, 11 Dec); not before Thursday |
-| Poster, course paper pass | Due Thursday 17 Dec | Poster (A0, with the QR code to the live site); the paper's final pass (A3's sentence, B1 as a second look, B4 and B7 as negative results, A1 now confirmed: drafted 15 Dec in the Reports section, the contributions and the next steps, each marked `% DRAFT 15 Dec`) |
+| Poster, course paper pass | Due Thursday 17 Dec | Poster (A0, with the QR code to the live site; parked until the groupmates' versions); the paper's final pass, drafted for Abrar's review in `others/CVPR_paper/CSE499B_Final_report_draft_17Dec.pdf` (13 pages): B1, B2, B4, B7 and the D-track (`% DRAFT 12 Dec`); B3, B6 and A1 (`% DRAFT 15 Dec`); D2b (`% DRAFT 16 Dec`); Table 6 with every later test (`% DRAFT 17 Dec`). Still open: A3's sentence (Abrar checks `A3_needs_a_look/` first); B6's explanation sentence only if the 50-sample human check supports it |
 
 **Stale core docs found (fixed or pointed here on 11 Dec):**
 - `Team_Status.md` reads like mid-November.

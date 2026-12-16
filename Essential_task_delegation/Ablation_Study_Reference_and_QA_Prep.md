@@ -231,6 +231,44 @@ It passes by 0.0001, while Destroyed IoU moves by about 0.013 from the seed alon
 
 ---
 
+## 6b. Likely questions on the later tests (10 to 16 Dec; added 17 Dec for the poster session)
+Each test had its rule written before its run. Numbers: the 605 clean validation pairs with 8-view TTA unless stated. Sources: the item READMEs under `Future_Work/`, and Table 6 of the paper draft (`others/CVPR_paper/CSE499B_Final_report_draft_17Dec.pdf`).
+
+**Q: Can the VLM itself make the damage map? (the supervisor's question)**
+- Yes, and as a single model it is our best. The 3B's vision encoder with a small decoder (D2a, frozen) scores 0.363 / 0.354 destroyed IoU on two seeds; fine-tuned with LoRA (D2b), 0.367 / 0.368. The U-Net (R11) scores 0.269.
+- It does not improve the full system. Inside the hybrid map, in the U-Net's place, it scores 0.387 to 0.390 against today's 0.3905, short of the +0.005 the rule needs.
+- Why: its whole gain is on the sharper photos (Turkey), which the hybrid already grades with find-then-grade. On the xBD photos, the only ones where the hybrid uses a map model, every model we tried lands at 0.429 to 0.436, frozen or fine-tuned, CNN or VLM. That ceiling isn't the encoder's.
+
+**Q: Did fine-tuning the VLM encoder help?**
+- A little: +0.004 and +0.014 over the frozen encoder (mean +0.009). That is inside our seed noise (0.013); the frozen encoder's three seeds alone span 0.343 to 0.363. On xBD photos, nothing.
+
+**Q: Why fine-tune for only 3 epochs, from the frozen model's decoder?**
+- Back-propagating through the 670 M-parameter encoder made an epoch about 6 GPU hours; 15 epochs from scratch would have taken about 70 GPU hours per seed, more than our five Kaggle accounts had that week.
+- Starting from the trained decoder and fine-tuning is the standard two-stage method (LP-FT, Kumar et al., ICLR 2022), and it makes the comparison clean: the only difference from the frozen model is the encoder's fine-tuning.
+
+**Q: Can the 3B count without answer options now?**
+- Closer, not yet. Trained on 7,103 exact counts (B3), its mean error fell from 4.12 to 3.52 buildings, but snapped to the nearest option it scores 38.2%, still below a rule that never sees the photo (40.9%, p = 0.14). Its rule needed both, so it fails.
+- The gain is real: a second training seed of today's 3B counts like the first (22.6% exact, 35.5% snapped, 4.07 error), so B3's better snapped accuracy and error come from its training (p < 0.001 against both seeds).
+- What holds it back: it answers "1" to 1,365 of 2,002 questions, a habit the recipe already had.
+
+**Q: Can the 3B explain its answers?**
+- Taught with 1,650 checked explanations from the off-the-shelf 7B (B6), it keeps its short-answer accuracy (45.50% on the six tasks, between our 3B's two seeds, 43.74% and 46.81%).
+- Its explanations are weaker than the teacher's: 32 of 50 pass the code fact-check (teacher 86.2%), 1 of 10 on counting, and 23 of 50 claim to have checked mask facts the 3B never sees. The 50-sample human check decides the rest.
+
+**Q: Are the reports' words checked, not only their numbers?**
+- Yes, by code (A1): 14 fixed rules flag a wrong disaster type, help described as already given, invented contacts or places, and claims the building map can't support (roads, vegetation). It caught 78 of 82 hand-marked problems with 0.50 false alarms per report.
+- A team member judging 20 sampled flags blind found 19 wrong or unsupported (the bar was 18). The check flags sentences; it does not yet rewrite them.
+
+**Q: Could the VLM grade each building, or a graph of neighbours?**
+- No. The VLM encoders as graders (3B frozen, 7B frozen, 3B fine-tuned) gave 0.369 to 0.385 with our graders against 0.3905; a graph network over neighbouring buildings gave 0.372. All failed the +0.005 rule.
+
+**Q: Could open building footprints replace SAM 3, or the before-photo?**
+- As published, footprints find buildings worse than SAM 3 (building IoU 0.438 against 0.507 on 433 test pairs) because they sit several metres off the photos; shifted onto each photo first, they reach 0.548.
+- Without a before-photo, footprints with an after-only grader score 0.265 destroyed IoU against the after-only U-Net's 0.365: footprints traced after a wildfire leave out the houses it burned.
+
+**Q: Does the drone model work on a new storm?**
+- Not on every seed. With the epoch fixed at the last one, three seeds pass on unseen ground of the same storm (building IoU 0.543, destroyed 0.399). On Hurricane Harvey (FloodNet) two seeds pass (0.609, 0.557) and one fails (0.286).
+
 ## 7. Pre-D4 ablations and the champion model
 **Why more ablations first:** the old results come from three different evaluation setups, one leaky run, and single seeds. Stacking the old "winners" blindly could include components that don't really help.
 
