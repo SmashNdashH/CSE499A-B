@@ -1,6 +1,19 @@
 # CSE499B progress tracker
 
 **Last updated:** 17 Dec 2026.
+- **17 Dec, about 09:30: two fixes to the website after Abrar's check of the live site (pushed 9dce375c4), for the next push.**
+  - **The bar stopped tucking after a click.** A nav link clicked with the mouse keeps focus after the page changes, and the bar was set to stay while any focus was inside it. So it stayed open on every page after the first click, including back on Home. Now only keyboard focus (`:focus-visible`) keeps it. Checked by clicking through all seven pages in headless Chrome: it tucks on each; keyboard Tab still brings it back.
+  - **The tab icon stayed the old one for returning visitors.** The live server already sent the new icon. But the site's offline service worker answers a file it has cached by its path, and browsers keep their own icon cache by address. So the icon now has a new name, `icons/tab-icon.svg`; the old `favicon.svg` is removed.
+- **17 Dec, about 09:30: B5's full Bangla run fails all three rules; B6b's new explanations and D3's smoke 3 pass.**
+  - **B5** ([README](Future_Work/B5_B7_skills/README.md), "B5 full run"): the 7B translated all 60 reports (430 paragraphs, 43 min).
+    - 78 numbers added (rule: 0), 68 of them in two paragraphs where it looped.
+    - 6 paragraphs mostly English (rule: none).
+    - 85 of 280 citation IDs lost (rule: none).
+    - 18.7% of numbers dropped.
+    - It also changes meaning ("EMS-98 grade" became "soil coordinate").
+    - The site's Bangla summary stays the code-written one. A second version (placeholders for numbers and IDs, a length cap, the English kept where a paragraph fails; about 1 GPU h) waits for Abrar's go.
+  - **B6b step 1** (same README, "B6b"): 1,593 of 2,000 teacher explanations kept (79.7%; expected 65 to 80%). 136 raw ones (6.8%) still named a hidden source and were all rejected, so 0 kept do (B6: 942 of 1,724). Step 2, the 3B's retraining (about 58 GPU h), after the 19 Dec reset.
+  - **D3 smoke 3** ([README](Future_Work/D3_talk_and_draw/README.md), "Smoke tests"): passes its rule. The scaler skipped 3 steps (expected 3 to 6), then gradients were finite with the learning rate on. The answer loss fell from 4.99 to 0.85, mask BCE from 0.85 to about 0.5. Peak memory 6.3 GB; full run projected at 20.1 GPU h (two sessions on acc1 after the reset). Gradient norms of 1.6 to 12 are clipped at 1.0.
 - **17 Dec, about 06:30: the website's top bar tucks away on scroll with an elastic motion, and the tab icon comes from the 10 Dec mockup (both for the next push).** Details in [`T3_Website_v2/DESIGN_DECISIONS.md`](T3_Website_v2/DESIGN_DECISIONS.md), "17 Dec additions".
   - **Top bar (Abrar's pick A, "disappear"):** on every page, once scrolled past its own height, the bar leaves; it comes back while the pointer is over its place, when a touch screen scrolls up, and while keyboard focus is inside it. Going, it widens 4%, squashes to 78% height, dips about 3 px and shoots up as it fades (0.4 s). Coming back, it drops about 9% past its place and settles on a spring while the squash wobbles out (stretches about 7%, then settles; about 0.4 s to rest). Checked frame by frame in headless Chrome (animations paused at set times), centred at 1440, 1920, 390 and 320 px wide, and fade-only under reduced motion. `npm run typecheck` and `npm run build` pass (Vercel builds its own copy from the source on push).
   - **Tab icon:** only the tab icon, taken unchanged from `aftermap_home_8part_restructure_mockup.html` (the plain isometric cube with the orange side). The app and home-screen icons and the bar's brand mark are unchanged. On a light tab strip the cube's pale faces almost vanish, as in the mockup.

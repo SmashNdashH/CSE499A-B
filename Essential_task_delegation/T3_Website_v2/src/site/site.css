@@ -38,7 +38,8 @@ html[data-model-running] .scene-canvas { visibility: hidden; }
 .dir-a .skip:focus { top: 8px; }
 .cockpit { position: fixed; z-index: 30; top: max(14px, env(safe-area-inset-top, 0px)); inset-inline: 0; margin-inline: auto; width: min(1400px, calc(100vw - 28px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))); padding: 12px 18px; background: rgba(var(--glass-rgb), max(var(--glass-a), 0.94)); }
 /* The bar tucks up out of view while the page is scrolled (Layout.tsx sets data-tucked; Abrar's pick A, 17 Dec). It
-   comes back while the pointer is over its place, and stays while keyboard focus is inside it.
+   comes back while the pointer is over its place, and stays while keyboard focus is inside it (:focus-visible, so a
+   link clicked with the mouse, which keeps focus after the page changes, doesn't pin the bar open).
    Going: it dips a little, squashes and shoots up (a back-in curve). Coming back: it drops about 9% past its place and
    settles (a damped spring, damping ratio 0.6), while the squash wobbles out, stretching about 7% then settling
    (a looser spring, damping ratio 0.35). Both springs are sampled into linear() stops. Only translate, scale and
@@ -49,12 +50,12 @@ html[data-model-running] .scene-canvas { visibility: hidden; }
   transform-origin: 50% 0;
   transition: translate 0.7s var(--spring-drop), scale 0.8s var(--spring-wobble), opacity 0.18s ease-out;
 }
-.cockpit[data-tucked]:not(:focus-within) {
+.cockpit[data-tucked]:not(:has(:focus-visible)) {
   translate: 0 calc(-100% - 24px); scale: 1.04 0.78; opacity: 0; pointer-events: none;
   transition: translate 0.4s cubic-bezier(0.5, -0.18, 0.75, 0.05), scale 0.16s ease-out, opacity 0.18s ease-in 0.18s;
 }
 @media (prefers-reduced-motion: reduce) {
-  .cockpit, .cockpit[data-tucked]:not(:focus-within) { translate: none; scale: none; transition: opacity 0.15s linear; }
+  .cockpit, .cockpit[data-tucked]:not(:has(:focus-visible)) { translate: none; scale: none; transition: opacity 0.15s linear; }
 }
 .cockpit .hrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .dir-a .cockpit .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }

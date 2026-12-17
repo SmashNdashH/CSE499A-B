@@ -84,7 +84,8 @@ export function Layout() {
       const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
       const up = y < lastY;
       lastY = y;
-      const show = y <= el.offsetHeight || over || el.contains(document.activeElement) || (!hover.matches && up);
+      // keyboard focus only: a nav link clicked with the mouse keeps focus after the page changes and would pin the bar
+      const show = y <= el.offsetHeight || over || !!el.querySelector(':focus-visible') || (!hover.matches && up);
       el.toggleAttribute('data-tucked', !show);
     };
     const onMove = (e: PointerEvent) => {

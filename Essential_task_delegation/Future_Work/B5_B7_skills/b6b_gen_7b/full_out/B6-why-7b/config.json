@@ -1,0 +1,28 @@
+{
+  "smoke_test": false,
+  "teacher": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "generated": 2000,
+  "kept": 1593,
+  "by_task": {
+    "Disaster Bearing Bodies Recognition": {
+      "generated": 400,
+      "kept": 365
+    },
+    "Building Damage Counting": {
+      "generated": 400,
+      "kept": 293
+    },
+    "Disaster Type Recognition": {
+      "generated": 400,
+      "kept": 254
+    },
+    "Disaster Scene Recognition": {
+      "generated": 400,
+      "kept": 359
+    },
+    "relational reasoning": {
+      "generated": 400,
+      "kept": 322
+    }
+  }
+}

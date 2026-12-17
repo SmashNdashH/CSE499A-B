@@ -22,6 +22,27 @@ Future-work items B5, B6 (roadmap L2b), and B7 (roadmap H2c) of [Future_Work_Imp
   - **Why these rules:** they are the probe's rules (0 wrong numbers, Bangla script) made exact for whole reports; the English reports already passed the number check against the facts, so any number not in the English paragraph is one the translation added. Citation IDs are what the ID guard of the report flow protects.
 - **Expectation (17 Dec, before the run):** rule 2 passes (the 7B stayed in Bangla on both probe overviews), with perhaps 1 to 3 list-like paragraphs left mostly English. Rule 1 is the risk: across 1,446 numbers I expect 0 to 5 added or changed (coordinates and percentages are where a translation slips). Rule 3: 0 to 10 of 280 IDs altered or dropped. Numbers dropped: 1 to 5%. Overall, about even odds of passing all three.
 - **Run:** `b5_bangla_full/` (built by `build_b5_full_notebook.py` from `b5_bangla_translate/b5-bangla-translate-probe.ipynb`, untouched), on acc3 (owns the report chain's model, packages and data; 2.7 GPU h left this week). The 60 English reports travel inside the notebook. Outputs: the Bangla reports, `b5_full_summary.json`, `b5_full_paragraphs.csv`.
+- **Result (17 Dec, 05:44; [summary](b5_bangla_full/full_out/t2_step8_ten/b5_full_summary.json), [per paragraph](b5_bangla_full/full_out/t2_step8_ten/b5_full_paragraphs.csv), [Bangla reports](b5_bangla_full/full_out/t2_step8_ten/bangla_reports/)): fails all three rules.** 430 paragraphs in 42.7 minutes.
+
+  | Rule | Expected | Result |
+  |---|---|---|
+  | 1. No new numbers | 0 to 5 | **78**, in 8 of 430 paragraphs |
+  | 2. Bangla script | 1 to 3 paragraphs short | **6** paragraphs under 50% Bengali (median paragraph 100%) |
+  | 3. Citation IDs kept | 0 to 10 of 280 lost | **85** lost, in 33 paragraphs |
+  | Numbers dropped (reported) | 1 to 5% | **18.7%** (271 of 1,446) |
+
+  - **Where it breaks:**
+    - **Rule 1, looping:** 68 of the 78 added numbers are in two paragraphs where the 7B repeated one phrase until it hit its length limit. Beirut's Reconstruction plan, paragraph 3, contributes 49: "soil coordinate 5 and soil coordinate 2 to 4 ... 98", over and over.
+    - **Wrong meaning, which no rule catches:** in that paragraph "EMS-98 grade" became "মাটির স্থানাংক" ("soil coordinate") and "Beirut" became a meaningless phrase. So the number check alone can't vouch for a translation.
+    - **Rule 2:** 5 of the 6 misses are the same paragraph, the Emergency team report's paragraph 4, left in English (5% Bengali) in five scenes. The sixth is Hawaii's Reconstruction plan, paragraph 5, at 49.7%.
+    - **Rule 3:** the lost IDs are mostly in the Public community report (26), the Reconstruction plan (26) and the staff allocation report (25). The Emergency team and Expert reports lose 1 each.
+  - **Against the expectation:** I expected rule 1 to be the risk, with even odds overall. It failed far worse than expected, and so did rule 3. The probe's 2 short overviews (0 wrong numbers) didn't show the looping or the lost citations, which appear only in long, citation-heavy paragraphs.
+  - **What it means:** the 7B, fine-tuned on English reports only, can translate short checked text, but not whole reports reliably. The website's Bangla summary stays the code-written one (A10), the fallback named in the plan.
+  - **What could fix it (a second version, if Abrar wants it; about 1 GPU h on acc3):**
+    1. Stop the looping: cap each paragraph's output at about twice the English length and add a repetition penalty.
+    2. Swap citation IDs and numbers for placeholders before translating and put them back after, so the model can't drop or change them.
+    3. Keep the English paragraph wherever a paragraph still breaks a rule.
+    - Rules 1 and 3 would then hold by construction. The test becomes rule 2 plus the share of paragraphs kept in English. Meaning errors still need a Bangla reader (Tamanna).
 
 ## 2. B6: "Why?" explanations as a second skill of the 3B (Roadmap L2b)
 
@@ -96,6 +117,19 @@ Future-work items B5, B6 (roadmap L2b), and B7 (roadmap H2c) of [Future_Work_Imp
 - **Step 2, the 3B trained again (after the 19 Dec reset, about 58 GPU h, like B6):** B6's training notebook with step 1's explanations in place of B6's.
 - **Rule (fixed 17 Dec, before step 1 ran):** B6's rule (six-task accuracy not worse than today's 3B by the paired test; explanations through the code fact-check and a 50-sample human check), plus **at most 2 of the 50 held-out explanations name a hidden source** (B6: 23).
 - **Expectation (17 Dec):** step 1: the new rule cuts hidden-source wording to about 5 to 20% of raw explanations, so about 65 to 80% are kept (B6: 86.2%). Step 2: 0 to 3 of 50 name a hidden source; 30 to 40 of 50 pass the code fact-check (B6: 32); six-task accuracy level with B6's 45.50%.
+- **Step 1 result (17 Dec, about 08:30, acc1; [log](b6b_gen_7b/full_out/b6b-gen-why-explanations-7b.log), [explanations](b6b_gen_7b/full_out/B6-why-7b/b6_checked_why_explanations.jsonl); on Hugging Face `b6b-why-explanations/full/`): as expected.**
+  - **Kept:** 1,593 of 2,000 pass the code fact-check (79.7%; expected 65 to 80%, B6 86.2%).
+
+    | Task | Kept, of 400 |
+    |---|---|
+    | Disaster bearing bodies | 365 |
+    | Disaster scene | 359 |
+    | Relational reasoning | 322 |
+    | Building damage counting | 293 |
+    | Disaster type | 254 |
+
+  - **Hidden sources:** 136 of the 2,000 raw explanations (6.8%) still named masks, facts, verification, metadata or ground truth despite the prompt rule (expected 5 to 20%). The check rejected all of them, so **0 of the 1,593 kept** name a hidden source, against B6's 942 of 1,724.
+  - **Next:** step 2, the 3B retrained on these (about 58 GPU h), after the 19 Dec reset. Step 2 carries the rule above.
 
 ## 3. B7: Free-form questions over the building table, second try (Roadmap H2c)
 
