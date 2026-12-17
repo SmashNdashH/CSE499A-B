@@ -1,0 +1,151 @@
+[{"stream_name":"stderr","time":5.887861528,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.887924032,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.658328135,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.658355755,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.658360695,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.6583645019999995,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.199865112,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.199893329,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.199897959,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.199901906,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":22.179621206,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":22.179661232,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.179666314,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.179684389,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.179689877,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.382574908,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":22.382610109,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.38261585,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.382621314,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.382629314,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.382631994,"data":"\n"}
+,{"stream_name":"stderr","time":22.382634238,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":22.382636984,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.382652101,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.38265473,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":22.382657186,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":22.723285894,"data":"HF token: not available (ConnectionError); the gated official model will be skipped\n"}
+,{"stream_name":"stdout","time":27.979784745,"data":"transformers 4.51.3 | torch 2.11.0+cu130 | GPU Tesla T4\n"}
+,{"stream_name":"stderr","time":42.973805325,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":42.973837942,"data":"I0000 00:00:1797530885.514873      22 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":43.176682935,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":43.17670914,"data":"I0000 00:00:1797530885.514873      22 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":43.17671484,"data":"\n"}
+,{"stream_name":"stderr","time":43.176719271,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":43.176723835,"data":"I0000 00:00:1797530885.514873      22 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":45.09000196,"data":"ai4bharat/indictrans2-en-indic-1B: not loaded (OSError: You are trying to access a gated repo.\n"}
+,{"stream_name":"stdout","time":45.09002679,"data":"Make sure to have access to it at https://huggingface.co/ai4bharat/indictrans2-en-indic-1B.\n"}
+,{"stream_name":"stdout","time":45.090033843,"data":"401 Client Error. (Request ID: Root=1-6b242507-3e8c277036e12ef9479bdd6f;d446ca19-0921-439d-8d0c-597d092da64b)\n"}
+,{"stream_name":"stdout","time":45.090038881,"data":"\n"}
+,{"stream_name":"stdout","time":45.090043467,"data":"Cannot access gated repo for url https://huggingface.co/ai)\n"}
+,{"stream_name":"stderr","time":45.169431419,"data":"A new version of the following files was downloaded from https://huggingface.co/prajdabre/rotary-indictrans2-en-indic-1B:\n"}
+,{"stream_name":"stderr","time":45.169464369,"data":"- tokenization_indictrans.py\n"}
+,{"stream_name":"stderr","time":45.169471369,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stderr","time":45.169477486,"data":"\n"}
+,{"stream_name":"stderr","time":45.169482756,"data":"A new version of the following files was downloaded from https://huggingface.co/prajdabre/rotary-indictrans2-en-indic-1B:\n"}
+,{"stream_name":"stderr","time":45.16948856,"data":"- tokenization_indictrans.py\n"}
+,{"stream_name":"stderr","time":45.169493911,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stderr","time":46.516774093,"data":"A new version of the following files was downloaded from https://huggingface.co/prajdabre/rotary-indictrans2-en-indic-1B:\n"}
+,{"stream_name":"stderr","time":46.516807033,"data":"- configuration_rotary_indictrans.py\n"}
+,{"stream_name":"stderr","time":46.516811535,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stderr","time":46.516815974,"data":"\n"}
+,{"stream_name":"stderr","time":46.516819686,"data":"A new version of the following files was downloaded from https://huggingface.co/prajdabre/rotary-indictrans2-en-indic-1B:\n"}
+,{"stream_name":"stderr","time":46.516823746,"data":"- configuration_rotary_indictrans.py\n"}
+,{"stream_name":"stderr","time":46.516827035,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stderr","time":46.620739802,"data":"A new version of the following files was downloaded from https://huggingface.co/prajdabre/rotary-indictrans2-en-indic-1B:\n"}
+,{"stream_name":"stderr","time":46.620760547,"data":"- modeling_rotary_indictrans.py\n"}
+,{"stream_name":"stderr","time":46.620764949,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stderr","time":46.620769358,"data":"\n"}
+,{"stream_name":"stderr","time":46.620773174,"data":"A new version of the following files was downloaded from https://huggingface.co/prajdabre/rotary-indictrans2-en-indic-1B:\n"}
+,{"stream_name":"stderr","time":46.620777152,"data":"- modeling_rotary_indictrans.py\n"}
+,{"stream_name":"stderr","time":46.620780627,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stderr","time":54.286793116,"data":"WARNING:transformers_modules.prajdabre.rotary-indictrans2-en-indic-1B.c44b2b145b4b1b3f324164c5a3bb4cefaf647b07.modeling_rotary_indictrans:It is highly recommended to use `flash_attention_2` for better performance with RotaryIndicTrans.Falling back to the default `eager` implementation.\n"}
+,{"stream_name":"stderr","time":54.286822764,"data":"\n"}
+,{"stream_name":"stderr","time":54.286828359,"data":"WARNING:transformers_modules.prajdabre.rotary-indictrans2-en-indic-1B.c44b2b145b4b1b3f324164c5a3bb4cefaf647b07.modeling_rotary_indictrans:It is highly recommended to use `flash_attention_2` for better performance with RotaryIndicTrans.Falling back to the default `eager` implementation.\n"}
+,{"stream_name":"stdout","time":101.443208002,"data":"translator: prajdabre/rotary-indictrans2-en-indic-1B | max length 1024\n"}
+,{"stream_name":"stdout","time":102.907357993,"data":"check: সমস্ত গণনা মডেল অনুমান এবং মাটিতে পরীক্ষা করা আবশ্যক। | cut off False | 13 tokens\n"}
+,{"stream_name":"stdout","time":102.907398712,"data":"check: \u003cID1\u003e কাছাকাছি ভবন (\u003cID2\u003e, \u003cID3\u003e) ধ্বংস করা হয়েছে \u003cID4\u003e। | cut off False | 27 tokens\n"}
+,{"stream_name":"stdout","time":102.907406506,"data":"model ready in 1.2 min\n"}
+,{"stream_name":"stdout","time":103.108050344,"data":"1756 pieces, 1671 to translate, in batches of 32 (shortest first)\n"}
+,{"stream_name":"stdout","time":103.511727072,"data":"0.0 min  32/1671 pieces; kept in English so far 0\n"}
+,{"stream_name":"stderr","time":141.871962647,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":141.872635541,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":141.872656254,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":141.872672459,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":141.87269069,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":141.872694548,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":141.872697705,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":141.872701117,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":141.872704726,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":141.872707665,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":141.872710487,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":141.872713493,"data":"Exception encountered at \"In [3]\":\n"}
+,{"stream_name":"stderr","time":141.872716625,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":141.872720002,"data":"OutOfMemoryError                          Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":141.872723541,"data":"/tmp/ipykernel_22/286582147.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":141.872728422,"data":"     71     chunk = order[b:b + BATCH]\n"}
+,{"stream_name":"stderr","time":141.872732781,"data":"     72     masked = [mask(u[6]) for u in chunk]\n"}
+,{"stream_name":"stderr","time":141.872736284,"data":"---\u003e 73     for u, (m, values), (out, cut, n) in zip(chunk, masked, translate_batch([m for m, _ in masked])):\n"}
+,{"stream_name":"stderr","time":141.872739991,"data":"     74         why = check(m, out, len(values), cut)\n"}
+,{"stream_name":"stderr","time":141.872743002,"data":"     75         results[u] = (out, why, n, u[5] + (u[6] if why else restore(out, values)))\n"}
+,{"stream_name":"stderr","time":141.872746335,"data":"\n"}
+,{"stream_name":"stderr","time":141.872749874,"data":"/tmp/ipykernel_22/3428935538.py in translate_batch(texts)\n"}
+,{"stream_name":"stderr","time":141.872753762,"data":"     27     src_len = enc[\"attention_mask\"].sum(dim=1).tolist()\n"}
+,{"stream_name":"stderr","time":141.872757086,"data":"     28     with torch.inference_mode():\n"}
+,{"stream_name":"stderr","time":141.872760606,"data":"---\u003e 29         out = model.generate(**enc, num_beams=5, num_return_sequences=1, max_length=MAX_LEN)\n"}
+,{"stream_name":"stderr","time":141.872764151,"data":"     30     out_len = (out != tok.pad_token_id).sum(dim=1).tolist()\n"}
+,{"stream_name":"stderr","time":141.872767353,"data":"     31     dec = tok.batch_decode(out, skip_special_tokens=True, clean_up_tokenization_spaces=True)\n"}
+,{"stream_name":"stderr","time":141.872771015,"data":"\n"}
+,{"stream_name":"stderr","time":141.872774275,"data":"/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py in decorate_context(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":141.872778774,"data":"    122         # pyrefly: ignore [bad-context-manager]\n"}
+,{"stream_name":"stderr","time":141.872781984,"data":"    123         with ctx_factory():\n"}
+,{"stream_name":"stderr","time":141.872790516,"data":"--\u003e 124             return func(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":141.872793973,"data":"    125 \n"}
+,{"stream_name":"stderr","time":141.872796974,"data":"    126     return decorate_context\n"}
+,{"stream_name":"stderr","time":141.87280019600001,"data":"\n"}
+,{"stream_name":"stderr","time":141.872803369,"data":"/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py in generate(self, inputs, generation_config, logits_processor, stopping_criteria, prefix_allowed_tokens_fn, synced_gpus, assistant_model, streamer, negative_prompt_ids, negative_prompt_attention_mask, use_model_defaults, **kwargs)\n"}
+,{"stream_name":"stderr","time":141.872808044,"data":"   2482             )\n"}
+,{"stream_name":"stderr","time":141.872811749,"data":"   2483             # 12. run beam sample\n"}
+,{"stream_name":"stderr","time":141.872815046,"data":"-\u003e 2484             result = self._beam_search(\n"}
+,{"stream_name":"stderr","time":141.872819186,"data":"   2485                 input_ids,\n"}
+,{"stream_name":"stderr","time":141.872822124,"data":"   2486                 logits_processor=prepared_logits_processor,\n"}
+,{"stream_name":"stderr","time":141.872825439,"data":"\n"}
+,{"stream_name":"stderr","time":141.872828386,"data":"/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py in _beam_search(self, input_ids, logits_processor, stopping_criteria, generation_config, synced_gpus, **model_kwargs)\n"}
+,{"stream_name":"stderr","time":141.87283197,"data":"   4008             # pluck the cache from the beam indices that will be used in the next iteration\n"}
+,{"stream_name":"stderr","time":141.872835072,"data":"   4009             if model_kwargs.get(\"past_key_values\", None) is not None:\n"}
+,{"stream_name":"stderr","time":141.87283927,"data":"-\u003e 4010                 model_kwargs[\"past_key_values\"] = self._temporary_reorder_cache(\n"}
+,{"stream_name":"stderr","time":141.872842622,"data":"   4011                     past_key_values=model_kwargs[\"past_key_values\"],\n"}
+,{"stream_name":"stderr","time":141.872846281,"data":"   4012                     beam_idx=self._flatten_beam_dim(running_beam_indices[..., cur_len - decoder_prompt_len]),\n"}
+,{"stream_name":"stderr","time":141.872849808,"data":"\n"}
+,{"stream_name":"stderr","time":141.872853029,"data":"/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py in _temporary_reorder_cache(self, past_key_values, beam_idx)\n"}
+,{"stream_name":"stderr","time":141.872857281,"data":"   3534         # Exception 1: code path for models using the legacy cache format\n"}
+,{"stream_name":"stderr","time":141.872861259,"data":"   3535         if isinstance(past_key_values, (tuple, list)):\n"}
+,{"stream_name":"stderr","time":141.872864787,"data":"-\u003e 3536             past_key_values = self._reorder_cache(past_key_values, beam_idx)\n"}
+,{"stream_name":"stderr","time":141.872868831,"data":"   3537         # Exception 2: models with different cache formats. These are limited to `DynamicCache` until their\n"}
+,{"stream_name":"stderr","time":141.872872322,"data":"   3538         # cache format is standardized, to avoid adding complexity to the codebase.\n"}
+,{"stream_name":"stderr","time":141.872875424,"data":"\n"}
+,{"stream_name":"stderr","time":141.872879526,"data":"~/.cache/huggingface/modules/transformers_modules/prajdabre/rotary-indictrans2-en-indic-1B/c44b2b145b4b1b3f324164c5a3bb4cefaf647b07/modeling_rotary_indictrans.py in _reorder_cache(past_key_values, beam_idx)\n"}
+,{"stream_name":"stderr","time":141.872884602,"data":"   1650         for layer_past in past_key_values:\n"}
+,{"stream_name":"stderr","time":141.872888324,"data":"   1651             reordered_past += (\n"}
+,{"stream_name":"stderr","time":141.872896977,"data":"-\u003e 1652                 tuple(\n"}
+,{"stream_name":"stderr","time":141.872901077,"data":"   1653                     past_state.index_select(0, beam_idx) for past_state in layer_past\n"}
+,{"stream_name":"stderr","time":141.872905005,"data":"   1654                 ),\n"}
+,{"stream_name":"stderr","time":141.872908361,"data":"\n"}
+,{"stream_name":"stderr","time":141.872911662,"data":"~/.cache/huggingface/modules/transformers_modules/prajdabre/rotary-indictrans2-en-indic-1B/c44b2b145b4b1b3f324164c5a3bb4cefaf647b07/modeling_rotary_indictrans.py in \u003cgenexpr\u003e(.0)\n"}
+,{"stream_name":"stderr","time":141.87291642899999,"data":"   1651             reordered_past += (\n"}
+,{"stream_name":"stderr","time":141.872919781,"data":"   1652                 tuple(\n"}
+,{"stream_name":"stderr","time":141.872923009,"data":"-\u003e 1653                     past_state.index_select(0, beam_idx) for past_state in layer_past\n"}
+,{"stream_name":"stderr","time":141.872926479,"data":"   1654                 ),\n"}
+,{"stream_name":"stderr","time":141.872929721,"data":"   1655             )\n"}
+,{"stream_name":"stderr","time":141.872932901,"data":"\n"}
+,{"stream_name":"stderr","time":141.872938823,"data":"OutOfMemoryError: CUDA out of memory. Tried to allocate 86.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 46.81 MiB is free. Including non-PyTorch memory, this process has 14.51 GiB memory in use. Of the allocated memory 11.26 GiB is allocated by PyTorch, and 3.13 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stderr","time":141.872945209,"data":"\n"}
+,{"stream_name":"stderr","time":144.011452845,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":144.011483478,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":144.142591097,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":144.142642011,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":144.879449868,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":144.978299703,"data":"[NbConvertApp] Writing 410372 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":147.478848873,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":148.031901657,"data":"[NbConvertApp] Writing 708476 bytes to __results__.html\n"}
+]

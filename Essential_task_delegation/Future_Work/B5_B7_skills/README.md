@@ -73,6 +73,53 @@ Future-work items B5, B6 (roadmap L2b), and B7 (roadmap H2c) of [Future_Work_Imp
   - **Best bet:** a dedicated offline translation model inside the same harness (placeholders, checks, English where a piece fails), for example IndicTrans2 (AI4Bharat, English to Bangla, about 1B parameters, runs offline on a T4 or a CPU). The harness is model-agnostic, so only the call changes. About 1 GPU h after the 19 Dec reset.
   - **Cheaper, weaker:** retry each looping piece once at temperature 0 with a repetition penalty. It treats the symptom and still needs a reader.
 
+### B5 with IndicTrans2: a dedicated translator in the same harness (Abrar's "okay try this", 18 Dec)
+
+- **What:** the same 60 English reports, translated by **IndicTrans2** instead of our 7B ([`build_b5_it2_notebook.py`](build_b5_it2_notebook.py) builds `b5_bangla_it2/`, a new 4-cell notebook, on acc2).
+  - **The model:** AI4Bharat's English-to-Indic translation model (Gala et al., TMLR 2023), about 1B parameters, beam search 5, as its model card. Downloaded once; translation needs no network.
+    - It loads `ai4bharat/indictrans2-en-indic-1B`, the published one. It is MIT-licensed but gated: Hugging Face auto-approves access, but the account behind our token has to have clicked "agree".
+    - If that fails, it loads `prajdabre/rotary-indictrans2-en-indic-1B`, the authors' reproduction with rotary positions, same size and toolkit, not gated. The summary records which one ran.
+  - **The harness:** the second version's, with three changes:
+    1. placeholders are `<ID1>`, `<ID2>`, ..., the form the model's own toolkit uses, so the model was built to carry them through;
+    2. a placeholder written back in the toolkit's known garbled forms (`[ID 1]`, `< id1 >`), or as Bengali "আইডি" with Bengali digits, counts as kept;
+    3. a heading or list marker (`## `, `- `, `1. `) is kept out of the model and put back after.
+  - **Settings:** transformers 4.51.3 is pinned, because the model's code predates transformers 5, which Kaggle now ships. Batches of 32, shortest first.
+- **Checked on the PC first** (`python build_b5_it2_notebook.py --selftest`): with a fake translator, each injected fault is caught and that piece kept in English (2 lost placeholders, 2 added numbers, 2 cut off); a placeholder written back as `[আইডি ১]` is accepted; 0 added numbers, 0 lost IDs, 0 dropped numbers; all 60 reports rebuild exactly when handed the English back.
+- **Rule (fixed 18 Dec, before the run):** the same as the second version. **At most 5% of the 1,671 translated pieces stay in English**, and the final reports add 0 numbers and lose 0 citation IDs.
+- **Expectation (18 Dec, before the run):** **1 to 5% stay in English, so it passes, about 3 chances in 4.**
+  - A translation model with beam search shouldn't loop or echo instructions, the two causes of the second version's 12.5%.
+  - The remaining risk is placeholders. The toolkit's long list of garbled forms shows the model sometimes mangles them, and our pieces carry up to a dozen.
+  - Paragraphs entirely in Bangla: 85 to 97%. Time: 10 to 25 minutes on one T4 after a 3 to 6 minute setup.
+  - Domain terms (USAR, EMS-98, INSARAG) will probably come out transliterated, not translated, which is acceptable.
+  - The wording still needs a Bangla reader; a code check can't vouch for meaning.
+- **Try 1 (18 Dec, 00:07; [log](b5_bangla_it2/try1_out/b5-bangla-indictrans2.log)): crashed on its second batch, so no result.**
+  - **Token:** the Kaggle secret couldn't be read, because secrets don't attach to notebooks pushed from the command line. So the gated official model was skipped and the rotary copy loaded.
+  - **It translated:** the copy's two test sentences came back in Bangla with all four placeholders kept: "সমস্ত গণনা মডেল অনুমান এবং মাটিতে পরীক্ষা করা আবশ্যক।" and "<ID1> কাছাকাছি ভবন (<ID2>, <ID3>) ধ্বংস করা হয়েছে <ID4>।".
+  - **Crash:** beam search ran out of GPU memory, with outputs allowed up to 1,024 tokens for 32 pieces × 5 beams.
+  - **Fixes for try 2 (same rule):**
+    - The token now comes from the private `l2-hf-write-token` dataset, as D3's notebook reads it (Abrar accepted the model's gate on 18 Dec).
+    - Each batch's output is capped at 2.5 × its longest input + 16 tokens.
+    - A batch that still runs out of memory is halved and retried.
+- **Result, try 2 (18 Dec, about 01:00; [summary](b5_bangla_it2/full_out/b5_it2/b5_it2_summary.json), [every piece](b5_bangla_it2/full_out/b5_it2/b5_it2_units.csv), [Bangla reports](b5_bangla_it2/full_out/b5_it2/bangla_reports_it2/)): passes.**
+  - **Translator:** `prajdabre/rotary-indictrans2-en-indic-1B` again. The token was found this time, but the official model still didn't load: "We couldn't connect to huggingface.co to load the files". The likely cause is that the token, a fine-grained write token, lacks the "read public gated repos" permission. The rotary copy is the IndicTrans2 authors' own reproduction (Raj Dabre is an IndicTrans2 author), so the result stands as "IndicTrans2 1B (rotary-position version)".
+  - **Kept in English:** **52 of 1,671 pieces (3.11%; rule at most 5%; expected 1 to 5%).** 51 cut off and 1 not Bangla. 0 placeholders lost or changed and 0 new numbers, against 64 and 6 with the 7B.
+  - **The guarantees:** 0 numbers added, 0 citation IDs lost, 0 numbers dropped.
+  - **Paragraphs entirely in Bangla:** 381 of 430 (88.6%; expected 85 to 97%; the 7B managed 63.3%).
+  - **Time:** **3.5 minutes** of translation on one T4 (the 7B took 22.3 on two), 51,882 output tokens, plus 1.6 minutes to load.
+  - **By report:** Reconstruction plan 24 left in English, Public community 9, Expert 8, staff allocation 7, Alerts 2, Emergency team 2.
+  - **The 51 cut-offs aren't loops** (only 1 repeats a 4-word run 3 times). They are long pieces (median 47 words, against 19 for all pieces), where the model either copied the English through untranslated or ended a complete translation with a long run of dots until the cap.
+  - **The Bangla reads correctly in the pieces checked by eye** (Turkey's Expert report):
+    - "The earthquake caused significant structural damage to 32 buildings, classified as EMS-98 Grade 5" became "ভূমিকম্পটি 32 ভবনগুলির উল্লেখযোগ্য কাঠামোগত ক্ষতি করেছে, যা EMS-98 গ্রেড 5 হিসাবে শ্রেণীবদ্ধ করা হয়েছে".
+    - "## Overview" became "## সংক্ষিপ্ত বিবরণ".
+    - There are small grammar slips: "32 ভবনগুলির" where "32টি ভবনের" is natural. The 7B's meaning errors ("soil coordinate" for "grade") don't appear in these pieces. A Bangla reader (Tamanna) should still check a sample before anything is shown to users.
+- **Against the expectation:** within it on every count. The two causes of the 7B's failures, looping and echoing the instruction, are gone; what remains is long pieces copied through in English.
+- **What it means:** a dedicated translator in the checked harness gives Bangla reports with every number and citation exactly as in the English, 97% of pieces translated, in under 4 minutes on one GPU, offline once downloaded. This is the route for O3's Bangla reports; our 7B is not.
+- **What could still improve it (not run):**
+  - Split multi-sentence lines over about 30 words (now 60) into sentences, since the copied-through pieces are the long ones.
+  - Trim a trailing run of dots before checking, which would rescue complete translations that only trailed off.
+  - Rerun with the official model once the token can read gated repos.
+  - Show the Bangla reports on the site's Reports page, after Tamanna's check.
+
 ## 2. B6: "Why?" explanations as a second skill of the 3B (Roadmap L2b)
 
 - **What:** Teaches Qwen2.5-VL-3B to stay brief and fast on normal prompts while producing 2 to 3 sentence grounded explanations when the user appends `"Explain your answer."`.

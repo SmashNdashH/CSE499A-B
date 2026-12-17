@@ -1,6 +1,13 @@
 # CSE499B progress tracker
 
-**Last updated:** 17 Dec 2026.
+**Last updated:** 18 Dec 2026.
+- **18 Dec, about 01:00: B5 passes with IndicTrans2.**
+  - **Result:** a dedicated translator in the checked harness left 3.1% of pieces in English (52 of 1,671; rule at most 5%). 0 numbers added, 0 IDs lost, 0 dropped; 88.6% of paragraphs entirely in Bangla; 3.5 minutes on one T4.
+  - **Why it works:** no looping and no echoed instructions. The 51 cut-offs are long pieces copied through in English.
+  - **Try 1** crashed: out of memory in beam search, and the secret wasn't readable. Both were fixed for try 2.
+  - **Model:** both tries ran the IndicTrans2 authors' rotary reproduction. The official model still didn't load: the token likely lacks gated-repo read permission.
+  - **Next, if Abrar wants:** Tamanna checks a sample of the Bangla, then the site's Reports page could offer it. [B5–B7 README](Future_Work/B5_B7_skills/README.md), "B5 with IndicTrans2".
+- **18 Dec, about 00:30: B5 with IndicTrans2 is running on acc2 (Abrar's "okay try this").** A dedicated English-to-Bangla translation model (AI4Bharat, about 1B parameters) replaces our 7B inside the same harness: line by line; `<ID1>` placeholders, the model toolkit's own form; any failing piece kept in English. Checked on the PC with a fake translator first. Rule: at most 5% of the 1,671 pieces stay in English, 0 numbers added, 0 IDs lost; expected 1 to 5%. [B5–B7 README](Future_Work/B5_B7_skills/README.md), "B5 with IndicTrans2".
 - **17 Dec, about 23:35: B5's second version fails its 5% rule: 12.5% of pieces stayed in English; every number and ID is right.**
   - **Kept in English:** 209 of 1,671 pieces (expected 2 to 7%); 63% of paragraphs entirely in Bangla. 0 numbers added, 0 IDs lost, 0 numbers dropped; 22 minutes.
   - **Why:** the 7B loops on about 1 sentence in 12, repeating a phrase until the cap (138 of 139 cut-offs), and sometimes copies the instruction instead of translating (64 placeholder failures).

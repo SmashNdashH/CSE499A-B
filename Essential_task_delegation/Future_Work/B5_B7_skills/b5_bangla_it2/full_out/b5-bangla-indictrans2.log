@@ -1,0 +1,153 @@
+[{"stream_name":"stderr","time":10.792213928,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":10.792248393,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":12.252099108,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.252127412,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.252132199,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.25213613,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.00850414,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.0085406,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.008545882,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.008549581,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":34.56134387,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":34.561392662,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":34.561414808,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":34.56143826,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":34.561442682,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":34.764300905,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":34.764334903,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":34.764339731,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":34.764343459,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":34.764347127,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":34.764350693,"data":"\n"}
+,{"stream_name":"stderr","time":34.76435398,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":34.764357477,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":34.764376015,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":34.764379641,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":34.764383144,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":35.261887926,"data":"HF token: found\n"}
+,{"stream_name":"stdout","time":48.87042255,"data":"transformers 4.51.3 | torch 2.11.0+cu130 | GPU Tesla T4\n"}
+,{"stream_name":"stderr","time":75.505947802,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":75.505983397,"data":"I0000 00:00:1797531203.259179      22 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":75.709161255,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":75.709189219,"data":"I0000 00:00:1797531203.259179      22 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":75.709195282,"data":"\n"}
+,{"stream_name":"stderr","time":75.709200384,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":75.709205288,"data":"I0000 00:00:1797531203.259179      22 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":79.291986427,"data":"ai4bharat/indictrans2-en-indic-1B: not loaded (OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\n"}
+,{"stream_name":"stdout","time":79.29201739,"data":"Checkout your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.)\n"}
+,{"stream_name":"stderr","time":79.538024159,"data":"A new version of the following files was downloaded from https://huggingface.co/prajdabre/rotary-indictrans2-en-indic-1B:\n"}
+,{"stream_name":"stderr","time":79.538051274,"data":"- tokenization_indictrans.py\n"}
+,{"stream_name":"stderr","time":79.538056671,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stderr","time":79.538062159,"data":"\n"}
+,{"stream_name":"stderr","time":79.538066589,"data":"A new version of the following files was downloaded from https://huggingface.co/prajdabre/rotary-indictrans2-en-indic-1B:\n"}
+,{"stream_name":"stderr","time":79.538071549,"data":"- tokenization_indictrans.py\n"}
+,{"stream_name":"stderr","time":79.538076111,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stderr","time":82.50789927,"data":"A new version of the following files was downloaded from https://huggingface.co/prajdabre/rotary-indictrans2-en-indic-1B:\n"}
+,{"stream_name":"stderr","time":82.50793908200001,"data":"- configuration_rotary_indictrans.py\n"}
+,{"stream_name":"stderr","time":82.50794439,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stderr","time":82.507963364,"data":"\n"}
+,{"stream_name":"stderr","time":82.507967149,"data":"A new version of the following files was downloaded from https://huggingface.co/prajdabre/rotary-indictrans2-en-indic-1B:\n"}
+,{"stream_name":"stderr","time":82.507971008,"data":"- configuration_rotary_indictrans.py\n"}
+,{"stream_name":"stderr","time":82.507974476,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stderr","time":82.753704948,"data":"A new version of the following files was downloaded from https://huggingface.co/prajdabre/rotary-indictrans2-en-indic-1B:\n"}
+,{"stream_name":"stderr","time":82.753766298,"data":"- modeling_rotary_indictrans.py\n"}
+,{"stream_name":"stderr","time":82.75378467,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stderr","time":82.753789331,"data":"\n"}
+,{"stream_name":"stderr","time":82.753793044,"data":"A new version of the following files was downloaded from https://huggingface.co/prajdabre/rotary-indictrans2-en-indic-1B:\n"}
+,{"stream_name":"stderr","time":82.753797152,"data":"- modeling_rotary_indictrans.py\n"}
+,{"stream_name":"stderr","time":82.753800956,"data":". Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.\n"}
+,{"stream_name":"stderr","time":92.507919275,"data":"WARNING:transformers_modules.prajdabre.rotary-indictrans2-en-indic-1B.c44b2b145b4b1b3f324164c5a3bb4cefaf647b07.modeling_rotary_indictrans:It is highly recommended to use `flash_attention_2` for better performance with RotaryIndicTrans.Falling back to the default `eager` implementation.\n"}
+,{"stream_name":"stderr","time":92.507950475,"data":"\n"}
+,{"stream_name":"stderr","time":92.507954975,"data":"WARNING:transformers_modules.prajdabre.rotary-indictrans2-en-indic-1B.c44b2b145b4b1b3f324164c5a3bb4cefaf647b07.modeling_rotary_indictrans:It is highly recommended to use `flash_attention_2` for better performance with RotaryIndicTrans.Falling back to the default `eager` implementation.\n"}
+,{"stream_name":"stdout","time":124.794842271,"data":"translator: prajdabre/rotary-indictrans2-en-indic-1B | max length 1024\n"}
+,{"stream_name":"stdout","time":144.004084521,"data":"check: সমস্ত গণনা মডেল অনুমান এবং মাটিতে পরীক্ষা করা আবশ্যক। | cut off False | 13 tokens\n"}
+,{"stream_name":"stdout","time":144.004127841,"data":"check: \u003cID1\u003e কাছাকাছি ভবন (\u003cID2\u003e, \u003cID3\u003e) ধ্বংস করা হয়েছে \u003cID4\u003e। | cut off False | 27 tokens\n"}
+,{"stream_name":"stdout","time":144.004134622,"data":"model ready in 1.6 min\n"}
+,{"stream_name":"stdout","time":144.204628947,"data":"1756 pieces, 1671 to translate, in batches of 32 (shortest first)\n"}
+,{"stream_name":"stdout","time":144.671815828,"data":"0.0 min  32/1671 pieces; kept in English so far 0\n"}
+,{"stream_name":"stdout","time":151.703735501,"data":"0.1 min  352/1671 pieces; kept in English so far 0\n"}
+,{"stream_name":"stdout","time":168.211700359,"data":"0.4 min  672/1671 pieces; kept in English so far 1\n"}
+,{"stream_name":"stdout","time":207.548844588,"data":"1.1 min  992/1671 pieces; kept in English so far 20\n"}
+,{"stream_name":"stdout","time":243.423510221,"data":"1.7 min  1312/1671 pieces; kept in English so far 20\n"}
+,{"stream_name":"stdout","time":305.184217375,"data":"2.7 min  1632/1671 pieces; kept in English so far 20\n"}
+,{"stream_name":"stdout","time":356.767387069,"data":"3.5 min  1671/1671 pieces; kept in English so far 52\n"}
+,{"stream_name":"stdout","time":356.833333243,"data":"{\n"}
+,{"stream_name":"stdout","time":356.833357162,"data":"  \"translator\": \"prajdabre/rotary-indictrans2-en-indic-1B\",\n"}
+,{"stream_name":"stdout","time":356.83336226,"data":"  \"units\": 1756,\n"}
+,{"stream_name":"stdout","time":356.833366566,"data":"  \"units_translated\": 1671,\n"}
+,{"stream_name":"stdout","time":356.833370763,"data":"  \"minutes\": 3.5,\n"}
+,{"stream_name":"stdout","time":356.833374994,"data":"  \"kept_in_english\": 52,\n"}
+,{"stream_name":"stdout","time":356.83337907,"data":"  \"kept_in_english_pct\": 3.11,\n"}
+,{"stream_name":"stdout","time":356.833383245,"data":"  \"why_kept\": {\n"}
+,{"stream_name":"stdout","time":356.8333873,"data":"    \"cut off\": 51,\n"}
+,{"stream_name":"stdout","time":356.833391466,"data":"    \"not Bangla\": 1\n"}
+,{"stream_name":"stdout","time":356.833395391,"data":"  },\n"}
+,{"stream_name":"stdout","time":356.833403238,"data":"  \"kept_by_report\": {\n"}
+,{"stream_name":"stdout","time":356.833406183,"data":"    \"Emergency_service_human_resource_allocation.txt\": 7,\n"}
+,{"stream_name":"stdout","time":356.83340907,"data":"    \"Reconstruction_plan.txt\": 24,\n"}
+,{"stream_name":"stdout","time":356.833411861,"data":"    \"Alerts_team_report_for_social_media.txt\": 2,\n"}
+,{"stream_name":"stdout","time":356.83341482,"data":"    \"Expert_team_report.txt\": 8,\n"}
+,{"stream_name":"stdout","time":356.833417674,"data":"    \"Public_community_report.txt\": 9,\n"}
+,{"stream_name":"stdout","time":356.833420381,"data":"    \"Emergency_team_report.txt\": 2\n"}
+,{"stream_name":"stdout","time":356.833423092,"data":"  },\n"}
+,{"stream_name":"stdout","time":356.833425779,"data":"  \"paragraphs\": 430,\n"}
+,{"stream_name":"stdout","time":356.833428452,"data":"  \"paragraphs_all_bangla\": 381,\n"}
+,{"stream_name":"stdout","time":356.833431169,"data":"  \"paragraphs_all_bangla_pct\": 88.6,\n"}
+,{"stream_name":"stdout","time":356.833433892,"data":"  \"rule1_numbers_added\": 0,\n"}
+,{"stream_name":"stdout","time":356.833436652,"data":"  \"rule3_ids_missing\": 0,\n"}
+,{"stream_name":"stdout","time":356.833439314,"data":"  \"numbers_dropped\": 0,\n"}
+,{"stream_name":"stdout","time":356.833441967,"data":"  \"output_tokens\": 51882,\n"}
+,{"stream_name":"stdout","time":356.833444672,"data":"  \"passes\": true\n"}
+,{"stream_name":"stdout","time":356.833447429,"data":"}\n"}
+,{"stream_name":"stdout","time":356.833450054,"data":"\n"}
+,{"stream_name":"stdout","time":356.833452658,"data":"kept in English, the first 15:\n"}
+,{"stream_name":"stdout","time":356.833455447,"data":"run_beriut_explosion_post_16 Emergency_service_human_resource_allocation.txt 2 1 0 | cut off | The explosion in Beirut caused severe damage to the port area, with \u003cID1\u003e% of buildings completely destroyed and \u003cID2\u003e% \n"}
+,{"stream_name":"stdout","time":356.833459988,"data":"run_beriut_explosion_post_16 Emergency_service_human_resource_allocation.txt 6 1 2 | cut off | ক্ষতিগ্রস্ত জনগোষ্ঠীর ক্রমবর্ধমান চাহিদা মেটাতে প্রতিক্রিয়া কৌশল পরিমার্জন করতে ক্ষেত্র থেকে ক্রমাগত প্রতিক্রিয়া অত্যন\n"}
+,{"stream_name":"stdout","time":356.833464479,"data":"run_beriut_explosion_post_16 Reconstruction_plan.txt 7 1 0 | cut off | The disaster grade of each location is as follows: Buildings estimated destroyed: \u003cID1\u003e - EMS-\u003cID2\u003e Grade \u003cID3\u003e, destruc\n"}
+,{"stream_name":"stdout","time":356.833491296,"data":"run_hawaii_wildfire_post_646 Alerts_team_report_for_social_media.txt 3 1 4 | cut off | দুর্যোগের গ্রেডগুলি বেশিরভাগ বিল্ডিংয়ের সম্পূর্ণ ধ্বংসের ইঙ্গিত দেয়, পাশাপাশি একটি ছোট সংখ্যার জন্য উল্লেখযোগ্য থেকে ভ\n"}
+,{"stream_name":"stdout","time":356.833499613,"data":"run_hawaii_wildfire_post_646 Expert_team_report.txt 2 1 3 | cut off | দুর্যোগের গ্রেডগুলি বেশিরভাগ বিল্ডিংয়ের সম্পূর্ণ ধ্বংসের ইঙ্গিত দেয়, পাশাপাশি একটি ছোট সংখ্যার জন্য উল্লেখযোগ্য থেকে ভ\n"}
+,{"stream_name":"stdout","time":356.83350479,"data":"run_hawaii_wildfire_post_646 Expert_team_report.txt 3 1 3 | cut off | দুর্যোগের গ্রেডগুলি বেশিরভাগ বিল্ডিংয়ের সম্পূর্ণ ধ্বংসের ইঙ্গিত দেয়, পাশাপাশি একটি ছোট সংখ্যার জন্য উল্লেখযোগ্য থেকে ভ\n"}
+,{"stream_name":"stdout","time":356.833509489,"data":"run_hawaii_wildfire_post_646 Public_community_report.txt 2 1 3 | cut off | দুর্যোগের গ্রেডগুলি বেশিরভাগ বিল্ডিংয়ের সম্পূর্ণ ধ্বংসের ইঙ্গিত দেয়, পাশাপাশি একটি ছোট সংখ্যার জন্য উল্লেখযোগ্য থেকে ভ\n"}
+,{"stream_name":"stdout","time":356.833514145,"data":"run_hawaii_wildfire_post_646 Reconstruction_plan.txt 10 1 0 | cut off | The disaster grade of each place is as follows: Buildings estimated destroyed (\u003cID1\u003e): EMS-\u003cID2\u003e Grade \u003cID3\u003e, destructio\n"}
+,{"stream_name":"stdout","time":356.833518244,"data":"run_joplin_tornado_00000147_post_disaster Expert_team_report.txt 3 1 0 | cut off | The pre-disaster image shows the tornado caused significant damage to the built environment, with the destruction of mul\n"}
+,{"stream_name":"stdout","time":356.83352201,"data":"run_joplin_tornado_00000147_post_disaster Public_community_report.txt 7 1 0 | cut off | We are committed to ensuring your safety and well-being. Our priority is to establish safe shelters and clear debris to \n"}
+,{"stream_name":"stdout","time":356.833525798,"data":"run_joplin_tornado_00000147_post_disaster Reconstruction_plan.txt 7 1 0 | cut off | The disaster grade of each place is as follows: \u003cID1\u003e damage patches were classified as Grade \u003cID2\u003e, destruction, and \u003cI\n"}
+,{"stream_name":"stdout","time":356.833530128,"data":"run_libya_flood_post_90 Emergency_team_report.txt 3 1 2 | cut off | নির্দেশিকাগুলি হতাহতের ঘটনাগুলি দক্ষতার সঙ্গে পরিচালনা করার জন্য চিকিৎসা কর্মীদের সঙ্গে পরামর্শ করে একটি ট্রাইএজ পয়েন্ট\n"}
+,{"stream_name":"stdout","time":356.833534855,"data":"run_libya_flood_post_90 Expert_team_report.txt 3 1 0 | cut off | The pre-disaster photo (\u003cID1\u003e) reveals significant damage to the built environment, with numerous structures visibly des\n"}
+,{"stream_name":"stdout","time":356.833538663,"data":"run_libya_flood_post_90 Public_community_report.txt 2 1 1 | cut off | এই বিপর্যয়ের ফলে ব্যাপকভাবে কাঠামোগত ধস এবং ধ্বংসাবশেষ ছড়িয়ে পড়ে, বিশেষ করে এলাকার কেন্দ্রীয় এবং নীচের অংশগুলিতে।..\n"}
+,{"stream_name":"stdout","time":356.833547104,"data":"run_libya_flood_post_90 Reconstruction_plan.txt 6 0 0 | cut off | **Demolition of Completely Destroyed Buildings**: Prioritize the demolition of \u003cID1\u003e buildings classified as completely \n"}
+,{"stream_name":"stdout","time":356.833551315,"data":"\n"}
+,{"stream_name":"stdout","time":356.833554554,"data":"the first 8 translated pieces of Turkey's Expert report:\n"}
+,{"stream_name":"stdout","time":356.833561552,"data":"EN: Mode: offline, fixed flow, with C4's damage facts \n"}
+,{"stream_name":"stdout","time":356.833564316,"data":"BN: মোডঃ অফলাইন, স্থির প্রবাহ, সি 4 এর ক্ষতির তথ্য সহ \n"}
+,{"stream_name":"stdout","time":356.83357904,"data":"\n"}
+,{"stream_name":"stdout","time":356.833582997,"data":"EN: # Expert Team Report: Post-Disaster Satellite Photos, Estimated Damage and Disaster Grades \n"}
+,{"stream_name":"stdout","time":356.833587172,"data":"BN: # বিশেষজ্ঞ দলের প্রতিবেদনঃ বিপর্যয় পরবর্তী স্যাটেলাইট ছবি, আনুমানিক ক্ষয়ক্ষতি ও দুর্যোগের মাত্রা \n"}
+,{"stream_name":"stdout","time":356.83359238,"data":"\n"}
+,{"stream_name":"stdout","time":356.833596142,"data":"EN: ## Overview \n"}
+,{"stream_name":"stdout","time":356.833599402,"data":"BN: ## সংক্ষিপ্ত বিবরণ \n"}
+,{"stream_name":"stdout","time":356.83360275,"data":"\n"}
+,{"stream_name":"stdout","time":356.833605902,"data":"EN: The earthquake caused significant structural damage to 32 buildings, classified as EMS-98 Grade 5, with total or near-total collapse. \n"}
+,{"stream_name":"stdout","time":356.833609929,"data":"BN: ভূমিকম্পটি 32 ভবনগুলির উল্লেখযোগ্য কাঠামোগত ক্ষতি করেছে, যা EMS-98 গ্রেড 5 হিসাবে শ্রেণীবদ্ধ করা হয়েছে, মোট বা প্রায়-মোট ধসে পড়েছে। \n"}
+,{"stream_name":"stdout","time":356.833614538,"data":"\n"}
+,{"stream_name":"stdout","time":356.833617715,"data":"EN: Additionally, 11 buildings sustained moderate to very heavy damage, categorized as Grades 2 to 4. \n"}
+,{"stream_name":"stdout","time":356.833621215,"data":"BN: উপরন্তু, 11 ভবনগুলি মাঝারি থেকে খুব ভারী ক্ষতি সহ্য করেছে, গ্রেড 2 থেকে 4 হিসাবে শ্রেণীবদ্ধ করা হয়েছে। \n"}
+,{"stream_name":"stdout","time":356.833625524,"data":"\n"}
+,{"stream_name":"stdout","time":356.833628659,"data":"EN: The remaining 54 buildings remained intact with negligible to slight damage. \n"}
+,{"stream_name":"stdout","time":356.833632042,"data":"BN: অবশিষ্ট 54 ভবনগুলি নগণ্য থেকে সামান্য ক্ষতি সহ অক্ষত ছিল। \n"}
+,{"stream_name":"stdout","time":356.833635897,"data":"\n"}
+,{"stream_name":"stdout","time":356.833638914,"data":"EN: The disaster primarily affected the built environment, with no visible impacts on the road network or open-space ground. \n"}
+,{"stream_name":"stdout","time":356.833642532,"data":"BN: দুর্যোগটি প্রাথমিকভাবে নির্মিত পরিবেশকে প্রভাবিত করেছিল, সড়ক নেটওয়ার্ক বা উন্মুক্ত স্থানের মাটিতে কোনও দৃশ্যমান প্রভাব পড়েনি। \n"}
+,{"stream_name":"stdout","time":356.833651043,"data":"\n"}
+,{"stream_name":"stdout","time":356.833658064,"data":"EN: ## Description of the photos and the estimated damage \n"}
+,{"stream_name":"stdout","time":356.833661002,"data":"BN: ## ছবিগুলির বিবরণ এবং আনুমানিক ক্ষতি \n"}
+,{"stream_name":"stdout","time":356.833673962,"data":"\n"}
+,{"stream_name":"stderr","time":363.18283433,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":363.182866111,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":363.377794118,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":363.377821007,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":364.219273875,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":364.318647111,"data":"[NbConvertApp] Writing 403446 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":366.910014167,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":367.527670893,"data":"[NbConvertApp] Writing 704173 bytes to __results__.html\n"}
+]

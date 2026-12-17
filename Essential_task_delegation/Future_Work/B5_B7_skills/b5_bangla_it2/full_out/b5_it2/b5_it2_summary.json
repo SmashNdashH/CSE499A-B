@@ -1,0 +1,28 @@
+{
+  "translator": "prajdabre/rotary-indictrans2-en-indic-1B",
+  "units": 1756,
+  "units_translated": 1671,
+  "minutes": 3.5,
+  "kept_in_english": 52,
+  "kept_in_english_pct": 3.11,
+  "why_kept": {
+    "cut off": 51,
+    "not Bangla": 1
+  },
+  "kept_by_report": {
+    "Emergency_service_human_resource_allocation.txt": 7,
+    "Reconstruction_plan.txt": 24,
+    "Alerts_team_report_for_social_media.txt": 2,
+    "Expert_team_report.txt": 8,
+    "Public_community_report.txt": 9,
+    "Emergency_team_report.txt": 2
+  },
+  "paragraphs": 430,
+  "paragraphs_all_bangla": 381,
+  "paragraphs_all_bangla_pct": 88.6,
+  "rule1_numbers_added": 0,
+  "rule3_ids_missing": 0,
+  "numbers_dropped": 0,
+  "output_tokens": 51882,
+  "passes": true
+}
