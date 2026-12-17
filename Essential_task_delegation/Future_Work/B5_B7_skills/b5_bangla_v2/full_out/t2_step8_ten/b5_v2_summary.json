@@ -1,0 +1,30 @@
+{
+  "smoke_test": false,
+  "units": 1756,
+  "units_translated": 1671,
+  "minutes": 22.3,
+  "kept_in_english": 209,
+  "kept_in_english_pct": 12.51,
+  "why_kept": {
+    "cut off": 139,
+    "placeholders lost": 29,
+    "placeholders changed or repeated": 35,
+    "new number": 6
+  },
+  "kept_by_report": {
+    "Alerts_team_report_for_social_media.txt": 11,
+    "Emergency_service_human_resource_allocation.txt": 59,
+    "Emergency_team_report.txt": 20,
+    "Expert_team_report.txt": 30,
+    "Public_community_report.txt": 40,
+    "Reconstruction_plan.txt": 49
+  },
+  "paragraphs": 430,
+  "paragraphs_all_bangla": 272,
+  "paragraphs_all_bangla_pct": 63.3,
+  "rule1_numbers_added": 0,
+  "rule3_ids_missing": 0,
+  "numbers_dropped": 0,
+  "output_tokens": 326384,
+  "passes": false
+}

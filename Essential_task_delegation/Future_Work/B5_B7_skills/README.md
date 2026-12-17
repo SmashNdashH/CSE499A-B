@@ -43,6 +43,35 @@ Future-work items B5, B6 (roadmap L2b), and B7 (roadmap H2c) of [Future_Work_Imp
     2. Swap citation IDs and numbers for placeholders before translating and put them back after, so the model can't drop or change them.
     3. Keep the English paragraph wherever a paragraph still breaks a rule.
     - Rules 1 and 3 would then hold by construction. The test becomes rule 2 plus the share of paragraphs kept in English. Meaning errors still need a Bangla reader (Tamanna).
+  - **Correction, from the run's own log (17 Dec, before the second version was built):** the main cause was the opposite of looping. **107 of the 430 paragraphs hit the output cap** (12 tokens per English word + 200; Bangla took a median 8.3 tokens per English word in this tokenizer, up to about 16) and were cut off mid-translation. The cut-off paragraphs hold 200 of the 271 dropped numbers, 64 of the 85 lost IDs and 70 of the 78 added numbers (the looping paragraphs also ran until the cap). Of the 323 paragraphs that finished, 40 (12%) had a problem: 30 dropped numbers, 7 lost IDs, 4 added numbers, 6 stayed English. So fix 1 above (a tighter cap) was wrong; the second version raises the cap.
+
+### B5 second version: line by line, with placeholders (Abrar's go, 17 Dec)
+
+- **What:** the same 60 English reports and the same 7B, translated again with four changes ([`build_b5_v2_notebook.py`](build_b5_v2_notebook.py) builds `b5_bangla_v2/` from the probe notebook, untouched; the full run's notebook stays as it ran):
+  1. **Line by line:** each line of a paragraph is translated on its own, and a line over 60 words sentence by sentence: 1,756 pieces, 1,671 with words to translate (the probe's 2 short overviews passed; long paragraphs are where content went missing).
+  2. **Placeholders:** numbers, citation IDs and file names become `{1}`, `{2}`, ... before translating and are put back after, so the model can't change them.
+  3. **No cut-offs:** the cap is 32 tokens per English word + 64, about twice the longest Bangla seen; a piece that still hits it counts as failed.
+  4. **English where it fails:** a piece that is cut off, loses, changes or repeats a placeholder, contains any number that isn't a placeholder, or isn't mostly Bangla (50%, for pieces of 40+ letters) stays in English in the final report.
+  - Also: 16 requests at a time to the server (was 8; its cache holds 198k tokens).
+- **Checked on the PC first** (`python build_b5_v2_notebook.py --selftest`): the run cell, run against a fake model, catches each injected fault and keeps that piece in English (2 lost placeholders, 2 added numbers, 2 cut off, 1 left in English; placeholders written with Bengali digits are read correctly), leaves 0 added numbers, 0 lost IDs and 0 dropped numbers, and rebuilds all 60 reports exactly when handed the English back. This caught one bug before any GPU time: masking in two passes put placeholders inside placeholders.
+- **Rule (fixed 17 Dec, before the run):** **at most 5% of the 1,671 translated pieces stay in English**, and the final reports add 0 numbers and lose 0 citation IDs (true by construction; checked anyway, a non-zero means a bug). Reported, not gating: paragraphs entirely in Bangla, why pieces stayed English, by report, minutes.
+- **Expectation (17 Dec, before the run):** 2 to 7% of pieces stay in English, so about even odds on the 5% rule. Reasoning: 12% of the finished paragraphs had a problem, which is about 3 to 4% per piece at about 4 pieces per paragraph, plus some placeholders lost or changed. The six "Emergency team report, paragraph 4" pieces that stayed English before may stay English again. Paragraphs entirely in Bangla: 75 to 90%. About 40 to 55 minutes in all on acc3 (1.62 GPU h left before the 19 Dec reset).
+- **What it can't show:** whether the Bangla means what the English says ("EMS-98 grade" became "soil coordinate" in the full run). That still needs a Bangla reader.
+- **Result (17 Dec, about 23:35; [summary](b5_bangla_v2/full_out/t2_step8_ten/b5_v2_summary.json), [every piece](b5_bangla_v2/full_out/t2_step8_ten/b5_v2_units.csv), [Bangla reports](b5_bangla_v2/full_out/t2_step8_ten/bangla_reports_v2/)): fails the 5% rule.**
+  - **Kept in English:** **209 of 1,671 translated pieces (12.5%)**; expected 2 to 7%. 272 of 430 paragraphs (63.3%) are entirely in Bangla; expected 75 to 90%.
+  - **The guarantees hold:** 0 numbers added, 0 citation IDs lost, 0 numbers dropped. Every number and ID in the final Bangla reports is the English one.
+  - **Time:** 22.3 minutes at 16 requests at a time (the full run took 42.7 at 8), 326,384 output tokens.
+  - **Why pieces stayed English:**
+    - **Looping (139, "cut off"):** 138 of the 139 cut-off pieces repeat a 6-word run 4 or more times ("সম্পর্কিত পরিবর্তন সম্পর্কিত পরিবর্তন ..."), on ordinary sentences of 15 to 30 words (97 of them). So, contrary to the correction above, the cut-offs here are the 7B looping, not a short cap; many of the full run's cut-offs were probably the same.
+    - **Placeholders lost (29) or changed or repeated (35):** often the 7B copied the instruction into its answer ("...প্রতিবেদনের অংশটি শুধুমাত্র বাংলায় ... অনুবাদ করুন") or wrote a note about translating instead of the translation.
+    - **New number (6).**
+  - **By report:** staff allocation 59, Reconstruction plan 49, Public community 40, Expert 30, Emergency team 20, Alerts 11.
+  - **Against the expectation:** I expected the remaining failures to be the 12% of problem paragraphs spread thinner. Instead, the 7B loops or echoes its instructions on about 1 piece in 8, even short ones. That is a limit of the model, not of the harness.
+  - **Meaning:** the pieces that passed still show the full run's kind of error. "hot spots" became "হটপটার্স" (a garbled word), and "international USAR teams" became "আমেরিকান" ("American") USAR teams in one piece. A Bangla reader would have to check every report.
+- **What this means:** our fine-tuned 7B can't translate whole reports into Bangla reliably. The checks keep every number and ID right, but 1 piece in 8 stays English and the wording needs a reader. The site keeps the code-written Bangla summary (A10), as the plan's fallback says.
+- **What could still work (not started; Abrar's call):**
+  - **Best bet:** a dedicated offline translation model inside the same harness (placeholders, checks, English where a piece fails), for example IndicTrans2 (AI4Bharat, English to Bangla, about 1B parameters, runs offline on a T4 or a CPU). The harness is model-agnostic, so only the call changes. About 1 GPU h after the 19 Dec reset.
+  - **Cheaper, weaker:** retry each looping piece once at temperature 0 with a repetition penalty. It treats the symptom and still needs a reader.
 
 ## 2. B6: "Why?" explanations as a second skill of the 3B (Roadmap L2b)
 

@@ -1,0 +1,24 @@
+মডেল: অফলাইন, নিশ্চিত ফ্লুয়েন্স, এবং C4-এর নিষ্কাশন তথ্য।
+
+# শিক্ষাবৃত্তি কমিটি রিপোর্ট: দুর্যোগ পরিণতি স্টেটামেন্ট, অনুমিত ক্ষতি এবং দুর্যোগ গ্রেডিং
+
+## পরিবর্তন
+বাংলা:
+তরুণী তরুণীর মতো 54 জন স্থানীয় স্থাপনাগুলো পূর্ণরূপে 117 ধ্বংস হয়েছে, যা স্থাপনাগুলোর মূল বা কালো ক্ষতিগ্রস্ত হওয়ার প্রমাণ দেয়। Additionally, 50 of 117 damage patches sustained moderate to very heavy damage, characterized by substantial structural and non-structural damage. Only 13 of 117 damage patches remained intact, showing negligible to slight damage. দুর্যোগ গ্রেডগুলো সঠিকভাবে সংক্রান্ত সংক্ষিপ্ত ও অসংক্রান্ত প্রভাবের সাথে সম্পর্কিত, এটি EMS-98 গ্রেড 5 এবং 2 থেকে 4 ক্লাসিফিকেশনের সাথে সম্মত।
+
+# ছবিগুলির বর্ণনা এবং আনুমানিক নির্যাতন
+The pre-disaster photo reveals significant damage to buildings and infrastructure, with visible structural deformation and debris accumulation scattered throughout the affected area. Roads remain intact, and there is no evidence of blockages. The surrounding vegetation remains unaffected, with no observable changes in spectral reflectance indicative of fire or flooding. No water bodies are present in the observed region.
+
+The post-disaster photo depicts widespread destruction caused by the tornado. Buildings are completely demolished, leaving behind debris and rubble. Roads are visibly damaged, with sections obstructed by fallen structures or debris. The surrounding landscape shows signs of vegetation loss, likely due to wind damage. No distinct patterns of water presence are visible within the affected zone.
+
+54 জন দুর্যোগ ক্ষেত্র মোট 117 জন দুর্যোগ ক্ষেত্রের মধ্যে পূর্ণরূপে ধ্বংস হয়েছে, যা ভবনের মূল বা সম্পূর্ণ ক্ষতির সঙ্গে সম্মত। Additionally, 50 of 117 damage patches sustained moderate to very heavy damage, characterized by substantial structural and non-structural damage. Only 13 of 117 damage patches remained intact, showing negligible to slight damage. হট স্পটগুলো বর্ণনার মধ্যে 223555, 200020, এবং 66243 পিক্সেলের অঞ্চল রয়েছে, এবং সুরক্ষিত অঞ্চলগুলো সবচেয়ে নিকটের অনুমিতিত ক্ষতিকে 146, 131, এবং 124 পিক্সেল দূরত্বে অবস্থিত।
+
+## প্রত্যেক স্থানের দুর্যোগ গ্রেড
+The disaster grades of the estimated damage patches, written from the damage model's table by the code, not by the language model:
+- 54 গ্রেডের 98 এমএস-5 দ্বারা অনুমিত করা হয়েছে নিষ্কাশিত ক্ষতি জায়গা: [EMS98-masonry-grade-5]
+- নির্নিত ক্ষতিগ্রস্ত জোড়া 50: EMS-98 স্কোর 2 থেকে 4, মধ্যম থেকে অনেক ক্ষতি [EMS98-masonry-grade-2] [EMS98-masonry-grade-3] [EMS98-masonry-grade-4]
+- ক্ষতিগ্রস্ত জায়গাগুলোর আনুমানিক স্থিতি: 13: দৃশ্যমান ক্ষতি নেই, এমএস-98 শ্রেণী 1-এর উপরের সীমায় পরিমাপ, নাভিগেশন থেকে ক্ষুদ্র ক্ষতি [EMS98-masonry-grade-1]
+
+## সারাংশ
+অনুমোদিত নির্নায়ক প্রতিবেদন দেখায় গভীর ধ্বংস, যেখানে 54 অংশের 117 ক্ষতিগ্রস্ত জমি পূর্ণরূপে ধ্বংস হয়েছে এবং 50 অংশের মধ্যে মাধ্যমিক থেকে অনেক বেশি ক্ষতি প্রাপ্ত হয়েছে, যা স্থাপত্য ও স্থানীয় স্থাপত্য ক্ষতির সাথে সম্মত। 223555, 200020, এবং 66243 পিক্সেলের অঞ্চলগুলি হারামকৃত জনসমূহের উচ্চ সমন্বয়ের কারণে তাদের প্রতিবেদনের জন্য তীব্র সীমান্ত প্রয়োজন। সন্দেহ করা হয় যে, উদ্দেশ্যগুলো প্রাথমিকভাবে পরিষ্কার করা হয়েছে এবং একটি স্থানীয় স্থাপনার সম্পর্কে বিশেষ জানা যায় নি। এছাড়াও, সড়ক পথগুলো প্রতিষ্ঠানের জন্য উদ্ধার ও সাহায্য প্রদানে মুক্ত রাখতে হবে।
+

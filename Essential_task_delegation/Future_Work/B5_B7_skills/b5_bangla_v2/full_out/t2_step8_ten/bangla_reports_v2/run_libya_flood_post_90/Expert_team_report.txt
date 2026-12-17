@@ -1,0 +1,24 @@
+মডেল: অফলাইন, নিশ্চিত ফ্লুয়েন্স, এবং C4-এর নিষ্কাশন তথ্য।
+
+# শিক্ষাবৃত্তি কমিটি রিপোর্ট: দুর্যোগ পরিণতি স্টেটামেন্ট, অনুমিত ক্ষতি এবং দুর্যোগ গ্রেডিং
+
+## পরিবর্তন
+বাংলা:
+The flood caused severe damage to the built environment, with 47% of buildings completely destroyed and 20% moderately to heavily damaged. প্রতিবেদনটি দুর্যোগের ফলে প্রস্থান ও উপরের অংশে গভীর স্থাপত্য ক্ষতি ও ধ্বংসাবশেষ প্রসারিত হয়েছিল, যা অঞ্চলের মধ্যে দৃশ্যমান ছিল। The flood also inundated the surrounding landscape, leaving visible waterlogged surfaces. সারা ভাবে, দুর্যোগ গ্রেডগুলি স্থাপনার ও বাস্তবায়নের উল্লেখযোগ্য ধ্বংসের প্রমাণ দেয়, যা অনুমিত ক্ষতিসমূহের সাথে সম্পর্কিত।
+
+# ছবির উপস্থাপনা এবং অনুমিত ক্ষতির বর্ণনা
+The pre-disaster photo (libya_flood_pre_90.png) reveals significant damage to the built environment, with numerous structures visibly destroyed or heavily damaged across the area. Roads remain intact but show signs of debris accumulation, particularly near the center and bottom portions of the image. The natural landscape appears unaffected, with no visible changes to vegetation or open-space patterns.
+
+(libya_flood_post_90.png) দুর্যোগের পরের ছবিটি বন্যার ফলে সড়ক ও বাস্তবায়ন বিস্তৃতভাবে ধ্বংস হওয়ার দৃশ্য দেখাচ্ছে। প্রভাবিত এলাকাটি একটি বাসভবন জন্মান্ডের অন্তর্গত, যেখানে অনেক ভবন গুলি গুরুতর স্থাপত্য ক্ষতি পায়। পৃথক পৃথক জমির উপর ধ্বংসাবশেষ ফোটে এবং পাশের প্রাকৃতিক পরিবেশে জলাবদ্ধতা সূচনা দেখা যাচ্ছে, জলাবদ্ধ পৃষ্ঠার দৃশ্য দেখা যাচ্ছে। সমগ্র দৃশ্য দুটি পরিবেশের উভয়কে বহুমাত্রিক ক্ষতিগ্রস্ত করে দেখায়।
+
+মূল্যায়নের ফলাফল দেখায় যে 47% ভবন পূর্ণাঙ্গভাবে ধ্বংস হয়েছে, এবং 20% ভবন মাধ্যমিক থেকে গুরুতর ক্ষতি সংগ্রহ করেছে। তিনটি অঞ্চলে উষ্ণ স্থানগুলি পরিমাপ করা হয়েছে: দক্ষিণ-পূর্বে পিক্সেল স্থান (902, 685) এর সাথে, দক্ষিণে (565, 766) এর সাথে এবং দক্ষিণে (682, 991) এর সাথে। সুরক্ষিত অঞ্চল, যা অনুমানিক স্থল থেকে দূরে অবস্থিত খোলা জমি হিসেবে পরিভাষিত হয়েছে, সেগুলোর মধ্যে পিক্সেল স্থানাঙ্ক (493, 273), (466, 100), এবং (627, 341) অঞ্চল রয়েছে, যাদের সর্বনিকট অনুমানিক স্থল থেকে দূরত্ব 420, 398, এবং 353 পিক্সেল যথাক্রমে।
+
+## প্রত্যেক স্থানের দুর্যোগ গ্রেড
+অনুবাদ করা হয়নি।
+- ধ্বংস হওয়া ভবনের অনুমোদিত সংখ্যা: 7: EMS-98 গ্রেড 5, ধ্বংস [EMS98-masonry-grade-5]
+- ধ্বংসপ্রাপ্ত উপাদান প্রতিশ্রুতি: 3: EMS-98 গ্রেড 2 থেকে 4, মধ্যম থেকে অনেক দুর্জোটি ক্ষতি [EMS98-masonry-grade-2] [EMS98-masonry-grade-3] [EMS98-masonry-grade-4]
+- ভবনগুলি অনুমিত রক্ষিত: 5: দেখা যায় কোনো দাগ নেই, এমএসএম-98 শ্রেণী 1, অন্যান্য ক্ষতি অনুমানিকভাবে অন্যান্য [EMS98-masonry-grade-1]
+
+## সারাংশ
+অনুমোদিত নির্নয় দেখায় যে বন্দরের বাণিজ্যিক প্রতিষ্ঠানের উপর বহুল ক্ষতি হয়েছে, যার মধ্যে 47% সম্পূর্ণভাবে ধ্বংস হয়েছে এবং 20% মাধ্যমিক থেকে গুরুতর ক্ষতি পেয়েছে। (902, 685), (565, 766), এবং (682, 991) অঞ্চলগুলোর সাথে সংযুক্ত সমৃদ্ধ ক্ষতির কেন্দ্রস্থলগুলো স্থায়ীভাবে সমাধানের জন্য প্রত্যেকটি পরিকল্পনার জন্য প্রত্যক্ষ উদ্ধার প্রয়োজন। Efforts should prioritize clearing debris and stabilizing the affected buildings to prevent further hazards and ensure safety. Additionally, efforts must focus on restoring access routes and mitigating the impact on the surrounding landscape to facilitate recovery operations.
+
