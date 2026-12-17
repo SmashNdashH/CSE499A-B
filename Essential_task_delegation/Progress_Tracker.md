@@ -1,6 +1,7 @@
 # CSE499B progress tracker
 
 **Last updated:** 18 Dec 2026.
+- **18 Dec: the poster is Abrar's own job (a team decision).** This corrects the 12 Dec entry: no groupmate versions are awaited. Ridita's 11 Dec plan (`others/poster/poster samples/Poster_sections_plan.pdf`: 12 parts, a layout sketch, design rules) is input to it. Mockups B and C stay parked until Abrar resumes the poster. The only open teammate task is Tamanna's website Bangla review (11 Dec, not yet returned).
 - **18 Dec, about 01:30: B5 closed at one sentence in the paper (Abrar's call).**
   - **The sentence:** the Conclusion says Bangla reports look within reach. A dedicated translator, IndicTrans2 (its authors' rotary-position release), translated 97% of the lines of the 60 test reports with every number and guideline ID unchanged; the wording hasn't been checked by a Bangla reader.
   - **Paper:** the reference was added to `references.bib`, checked against arXiv 2305.16307 and OpenReview (TMLR). The paper builds with no undefined citations.
