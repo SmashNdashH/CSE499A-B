@@ -1,6 +1,10 @@
 # CSE499B progress tracker
 
 **Last updated:** 18 Dec 2026.
+- **18 Dec, about 01:30: B5 closed at one sentence in the paper (Abrar's call).**
+  - **The sentence:** the Conclusion says Bangla reports look within reach. A dedicated translator, IndicTrans2 (its authors' rotary-position release), translated 97% of the lines of the 60 test reports with every number and guideline ID unchanged; the wording hasn't been checked by a Bangla reader.
+  - **Paper:** the reference was added to `references.bib`, checked against arXiv 2305.16307 and OpenReview (TMLR). The paper builds with no undefined citations.
+  - **Not doing:** no site change, no reader check, no further runs.
 - **18 Dec, about 01:00: B5 passes with IndicTrans2.**
   - **Result:** a dedicated translator in the checked harness left 3.1% of pieces in English (52 of 1,671; rule at most 5%). 0 numbers added, 0 IDs lost, 0 dropped; 88.6% of paragraphs entirely in Bangla; 3.5 minutes on one T4.
   - **Why it works:** no looping and no echoed instructions. The 51 cut-offs are long pieces copied through in English.

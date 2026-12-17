@@ -114,7 +114,8 @@ Future-work items B5, B6 (roadmap L2b), and B7 (roadmap H2c) of [Future_Work_Imp
     - There are small grammar slips: "32 ভবনগুলির" where "32টি ভবনের" is natural. The 7B's meaning errors ("soil coordinate" for "grade") don't appear in these pieces. A Bangla reader (Tamanna) should still check a sample before anything is shown to users.
 - **Against the expectation:** within it on every count. The two causes of the 7B's failures, looping and echoing the instruction, are gone; what remains is long pieces copied through in English.
 - **What it means:** a dedicated translator in the checked harness gives Bangla reports with every number and citation exactly as in the English, 97% of pieces translated, in under 4 minutes on one GPU, offline once downloaded. This is the route for O3's Bangla reports; our 7B is not.
-- **What could still improve it (not run):**
+- **Closed (Abrar, 18 Dec):** B5 ends at one sentence in the paper's Conclusion (main.tex, "DRAFT 18 Dec: Bangla reports", citing IndicTrans2, Gala et al., TMLR 2023). There is no site change, no Bangla reader's check and no further runs. The files stay as the record.
+- **What could still improve it (not run; for anyone who reopens it):**
   - Split multi-sentence lines over about 30 words (now 60) into sentences, since the copied-through pieces are the long ones.
   - Trim a trailing run of dots before checking, which would rescue complete translations that only trailed off.
   - Rerun with the official model once the token can read gated repos.
