@@ -1,4 +1,4 @@
-> **Latest:** [What's new: our novelties and innovations](#whats-new-our-novelties-and-innovations) | [Every result, comparison and decision (1 Dec 2026)](#4-results-comparisons-and-decisions-as-of-1-dec-2026) | [Model comparison report](Essential_task_delegation/Model_Comparison_Report.md) | [1-minute video demonstration (1 Dec 2026)](others/CSE499B_1-min_video_demonstration.mp4) | [How to run each part](#how-to-run-each-part) | [Update 5 (18 Nov 2026)](others/CSE499B_update_5.pdf) | [Visual walkthrough & screenshots](Essential_task_delegation/Wireframes/README.md) | [All weekly updates and presentations](#5-weekly-updates-and-presentations) | [Progress tracker](Essential_task_delegation/Progress_Tracker.md) | [CSE499A archive](others/CSE499A/README.md)
+> **Latest:** [Live website: aftermap.vercel.app](https://aftermap.vercel.app) | [Final report (PDF)](others/CSE499B_Final_report.pdf) | [Final presentation](others/CSE499B_Final_Presentation.html) | [Future-work results to 20 Dec](#47-future-work-results-to-20-dec-and-what-is-running) | [What's new: our novelties and innovations](#whats-new-our-novelties-and-innovations) | [Every result, comparison and decision (1 Dec 2026)](#4-results-comparisons-and-decisions-as-of-1-dec-2026) | [Model comparison report](Essential_task_delegation/Model_Comparison_Report.md) | [1-minute video demonstration (1 Dec 2026)](others/CSE499B_1-min_video_demonstration.mp4) | [How to run each part](#how-to-run-each-part) | [Visual walkthrough & screenshots](Essential_task_delegation/Wireframes/README.md) | [All weekly updates and presentations](#5-weekly-updates-and-presentations) | [Progress tracker](Essential_task_delegation/Progress_Tracker.md) | [CSE499A archive](others/CSE499A/README.md)
 
 ---
 
@@ -188,9 +188,16 @@ Below is the step-by-step flow as shown on the **How it works** page of our show
 
 ---
 
-## 3. Inside the Interactive Showcase Website (`T3_Website`)
+## 3. Inside the Interactive Showcase Website (live at [aftermap.vercel.app](https://aftermap.vercel.app))
 
-We built a 7-page offline-capable web application ([`Essential_task_delegation/T3_Website/`](Essential_task_delegation/T3_Website/README.md)) where every number is automatically verified against its source file in this repository on every build, and **no network request ever leaves the local machine**.
+We built a 7-page offline-capable web application where every number is automatically verified against its source file in this repository on every build, and **no network request ever leaves the local machine**. The live site is built from [`Essential_task_delegation/T3_Website_v2/`](Essential_task_delegation/T3_Website_v2/README.md); the first prototype, [`T3_Website/`](Essential_task_delegation/T3_Website/README.md), is kept as it was, and the screenshots below come from it.
+
+Added to the live site since the screenshots (to 17 Dec):
+- **Home:** a 3D city drawn from the building table, behind six scroll stages that walk through the system, with four colour themes.
+- **Bangla:** a language switch (বাংলা) on all seven pages.
+- **Explore:** an offline street map and "Open in Google Maps" links for the 4 gallery pairs with map coordinates, still with no outside requests.
+- **Offline:** after the first visit, the site works with the internet switched off.
+- **Top bar:** it tucks away while you scroll down and comes back when you scroll up.
 
 ### Interactive Map Workspace (`Explore`)
 
@@ -1006,9 +1013,9 @@ The five events the segmenter never saw: 0.869 overall, 0.756 on photos with des
 - **The benchmark's counting options:** a blind rule scores 66.98%. We report fair counting and count error beside accuracy.
   - Because whenever the largest option is above 20, the right answer is always the middle of the five values, on all 1,580 such questions. So the option list gives the answer away ([E7 step 3c](Essential_task_delegation/Champion_Task/E7-results/step3c/README.md)).
 
-### 4.7 Future work and what is running (12 Dec)
+### 4.7 Future work: results to 20 Dec, and what is running
 
-Each item has its pass rule written before its run; the full table is in [`Model_Comparison_Report.md` §3.10 and §4.14](Essential_task_delegation/Model_Comparison_Report.md), and every item's plan in [`Future_Work_Implementation_Plan.md`](Essential_task_delegation/Future_Work_Implementation_Plan.md).
+Each item has its pass rule written before its run. Every item's folder is in [`Essential_task_delegation/Future_Work/`](Essential_task_delegation/Future_Work/), with a README giving what it is, why, how, the rule, the expectation and the result. The full table is in [`Model_Comparison_Report.md` §3.10 and §4.14](Essential_task_delegation/Model_Comparison_Report.md), and every item's plan in [`Future_Work_Implementation_Plan.md`](Essential_task_delegation/Future_Work_Implementation_Plan.md).
 
 | Item | What it tried | Result | Status |
 |---|---|---|---|
@@ -1017,7 +1024,7 @@ Each item has its pass rule written before its run; the full table is in [`Model
 | D8 (a), (a2) | Open building footprints (Microsoft) as the "find" step; then shifted onto each photo first | Unshifted: building IoU 0.438 against SAM 3's 0.507 on 433 test pairs. Shifted onto SAM 3's outlines: **0.548**; onto the after-photo's edges: 0.490 | (a) fails, (a2) passes: the gap was misregistration ([D8](Essential_task_delegation/Future_Work/D8_open_footprints/README.md)) |
 | D8 (b) | Footprints + an after-only grader, for photos without a before-photo | Destroyed IoU 0.265 against the after-only U-Net's 0.365 (375 clean validation pairs); burned houses often have no footprint | Fails; the after-only U-Net stays the fallback ([D8](Essential_task_delegation/Future_Work/D8_open_footprints/README.md)) |
 | A2 | A learned routing rule | 21 clean validation pairs from the 8 non-xBD events: too few to choose one | No rule chosen ([A2](Essential_task_delegation/Future_Work/A2_routing_rule/README.md)) |
-| A3 | "Needs a look": mark buildings the three graders disagree on | Marked buildings right 62.8% against 92.0% for the rest (test, once) | Passes; for the site ([A3](Essential_task_delegation/Future_Work/A3_needs_a_look/README.md)) |
+| A3 | "Needs a look": mark buildings the three graders disagree on | Marked buildings right 62.8% against 92.0% for the rest (test, once) | Passes; in the paper, not yet on the site ([A3](Essential_task_delegation/Future_Work/A3_needs_a_look/README.md)) |
 | B1, B2 | Drone map: a steadier epoch rule and three seeds; then a new storm (FloodNet, Hurricane Harvey) | B1: building 0.543, destroyed 0.399 on unseen ground. B2: building IoU 0.609 and 0.557 pass, one seed 0.286 fails | B1 passes as a second look; B2 does not transfer on every seed ([B1](Essential_task_delegation/Future_Work/B1_drone_epoch/README.md), [B2](Essential_task_delegation/Future_Work/B2_drone_new_storm/README.md)) |
 | A1 | A wording check in code for the reports (14 fixed rules: wrong disaster, help described as done, invented contacts or places, claims the map can't support) | Caught 78 of 82 hand-marked problems with 0.50 false alarms per report; a teammate, judging blind, found 19 of 20 sampled flags real (bar 18) | Passes, confirmed by a person ([A1](Essential_task_delegation/Future_Work/A1_report_wording/README.md)) |
 | B3 | The 3B trained to give exact counts, scored on 2,002 counting questions with no options | Mean error 3.52 buildings against 4.12 (passes); snapped to the nearest option 38.2% against a no-photo rule's 40.9% (fails, `p = 0.135`). Better than today's 3B on every count measure; a second training seed of today's 3B counts like the first, so the snapped and error gains are B3's own | Fails: both tests were needed; today's 3B stays ([B3, B4](Essential_task_delegation/Future_Work/B3_B4_counting/README.md)) |
@@ -1026,8 +1033,20 @@ Each item has its pass rule written before its run; the full table is in [`Model
 | D2b | The same encoder fine-tuned with LoRA | Alone 0.367 / 0.368 (two seeds), a little above frozen and within seed noise; nothing gained on xBD photos; in the hybrid 0.387 / 0.390 against 0.3905 | Beats R11, adds nothing to the hybrid: today's map stays ([D2](Essential_task_delegation/Future_Work/D2_vlm_change_backbone/README.md)) |
 | B6 | "Why?" explanations as the 3B's second skill | Mean of six 45.50% against today's 3B's 43.74%, within the 3-point gap between two training seeds of today's 3B; 32 of 50 explanations pass the code fact-check, counting 1 of 10 | Accuracy passes; the explanations wait for a human check ([B5 to B7](Essential_task_delegation/Future_Work/B5_B7_skills/README.md)) |
 | D6, D7 | An offline street map and "Open in Google Maps" links for photos with coordinates | On the live site for 4 photo pairs, with 0 outside requests | Done ([D6](Essential_task_delegation/Future_Work/D6_offline_basemap/README.md), [D7](Essential_task_delegation/Future_Work/D7_google_maps_link/README.md)) |
+| A1 in the flow | Report rewriting: inside the report chain, a section with a flagged sentence is written again, and a sentence still flagged is removed (as wrong numbers already are) | On the 10 held-out test pairs: 55 flagged sentences in the first drafts, 0 after; 0 of 1,038 numbers wrong; 96.6% of the words kept | Passes all three rules; a teammate's blind reading of 20 rewritten sections is pending ([A1](Essential_task_delegation/Future_Work/A1_report_wording/README.md), "Report rewriting") |
+| D4 v1 | A knowledge graph of the guidelines checks whether each cited passage fits its sentence, and whether an action fits the hazard | 35 of the 278 citations in the 60 test reports flagged (expected 10 to 40); 0 actions against the hazard; graph-guided search found 23 of 30 test questions' passages, against 27 for today's search | Waiting for a teammate's blind labels of 45 citations; graph search gives no gain ([D4](Essential_task_delegation/Future_Work/D4_wording_graph/README.md)) |
+| B5 | Reports in Bangla, with every number and citation locked in place | Our 7B as translator: 12.5% of 1,671 lines left in English (rule: at most 5%). IndicTrans2, a dedicated 1B translation model: 3.1%, with 0 numbers added, dropped or changed and 0 citations lost | Passes with IndicTrans2; closed at one sentence in the paper ([B5 to B7](Essential_task_delegation/Future_Work/B5_B7_skills/README.md)) |
+| C6, D9 | Roads that may be blocked (within 20 m of a building our map grades destroyed), open routes to the hot spots, and the nearest hospitals, from OpenStreetMap | Blocked roads agree with the true labels' at F1 0.668 by road length on the 4 pairs with coordinates (rule 0.60): Santa Rosa 0.97, Moore 0.83, Palu 0.33, Harvey 0 | Passes ([C6, D9](Essential_task_delegation/Future_Work/C6_D9_access_routes/README.md)) |
+| C5 | Does damage follow shaking? The US Geological Survey's ShakeMap of the 2017 Puebla earthquake against the 119 Mexico City test tiles | True damage rises with shaking: rank correlation 0.28, permutation p 0.001 (rule: above 0, p < 0.05); 0.16% of buildings damaged in the least-shaken quarter of tiles, 0.73% in the most. Our map's damaged share also rises (6.7% to 16.3%) but is 25 times the true rate | Passes; in the paper ([C5](Essential_task_delegation/Future_Work/C5_shaking_damage/README.md)) |
 
-**Nothing in the system changed:** today's graders, routing and building finder stay, and so does today's 3B for questions (B6 could replace it only after its explanations pass the human check). Still to come: the A0 poster and the paper's final pass, due Thursday 17 Dec.
+**Training now (Kaggle, from 19 Dec):**
+- **D3, one model that answers and draws:** the 3B learns a new token that draws a damage mask, so it can outline the buildings it talks about, as LISA does ([D3](Essential_task_delegation/Future_Work/D3_talk_and_draw/README.md)).
+- **B6b, explanations without naming hidden sources:** B6 retrained on new teacher explanations. 23 of B6's 50 explanations claimed "verified mask facts" the model never sees, and the new explanations drop that wording ([B5 to B7](Essential_task_delegation/Future_Work/B5_B7_skills/README.md), "B6b").
+- **B3b, counting with balanced examples:** B3's exact-count training with at most 300 examples per count, so the model stops leaning on "1" ([B3, B4](Essential_task_delegation/Future_Work/B3_B4_counting/README.md), "B3b").
+
+Each has its rule written before its run, and each is scored when its training ends.
+
+**Nothing in the system changed:** today's graders, routing and building finder stay, and so does today's 3B for questions. B6 could replace it only after its explanations pass the human check. The final report and final presentation were submitted on 8 and 9 Dec ([section 5](#5-weekly-updates-and-presentations)). Still in progress: the A0 poster, and a longer version of the paper with the results above.
 
 ---
 
@@ -1043,6 +1062,8 @@ Each item has its pass rule written before its run; the full table is in [`Model
 | **4 Nov 2026** | [Update 3 (PDF)](others/CSE499B_update_3.pdf) · [Proposed Solution (PDF)](others/CSE499B_Proposed_Solution.pdf) | Find-then-grade (SAM 3 + Siamese grader), full-resolution 7B VLM evaluation, leak audit (E5), and end-to-end offline design |
 | **11 Nov 2026** | [Update 4 (PDF)](others/CSE499B_update_4.pdf) | First internet-off proof run of the report system, the 2,007-pair unseen test set (E6), and initial website prototype |
 | **18 Nov 2026** | **[Update 5 (PDF)](others/CSE499B_update_5.pdf)** · **[Website Screenshots](Essential_task_delegation/Wireframes/README.md)** | 2,007-pair test comparison & combined mix (`0.430` Destroyed IoU), counting benchmark flaw discovery, second offline report run (`24` real citations, `0` false-safety claims), and completed 7-page showcase website |
+| **1 Dec 2026** | [1-minute video demonstration (MP4)](others/CSE499B_1-min_video_demonstration.mp4) | The system and the website, end to end, in one minute |
+| **8–9 Dec 2026** | **[Final Report (PDF)](others/CSE499B_Final_report.pdf)** · **[Final Presentation (HTML)](others/CSE499B_Final_Presentation.html)** · [Final Presentation (PPTX)](others/CSE499B_Final_Presentation.pptx) | The whole system and its results: the hybrid damage map (`0.448` destroyed IoU on the unseen test pairs), the 3B model (`43.74%` on the six benchmark tasks), the field model in a browser, and offline reports with `0` wrong numbers |
 
 ### CSE499A (Senior Design I)
 
@@ -1058,7 +1079,9 @@ All Senior Design I deliverables (proposal, updates 1 to 5, [final report (PDF)]
 | [`Essential_task_delegation/Progress_Tracker.md`](Essential_task_delegation/Progress_Tracker.md) | Chronological log of every experiment, verification check, and result file |
 | [`Essential_task_delegation/Task_Ledger.md`](Essential_task_delegation/Task_Ledger.md) | Structured ledger of every completed task: hypothesis, pre-registered pass rule, and outcome |
 | [`Essential_task_delegation/System_Design_Notes.md`](Essential_task_delegation/System_Design_Notes.md) | Technical architecture showing how segmentation, tables, heatmaps, RAG, VLM, and website fit together |
-| [`Essential_task_delegation/T3_Website/`](Essential_task_delegation/T3_Website/README.md) | Source code for the 7-page offline showcase website (React 19, TypeScript, Tailwind 4, ONNX Runtime Web) |
+| [`Essential_task_delegation/T3_Website_v2/`](Essential_task_delegation/T3_Website_v2/README.md) | Source code for the live 7-page offline website at [aftermap.vercel.app](https://aftermap.vercel.app) (React 19, TypeScript, Tailwind 4, three.js, ONNX Runtime Web) |
+| [`Essential_task_delegation/T3_Website/`](Essential_task_delegation/T3_Website/README.md) | The first prototype of the website, kept as it was |
+| [`Essential_task_delegation/Future_Work/`](Essential_task_delegation/Future_Work/) | One folder per future-work item (A1 to A12, B1 to B7, C5, C6, D1 to D10, S1), each with a README: what, why, the rule fixed before its run, the expectation, the result and its files |
 | [`Essential_task_delegation/Wireframes/`](Essential_task_delegation/Wireframes/README.md) | 43 desktop and mobile screenshots of the built showcase website with step-by-step explanations |
 | [`Essential_task_delegation/Champion_Task/`](Essential_task_delegation/Champion_Task/) | All experiment notebooks (`E0`–`E7`, `R1`–`R16c`, `H1`–`H2b`, `T1`, `L0`–`L2`) and their result folders |
 | [`Essential_task_delegation/Offline_RAG_KR2/`](Essential_task_delegation/Offline_RAG_KR2/README.md) | Offline humanitarian guideline search (405 chunks), report bridge (`disasteller_inputs.py`), and offline DisasTeller runs |
@@ -1095,17 +1118,17 @@ The system has four parts, listed here in the order data flows through them. The
 - **The full report run, on Kaggle with the internet turned off:** [t2_step5_c4_fix3_run.ipynb](Essential_task_delegation/Offline_RAG_KR2/t2_step5_c4_fix3_run.ipynb). Our 7B writes six reports for each of two test pairs, using C4's building table, the counts and the guideline passages. Each pair takes about 6 minutes.
 - **The number check:** [t2_step7_number_check.ipynb](Essential_task_delegation/Offline_RAG_KR2/t2_step7_number_check.ipynb) checks every number in the reports against the facts. Result: 0 wrong, 0 unsourced and 0 misused.
 
-**The website.** It needs Node.js 22.18 or later.
+**The website.** The live version is at [aftermap.vercel.app](https://aftermap.vercel.app); Vercel rebuilds it from [`T3_Website_v2/`](Essential_task_delegation/T3_Website_v2/README.md) on every push that changes that folder. To run it locally you need Node.js 22.18 or later.
 
 ```text
-cd Essential_task_delegation/T3_Website
+cd Essential_task_delegation/T3_Website_v2
 npm install
-npm run dev        # then open http://127.0.0.1:3000
+npm run dev -- --port 3005        # then open http://127.0.0.1:3005
 ```
 
 - **Explore** shows the gallery pairs stored in `public/data/`.
 - **Try it** runs the 33 MB field model on your own photos, inside the browser. The model file is not on GitHub, because model files are kept out of git. Copy the file made in part 2 into `public/model/`. Without it, the rest of the site still works, and Try it says the model is missing.
-- Every command and check is listed in [T3_Website/README.md](Essential_task_delegation/T3_Website/README.md).
+- Every command and check is listed in [T3_Website_v2/README.md](Essential_task_delegation/T3_Website_v2/README.md). The first prototype in [`T3_Website/`](Essential_task_delegation/T3_Website/README.md) still runs the same way on port 3000.
 
 ### Inside `Essential_task_delegation/`, by category
 
@@ -1119,6 +1142,8 @@ npm run dev        # then open http://127.0.0.1:3000
 | [`Progress_Tracker.md`](Essential_task_delegation/Progress_Tracker.md) | What happened, newest first; the run board; every task's status |
 | [`Task_Ledger.md`](Essential_task_delegation/Task_Ledger.md) | Every finished task: why it ran, the rule fixed before it, its result, what it decided |
 | [`System_Design_Notes.md`](Essential_task_delegation/System_Design_Notes.md) | How the parts fit together: the chain, the website, the booth setup |
+| [`System_Architecture_Plan.md`](Essential_task_delegation/System_Architecture_Plan.md) | Where each part runs, what works with and without the internet, and how the live site is deployed (3 Dec) |
+| [`Future_Work_Implementation_Plan.md`](Essential_task_delegation/Future_Work_Implementation_Plan.md) | Every future-work item after the final presentation: what, why, how, its status and its result |
 
 **2. Research and planning**
 
@@ -1126,6 +1151,8 @@ npm run dev        # then open http://127.0.0.1:3000
 |---|---|
 | [`Paper_Audit_and_Integration_Plan.md`](Essential_task_delegation/Paper_Audit_and_Integration_Plan.md) | The research papers we read, what each does, and how we use it |
 | [`Research_Directions_Beyond_Finetuning.md`](Essential_task_delegation/Research_Directions_Beyond_Finetuning.md) | October's research directions: SAM 3, edge models, agents |
+| [`Repo_Review.md`](Essential_task_delegation/Repo_Review.md) | The supervisor-requested review of the code and the repository: what it found and what was fixed |
+| [`Handoff_Plan_4Dec.md`](Essential_task_delegation/Handoff_Plan_4Dec.md) | The plan for the last days before the final deliverables (4 Dec) |
 
 **3. Explainers and preparation**
 
@@ -1143,12 +1170,14 @@ npm run dev        # then open http://127.0.0.1:3000
 | [`Offline_RAG_KR2/`](Essential_task_delegation/Offline_RAG_KR2/README.md) | The offline guideline search and the report writer, with every report run and its checks |
 | [`Layer3_Task/`](Essential_task_delegation/Layer3_Task/Layer3_Task_Brief.md) | Generated before-photos: the brief, the step notebooks and their results |
 | [`BRIGHT_DisasterM3_Integration/`](Essential_task_delegation/BRIGHT_DisasterM3_Integration/) | The audit of the BRIGHT dataset against DisasterM3, and the plan for using it |
+| [`Future_Work/`](Essential_task_delegation/Future_Work/) | The future-work items since 9 Dec, one folder each: its README (rule, expectation, result), code, notebooks and result files ([section 4.7](#47-future-work-results-to-20-dec-and-what-is-running)) |
 
 **5. The product**
 
 | Folder | What it holds |
 |---|---|
-| [`T3_Website/`](Essential_task_delegation/T3_Website/README.md) | The showcase website's source code (React, TypeScript, ONNX Runtime Web), and the scripts that check it and record the demo video |
+| [`T3_Website_v2/`](Essential_task_delegation/T3_Website_v2/README.md) | The live website's source code ([aftermap.vercel.app](https://aftermap.vercel.app)) and its checks |
+| [`T3_Website/`](Essential_task_delegation/T3_Website/README.md) | The first prototype's source code (React, TypeScript, ONNX Runtime Web), and the scripts that check it and record the demo video |
 | [`Wireframes/`](Essential_task_delegation/Wireframes/README.md) | Screenshots of the website, with notes |
 
 **6. Team members' task folders**

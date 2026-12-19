@@ -1,6 +1,13 @@
 # CSE499B progress tracker
 
 **Last updated:** 20 Dec 2026.
+- **20 Dec, about 06:00: README brought up to date.**
+  - Added: the live site link and the final report and presentation, in the top bar and the updates table.
+  - Section 3: now names `T3_Website_v2/` as the live site's source, with what it gained after the screenshots.
+  - Section 4.7: now runs to 20 Dec, with the report rewriting, D4 v1, B5, C6 + D9 and C5, plus the three trainings running.
+  - Run steps: now for `T3_Website_v2/`.
+  - Repository guide: now lists `Future_Work/` and the four core docs it was missing.
+  - No personal names, and every new link resolves.
 - **20 Dec, about 05:45: two sentences added to the paper (Task B done).** "Needs a look" (A3) ends the Damage maps section. Damage against shaking (C5) is the new "Earthquakes" paragraph in Limits and Scope, citing the USGS ShakeMap Manual (added to `references.bib`). Both are approved text, not drafts. The PDF rebuilds with no errors or undefined references (13 pages). Also: four local smoke-test checkpoints deleted (2.6 GB; only git-ignored files), and the `.gitignore` line naming an AI tool reworded to a pattern that still ignores the same file.
 - **20 Dec, about 05:40: C5 passes, and accounts 4 and 5 can now train the 3B.**
   - **C5 (does damage follow shaking?):** [README](Future_Work/C5_shaking_damage/README.md).
