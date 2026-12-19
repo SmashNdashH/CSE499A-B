@@ -1,6 +1,33 @@
 # CSE499B progress tracker
 
-**Last updated:** 19 Dec 2026.
+**Last updated:** 20 Dec 2026.
+- **20 Dec, about 05:45: two sentences added to the paper (Task B done).** "Needs a look" (A3) ends the Damage maps section. Damage against shaking (C5) is the new "Earthquakes" paragraph in Limits and Scope, citing the USGS ShakeMap Manual (added to `references.bib`). Both are approved text, not drafts. The PDF rebuilds with no errors or undefined references (13 pages). Also: four local smoke-test checkpoints deleted (2.6 GB; only git-ignored files), and the `.gitignore` line naming an AI tool reworded to a pattern that still ignores the same file.
+- **20 Dec, about 05:40: C5 passes, and accounts 4 and 5 can now train the 3B.**
+  - **C5 (does damage follow shaking?):** [README](Future_Work/C5_shaking_damage/README.md).
+    - Data: the USGS ShakeMap for the 2017 Puebla earthquake (the preferred 2020 Atlas version, git-ignored under `data/`) and the 119 Mexico City test tiles with coordinates.
+    - Result: true damage rises with shaking, Spearman 0.284, permutation p 0.001 (rule ρ > 0, p < 0.05; I expected 0.15 to 0.3 and gave it an even chance). That's 0.16% of buildings damaged in the least-shaken quarter of tiles and 0.73% in the most.
+    - Our map: its damaged share rises too (6.7% to 16.3%), but it's 25 times the true rate on this event.
+    - A paper sentence is waiting for Abrar (Task B in [Abrar_Hands_On_Tasks.md](Abrar_Hands_On_Tasks.md)).
+  - **Accounts 4 and 5:** the two files the 3B training reads from private notebook outputs were copied as private datasets, `tamannamou123/l2-step1-teacher-files` and `torshaalam/l2-step1-teacher-files`. They're the same as Kaggle's outputs, checked by hash. Notebook copies for those accounts get built when a session moves there.
+- **20 Dec, about 05:35: Abrar's decisions; his hands-on tasks written up in [Abrar_Hands_On_Tasks.md](Abrar_Hands_On_Tasks.md).**
+  - **Decided:**
+    - Kaggle queue re-push after 10 minutes (was 3).
+    - ShakeMap download for the 2017 Puebla earthquake (C5): yes.
+    - Paper route: ICCV 2027 main paper first (deadline expected early March 2027), plus a 4-page EarthVision 2027 workshop paper.
+    - Ridita reads both packets (D4 citation labels, and the rewrite reading).
+    - The access-route report run (D9 on GPU): only if crucial for the paper. It isn't, so it's skipped.
+    - Accounts 4 and 5 may train the 3B.
+    - The poster and the website mockup merge stay parked.
+  - **Waiting on Abrar:**
+    - Task A: mark B6's 50 explanations;
+    - Task B: approve the "needs a look" (A3) sentence;
+    - Task C: review the paper's 16 draft paragraphs;
+    - whether to delete four local smoke-test checkpoints (2.6 GB).
+- **20 Dec, about 05:30: second sessions running; Tamanna's Bangla review came back unchanged.**
+  - **Second sessions:** D3 and B6b started 22:41 (19 Dec) after about 8 h in Kaggle's queue; B3b started 01:04.
+    - D3 ends about 07:30, then its two scoring notebooks run on acc2.
+    - B6b ends about 09:15 and B3b about 11:35; both need more sessions next week.
+  - **Tamanna's Bangla review:** uploaded 18 Dec 20:45 (`Tamanna_task_2/Bangla_review_11Dec/site_bangla_strings_tamanna - site_bangla_strings.csv`), but the sheet is the original unchanged: 0 corrections, 0 notes, no rows added for the pages. To ask her whether that means "all fine" or whether the filled copy didn't upload.
 - **19 Dec, about 16:50: all three trainings between sessions; Kaggle is short of T4s.**
   - **Session 1 results:**
     - B6b: step 45 of 217, loss 1.82 → 0.73, trained on 1,521 of B6b's new explanations (B6: 1,650 of its old ones);

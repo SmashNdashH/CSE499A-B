@@ -124,7 +124,7 @@ All rows: [`test_results.csv`](test_results.csv).
 - The sharper photos come from only 8 validation events (9 on test), so their event-level interval is wide (10.3 to 35.8 points). It stays above zero.
 - On test, 26.7% are marked: above the 25% cap set on validation, still under one in three.
 
-**A sentence for the paper** (the test number labelled as a further test use): "A building is marked 'needs a look' when the three graders disagree or their averaged confidence is below 0.80. On validation this marks 23% of buildings; marked buildings are graded right 58% of the time, against 92% for the rest. On the test pairs, measured once after the rule was fixed: 27% marked, 63% against 92%."
+**A sentence for the paper** (the test number labelled as a further test use; approved by Abrar and added 20 Dec at the end of the paper's Damage maps section): "A building is marked 'needs a look' when the three graders disagree or their averaged confidence is below 0.80. On validation this marks 23% of buildings; marked buildings are graded right 58% of the time, against 92% for the rest. On the test pairs, measured once after the rule was fixed: 27% marked, 63% against 92%."
 
 ## Files
 

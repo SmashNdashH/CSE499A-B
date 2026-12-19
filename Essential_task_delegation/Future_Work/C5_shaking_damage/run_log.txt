@@ -1,0 +1,96 @@
+{
+ "tiles": 119,
+ "graded_buildings": 31477,
+ "damaged_buildings": 130,
+ "tiles_with_any_damage": 26,
+ "MMI_range": [
+  5.74,
+  7.1
+ ],
+ "epi_km_range": [
+  104.7,
+  123.4
+ ],
+ "rule": {
+  "spearman_MMI_vs_true_share": 0.2839,
+  "one_sided_perm_p": 0.0011,
+  "passes": true
+ },
+ "reported": {
+  "spearman_PGA_vs_true_share": {
+   "rho": 0.2921,
+   "one_sided_perm_p_rho_gt_0": 0.0006
+  },
+  "spearman_PGV_vs_true_share": {
+   "rho": 0.3132,
+   "one_sided_perm_p_rho_gt_0": 0.0001
+  },
+  "spearman_SVEL_vs_true_share": {
+   "rho": -0.1817,
+   "one_sided_perm_p_rho_gt_0": 0.9753
+  },
+  "spearman_epi_km_vs_true_share": {
+   "rho": -0.2419,
+   "one_sided_perm_p_rho_gt_0": 0.9967
+  },
+  "above_vs_below_median_MMI": {
+   "median_MMI": 6.454,
+   "damaged_rate_above_%": 0.546,
+   "damaged_rate_below_%": 0.219,
+   "difference_points": 0.327,
+   "difference_95ci_tile_resampling": [
+    0.021,
+    0.657
+   ]
+  },
+  "our_map": {
+   "tiles": 117,
+   "outlines_graded_as_buildings": 9094,
+   "graded_damaged_or_destroyed": 957,
+   "map_share_overall_%": 10.52,
+   "spearman_MMI_vs_map_share": {
+    "rho": 0.1278,
+    "one_sided_perm_p": 0.0857
+   },
+   "spearman_true_vs_map_share": {
+    "rho": 0.0883,
+    "one_sided_perm_p": 0.1822
+   }
+  },
+  "fragility_curve": {
+   "form": "P(damaged) = Phi((MMI - mu) / beta)",
+   "mu": 9.7,
+   "beta": 1.155,
+   "converged": true,
+   "P_damaged_%_at_MMI": {
+    "6.0": 0.068,
+    "6.5": 0.28,
+    "7.0": 0.97
+   },
+   "note": "mu lies beyond the observed MMI; read P only inside 5.7 to 7.1"
+  },
+  "by_mmi_quarter": {
+   "Q1 weakest": {
+    "true_damaged_%": 0.159,
+    "map_damaged_%": 6.72
+   },
+   "Q2": {
+    "true_damaged_%": 0.277,
+    "map_damaged_%": 8.32
+   },
+   "Q3": {
+    "true_damaged_%": 0.389,
+    "map_damaged_%": 14.1
+   },
+   "Q4 strongest": {
+    "true_damaged_%": 0.728,
+    "map_damaged_%": 16.26
+   }
+  }
+ },
+ "shakemap": {
+  "event": "us2000ar20",
+  "version": "atlas v1 (USGS preferred)",
+  "file": "data\\usgs_shakemap_puebla2017\\grid.xml"
+ }
+}

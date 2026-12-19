@@ -10,6 +10,9 @@ data/aider/
 data/aider_processed_images/
 data/aider_processed_tracker.txt
 
+# USGS ShakeMap download for C5 (23.6 MB; re-download with the URL in Future_Work/C5_shaking_damage/README.md)
+data/usgs_shakemap_puebla2017/
+
 # Open building footprints for future-work D8 (Microsoft Global ML Building Footprints, ODbL; about 1.1 GB)
 data/footprints/
 # D8 (b): the footprint outline maps drawn from them (5,919 PNGs and their zips; regenerable with d8b_instances.py)
@@ -120,7 +123,7 @@ pip-delete-this-directory.txt
 # PROJECT SPECIFICATIONS & DOCUMENTATION (Kept local only)
 # =========================================================================
 AIDER_PIPELINE_SPEC.md
-claude sonnet 4.6 web reponse for sanitization.txt
+*web reponse for sanitization.txt
 DATASET_QUALITY_SPEC.md
 dataset_validator_guide.md
 eda_disaster_vlm_spec.md
