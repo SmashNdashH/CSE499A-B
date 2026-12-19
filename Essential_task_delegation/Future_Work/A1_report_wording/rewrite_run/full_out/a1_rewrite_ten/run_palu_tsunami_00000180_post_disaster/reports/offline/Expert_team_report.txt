@@ -1,0 +1,18 @@
+Mode: offline, fixed flow, with C4's damage facts
+
+# Expert Team Report: Post-Disaster Satellite Photos, Estimated Damage and Disaster Grades
+
+## Overview
+The tsunami caused severe destruction, with (number not available offline) of the area classified as destroyed, 13% as damaged, and (number not available offline) remaining intact. The natural landscape also showed signs of disturbance. The disaster grades indicate that (number not available offline) of the area experienced destruction, while 13% sustained moderate to very heavy damage, and (number not available offline) remained unaffected.
+
+## Description of the photos and the estimated damage
+The tsunami caused significant damage to buildings and infrastructure, with numerous structures exhibiting roof collapse and debris accumulation. No evidence of water body alteration is observed. Overall, the disaster primarily affected built environments. In the post-disaster photo, the built environment is heavily impacted, with widespread destruction to buildings and structures. The disaster caused 49 of 95 damage patches to be classified as destroyed, 13 as damaged, and 33 as intact. The hot spot 1 is located around pixel coordinates (991, 234) in the north-east of the photo, covering 387778 pixels, while hot spot 2 is around pixel coordinates (760, 595) in the east of the photo, covering 77265 pixels. Safe areas include regions around pixel coordinates (100, 923), (250, 923), and (100, 773) in the south-west of the photo, with distances of 459, 400, and 323 pixels from the nearest estimated damage, respectively.
+
+## Disaster grade of each location
+The disaster grades of the estimated damage patches, written from the damage model's table by the code, not by the language model:
+- Damage patches estimated destroyed: 49: EMS-98 Grade 5, destruction [EMS98-masonry-grade-5]
+- Damage patches estimated damaged: 13: EMS-98 Grades 2 to 4, moderate to very heavy damage [EMS98-masonry-grade-2] [EMS98-masonry-grade-3] [EMS98-masonry-grade-4]
+- Damage patches estimated intact: 33: no visible damage, at most EMS-98 Grade 1, negligible to slight damage [EMS98-masonry-grade-1]
+
+## Conclusion
+The tsunami caused severe destruction, with 52% of the area classified as destroyed, 14% as damaged, and 35% remaining intact. The hot spots in the north-east and east of the photo require immediate attention due to the high concentration of destroyed and damaged structures. Efforts should focus on clearing debris, stabilizing partially collapsed buildings, and providing temporary shelter to displaced residents. Additionally, assessing the safety of nearby safe areas is critical to prevent secondary risks.

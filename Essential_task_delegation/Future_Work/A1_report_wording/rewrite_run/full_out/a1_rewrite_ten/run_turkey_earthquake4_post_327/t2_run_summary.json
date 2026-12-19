@@ -1,0 +1,166 @@
+{
+  "verdict": "PASSED: the offline proof (internet off)",
+  "internet": "off",
+  "rules": {
+    "1. The run finished": true,
+    "2. All six reports, each starting 'Mode: offline', each 50+ words": true,
+    "3. Nothing went outside this computer": true,
+    "4. No Gemini library was loaded": true,
+    "5. Every model question got an answer": true
+  },
+  "signals": {
+    "flow": "ten_wording",
+    "minutes": 7.4,
+    "network_events": 4,
+    "external": [],
+    "guideline_searches": 18,
+    "photo_questions": 2,
+    "map_questions": 0,
+    "map_reading": "made by the code",
+    "map_label_questions": 0,
+    "labelled_map_saved": true,
+    "map_labels_drawn": [
+      6
+    ],
+    "sections_written": 28,
+    "grades_found": [
+      3
+    ],
+    "model_messages_shortened": 0,
+    "model_call_retries": 0,
+    "total_words": 2777,
+    "total_citations": 26,
+    "total_citations_real": 26,
+    "llm_calls_log": true,
+    "agent_calls": 0,
+    "image_calls": 2,
+    "section_calls": 37,
+    "section_words_median": 89,
+    "section_words_min": 45,
+    "calls_with_errors": 0,
+    "biggest_prompt_tokens_real": 6497,
+    "biggest_prompt_tokens_estimated": 8782,
+    "lowest_estimate_to_real_ratio": 1.24,
+    "answer_tokens_real": 5501,
+    "minutes_in_model_calls": 7.1,
+    "step_limit_reached": 0,
+    "final_answers_asked_again": 0,
+    "final_answers_kept_short": 0,
+    "photo_descriptions": 2,
+    "photo_descriptions_different": 2,
+    "sticker_questions": 0,
+    "stickers_read": 0,
+    "sticker_words": {},
+    "answers_checked": 27,
+    "answers_asked_again": 10,
+    "answers_second_kept": 10,
+    "answers_kept_with_problems": 4,
+    "problems_left": {
+      "Alerts_team_report_for_social_media.txt / Danger area alert": [
+        "wording_count_place: The earthquake has caused severe structural damage to 32 buildings, classified as EMS-98 Grade 5, with total or near-total collapse, concentrated in the northwest of the photo.",
+        "wording_count_place: Additionally, 11 buildings sustained moderate to very heavy damage, categorized as Grades 2 to 4, in the west and northeast of the photo."
+      ],
+      "Emergency_team_report.txt / Hospitals": [
+        "no_citation"
+      ],
+      "Emergency_service_human_resource_allocation.txt / Human Resource Requirements": [
+        "id_without_brackets: INSARAG2B-5.7.1-p1, INSARAG2B-5.7.1-p3, INSARAG2B-5.6, INSARAG2B-6.2-p2"
+      ],
+      "Emergency_service_human_resource_allocation.txt / Allocation Plan": [
+        "id_without_brackets: INSARAG2B-5.7.1-p1, INSARAG2B-5.7.1-p3"
+      ]
+    },
+    "search_index_load_seconds": 9.7,
+    "search_backend": "numpy + torch",
+    "searches_timed": 18,
+    "search_ms_median": 24.1,
+    "search_ms_p90": 65.0,
+    "search_ms_max": 484.3,
+    "agent_call_seconds_median": null,
+    "agent_call_seconds_p90": null,
+    "agent_call_seconds_max": null,
+    "image_call_seconds_median": 6.3,
+    "image_call_seconds_p90": 6.5,
+    "image_call_seconds_max": 6.5,
+    "section_call_seconds_median": 9.8,
+    "section_call_seconds_p90": 22.0,
+    "section_call_seconds_max": 26.7,
+    "answer_tokens_per_second_median": 13.6,
+    "report_minutes": {
+      "Expert_team_report.txt": 1.0,
+      "Alerts_team_report_for_social_media.txt": 0.5,
+      "Emergency_team_report.txt": 0.9,
+      "Emergency_service_human_resource_allocation.txt": 2.2,
+      "Public_community_report.txt": 1.1,
+      "Reconstruction_plan.txt": 1.7
+    }
+  },
+  "reports": {
+    "Expert_team_report.txt": {
+      "exists": true,
+      "starts_with_mode_offline": true,
+      "words": 290,
+      "words_outside_headings": 259,
+      "citations": 5,
+      "citations_real": 5,
+      "citations_unknown": [],
+      "not_available_offline": 0,
+      "error_text": false
+    },
+    "Alerts_team_report_for_social_media.txt": {
+      "exists": true,
+      "starts_with_mode_offline": true,
+      "words": 168,
+      "words_outside_headings": 149,
+      "citations": 0,
+      "citations_real": 0,
+      "citations_unknown": [],
+      "not_available_offline": 0,
+      "error_text": false
+    },
+    "Emergency_team_report.txt": {
+      "exists": true,
+      "starts_with_mode_offline": true,
+      "words": 280,
+      "words_outside_headings": 261,
+      "citations": 1,
+      "citations_real": 1,
+      "citations_unknown": [],
+      "not_available_offline": 0,
+      "error_text": false
+    },
+    "Emergency_service_human_resource_allocation.txt": {
+      "exists": true,
+      "starts_with_mode_offline": true,
+      "words": 776,
+      "words_outside_headings": 748,
+      "citations": 2,
+      "citations_real": 2,
+      "citations_unknown": [],
+      "not_available_offline": 0,
+      "error_text": false
+    },
+    "Public_community_report.txt": {
+      "exists": true,
+      "starts_with_mode_offline": true,
+      "words": 516,
+      "words_outside_headings": 496,
+      "citations": 4,
+      "citations_real": 4,
+      "citations_unknown": [],
+      "not_available_offline": 2,
+      "error_text": false
+    },
+    "Reconstruction_plan.txt": {
+      "exists": true,
+      "starts_with_mode_offline": true,
+      "words": 747,
+      "words_outside_headings": 725,
+      "citations": 14,
+      "citations_real": 14,
+      "citations_unknown": [],
+      "not_available_offline": 1,
+      "error_text": false
+    }
+  }
+}

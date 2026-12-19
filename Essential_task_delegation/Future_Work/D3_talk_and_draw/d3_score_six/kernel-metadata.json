@@ -1,0 +1,21 @@
+{
+  "id": "abrar2222864642/d3-score-six-tasks",
+  "title": "d3-score-six-tasks",
+  "code_file": "d3-score-six-tasks.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "keywords": [],
+  "dataset_sources": [
+    "redwannewaz/disasterm3-bench-mirror-v2",
+    "abrarmohammedtanzim/disasterm3-mirror",
+    "abrar2222864642/l2-hf-write-token"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

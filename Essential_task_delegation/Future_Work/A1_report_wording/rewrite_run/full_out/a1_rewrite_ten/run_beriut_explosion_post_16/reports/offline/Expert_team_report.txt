@@ -1,0 +1,22 @@
+Mode: offline, fixed flow, with C4's damage facts
+
+# Expert Team Report: Post-Disaster Satellite Photos, Estimated Damage and Disaster Grades
+
+## Overview
+The explosion caused significant damage to the port area in Beirut, with 80% of buildings completely destroyed and 20% moderately damaged. Debris was scattered across the ground, and the water body adjacent to the port showed signs of disturbance. The disaster resulted in severe structural and non-structural damage to masonry buildings, classified as Grade 5 destruction and Grades 2 to 4 damage based on the EMS-98 guidelines.
+
+## Description of the photos and the estimated damage
+The explosion caused significant damage to the port area in Beirut. The water body adjacent to the port appeared unchanged, with no visible alterations in its shape or spectral characteristics.
+
+In the post-disaster photo (beriut_explosion_post_16.png), the port area was visibly affected by the disaster. Debris was scattered across the ground, and damaged structures were evident along the shoreline. The water body adjacent to the port showed signs of disturbance, likely due to the explosion's impact on nearby infrastructure. No intact buildings remained in the central portion of the image, indicating severe destruction.
+
+The estimated damage facts reveal that 80% of buildings were completely destroyed, while 20% sustained moderate to very heavy damage. Hot spots of dense damage are concentrated in two zones: one in the north-east (hot spot 1, 287,383 pixels) and another in the south-east (hot spot 2, 28,075 pixels). Safe areas, located in the north-west, are 519, 483, and 464 pixels away from the nearest estimated damage, respectively.
+
+## Disaster grade of each location
+The disaster grades of the estimated buildings, written from the damage model's table by the code, not by the language model:
+- Buildings estimated destroyed: 8: EMS-98 Grade 5, destruction [EMS98-masonry-grade-5]
+- Buildings estimated damaged: 2: EMS-98 Grades 2 to 4, moderate to very heavy damage [EMS98-masonry-grade-2] [EMS98-masonry-grade-3] [EMS98-masonry-grade-4]
+- Buildings estimated intact: 0: no visible damage, at most EMS-98 Grade 1, negligible to slight damage [EMS98-masonry-grade-1]
+
+## Conclusion
+The estimated damage indicates that the port area has sustained severe destruction, with 80% of buildings completely destroyed and 20% suffering moderate to very heavy damage. The hot spots of dense damage in the north-east and south-east require immediate attention to assess and mitigate further risks. Efforts should prioritize clearing debris, stabilizing partially damaged structures, and ensuring safety in these critical zones to prevent secondary hazards.

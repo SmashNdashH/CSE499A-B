@@ -1,0 +1,925 @@
+{
+ "about": "D4 v0 (11 Dec 2026): what our offline reports may say, as a typed graph. Hazard-family edges copy A1's ALLOWED_HAZARD_FAMILIES exactly (so A1's hazard rule is the graph's 'may_mention' paths); the effect, evidence and claim nodes are new. Each node or edge names its source: a passage id of Offline_RAG_KR2/guideline_chunks.jsonl, an A1 rule, or 'system' (what our pipeline holds). | v1 (19 Dec): topic, passage and action nodes; supports and applies_to edges.",
+ "nodes": [
+  {
+   "id": "hazard:earthquake",
+   "type": "hazard",
+   "scene_names": [
+    "earthquake"
+   ]
+  },
+  {
+   "id": "hazard:flood",
+   "type": "hazard",
+   "scene_names": [
+    "flood",
+    "flooding"
+   ]
+  },
+  {
+   "id": "hazard:wildfire",
+   "type": "hazard",
+   "scene_names": [
+    "wildfire",
+    "fire"
+   ]
+  },
+  {
+   "id": "hazard:tornado",
+   "type": "hazard",
+   "scene_names": [
+    "tornado"
+   ]
+  },
+  {
+   "id": "hazard:hurricane",
+   "type": "hazard",
+   "scene_names": [
+    "hurricane",
+    "storm",
+    "cyclone",
+    "typhoon"
+   ]
+  },
+  {
+   "id": "hazard:tsunami",
+   "type": "hazard",
+   "scene_names": [
+    "tsunami"
+   ]
+  },
+  {
+   "id": "hazard:explosion",
+   "type": "hazard",
+   "scene_names": [
+    "explosion"
+   ]
+  },
+  {
+   "id": "hazard:volcano",
+   "type": "hazard",
+   "scene_names": [
+    "volcano",
+    "volcanic eruption"
+   ]
+  },
+  {
+   "id": "family:earthquake",
+   "type": "hazard_family",
+   "a1_family": "earthquake"
+  },
+  {
+   "id": "family:flood",
+   "type": "hazard_family",
+   "a1_family": "flood"
+  },
+  {
+   "id": "family:fire",
+   "type": "hazard_family",
+   "a1_family": "fire"
+  },
+  {
+   "id": "family:storm_wind",
+   "type": "hazard_family",
+   "a1_family": "storm_wind"
+  },
+  {
+   "id": "family:tsunami",
+   "type": "hazard_family",
+   "a1_family": "tsunami"
+  },
+  {
+   "id": "family:explosion",
+   "type": "hazard_family",
+   "a1_family": "explosion"
+  },
+  {
+   "id": "effect:ash_lava",
+   "type": "effect",
+   "pattern": "\\b(?:volcanic\\s+ash|ash\\s*fall|ashfall|lava(?:\\s+flows?)?|pyroclastic|eruptions?)\\b"
+  },
+  {
+   "id": "effect:surge_wave",
+   "type": "effect",
+   "pattern": "\\b(?:storm\\s+surge|tidal\\s+surge|wave\\s+(?:action|impact|damage)|swept\\s+away|washed\\s+away|run-?up)\\b"
+  },
+  {
+   "id": "effect:wind",
+   "type": "effect",
+   "pattern": "\\b(?:roofs?\\s+(?:blown|ripped|torn)\\s+off|wind\\s+damage|high\\s+winds?|uprooted\\s+trees?|wind-?borne\\s+debris)\\b"
+  },
+  {
+   "id": "evidence:building_grades",
+   "type": "evidence",
+   "held": true,
+   "source": "system: the hybrid map's building table"
+  },
+  {
+   "id": "evidence:counts",
+   "type": "evidence",
+   "held": true,
+   "source": "system: fixed queries on the table"
+  },
+  {
+   "id": "evidence:hot_spots",
+   "type": "evidence",
+   "held": true,
+   "source": "system: T1 v3's hot spots on the map"
+  },
+  {
+   "id": "evidence:passages",
+   "type": "evidence",
+   "held": true,
+   "source": "system: the 405 guideline passages"
+  },
+  {
+   "id": "evidence:roads",
+   "type": "evidence",
+   "held": false,
+   "source": "system: the map grades buildings only (no road layer)"
+  },
+  {
+   "id": "evidence:people",
+   "type": "evidence",
+   "held": false,
+   "source": "system: no population, casualty or missing-person data"
+  },
+  {
+   "id": "evidence:utilities",
+   "type": "evidence",
+   "held": false,
+   "source": "system: no power, water, gas or network data"
+  },
+  {
+   "id": "evidence:water_level",
+   "type": "evidence",
+   "held": false,
+   "source": "system: no water depth; optical photos show extent at best"
+  },
+  {
+   "id": "claim:people_status",
+   "type": "claim",
+   "pattern": "\\b(?:residents|people|victims|survivors|individuals|families|persons|occupants)\\s+(?:are|were|remain|have\\s+been|had\\s+been)\\s+(?:trapped|injured|missing|killed|displaced|stranded|evacuated|unaccounted)\\b|\\b(?:\\d+|many|several|numerous|dozens\\s+of|hundreds\\s+of)\\s+(?:casualties|fatalities|deaths|injuries|dead|injured)\\b|\\bdeath\\s+toll\\b"
+  },
+  {
+   "id": "claim:utilities_status",
+   "type": "claim",
+   "pattern": "\\b(?:power|electricity|electric\\s+grid|water\\s+supply|gas\\s+(?:lines?|supply)|communication\\s+networks?|telecommunications?)\\s+(?:is|are|was|were|remains?|has\\s+been|have\\s+been)\\s+(?:out|down|cut|disrupted|damaged|unavailable|intact|restored|operational|functional)\\b|\\bpower\\s+outages?\\b"
+  },
+  {
+   "id": "claim:water_depth",
+   "type": "claim",
+   "pattern": "\\b(?:knee|waist|chest)-?deep\\b|\\b\\d+(?:\\.\\d+)?\\s*(?:m|metres?|meters?|feet|ft)\\s+of\\s+(?:flood)?water\\b|\\b(?:flood)?water\\s+(?:depth|levels?)\\s+(?:of|reached|is|are|was|were)\\b"
+  },
+  {
+   "id": "a1:land_cover",
+   "type": "a1_rule",
+   "rule": "land_cover"
+  },
+  {
+   "id": "a1:hazard",
+   "type": "a1_rule",
+   "rule": "hazard"
+  },
+  {
+   "id": "a1:no_damage",
+   "type": "a1_rule",
+   "rule": "no_damage"
+  },
+  {
+   "id": "a1:before_photo",
+   "type": "a1_rule",
+   "rule": "before_photo"
+  },
+  {
+   "id": "a1:as_done",
+   "type": "a1_rule",
+   "rule": "as_done"
+  },
+  {
+   "id": "a1:distance_safety",
+   "type": "a1_rule",
+   "rule": "distance_safety"
+  },
+  {
+   "id": "a1:count_place",
+   "type": "a1_rule",
+   "rule": "count_place"
+  },
+  {
+   "id": "a1:unit",
+   "type": "a1_rule",
+   "rule": "unit"
+  },
+  {
+   "id": "a1:contact",
+   "type": "a1_rule",
+   "rule": "contact"
+  },
+  {
+   "id": "a1:role",
+   "type": "a1_rule",
+   "rule": "role"
+  },
+  {
+   "id": "a1:facility",
+   "type": "a1_rule",
+   "rule": "facility"
+  },
+  {
+   "id": "a1:advice",
+   "type": "a1_rule",
+   "rule": "advice"
+  },
+  {
+   "id": "a1:unseeable",
+   "type": "a1_rule",
+   "rule": "unseeable"
+  },
+  {
+   "id": "a1:place",
+   "type": "a1_rule",
+   "rule": "place"
+  },
+  {
+   "id": "topic:damage_grade",
+   "type": "topic",
+   "pattern": "\\bgrades?\\b|ems-?98|destroy|destruction|collaps|\\bdamage[ds]?\\b|intact|structural damage"
+  },
+  {
+   "id": "topic:search_rescue",
+   "type": "topic",
+   "pattern": "\\busar\\b|search and rescue|search-and-rescue|rescue (?:team|operation|effort)s?|\\bsar\\b|worksite|\\b(?:light|medium|heavy) (?:international )?(?:usar )?teams?\\b|insarag|trapped|survivors?"
+  },
+  {
+   "id": "topic:hazmat",
+   "type": "topic",
+   "pattern": "hazardous material|hazmat|contamina|chemical|gas leak|toxic|asbestos"
+  },
+  {
+   "id": "topic:medical",
+   "type": "topic",
+   "pattern": "medical|hospital|health|injur|casualt|paramedic|first aid|triage|evacuat"
+  },
+  {
+   "id": "topic:shelter",
+   "type": "topic",
+   "pattern": "\\bshelters?\\b|living space|settlement|\\bcamps?\\b|accommodation|displaced|\\btents?\\b|housing"
+  },
+  {
+   "id": "topic:household_items",
+   "type": "topic",
+   "pattern": "blanket|bedding|household items?|cooking|lighting|clothing|mattress|non-food items"
+  },
+  {
+   "id": "topic:technical_reconstruction",
+   "type": "topic",
+   "pattern": "reconstruct|rebuild|repair|retrofit|building codes?|technical (?:assistance|expertise|support)|construction|engineer|capacity building|materials|contractor|labou?r"
+  },
+  {
+   "id": "topic:debris",
+   "type": "topic",
+   "pattern": "\\bdebris\\b|\\brubble\\b"
+  },
+  {
+   "id": "passage:EMS98-masonry-grade-1",
+   "type": "passage",
+   "doc": "EMS-98",
+   "section": "Classification of damage to masonry buildings: Grade 1: Negligible to slight damage (no structural damage, slight non-structural damage)"
+  },
+  {
+   "id": "passage:EMS98-masonry-grade-2",
+   "type": "passage",
+   "doc": "EMS-98",
+   "section": "Classification of damage to masonry buildings: Grade 2: Moderate damage (slight structural damage, moderate non-structural damage)"
+  },
+  {
+   "id": "passage:EMS98-masonry-grade-3",
+   "type": "passage",
+   "doc": "EMS-98",
+   "section": "Classification of damage to masonry buildings: Grade 3: Substantial to heavy damage (moderate structural damage, heavy non-structural damage)"
+  },
+  {
+   "id": "passage:EMS98-masonry-grade-4",
+   "type": "passage",
+   "doc": "EMS-98",
+   "section": "Classification of damage to masonry buildings: Grade 4: Very heavy damage (heavy structural damage, very heavy non-structural damage)"
+  },
+  {
+   "id": "passage:EMS98-masonry-grade-5",
+   "type": "passage",
+   "doc": "EMS-98",
+   "section": "Classification of damage to masonry buildings: Grade 5: Destruction (very heavy structural damage)"
+  },
+  {
+   "id": "passage:SPHERE-5-p1",
+   "type": "passage",
+   "doc": "Sphere Handbook 2018, Shelter and Settlement",
+   "section": "5. Technical assistance"
+  },
+  {
+   "id": "passage:SPHERE-5-p2",
+   "type": "passage",
+   "doc": "Sphere Handbook 2018, Shelter and Settlement",
+   "section": "5. Technical assistance"
+  },
+  {
+   "id": "passage:SPHERE-appendix-5-p2",
+   "type": "passage",
+   "doc": "Sphere Handbook 2018, Shelter and Settlement",
+   "section": "Appendix 5 Implementation options"
+  },
+  {
+   "id": "passage:SPHERE-appendix-4-p1",
+   "type": "passage",
+   "doc": "Sphere Handbook 2018, Shelter and Settlement",
+   "section": "Appendix 4 Assistance options"
+  },
+  {
+   "id": "passage:SPHERE-1-p3",
+   "type": "passage",
+   "doc": "Sphere Handbook 2018, Shelter and Settlement",
+   "section": "1. Planning"
+  },
+  {
+   "id": "passage:SPHERE-1-p4",
+   "type": "passage",
+   "doc": "Sphere Handbook 2018, Shelter and Settlement",
+   "section": "1. Planning"
+  },
+  {
+   "id": "passage:SPHERE-3-p1",
+   "type": "passage",
+   "doc": "Sphere Handbook 2018, Shelter and Settlement",
+   "section": "3. Living space"
+  },
+  {
+   "id": "passage:SPHERE-3-p2",
+   "type": "passage",
+   "doc": "Sphere Handbook 2018, Shelter and Settlement",
+   "section": "3. Living space"
+  },
+  {
+   "id": "passage:SPHERE-3-p4",
+   "type": "passage",
+   "doc": "Sphere Handbook 2018, Shelter and Settlement",
+   "section": "3. Living space"
+  },
+  {
+   "id": "passage:SPHERE-2-p1",
+   "type": "passage",
+   "doc": "Sphere Handbook 2018, Shelter and Settlement",
+   "section": "2. Location and settlement planning"
+  },
+  {
+   "id": "passage:SPHERE-2-p2",
+   "type": "passage",
+   "doc": "Sphere Handbook 2018, Shelter and Settlement",
+   "section": "2. Location and settlement planning"
+  },
+  {
+   "id": "passage:SPHERE-intro-p1",
+   "type": "passage",
+   "doc": "Sphere Handbook 2018, Shelter and Settlement",
+   "section": ""
+  },
+  {
+   "id": "passage:SPHERE-intro-p4",
+   "type": "passage",
+   "doc": "Sphere Handbook 2018, Shelter and Settlement",
+   "section": ""
+  },
+  {
+   "id": "passage:SPHERE-4-p1",
+   "type": "passage",
+   "doc": "Sphere Handbook 2018, Shelter and Settlement",
+   "section": "4. Household items"
+  },
+  {
+   "id": "passage:SPHERE-4-p2",
+   "type": "passage",
+   "doc": "Sphere Handbook 2018, Shelter and Settlement",
+   "section": "4. Household items"
+  },
+  {
+   "id": "passage:SPHERE-4-p4",
+   "type": "passage",
+   "doc": "Sphere Handbook 2018, Shelter and Settlement",
+   "section": "4. Household items"
+  },
+  {
+   "id": "passage:INSARAG2B-5.7.1-p1",
+   "type": "passage",
+   "doc": "INSARAG Guidelines 2020, Vol. II Manual B Operations",
+   "section": "5.7 Assessment, Search and Rescue Levels > 5.7.1 The Levels"
+  },
+  {
+   "id": "passage:INSARAG2B-5.7.1-p3",
+   "type": "passage",
+   "doc": "INSARAG Guidelines 2020, Vol. II Manual B Operations",
+   "section": "5.7 Assessment, Search and Rescue Levels > 5.7.1 The Levels"
+  },
+  {
+   "id": "passage:INSARAG2B-5.7.1-p5",
+   "type": "passage",
+   "doc": "INSARAG Guidelines 2020, Vol. II Manual B Operations",
+   "section": "5.7 Assessment, Search and Rescue Levels > 5.7.1 The Levels"
+  },
+  {
+   "id": "passage:INSARAG2B-5.7.1-p9",
+   "type": "passage",
+   "doc": "INSARAG Guidelines 2020, Vol. II Manual B Operations",
+   "section": "5.7 Assessment, Search and Rescue Levels > 5.7.1 The Levels"
+  },
+  {
+   "id": "passage:INSARAG2B-5.6",
+   "type": "passage",
+   "doc": "INSARAG Guidelines 2020, Vol. II Manual B Operations",
+   "section": "5 USAR Coordination Structure > 5.6 USAR Team Identification Code"
+  },
+  {
+   "id": "passage:INSARAG3-5.2-p1",
+   "type": "passage",
+   "doc": "INSARAG Guidelines 2020, Vol. III Operational Field Guide",
+   "section": "5 Rescue > 5.2 Operations"
+  },
+  {
+   "id": "passage:INSARAG2B-3.10-p1",
+   "type": "passage",
+   "doc": "INSARAG Guidelines 2020, Vol. II Manual B Operations",
+   "section": "3 Roles and Responsibilities in International USAR Response > 3.10 Ethical Considerations in International USAR"
+  },
+  {
+   "id": "passage:INSARAG2B-7.2",
+   "type": "passage",
+   "doc": "INSARAG Guidelines 2020, Vol. II Manual B Operations",
+   "section": "7 Hazardous Materials Operations > 7.2 Strategic Considerations"
+  },
+  {
+   "id": "passage:INSARAG3-6.2-p2",
+   "type": "passage",
+   "doc": "INSARAG Guidelines 2020, Vol. III Operational Field Guide",
+   "section": "6 Medical > 6.2 Operations"
+  },
+  {
+   "id": "passage:INSARAG2B-1-p1",
+   "type": "passage",
+   "doc": "INSARAG Guidelines 2020, Vol. II Manual B Operations",
+   "section": "1 Introduction"
+  },
+  {
+   "id": "action:evacuate_high_ground",
+   "type": "action",
+   "pattern": "higher ground|high ground|elevated (?:ground|areas?)|move uphill"
+  },
+  {
+   "id": "action:aftershock_precautions",
+   "type": "action",
+   "pattern": "aftershocks?"
+  },
+  {
+   "id": "action:water_rescue",
+   "type": "action",
+   "pattern": "water rescue|swift[- ]water|rescue boats?|by boat"
+  },
+  {
+   "id": "action:fire_suppression",
+   "type": "action",
+   "pattern": "fire ?breaks?|fire suppression|extinguish|firefight"
+  }
+ ],
+ "edges": [
+  {
+   "from": "hazard:earthquake",
+   "to": "family:earthquake",
+   "type": "may_mention",
+   "source": "A1 ALLOWED_HAZARD_FAMILIES"
+  },
+  {
+   "from": "hazard:flood",
+   "to": "family:flood",
+   "type": "may_mention",
+   "source": "A1 ALLOWED_HAZARD_FAMILIES"
+  },
+  {
+   "from": "hazard:flood",
+   "to": "family:storm_wind",
+   "type": "may_mention",
+   "source": "A1 ALLOWED_HAZARD_FAMILIES"
+  },
+  {
+   "from": "hazard:wildfire",
+   "to": "family:fire",
+   "type": "may_mention",
+   "source": "A1 ALLOWED_HAZARD_FAMILIES"
+  },
+  {
+   "from": "hazard:tornado",
+   "to": "family:storm_wind",
+   "type": "may_mention",
+   "source": "A1 ALLOWED_HAZARD_FAMILIES"
+  },
+  {
+   "from": "hazard:tsunami",
+   "to": "family:tsunami",
+   "type": "may_mention",
+   "source": "A1 ALLOWED_HAZARD_FAMILIES"
+  },
+  {
+   "from": "hazard:tsunami",
+   "to": "family:flood",
+   "type": "may_mention",
+   "source": "A1 ALLOWED_HAZARD_FAMILIES"
+  },
+  {
+   "from": "hazard:tsunami",
+   "to": "family:earthquake",
+   "type": "may_mention",
+   "source": "A1 ALLOWED_HAZARD_FAMILIES"
+  },
+  {
+   "from": "hazard:explosion",
+   "to": "family:explosion",
+   "type": "may_mention",
+   "source": "A1 ALLOWED_HAZARD_FAMILIES"
+  },
+  {
+   "from": "hazard:explosion",
+   "to": "family:fire",
+   "type": "may_mention",
+   "source": "A1 ALLOWED_HAZARD_FAMILIES"
+  },
+  {
+   "from": "hazard:hurricane",
+   "to": "family:storm_wind",
+   "type": "may_mention",
+   "source": "xBD's hurricane events cause wind and flood damage (XBD-3.3)"
+  },
+  {
+   "from": "hazard:hurricane",
+   "to": "family:flood",
+   "type": "may_mention",
+   "source": "XBD-3.3"
+  },
+  {
+   "from": "hazard:volcano",
+   "to": "family:fire",
+   "type": "may_mention",
+   "source": "XBD-3.3 (volcanic eruptions: lava and fire damage)"
+  },
+  {
+   "from": "hazard:volcano",
+   "to": "effect:ash_lava",
+   "type": "causes",
+   "source": "XBD-3.3"
+  },
+  {
+   "from": "hazard:tsunami",
+   "to": "effect:surge_wave",
+   "type": "causes",
+   "source": "XBD-3.3; IWGSEM-2.1-p1"
+  },
+  {
+   "from": "hazard:hurricane",
+   "to": "effect:surge_wave",
+   "type": "causes",
+   "source": "XBD-3.3 (storm surge)"
+  },
+  {
+   "from": "hazard:flood",
+   "to": "effect:surge_wave",
+   "type": "causes",
+   "source": "SPHERE-2-p5 (floodwater)"
+  },
+  {
+   "from": "hazard:tornado",
+   "to": "effect:wind",
+   "type": "causes",
+   "source": "XBD-3.3"
+  },
+  {
+   "from": "hazard:hurricane",
+   "to": "effect:wind",
+   "type": "causes",
+   "source": "XBD-3.3"
+  },
+  {
+   "from": "claim:people_status",
+   "to": "evidence:people",
+   "type": "requires",
+   "source": "system"
+  },
+  {
+   "from": "claim:utilities_status",
+   "to": "evidence:utilities",
+   "type": "requires",
+   "source": "system"
+  },
+  {
+   "from": "claim:water_depth",
+   "to": "evidence:water_level",
+   "type": "requires",
+   "source": "system"
+  },
+  {
+   "from": "a1:land_cover",
+   "to": "evidence:roads",
+   "type": "requires",
+   "source": "A1 rule land_cover; system"
+  },
+  {
+   "from": "a1:no_damage",
+   "to": "evidence:building_grades",
+   "type": "contradicts_when_damage",
+   "source": "A1 rule no_damage; EMS98-masonry-grade-5"
+  },
+  {
+   "from": "a1:count_place",
+   "to": "evidence:counts",
+   "type": "whole_photo_only",
+   "source": "A1 rule count_place"
+  },
+  {
+   "from": "a1:distance_safety",
+   "to": "evidence:hot_spots",
+   "type": "distance_is_not_safety",
+   "source": "A1 rule distance_safety; INSARAG2B-5.5.1"
+  },
+  {
+   "from": "a1:unseeable",
+   "to": "evidence:building_grades",
+   "type": "not_visible_from_above",
+   "source": "A1 rule unseeable; EMS98-rc-grade-5"
+  },
+  {
+   "from": "passage:EMS98-masonry-grade-1",
+   "to": "topic:damage_grade",
+   "type": "supports",
+   "source": "read from the passage's text (EMS-98, Classification of damage to masonry buildings: Grade 1: Negl)"
+  },
+  {
+   "from": "passage:EMS98-masonry-grade-2",
+   "to": "topic:damage_grade",
+   "type": "supports",
+   "source": "read from the passage's text (EMS-98, Classification of damage to masonry buildings: Grade 2: Mode)"
+  },
+  {
+   "from": "passage:EMS98-masonry-grade-3",
+   "to": "topic:damage_grade",
+   "type": "supports",
+   "source": "read from the passage's text (EMS-98, Classification of damage to masonry buildings: Grade 3: Subs)"
+  },
+  {
+   "from": "passage:EMS98-masonry-grade-4",
+   "to": "topic:damage_grade",
+   "type": "supports",
+   "source": "read from the passage's text (EMS-98, Classification of damage to masonry buildings: Grade 4: Very)"
+  },
+  {
+   "from": "passage:EMS98-masonry-grade-5",
+   "to": "topic:damage_grade",
+   "type": "supports",
+   "source": "read from the passage's text (EMS-98, Classification of damage to masonry buildings: Grade 5: Dest)"
+  },
+  {
+   "from": "passage:SPHERE-5-p1",
+   "to": "topic:technical_reconstruction",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, 5. Technical assistance)"
+  },
+  {
+   "from": "passage:SPHERE-5-p1",
+   "to": "topic:shelter",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, 5. Technical assistance)"
+  },
+  {
+   "from": "passage:SPHERE-5-p2",
+   "to": "topic:technical_reconstruction",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, 5. Technical assistance)"
+  },
+  {
+   "from": "passage:SPHERE-5-p2",
+   "to": "topic:shelter",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, 5. Technical assistance)"
+  },
+  {
+   "from": "passage:SPHERE-appendix-5-p2",
+   "to": "topic:technical_reconstruction",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, Appendix 5 Implementation options)"
+  },
+  {
+   "from": "passage:SPHERE-appendix-4-p1",
+   "to": "topic:technical_reconstruction",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, Appendix 4 Assistance options)"
+  },
+  {
+   "from": "passage:SPHERE-appendix-4-p1",
+   "to": "topic:shelter",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, Appendix 4 Assistance options)"
+  },
+  {
+   "from": "passage:SPHERE-1-p3",
+   "to": "topic:technical_reconstruction",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, 1. Planning)"
+  },
+  {
+   "from": "passage:SPHERE-1-p3",
+   "to": "topic:shelter",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, 1. Planning)"
+  },
+  {
+   "from": "passage:SPHERE-1-p4",
+   "to": "topic:debris",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, 1. Planning)"
+  },
+  {
+   "from": "passage:SPHERE-1-p4",
+   "to": "topic:hazmat",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, 1. Planning)"
+  },
+  {
+   "from": "passage:SPHERE-3-p1",
+   "to": "topic:shelter",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, 3. Living space)"
+  },
+  {
+   "from": "passage:SPHERE-3-p2",
+   "to": "topic:shelter",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, 3. Living space)"
+  },
+  {
+   "from": "passage:SPHERE-3-p4",
+   "to": "topic:shelter",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, 3. Living space)"
+  },
+  {
+   "from": "passage:SPHERE-2-p1",
+   "to": "topic:shelter",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, 2. Location and settlement planning)"
+  },
+  {
+   "from": "passage:SPHERE-2-p2",
+   "to": "topic:shelter",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, 2. Location and settlement planning)"
+  },
+  {
+   "from": "passage:SPHERE-intro-p1",
+   "to": "topic:shelter",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, )"
+  },
+  {
+   "from": "passage:SPHERE-intro-p4",
+   "to": "topic:shelter",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, )"
+  },
+  {
+   "from": "passage:SPHERE-4-p1",
+   "to": "topic:household_items",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, 4. Household items)"
+  },
+  {
+   "from": "passage:SPHERE-4-p2",
+   "to": "topic:household_items",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, 4. Household items)"
+  },
+  {
+   "from": "passage:SPHERE-4-p4",
+   "to": "topic:household_items",
+   "type": "supports",
+   "source": "read from the passage's text (Sphere Handbook 2018, Shelter and Settlement, 4. Household items)"
+  },
+  {
+   "from": "passage:INSARAG2B-5.7.1-p1",
+   "to": "topic:search_rescue",
+   "type": "supports",
+   "source": "read from the passage's text (INSARAG Guidelines 2020, Vol. II Manual B Operations, 5.7 Assessment, Search and Rescue Levels > 5.7.1 The Levels)"
+  },
+  {
+   "from": "passage:INSARAG2B-5.7.1-p3",
+   "to": "topic:search_rescue",
+   "type": "supports",
+   "source": "read from the passage's text (INSARAG Guidelines 2020, Vol. II Manual B Operations, 5.7 Assessment, Search and Rescue Levels > 5.7.1 The Levels)"
+  },
+  {
+   "from": "passage:INSARAG2B-5.7.1-p5",
+   "to": "topic:search_rescue",
+   "type": "supports",
+   "source": "read from the passage's text (INSARAG Guidelines 2020, Vol. II Manual B Operations, 5.7 Assessment, Search and Rescue Levels > 5.7.1 The Levels)"
+  },
+  {
+   "from": "passage:INSARAG2B-5.7.1-p9",
+   "to": "topic:search_rescue",
+   "type": "supports",
+   "source": "read from the passage's text (INSARAG Guidelines 2020, Vol. II Manual B Operations, 5.7 Assessment, Search and Rescue Levels > 5.7.1 The Levels)"
+  },
+  {
+   "from": "passage:INSARAG2B-5.6",
+   "to": "topic:search_rescue",
+   "type": "supports",
+   "source": "read from the passage's text (INSARAG Guidelines 2020, Vol. II Manual B Operations, 5 USAR Coordination Structure > 5.6 USAR Team Identification)"
+  },
+  {
+   "from": "passage:INSARAG3-5.2-p1",
+   "to": "topic:search_rescue",
+   "type": "supports",
+   "source": "read from the passage's text (INSARAG Guidelines 2020, Vol. III Operational Field Guide, 5 Rescue > 5.2 Operations)"
+  },
+  {
+   "from": "passage:INSARAG2B-3.10-p1",
+   "to": "topic:search_rescue",
+   "type": "supports",
+   "source": "read from the passage's text (INSARAG Guidelines 2020, Vol. II Manual B Operations, 3 Roles and Responsibilities in International USAR Response )"
+  },
+  {
+   "from": "passage:INSARAG2B-7.2",
+   "to": "topic:hazmat",
+   "type": "supports",
+   "source": "read from the passage's text (INSARAG Guidelines 2020, Vol. II Manual B Operations, 7 Hazardous Materials Operations > 7.2 Strategic Considerati)"
+  },
+  {
+   "from": "passage:INSARAG3-6.2-p2",
+   "to": "topic:medical",
+   "type": "supports",
+   "source": "read from the passage's text (INSARAG Guidelines 2020, Vol. III Operational Field Guide, 6 Medical > 6.2 Operations)"
+  },
+  {
+   "from": "action:evacuate_high_ground",
+   "to": "hazard:flood",
+   "type": "applies_to",
+   "source": "D4 v1 action list (19 Dec)"
+  },
+  {
+   "from": "action:evacuate_high_ground",
+   "to": "hazard:tsunami",
+   "type": "applies_to",
+   "source": "D4 v1 action list (19 Dec)"
+  },
+  {
+   "from": "action:evacuate_high_ground",
+   "to": "hazard:hurricane",
+   "type": "applies_to",
+   "source": "D4 v1 action list (19 Dec)"
+  },
+  {
+   "from": "action:aftershock_precautions",
+   "to": "hazard:earthquake",
+   "type": "applies_to",
+   "source": "D4 v1 action list (19 Dec)"
+  },
+  {
+   "from": "action:aftershock_precautions",
+   "to": "hazard:tsunami",
+   "type": "applies_to",
+   "source": "D4 v1 action list (19 Dec)"
+  },
+  {
+   "from": "action:water_rescue",
+   "to": "hazard:flood",
+   "type": "applies_to",
+   "source": "D4 v1 action list (19 Dec)"
+  },
+  {
+   "from": "action:water_rescue",
+   "to": "hazard:tsunami",
+   "type": "applies_to",
+   "source": "D4 v1 action list (19 Dec)"
+  },
+  {
+   "from": "action:water_rescue",
+   "to": "hazard:hurricane",
+   "type": "applies_to",
+   "source": "D4 v1 action list (19 Dec)"
+  },
+  {
+   "from": "action:fire_suppression",
+   "to": "hazard:wildfire",
+   "type": "applies_to",
+   "source": "D4 v1 action list (19 Dec)"
+  },
+  {
+   "from": "action:fire_suppression",
+   "to": "hazard:explosion",
+   "type": "applies_to",
+   "source": "D4 v1 action list (19 Dec)"
+  }
+ ]
+}

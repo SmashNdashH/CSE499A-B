@@ -1,0 +1,24 @@
+{
+  "id": "abrar2222864642/d3-score-masks",
+  "title": "d3-score-masks",
+  "code_file": "d3-score-masks.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "keywords": [],
+  "dataset_sources": [
+    "abrarmohammedtanzim/disasterm3-mirror",
+    "abrar2222864642/l2-hf-write-token",
+    "abrar2222864642/l2-step1-new-teacher-copy",
+    "redwannewaz/disasterm3-bench-mirror-v2"
+  ],
+  "kernel_sources": [
+    "abrar2222864642/l2-step1c-options-rerun"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

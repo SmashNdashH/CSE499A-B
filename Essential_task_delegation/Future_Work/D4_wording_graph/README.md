@@ -119,3 +119,59 @@ CPU only. 1 to 2 days for the graph and checker, half a day for scoring.
 - **Phase 2:** graph-guided retrieval on the 30 retrieval queries.
 
 The rule for v1 is the same: (a) at A1's level, then (c) at least 80% real on at least 20 human-labelled new flags.
+
+### v1 plan, rule and expectation (19 Dec, Abrar's order: "D4 next version"; written before any v1 code)
+
+- **A survey of the 60 ten-scene reports first (19 Dec, before building), to aim the new checks where there is something to find:**
+  - **Hazard-specific actions are rare:** 5 "evacuate" mentions (3 on tornadoes, 1 wildfire, 1 earthquake), 1 aftershock mention (on an earthquake, correct), 0 water rescue or boats, 0 fire suppression. Almost every recommended action fits any hazard: shelters (199 mentions), debris clearance (155), medical points (72), search and rescue teams (47). So the action check can find little, as v0 did.
+  - **Citations are where the reports go beyond A1:** 278 citations, all to passages the index holds.
+    - EMS-98 (126) is always cited on damage or grade sentences, and INSARAG (63) on search and rescue sentences; both fit.
+    - Sphere Shelter and Settlement (89) is cited on rescue-team sentences (25), damage sentences (12), shelter sentences (12), reconstruction sentences (8) and others (32), by a rough keyword match. Some of these cite a passage that doesn't support the sentence, a problem A1 can't see.
+- **What v1 adds:**
+  1. **Citation fit (the main part):** passage nodes for the cited documents' sections, each with topic edges (EMS-98 grade definitions → damage grades; INSARAG sections → search and rescue levels and team types; Sphere sections → shelter, settlement, living space, site planning). A sentence's claim types come from the lexicons. A citation is flagged when no path joins the cited passage to any claim in its sentence, for example a Sphere living-space standard cited for the number of rescue teams. Each flag names the passage, its topics and the sentence's claims.
+  2. **Actions against the hazard (small):** action nodes (evacuate to high ground, aftershock precautions, water rescue, fire suppression, gas and chemical checks) with "applies to" edges to hazards, each citing its passage. A recommended action outside its hazards is flagged.
+  3. **Phase 2, graph-guided retrieval:** hazard → action → passage paths as a retriever, scored with `Offline_RAG_KR2/retrieval_test/`'s 30 questions, beside today's hybrid search (27 of 30).
+- **Rule (the same as v0's, with one clarification fixed now, before any v1 flag exists):**
+  - **(a)** on the 18 hand-marked reports: at least 78 of the 82 marked phrases caught, at most 0.50 false alarms per report. This counts the checks the hand marks covered (A1's claim types). The hand marks never judged citation fit or action-hazard fit, so v1's new flag types are judged by (c), not counted as false alarms in (a). Without the clarification, every new citation flag would count as a false alarm, whether right or wrong.
+  - **(c)** at least 80% of v1's new flags are real problems, by human labels (wrong or unsupported), on at least 20 labelled flags; a seeded sample if there are more than 40.
+  - **Phase 2 is reported, not gating:** questions found, graph retriever alone and with the hybrid.
+- **Expectation (19 Dec, before any v1 code):**
+  - (a) unchanged: 78 of 82, 0.50.
+  - **Citation fit:** 10 to 40 new flags on the 60 reports, mostly Sphere shelter passages cited on rescue-team or damage sentences.
+  - **Action check:** 0 to 3 new flags.
+  - (c): 60 to 85% real. Topic matching is coarse, and a passage can support a sentence in a way the lexicon misses, so (c) is the risk, about even odds.
+  - Phase 2: the graph retriever alone finds 18 to 25 of 30; together with the hybrid, 27 to 29.
+- **Human labels needed for (c):** at least 20 new flags, labelled blind like Aryan's A1 packet (`Aryan_Task/A1_wording_spotcheck_10Dec/` is the template). Abrar decides who labels.
+
+### v1 result so far (19 Dec, PC, standard library, seconds; [`wording_graph_v1.py`](wording_graph_v1.py), [`results_v1/`](results_v1/))
+- **Graph v1:** [`graph/wording_graph_v1.json`](graph/wording_graph_v1.json), 85 nodes and 72 edges: v0's, plus 8 claim topics, the 31 cited passages (each with "supports" edges to the topics its own text covers, read one by one), and 4 hazard-specific actions with "applies to" edges.
+- **(a) unchanged:** v1 adds checks and changes none of v0's, so (a) stays at 78 of 82 and 0.50 ([`results/d4_summary.json`](results/d4_summary.json)).
+- **Citation fit, on the 60 ten-scene reports: 35 flagged citations** ([`results_v1/v1_new_flags.csv`](results_v1/v1_new_flags.csv)); expected 10 to 40.
+  - **Fix after the first run, reported openly:** the first run flagged 9. 129 of the 278 citations had no recognisable claim, mostly because they sit on a line of their own ("[A], [B], [C]") after the sentence they back up, which the sentence splitter keeps apart.
+    - Such a line is now judged against the sentence before it in the same paragraph. That is a sentence-splitting fix; the rule and the graph are unchanged.
+    - Judged citations went from 149 to 188 of 278; the other 90 sit in sentences with no claim the lexicons know ("align with the guidelines [ID]") and are not judged.
+  - **By passage:**
+    - the search and rescue levels (INSARAG2B-5.7.1), 11;
+    - the hazardous-materials section (INSARAG2B-7.2), 4;
+    - the INSARAG ethics section, 3;
+    - Sphere planning and debris, 4;
+    - the EMS-98 grades, 4, cited on debris and shelter sentences;
+    - Sphere household items, 3;
+    - other passages, 6.
+  - **Examples:**
+    - "…ensuring compliance with Sphere Handbook 2018 [SPHERE-1-p4] standards for housing": that passage is about debris removal.
+    - "…ensuring safety for patients and medical staff. [INSARAG2B-3.10-p1]": that passage is INSARAG's ethics section.
+  - **Probably false:** "These teams should focus on clearing debris and stabilizing partially collapsed structures. [INSARAG2B-5.7.1-p1]". The search and rescue levels do cover work in collapsed buildings; the lexicon didn't see "these teams" as a search and rescue claim. The human labels will show how often that happens.
+- **Actions against the hazard: 0 flags** (expected 0 to 3), as the survey predicted.
+- **(c) waits for human labels:** the packet is [`label_packet/`](label_packet/) ([its instructions](label_packet/README.md), [`citations_to_label.csv`](label_packet/citations_to_label.csv)).
+  - **Contents:** 45 items in random order (seed 0): 30 of the 35 flagged citations and 15 unflagged ones as controls. Each item shows the report file, the sentence, the cited passage's ID and its full text.
+  - **Labels:** supports, does_not_support or unsure, without knowing which items are flagged. The key stays in `results_v1/label_packet_key.csv`, outside the labeller's folder, for scoring only.
+  - **Scoring:** (c) passes if at least 80% of the labelled flagged items are marked does_not_support. The controls show how often an unflagged citation is also wrong (what the check misses).
+- **Phase 2, graph-guided retrieval: no gain** ([`graph_retrieval.py`](graph_retrieval.py), [`results_v1/graph_retrieval.json`](results_v1/graph_retrieval.json)).
+  - **How:** all 405 passages are joined to topics (their document's main topic plus the topics their words show). A question goes to its topics, and keyword ranking (BM25) orders the passages joined to them. Scored like the retrieval test: an expected passage in the top 3.
+  - **Found in the top 3, of 30:**
+    - the graph, 23 (expected 18 to 25);
+    - the same keyword ranking on all passages, 24;
+    - today's hybrid search (saved, 27 Oct), 27;
+    - graph and hybrid fused, 26 (expected 27 to 29).
+  - **What it means:** routing a question through topics drops passages that use other words for the same thing (for example rescue-team questions answered in the medical section). The graph's value is in checking citations, not in finding passages; the hybrid search stays.

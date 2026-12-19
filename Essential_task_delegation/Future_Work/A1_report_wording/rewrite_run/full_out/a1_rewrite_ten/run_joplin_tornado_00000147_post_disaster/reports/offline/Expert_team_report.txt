@@ -1,0 +1,18 @@
+Mode: offline, fixed flow, with C4's damage facts
+
+# Expert Team Report: Post-Disaster Satellite Photos, Estimated Damage and Disaster Grades
+
+## Overview
+The tornado caused widespread destruction, with 91% of the area estimated to be completely destroyed, primarily affecting residential structures, while 9% of the area sustained moderate to very heavy damage. The disaster grades indicate that 216 damage patches were classified as Grade 5, destruction, and 22 as Grades 2 to 4, moderate to very heavy damage.
+
+## Description of the photos and the estimated damage
+The tornado caused significant destruction, with 91% of the area estimated to be completely destroyed, primarily affecting residential structures, while 9% of the area sustained moderate to very heavy damage. The disaster grades indicate that 216 damage patches were classified as Grade 5, destruction, and 22 as Grades 2 to 4, moderate to very heavy damage. The hot spot 1, located in the south-west of the photo, covers an area of 961544 pixels. Safe areas include three zones: safe area 1 in the north-east, safe area 2 in the south-west, and safe area 3 in the south, all within 51 to 94 pixels from the nearest estimated damage.
+
+## Disaster grade of each location
+The disaster grades of the estimated damage patches, written from the damage model's table by the code, not by the language model:
+- Damage patches estimated destroyed: 216: EMS-98 Grade 5, destruction [EMS98-masonry-grade-5]
+- Damage patches estimated damaged: 22: EMS-98 Grades 2 to 4, moderate to very heavy damage [EMS98-masonry-grade-2] [EMS98-masonry-grade-3] [EMS98-masonry-grade-4]
+- Damage patches estimated intact: 0: no visible damage, at most EMS-98 Grade 1, negligible to slight damage [EMS98-masonry-grade-1]
+
+## Conclusion
+The tornado caused catastrophic destruction, with 91% of the area completely devastated, primarily affecting residential structures. The hot spot 1 in the south-west requires immediate attention due to its high concentration of damage. Efforts should focus on clearing debris and assessing the safety of the area to prevent further hazards. Safe areas must also be monitored to ensure they remain unaffected, and any minor structural issues in the remaining 9% of the area should be addressed promptly to mitigate potential risks.

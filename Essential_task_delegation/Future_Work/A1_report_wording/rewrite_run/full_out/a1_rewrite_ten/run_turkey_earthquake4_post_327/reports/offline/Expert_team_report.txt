@@ -1,0 +1,18 @@
+Mode: offline, fixed flow, with C4's damage facts
+
+# Expert Team Report: Post-Disaster Satellite Photos, Estimated Damage and Disaster Grades
+
+## Overview
+The earthquake caused significant structural damage to 32 buildings, classified as EMS-98 Grade 5, with total or near-total collapse. Additionally, 11 buildings sustained moderate to very heavy damage, categorized as Grades 2 to 4. The remaining 54 buildings remained intact with negligible to slight damage.
+
+## Description of the photos and the estimated damage
+The post-earthquake image (turkey_earthquake4_post_327.png) shows significant structural damage to numerous buildings, with debris scattered across the affected zones. The estimated damage facts indicate 32 buildings were destroyed, 11 were damaged, and 54 remained intact. Hot spots of dense damage are located in the northwest, west, and northeast of the photo, while safe areas are situated in the southeast, with distances from the nearest estimated damage ranging from 254 to 412 pixels.
+
+## Disaster grade of each location
+The disaster grades of the estimated buildings, written from the damage model's table by the code, not by the language model:
+- Buildings estimated destroyed: 32: EMS-98 Grade 5, destruction [EMS98-masonry-grade-5]
+- Buildings estimated damaged: 11: EMS-98 Grades 2 to 4, moderate to very heavy damage [EMS98-masonry-grade-2] [EMS98-masonry-grade-3] [EMS98-masonry-grade-4]
+- Buildings estimated intact: 54: no visible damage, at most EMS-98 Grade 1, negligible to slight damage [EMS98-masonry-grade-1]
+
+## Conclusion
+The estimated damage indicates that the earthquake caused severe destruction to 32 buildings, with total or near-total collapse, and moderate to very heavy damage to 11 others. These hotspots in the northwest, west, and northeast require immediate attention due to the high concentration of structural damage. Efforts should focus on clearing debris, assessing safety, and providing temporary shelters to affected residents. Additionally, the intact buildings in the southeast can serve as safe zones for relief operations.

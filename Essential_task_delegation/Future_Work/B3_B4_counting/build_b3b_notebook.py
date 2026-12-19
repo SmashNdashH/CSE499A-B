@@ -8,7 +8,10 @@ count, drawn with the run's seed, so 1 to 5 no longer dominate: 4,278 examples, 
 Copies b3_train/b3-train-3b-exact-counts.ipynb (acc1's copy, untouched) to b3b_train/ and changes only: the cap (in the
 config and in the cell that builds the exact-count examples), the Hugging Face folders (b3b-balanced-count/), and the
 smoke-test switch. Everything else is B3's (option (c)'s mix, the fp32 vision fix, the trainer, the pushes).
-Run: python build_b3b_notebook.py [--full]   (default: the smoke test)
+Run: python build_b3b_notebook.py [--full] [--acc3]   (default: the smoke test, on acc1)
+--acc3 (19 Dec): the same notebook for acc3 (redwannewaz), which can read both kernel inputs (acc1's 7B teacher answers,
+acc2's options re-run) while acc1 trains B6b; only the token dataset attached changes (the notebook finds the token
+file by searching its inputs). Written to b3b_train_acc3/.
 """
 import json
 import sys
@@ -16,6 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FULL = "--full" in sys.argv
+ACC3 = "--acc3" in sys.argv
 CAP = 300
 nb = json.loads((HERE / "b3_train" / "b3-train-3b-exact-counts.ipynb").read_text(encoding="utf-8"))
 cells = nb["cells"]
@@ -69,11 +73,16 @@ put(0, "# Future work B3b (17 Dec): B3 with the exact-count examples capped at 3
        "Rule and expectation: `Future_Work/B3_B4_counting/README.md`, \"B3b\".\n\n" + c)
 
 nb["cells"] = cells
-out = HERE / "b3b_train"
+out = HERE / ("b3b_train_acc3" if ACC3 else "b3b_train")
 out.mkdir(exist_ok=True)
 (out / "b3b-train-3b-balanced-counts.ipynb").write_text(json.dumps(nb, indent=1, ensure_ascii=False), encoding="utf-8")
 meta = json.loads((HERE / "b3_train" / "kernel-metadata.json").read_text(encoding="utf-8"))
-meta.update(id="abrarmohammedtanzim/b3b-train-3b-balanced-counts", title="b3b-train-3b-balanced-counts",
+owner = "redwannewaz" if ACC3 else "abrarmohammedtanzim"
+meta.update(id=f"{owner}/b3b-train-3b-balanced-counts", title="b3b-train-3b-balanced-counts",
             code_file="b3b-train-3b-balanced-counts.ipynb")
+if ACC3:
+    assert "abrarmohammedtanzim/l2-hf-write-token" in meta["dataset_sources"], meta["dataset_sources"]
+    meta["dataset_sources"] = [d.replace("abrarmohammedtanzim/l2-hf-write-token", "redwannewaz/l2-hf-write-token")
+                               for d in meta["dataset_sources"]]
 (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 print(f"wrote {out} ({'full' if FULL else 'smoke'}; cap {CAP})")

@@ -1,0 +1,42 @@
+{
+  "graph_v1": {
+    "nodes": 85,
+    "edges": 72
+  },
+  "ten_scene_reports": {
+    "citations_judged": 278,
+    "with_a_claim": 188,
+    "new_flags": 35,
+    "by_rule": {
+      "v1_citation_fit": 35
+    },
+    "flagged_citations_by_passage": {
+      "INSARAG2B-5.7.1-p1": 6,
+      "INSARAG2B-5.7.1-p3": 4,
+      "INSARAG2B-7.2": 4,
+      "INSARAG2B-3.10-p1": 3,
+      "INSARAG3-5.2-p1": 2,
+      "SPHERE-1-p3": 2,
+      "SPHERE-1-p4": 2,
+      "EMS98-masonry-grade-5": 1,
+      "EMS98-masonry-grade-2": 1,
+      "EMS98-masonry-grade-3": 1,
+      "EMS98-masonry-grade-4": 1,
+      "SPHERE-4-p1": 1,
+      "SPHERE-4-p2": 1,
+      "SPHERE-4-p4": 1,
+      "INSARAG2B-1-p1": 1,
+      "INSARAG2B-5.7.1-p5": 1,
+      "SPHERE-5-p1": 1,
+      "SPHERE-5-p2": 1,
+      "SPHERE-appendix-4-p1": 1
+    }
+  },
+  "label_packet": {
+    "items": 45,
+    "flagged": 30,
+    "unflagged_controls": 15,
+    "seed": 0
+  },
+  "rule_a": "v0's run, unchanged: v1 doesn't change those checks (results/d4_summary.json)"
+}

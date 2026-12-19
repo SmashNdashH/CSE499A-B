@@ -1,6 +1,74 @@
 # CSE499B progress tracker
 
-**Last updated:** 18 Dec 2026.
+**Last updated:** 19 Dec 2026.
+- **19 Dec, about 16:50: all three trainings between sessions; Kaggle is short of T4s.**
+  - **Session 1 results:**
+    - B6b: step 45 of 217, loss 1.82 → 0.73, trained on 1,521 of B6b's new explanations (B6: 1,650 of its old ones);
+    - B3b: step 41 of 228, loss 1.74 → 0.72; projected 58.3 GPU h in all;
+    - D3: step 44 of 79.
+    - Each pushed its last checkpoint to Hugging Face, and the local copies were deleted.
+  - **Queue:**
+    - B6b and B3b's second sessions are queued; the watchers re-push every 3 minutes, up to 60 times.
+    - D3's second session queued from 14:35 through 20 re-pushes. At 16:03 Kaggle's rate limit refused a re-push after the queued copy had been deleted (as on 30 Nov). A retry loop now pushes again every 2 minutes until it is accepted, then the usual watcher takes over.
+    - Nothing is lost: each resumes from its last checkpoint on Hugging Face.
+- **19 Dec, about 16:30: D3's scoring notebooks built, to run on acc2 when training ends (about 23:15).** Details in the [D3 README](Future_Work/D3_talk_and_draw/README.md), "Scoring".
+  - **Six tasks (rule 1):** B6's score notebook with D3's adapter beside today's 3B.
+  - **Drawn masks (rules 2 and 3):** a copy of the training notebook with an evaluation switch. It counts from masks on the 2,002 fair questions against the blind rule, and scores gIoU and cIoU on the held-out scenes' drawing requests.
+  - Both notebooks build, every code cell parses, and the scoring cell runs on made-up rows.
+- **19 Dec, about 14:35: D3 session 1 done (step 44 of 79); session 2 started on acc2.**
+  - Session 1 ended at its 10.5 h limit and pushed checkpoint-44 to Hugging Face (`d3-talk-draw/checkpoints/`). The local copies of checkpoints 40 and 44 were deleted after the push was confirmed.
+  - **Losses, step 1 to 44:**
+    - total 5.92 → 0.63;
+    - answer loss 4.92 → 0.18;
+    - mask binary cross-entropy 0.86 → 0.12;
+    - Dice loss 0.96 → 0.89, falling only slowly, so the drawn masks still overlap the true ones poorly. The scoring notebook after training will show whether that matters.
+  - Projected total: 18.9 GPU h. Session 2 needs about 8.7 h for the remaining 35 steps.
+- **19 Dec, about 08:40: C6 + D9 (roads that may be blocked, open routes, street-level facts) pass on the 4 located gallery pairs.** Details in [`Future_Work/C6_D9_access_routes/`](Future_Work/C6_D9_access_routes/README.md). CPU, no downloads: it reads the OpenStreetMap data D6 stored with the site.
+  - **The test:** a road stretch "may be blocked" within 20 m of a destroyed building. Our map's marking against the true labels' scores **F1 0.668** (rule at least 0.60): Santa Rosa 0.968, Moore 0.828, Palu 0.327 (our map misses destroyed buildings there), Harvey 0 (a flood: no destroyed buildings on our map, as expected).
+  - **Open routes:** 5 of 12 hot spots can be reached on open roads; for the other 7, open roads get within 34 to 118 m.
+  - **Facts:** the nearest medical, emergency and school or community-centre sites to each hot spot, with distance and direction, as code-made fact blocks the report flow can take.
+  - **C5 (earthquake shaking)** needs the USGS ShakeMap for the 2017 Mexico earthquake, a download that needs Abrar's OK. 119 Mexico test photos have coordinates.
+- **19 Dec, about 08:00: report rewriting passes all three rules.** The wording check now works inside the report flow like the number check. Details in the [A1 README](Future_Work/A1_report_wording/README.md), "Report rewriting".
+  - **Run:** 10 held-out test pairs, 60 reports, about 1.5 GPU h on acc3; all scenes exit 0, no outside network calls.
+  - **Flags:** 0 in the final reports (rule at most 15; 7 Dec: 144 in 42 reports).
+  - **Numbers:** 0 of 1,038 wrong (rule 0).
+  - **Words:** 96.6% kept (rule at least 85%).
+  - **Inside the flow:** the first drafts had 55 flagged sentences in 35 sections; the second answer cleared 24 sections (69%), and the guard removed 12 sentences. Fixing early sections stops a made-up phrase from being copied into the later reports, which is why there were 55 first-draft flags, not 144.
+  - **What the checks can't see:** one rewrite turns a share of buildings into a share of the area; no rule covers it.
+  - **A person's reading:** 20 rewritten sections (`rewrite_run/read_packet/`), about an hour, no AI; reported, not gating. Abrar to choose a reader.
+  - **Paper:** a DRAFT 19 Dec sentence in Reports replaces "it does not yet rewrite them"; a note at the Conclusion's next steps.
+- **19 Dec, about 07:30: D4 v1 (the guideline graph's next version) built and run on the PC; its last test waits for a person's labels.** Details in the [D4 README](Future_Work/D4_wording_graph/README.md), "v1".
+  - **Survey first:** the reports rarely name hazard-specific actions, but cite guideline passages 278 times. So v1 checks **citation fit**: a cited passage must be about what its sentence claims.
+  - **Citation fit: 35 flagged citations** on the 60 reports (expected 10 to 40), for example the Sphere debris passage cited for "standards for housing". The first run found 9, until citation lines standing on their own were judged with their sentence; both counts are reported.
+  - **Action against the hazard:** 0 flags (expected 0 to 3).
+  - **Rule (a):** unchanged at 78 of 82, 0.50.
+  - **Graph-guided retrieval:** no gain (23 of 30 found, keyword ranking alone 24, hybrid 27, fused 26); the hybrid search stays.
+  - **Rule (c), at least 80% of flags real:** waits for a person to label the blind 45-item packet in `Future_Work/D4_wording_graph/label_packet/` (30 flagged citations, 15 unflagged controls, about an hour, no AI). Abrar decides who labels.
+- **19 Dec, 06:04: B6b, B3b and the report rewriting launched after the reset** (hours now acc1 45 h, acc2 30 h, acc3 30 h).
+  - **B6b step 2** on acc1, session 1.
+  - **B3b full run** on acc3, session 1. Its smoke test passed at about 04:10: the cap took the exact-count examples from 7,103 to 4,278 ("1" from 1,662 to 300); gradient norms 0.24 and 0.51; peak memory 5.7 GB; projected 53.7 GPU h.
+  - **Report rewriting** on acc3, beside B3b.
+  - **D3** has been running on acc2 since 04:03.
+- **19 Dec, about 04:10: report rewriting built and checked on the PC, to launch on acc3 after the 06:00 reset (next in Abrar's order after D3).**
+  - **What:** `Offline_RAG_KR2/disasteller_offline/ten_wording_flow.py` (new; `ten_flow.py`, `fixed_flow_c4.py` and the A1 checker are unchanged) puts the A1 wording checker inside the report flow. A flagged sentence joins the section's problems, so the 7B is asked once more; a sentence still flagged is then removed by a last guard.
+  - **Notebook:** `Future_Work/A1_report_wording/rewrite_run/`, a named copy of the 7 Dec ten-scene notebook; the two new files travel inside it. Internet off.
+  - **Checked on the PC** (`test_rewrite_flow.py`):
+    - earlier reports don't count as support;
+    - the guard removes exactly the flagged sentences;
+    - the checker still finds the 7 Dec reports' 144 flags;
+    - if the 7B fixed nothing, the guard alone would keep 91.0% of the words.
+  - **Rule and expectation:** A1 README, "Report rewriting": at most 15 flags in the 60 new reports (against 144), 0 wrong numbers, at least 85% of the words kept.
+- **19 Dec, about 04:05: D3's full run started on acc2, and B3b's smoke test on acc3** (both before the 06:00 reset, with enough of the old week's hours left to reach it). B6b waits for 06:00 (acc1's 1.49 h left might not last).
+- **19 Dec, 04:00: the week's GPU runs are built for the 06:00 reset (Abrar's "start the other tasks").**
+  - **D3, the full run, on acc2** (not acc1 as planned, which keeps acc1 free for B6b). About 79 steps at about 15 minutes each, so about 20 GPU h in two sessions; it resumes from Hugging Face `d3-talk-draw/`. Smoke 3 passed on 17 Dec. Rebuilt with `build_d3_notebook.py --owner abrar2222864642 --full`.
+  - **B6b step 2, the 3B retrained on step 1's 1,593 explanations, on acc1.**
+    - Built: `build_b6b_train_notebook.py` → `B5_B7_skills/b6b_train_3b/`. It is B6's training notebook (six sessions on acc1, untouched), with the explanations file (`b6b-why-explanations/full/`), the Hugging Face folders (`b6b-two-skill/`, so it can never resume from B6's checkpoints), the working folder and the first cell changed. Every changed string is asserted.
+    - Hours: about 58 GPU h, so about 4 sessions this week (45 h) and the rest next week. Rule and expectation are in the B5–B7 README, "B6b".
+  - **B3b, on acc3.**
+    - Why acc3: a check on 19 Dec showed acc3 can read both kernel inputs (acc1's 7B teacher answers, acc2's options re-run); acc4 and acc5 can't. `build_b3b_notebook.py --acc3` writes `b3b_train_acc3/`, the same notebook (cells hash-identical to acc1's), with acc3's token dataset attached.
+    - Order: the smoke test first (the per-count cap is new code), then the full run, about 55 GPU h (3 sessions this week, 30 h).
+  - **This week:** about 95 of 165 GPU h. acc4 and acc5 have no access to the 3B's training inputs, unless acc1's teacher notebook is shared with them.
+  - **Before the runs:** the read-only Hugging Face storage audit is running on acc1 (CPU), since three trainings will push checkpoints to the same private repo, which has a 100 GB cap.
 - **18 Dec: the poster is Abrar's own job (a team decision).** This corrects the 12 Dec entry: no groupmate versions are awaited. Ridita's 11 Dec plan (`others/poster/poster samples/Poster_sections_plan.pdf`: 12 parts, a layout sketch, design rules) is input to it. Mockups B and C stay parked until Abrar resumes the poster. The only open teammate task is Tamanna's website Bangla review (11 Dec, not yet returned).
 - **18 Dec, about 01:30: B5 closed at one sentence in the paper (Abrar's call).**
   - **The sentence:** the Conclusion says Bangla reports look within reach. A dedicated translator, IndicTrans2 (its authors' rotary-position release), translated 97% of the lines of the 60 test reports with every number and guideline ID unchanged; the wording hasn't been checked by a Bangla reader.

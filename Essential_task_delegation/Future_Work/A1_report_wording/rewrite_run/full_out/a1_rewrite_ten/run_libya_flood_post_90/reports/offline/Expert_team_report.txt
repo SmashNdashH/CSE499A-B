@@ -1,0 +1,18 @@
+Mode: offline, fixed flow, with C4's damage facts
+
+# Expert Team Report: Post-Disaster Satellite Photos, Estimated Damage and Disaster Grades
+
+## Overview
+The flood caused severe damage to the built environment, with 47% of buildings completely destroyed and 20% moderately to heavily damaged. The disaster resulted in widespread structural collapse and debris scattering, evident in the central and bottom portions of the area. The flood also inundated the surrounding landscape, leaving visible waterlogged surfaces. Overall, the disaster grades indicate significant destruction to infrastructure and housing, aligning with the estimated damage levels.
+
+## Description of the photos and the estimated damage
+The post-disaster photo (libya_flood_post_90.png) depicts widespread destruction to infrastructure and housing due to the flooding event. The affected area includes a residential neighborhood with numerous buildings that have sustained significant structural damage. Debris is scattered across the ground, and the surrounding landscape shows signs of inundation, with waterlogged surfaces visible. The overall scene indicates extensive damage to both the built and natural environments. The estimated damage facts indicate that 47% of buildings were completely destroyed, while 20% sustained moderate to heavy damage. Hot spots of dense damage are identified in three zones: around pixel coordinates (902, 685) in the south-east, (565, 766) in the south, and (682, 991) in the south. Safe areas, defined as open ground farthest from the estimated damage, include regions around pixel coordinates (493, 273), (466, 100), and (627, 341), with distances of 420, 398, and 353 pixels, respectively, from the nearest estimated damage.
+
+## Disaster grade of each location
+The disaster grades of the estimated buildings, written from the damage model's table by the code, not by the language model:
+- Buildings estimated destroyed: 7: EMS-98 Grade 5, destruction [EMS98-masonry-grade-5]
+- Buildings estimated damaged: 3: EMS-98 Grades 2 to 4, moderate to very heavy damage [EMS98-masonry-grade-2] [EMS98-masonry-grade-3] [EMS98-masonry-grade-4]
+- Buildings estimated intact: 5: no visible damage, at most EMS-98 Grade 1, negligible to slight damage [EMS98-masonry-grade-1]
+
+## Conclusion
+The estimated damage indicates severe destruction to the built environment, with 47% of buildings completely destroyed and 20% sustaining moderate to heavy damage. The hot spots of dense damage, located in the south-east, south, and south of the area, require immediate attention to stabilize the affected structures and prevent further collapse. Efforts should focus on clearing debris, assessing safety, and providing temporary shelter for displaced residents. Additionally, efforts must address the inundation of the surrounding landscape to mitigate further environmental impacts.

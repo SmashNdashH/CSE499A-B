@@ -1,0 +1,64 @@
+{
+  "questions": 30,
+  "found_in_top3": {
+    "graph": 23,
+    "bm25_all": 24,
+    "hybrid_saved": 27,
+    "graph_plus_hybrid": 26
+  },
+  "per_source": {
+    "EMS98": {
+      "n": 5,
+      "graph": 4,
+      "bm25_all": 4,
+      "hybrid_saved": 4,
+      "graph_plus_hybrid": 4
+    },
+    "XBD": {
+      "n": 4,
+      "graph": 4,
+      "bm25_all": 4,
+      "hybrid_saved": 4,
+      "graph_plus_hybrid": 4
+    },
+    "IWGSEM": {
+      "n": 4,
+      "graph": 4,
+      "bm25_all": 4,
+      "hybrid_saved": 4,
+      "graph_plus_hybrid": 4
+    },
+    "INSARAG2B": {
+      "n": 6,
+      "graph": 4,
+      "bm25_all": 5,
+      "hybrid_saved": 5,
+      "graph_plus_hybrid": 5
+    },
+    "INSARAG3": {
+      "n": 4,
+      "graph": 1,
+      "bm25_all": 1,
+      "hybrid_saved": 3,
+      "graph_plus_hybrid": 2
+    },
+    "SPHERE": {
+      "n": 7,
+      "graph": 6,
+      "bm25_all": 6,
+      "hybrid_saved": 7,
+      "graph_plus_hybrid": 7
+    }
+  },
+  "passages_with_topic_edges": 405,
+  "passages": 405,
+  "graph_misses": [
+    "A brick house has walls that have broken apart and part of its roof has fallen in. What EMS-98 damag",
+    "What is done at ASR level 3, and how does it differ from ASR level 4?",
+    "One collapsed building has three people confirmed alive; at another, neighbours say people are missi",
+    "What should rescue teams agree with local health services before handing injured survivors over to t",
+    "Who should be consulted before rescuers work inside or right next to damaged buildings?",
+    "Must medium and heavy USAR teams keep operations running 24 hours a day?",
+    "How should debris from destroyed buildings be handled during recovery?"
+  ]
+}

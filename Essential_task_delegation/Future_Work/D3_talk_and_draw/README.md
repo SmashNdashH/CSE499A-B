@@ -85,6 +85,22 @@ Uncertain. Write it into the notebook's first cell after D2's results, before th
     - **Loss:** total 6.15 at step 1, 0.98 at step 12; answer loss 4.99 down to 0.85. Mask BCE fell from 0.85 to 0.49 to 0.54 over steps 1 to 10, as expected. Dice stayed between 0.70 and 1.00, too few steps to judge. Steps 11 and 12 drew no masks.
     - **Cost:** peak memory 6.3 GB on GPU 0. 3.59 s per example, so the full run is projected at 20.1 GPU h: two sessions on acc1 after the 19 Dec reset. The 3 skipped steps cost about 0.75 GPU h at that rate (a step is about 15 minutes of the session). They happen once, because a resumed session restores the scaler from the checkpoint.
 
+### Scoring, built 19 Dec (runs when training finishes; acc2, about 10 GPU h left this week)
+- **Part 1, rule 1, the six tasks** ([`build_d3_score_six_notebook.py`](build_d3_score_six_notebook.py) → `d3_score_six/`):
+  - It is B6's score notebook with D3's adapter: a copy of the benchmark notebook that gave today's 3B its 43.74%, with D3 (`d3-talk-draw/final`) and today's 3B answering the 10,675 questions side by side.
+  - Passes if D3's mean of six is at least 42.74%. The paired McNemar against today's 3B is reported beside it.
+- **Part 2, rules 2 and 3, the drawn masks** ([`build_d3_score_masks_notebook.py`](build_d3_score_masks_notebook.py) → `d3_score_masks/`).
+  - **How it runs:** it is a copy of the training notebook with an evaluation switch. It builds the model exactly as in training (4-bit, step 2b's fp32 fix, the chat template, the image size, the hooks), loads D3's final adapter and head, and draws a mask for each item, split across the two T4s.
+  - **Rule 2:** the 2,002 fair counting questions, picked exactly as step 4d picks them, with the same IDs. Each becomes a drawing request for the class it asks about, with training's most common wording per class:
+    - intact: "Segment the buildings that are unaffected by the disaster.";
+    - damaged: "Classify and separate the partially affected buildings.";
+    - destroyed: "Classify and separate the completely destroyed buildings.".
+    Every question maps to a class (intact 2,671, damaged 1,345, destroyed 966 of the task's 4,982). The count is the number of 8-connected parts of the mask, snapped to the nearest option, against the blind rule (exact McNemar, p < 0.05). Also reported: the count with parts of 50 px or more, exact share and mean error, and accuracy by class.
+  - **Rule 3:** the held-out scenes' building-mask requests (the 1-in-20 rule), with their own wording: gIoU and cIoU, overall and by class.
+  - **Checked on the PC:** both notebooks build, every code cell parses, and the merge-and-score cell runs on made-up rows.
+- **Order:** both notebooks' smoke tests first, then the full runs, on acc2 after D3's session 2.
+- **Not built yet (reported, not gating):** the 3B's own counting answers without options, with D3's adapter. That would be the cs7-style notebook pointed at `d3-talk-draw/final`; it needs hours from the next week.
+
 ## Feeds
 The CVPR version's main contribution (if it passes), or its future work.
 

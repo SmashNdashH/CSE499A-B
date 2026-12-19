@@ -1,0 +1,47 @@
+{
+  "old_7dec": {
+    "flags": 144,
+    "reports_with_flags": 42,
+    "numbers": {
+      "ok": 1027
+    },
+    "words": 31452
+  },
+  "new_rewrite": {
+    "flags": 0,
+    "reports_with_flags": 0,
+    "flags_by_rule": {},
+    "numbers": {
+      "ok": 1038
+    },
+    "words": 30367
+  },
+  "rewrite_in_the_flow": {
+    "sections_asked_again_for_wording": 35,
+    "of_them_second_answer_kept": 35,
+    "of_them_still_flagged_after_the_second_answer": 11,
+    "sentences_removed_by_the_guard": 12,
+    "removed_by_rule": {
+      "before_photo": 2,
+      "as_done": 3,
+      "land_cover": 3,
+      "count_place": 3,
+      "distance_safety": 1
+    }
+  },
+  "rule": {
+    "1_flags_at_most_15": {
+      "value": 0,
+      "passes": true
+    },
+    "2_wrong_numbers_0": {
+      "value": 0,
+      "passes": true
+    },
+    "3_words_at_least_85pct": {
+      "value_pct": 96.6,
+      "passes": true
+    }
+  },
+  "passes": true
+}

@@ -174,6 +174,53 @@ Facts confirmed while reading the inputs:
 - **NLI / entailment model as a second pass (plan step 4):** adds a new dependency and model download; deferred because pure fixed word rules already achieve 95.1% in-scope catch rate and 0.06 reviewed misfires per report (and catch wrong hazards across multiple unseen scenes).
 - **LLM-as-a-judge wording check:** violates the CPU-only, deterministic verification design and risks the same hallucination bias as the writer model.
 
+## Report rewriting: the checker inside the report flow (Abrar's order, 19 Dec: "report rewriting after D3")
+
+- **What:** a copy of the report flow, `fixed_flow_c4_wording.py` (the original `fixed_flow_c4.py` stays as it ran). It treats a flagged sentence like a wrong number:
+  1. **Ask again:** while a section is written, the wording rules run on its sentences. Any flag joins the flow's list of problems, so the 7B is asked once more to rewrite the section with a note naming the sentence and what it may not say. This is the same "ask again" step that wrong numbers and unshown citations already get.
+  2. **Last guard:** a sentence still flagged after the second answer is removed, and the run log says which, as the number guard does for numbers.
+- **The context for the rules** is built live from what the section was given (the damage facts, the map reading, the photo descriptions and the guideline passages shown), plus the scene's hazard, whether there is damage, and whether the rows are outlines or patches. The offline checker reads the same things back from a finished run's log.
+- **Why:** the number check keeps every number right, but 144 sentences in 42 of the 60 reports were wrong or unsupported (19 of 20 confirmed by a person). The paper names "rewriting flagged wording as wrong numbers are rewritten now" as a next step.
+- **Run:** the same 10 held-out test pairs and the same flow, model and settings as the 7 Dec ten-scene run, on acc3 (which owns the report chain's model, packages and data). Then the offline checker, unchanged, scores the new 60 reports exactly as it scored the old ones.
+- **Rule (fixed 19 Dec, before any code ran):**
+  1. **Flags:** the offline checker finds **at most 15 flagged sentences in the 60 new reports** (against 144), at least a 90% drop.
+  2. **Numbers stay right:** the number check finds 0 wrong numbers, as before.
+  3. **The reports keep their substance:** the new reports total **at least 85% of the old reports' words**, so the guard can't pass by deleting most of the text.
+  - **Reported, not gating:** how many flagged sections the 7B fixed on the second answer and how many sentences the guard removed, by rule; minutes; a sample of 20 rewritten sentences for a person to read, as Aryan did for the flags.
+- **Why these rules:** the guard alone would push flags towards 0, so rule 3 stops that from being a win by deletion. Rule 1 allows a few flags because the offline checker sees all of a run's inputs and the in-flow check only what each section saw, so they can differ at the edges.
+- **Expectation (19 Dec, before any code ran):**
+  - The second answer fixes **50 to 75%** of flagged sections; the guard removes the rest, **30 to 70 sentences**.
+  - Final flags **0 to 8**, so rule 1 passes.
+  - Words kept **90 to 97%**, so rule 3 passes.
+  - Numbers wrong: 0.
+  - The run takes **1.5 to 2.5 GPU h**, a little longer than the 7 Dec run because of the extra second answers.
+  - The risk is `land_cover` (83 of the 144): our 7B's photo descriptions keep talking about roads, so the second answer may repeat them, and those sentences would then fall to the guard.
+- **Checked on the PC before the run** ([`test_rewrite_flow.py`](test_rewrite_flow.py), all passing):
+  - earlier reports don't count as support;
+  - a flagged sentence becomes a problem note;
+  - the guard removes exactly the flagged sentences;
+  - the checker still finds the 7 Dec reports' 144 flags;
+  - worst case, the guard alone on the 7 Dec reports would keep 91.0% of the words.
+- **Result (19 Dec, 06:05 to about 07:35 on acc3; [score](rewrite_run/score/summary.json), [new reports](rewrite_run/full_out/a1_rewrite_ten/)): passes all three rules.** All 10 scenes finished (exit 0, no errors, no outside network calls, about 8 minutes a scene).
+
+  | | 7 Dec reports | New reports | Rule |
+  |---|---|---|---|
+  | Flagged sentences (A1 checker, unchanged) | 144, in 42 of 60 reports | **0** | at most 15 |
+  | Wrong numbers (T2 step 7's check, rule 2) | 0 of 1,027 | **0 of 1,038** | 0 |
+  | Words | 31,452 | **30,367 (96.6%)** | at least 85% |
+
+  - **The scorer reproduces 7 Dec exactly:** 144 flags, 1,027 numbers all correct. [`score_rewrite.py`](score_rewrite.py) scores both runs with the same code.
+  - **Inside the flow:**
+    - the first drafts had **55 flagged sentences in 35 sections** (land cover 27, as done 10, before-photo 5, count with place 4, hazard 3, distance as safety 3, unit 2, advice 1);
+    - all 35 sections were asked again and the second answer kept;
+    - the second answer cleared **24 of the 35 (69%)**;
+    - the guard removed **12 sentences** from the other 11 (as done 3, land cover 3, count with place 3, before-photo 2, distance as safety 1).
+  - **Why 55 first-draft flags, not 144:** later reports are given the earlier ones, and on 7 Dec a made-up phrase was copied from report to report ("Roads appear inundated" ran through Turkey's reports). Fixing a section as it is written stops the copying. So **55 → 0 within the run** is the like-for-like figure; 144 → 0 compares with the old run.
+  - **Against the expectation:** the second answer cleared 69% (expected 50 to 75%); final flags 0 (expected 0 to 8); words 96.6% (expected 90 to 97%); 0 wrong numbers; about 1.5 GPU h. The guard removed 12 sentences, fewer than the expected 30 to 70, because the first drafts had fewer flags than the 7 Dec reports.
+  - **What the checks can't see:** the first item of the reading sample says "67% of the area was completely destroyed", where the facts say 67% of the buildings. The number is right and no wording rule covers "of the area", so both checks pass it.
+- **A person's reading (reported, not gating):** [`rewrite_run/read_packet/`](rewrite_run/read_packet/README.md), 20 of the 35 rewritten sections (seed 0): the flagged sentence(s) and the final section. Labels: fixed, still wrong, or lost or changed meaning; about an hour, no AI. Waiting for Abrar to choose a reader.
+- **What it means:** inside the flow, the wording check works like the number check: every flagged sentence is rewritten or removed, with no number made wrong and little text lost. What remains is the kind of error no rule names, which is what the reading sample measures.
+
 ## What could still be done
 
 1. Add a negation guard to `hazard` so phrases like `"no observable changes ... indicative of fire or flooding"` do not trigger `hazard` (1 rule-level misfire seen on Tuscaloosa).

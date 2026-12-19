@@ -1,0 +1,137 @@
+Local model: disasterm3-7b at http://127.0.0.1:8000/v1 (hosted_vllm)
+DisasTeller mode: offline
+DisasTeller flow: fixed, with C4's damage facts (scene libya_flood_post_90.png, flood, rows: outline)
+C4's damage facts, given to every report:
+Photo pair: libya_flood_pre_90.png (before) and libya_flood_post_90.png (after), libya flood (flood); each photo is 1024 x 1024 pixels.
+Damage map: find-then-grade, grader seed 42, the system's damage model. Everything below is the model's estimate, to be checked on the ground. Positions are in pixels from the photo's top-left corner.
+Estimated buildings by damage state (each percentage is a share of the buildings in the table, not of the photo's area):
+- intact: 5 of 15 buildings (33%)
+- damaged: 3 of 15 buildings (20%)
+- destroyed: 7 of 15 buildings (47%)
+- all buildings in the table: 15
+Hot spots (where the estimated damage is densest; hot spot 1 is the strongest):
+- hot spot 1: around (902, 685), the south-east of the photo; zone of 42481 pixels
+- hot spot 2: around (565, 766), the south of the photo; zone of 34727 pixels
+- hot spot 3: around (682, 991), the south of the photo; zone of 11537 pixels
+Safe areas (open ground farthest from the estimated damage):
+- safe area 1: around (493, 273), the north of the photo; 420 pixels from the nearest estimated damage
+- safe area 2: around (466, 100), the north of the photo; 398 pixels from the nearest estimated damage
+- safe area 3: around (627, 341), the north of the photo; 353 pixels from the nearest estimated damage
+
+Report: Expert_team_report.txt
+Photo tool asked: describe the photos
+Local information (1_before_libya_flood_pre_90.png): describe the disaster in detail in this image, in about 200 words. If the image has a sticker or sign with a place name, start with that place name. Describe only what this image shows.
+Local information (2_after_libya_flood_post_90.png): describe the disaster in detail in this image, in about 200 words. If the image has a sticker or sign with a place name, start with that place name. Describe only what this image shows.
+Guideline search: EMS-98 classification of damage to masonry buildings Grade 1 negligible to slight damage
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:  45%|████▍     | 46/103 [00:00<00:00, 137.76it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 283.07it/s]
+Guideline index loaded in 12.2 s (numpy + torch), once per run
+Guideline search took 5133 ms
+Guideline search: EMS-98 classification of damage to masonry buildings Grade 2 moderate damage
+Guideline search took 55 ms
+Guideline search: EMS-98 classification of damage to masonry buildings Grade 3 substantial to heavy damage
+Guideline search took 53 ms
+Guideline search: EMS-98 classification of damage to masonry buildings Grade 4 very heavy damage
+Guideline search took 56 ms
+Guideline search: EMS-98 classification of damage to masonry buildings Grade 5 destruction
+Guideline search took 57 ms
+Section written: Expert_team_report.txt / Disaster grade of each location: by the code from the counts
+Grades found: 3, by the code (destroyed G5, damaged G2-G4, intact at most G1; EMS-98 IDs {1: 'EMS98-masonry-grade-1', 2: 'EMS98-masonry-grade-2', 3: 'EMS98-masonry-grade-3', 4: 'EMS98-masonry-grade-4', 5: 'EMS98-masonry-grade-5'})
+Labelled map saved: reports/offline/4_anotated.png (6 labels)
+Section written: Expert_team_report.txt / Overview: 69 words in 7.4 s
+Section asked again: Expert_team_report.txt / Description of the photos and the estimated damage: wording_before_photo: The pre-disaster photo (libya_flood_pre_90.png) reveals significant damage to the built environment, with numerous structures visibly destroyed or heavily damaged across the area.; wording_land_cover: Roads remain intact but show signs of debris accumulation, particularly near the center and bottom portions of the image.; wording_land_cover: The natural landscape appears unaffected, with no visible changes to vegetation or open-space patterns.
+Section kept with problems: Expert_team_report.txt / Description of the photos and the estimated damage: wording_before_photo: The pre-disaster photo (libya_flood_pre_90.png) shows significant damage to the built environment, with numerous structures visibly destroyed or heavily damaged across the area.
+Wording guard: Expert_team_report.txt / Description of the photos and the estimated damage: removed 1 sentence(s): ['before_photo'] 'The pre-disaster photo (libya_flood_pre_90.png) shows significant damage to the '
+Section written: Expert_team_report.txt / Description of the photos and the estimated damage: 148 words in 43.3 s
+Section written: Expert_team_report.txt / Conclusion: 81 words in 7.8 s
+Report finished: Expert_team_report.txt after 1.5 min
+Map reading made by the code from the hot spots:
+Where the danger is on the after-photo, from the damage model's hot spots and safe areas (estimates; positions in pixels from the top-left corner of the 1024 x 1024 photo):
+- Hot spot 1, the most dangerous zone: around (902, 685), the south-east of the photo.
+- Hot spot 2, a dangerous zone: around (565, 766), the south of the photo.
+- Hot spot 3, a dangerous zone: around (682, 991), the south of the photo.
+- Safe area 1: around (493, 273), the north of the photo, 420 pixels from the nearest estimated damage; to be checked on the ground before use.
+- Safe area 2: around (466, 100), the north of the photo, 398 pixels from the nearest estimated damage; to be checked on the ground before use.
+- Safe area 3: around (627, 341), the north of the photo, 353 pixels from the nearest estimated damage; to be checked on the ground before use.
+
+Report: Alerts_team_report_for_social_media.txt
+Section written: Alerts_team_report_for_social_media.txt / Danger area alert: 86 words in 10.4 s
+Section written: Alerts_team_report_for_social_media.txt / Social media news: 92 words in 8.8 s
+Report finished: Alerts_team_report_for_social_media.txt after 0.3 min
+
+Report: Emergency_team_report.txt
+Guideline search: Sphere covered living space per person
+Guideline search took 138 ms
+Guideline search: Sphere settlement site area per person location and access
+Guideline search took 62 ms
+Guideline search: INSARAG handover of rescued patients to medical teams and hospitals
+Guideline search took 413 ms
+Section asked again: Emergency_team_report.txt / Emergency shelters: no_citation
+Section kept with problems: Emergency_team_report.txt / Emergency shelters: no_citation
+Section written: Emergency_team_report.txt / Emergency shelters: 129 words in 33.2 s
+Section asked again: Emergency_team_report.txt / Hospitals: no_citation
+Section kept with problems: Emergency_team_report.txt / Hospitals: no_citation
+Section written: Emergency_team_report.txt / Hospitals: 113 words in 22.4 s
+Section written: Emergency_team_report.txt / Immediate transportation recovery: 86 words in 9.2 s
+Report finished: Emergency_team_report.txt after 1.1 min
+
+Report: Emergency_service_human_resource_allocation.txt
+Guideline search: INSARAG light medium and heavy USAR team types
+Guideline search took 144 ms
+Guideline search: INSARAG ASR levels assessment search and rescue
+Guideline search took 115 ms
+Guideline search: INSARAG worksite triage and priorities
+Guideline search took 134 ms
+Guideline search: INSARAG rescue team shifts and rotation
+Guideline search took 100 ms
+Section written: Emergency_service_human_resource_allocation.txt / Introduction: 84 words in 15.0 s
+Section asked again: Emergency_service_human_resource_allocation.txt / Current Situation: wording_land_cover: Immediate needs include clearing debris from the road network, establishing temporary shelters and medical facilities in safe zones, and addressing the inundation of the surrounding landscape to mitigate further environmental impacts.
+Section written: Emergency_service_human_resource_allocation.txt / Current Situation: 64 words in 15.2 s
+Section written: Emergency_service_human_resource_allocation.txt / Human Resource Requirements: 141 words in 15.0 s
+Section written: Emergency_service_human_resource_allocation.txt / Allocation Plan: 137 words in 14.8 s
+Section written: Emergency_service_human_resource_allocation.txt / Challenges and Considerations: 85 words in 8.0 s
+Section written: Emergency_service_human_resource_allocation.txt / Recommendations: 123 words in 10.5 s
+Section asked again: Emergency_service_human_resource_allocation.txt / Conclusion: wording_as_done: The allocation of Light, Medium, and Heavy international USAR Teams to conduct ASR Level 2 assessments and ASR Level 3 rapid search and rescue operations is underway, focusing on identifying viable worksites for live rescues and assessing collapsed structures to prioritize safety and rescue efforts.
+Section written: Emergency_service_human_resource_allocation.txt / Conclusion: 124 words in 25.3 s
+Report finished: Emergency_service_human_resource_allocation.txt after 1.7 min
+
+Report: Public_community_report.txt
+Guideline search: Sphere emergency shelter for displaced households
+Guideline search took 24 ms
+Guideline search: Sphere household items
+Guideline search took 125 ms
+Guideline search: INSARAG rescue operations
+Guideline search took 21 ms
+Section written: Public_community_report.txt / Introduction: 79 words in 13.9 s
+Section written: Public_community_report.txt / Current Situation: 134 words in 13.1 s
+Section written: Public_community_report.txt / Resource Allocation: 114 words in 10.4 s
+Section asked again: Public_community_report.txt / Public Advisory: no_citation; wording_as_done: Emergency response teams are clearing debris and providing temporary shelter for displaced residents.
+Section kept with problems: Public_community_report.txt / Public Advisory: no_citation
+Section written: Public_community_report.txt / Public Advisory: 113 words in 24.1 s
+Section written: Public_community_report.txt / Organizational Operation: 51 words in 5.0 s
+Section written: Public_community_report.txt / Conclusion: 49 words in 4.7 s
+Report finished: Public_community_report.txt after 1.2 min
+
+Report: Reconstruction_plan.txt
+Guideline search: Sphere repair retrofit or rebuild damaged houses
+Guideline search took 235 ms
+Guideline search: Sphere debris removal
+Guideline search took 119 ms
+Guideline search: Sphere technical assistance building codes and construction practices
+Guideline search took 103 ms
+Section written: Reconstruction_plan.txt / Executive Summary: 85 words in 13.9 s
+Section written: Reconstruction_plan.txt / Assessment of Damage: 197 words in 25.7 s
+Section written: Reconstruction_plan.txt / Reconstruction Needs: 129 words in 13.6 s
+Section asked again: Reconstruction_plan.txt / Plan of Action: number_unsourced: 3.5
+Section kept with problems: Reconstruction_plan.txt / Plan of Action: number_unsourced: 3.5
+Number guard: Reconstruction_plan.txt / Plan of Action: replaced 3.5
+Section written: Reconstruction_plan.txt / Plan of Action: 364 words in 70.0 s
+Section written: Reconstruction_plan.txt / Recommendations: 64 words in 6.9 s
+Section written: Reconstruction_plan.txt / Appendices: 68 words in 12.0 s
+Report finished: Reconstruction_plan.txt after 2.4 min
+
+Fixed flow finished: 6 reports in reports/offline, scene libya_flood_post_90.png, grades by the code
+
+Network log: 4 lookups and connections; on this computer: ['127.0.0.1']
+Outside this computer: none
+Gemini libraries loaded: none
+Main script finished: True. Wrote netlog.json and run_log.txt in /kaggle/working/a1_rewrite_ten/run_libya_flood_post_90

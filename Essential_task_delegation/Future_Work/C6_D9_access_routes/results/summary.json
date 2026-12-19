@@ -1,0 +1,310 @@
+{
+  "pairs": {
+    "hurricane_harvey_00000472": {
+      "m_per_px": 0.466,
+      "road_length_m": 5693,
+      "network": {
+        "components": 5,
+        "largest_share_of_road_length": 0.583,
+        "share_of_road_length_reaching_the_edge": 1.0
+      },
+      "scores": {
+        "before-after-unet": {
+          "tp_m": 0,
+          "fp_m": 0,
+          "fn_m": 362,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "share_may_be_blocked": 0.0
+        },
+        "find-then-grade": {
+          "tp_m": 0,
+          "fp_m": 0,
+          "fn_m": 362,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "share_may_be_blocked": 0.0
+        },
+        "truth_share_may_be_blocked": 0.064
+      },
+      "routes": [
+        {
+          "rank": 1,
+          "where": "south-west",
+          "nearest_road_m": 31,
+          "route_any_m": 2,
+          "route_open_m": 2,
+          "road_at_hot_spot_may_be_blocked": false,
+          "open_roads_get_within_m": 31,
+          "open_route_to_that_point_m": 2
+        },
+        {
+          "rank": 2,
+          "where": "south-east",
+          "nearest_road_m": 27,
+          "route_any_m": 46,
+          "route_open_m": 46,
+          "road_at_hot_spot_may_be_blocked": false,
+          "open_roads_get_within_m": 27,
+          "open_route_to_that_point_m": 46
+        },
+        {
+          "rank": 3,
+          "where": "south-east",
+          "nearest_road_m": 20,
+          "route_any_m": 159,
+          "route_open_m": 159,
+          "road_at_hot_spot_may_be_blocked": false,
+          "open_roads_get_within_m": 20,
+          "open_route_to_that_point_m": 159
+        }
+      ],
+      "facilities_within_1km": {
+        "hospital": 0,
+        "clinic": 1,
+        "doctors": 0,
+        "pharmacy": 0,
+        "fire_station": 1,
+        "police": 0,
+        "school": 6,
+        "community_centre": 2
+      },
+      "facts_file": "results/hurricane_harvey_00000472_facts.txt"
+    },
+    "moore_tornado_00000120": {
+      "m_per_px": 0.455,
+      "road_length_m": 1840,
+      "network": {
+        "components": 1,
+        "largest_share_of_road_length": 1.0,
+        "share_of_road_length_reaching_the_edge": 1.0
+      },
+      "scores": {
+        "before-after-unet": {
+          "tp_m": 239,
+          "fp_m": 44,
+          "fn_m": 55,
+          "precision": 0.846,
+          "recall": 0.812,
+          "f1": 0.828,
+          "share_may_be_blocked": 0.154
+        },
+        "find-then-grade": {
+          "tp_m": 224,
+          "fp_m": 62,
+          "fn_m": 70,
+          "precision": 0.784,
+          "recall": 0.761,
+          "f1": 0.772,
+          "share_may_be_blocked": 0.155
+        },
+        "truth_share_may_be_blocked": 0.16
+      },
+      "routes": [
+        {
+          "rank": 1,
+          "where": "north-east",
+          "nearest_road_m": 21,
+          "route_any_m": 181,
+          "route_open_m": null,
+          "road_at_hot_spot_may_be_blocked": true,
+          "open_roads_get_within_m": 37,
+          "open_route_to_that_point_m": 122
+        },
+        {
+          "rank": 2,
+          "where": "north",
+          "nearest_road_m": 25,
+          "route_any_m": 13,
+          "route_open_m": null,
+          "road_at_hot_spot_may_be_blocked": true,
+          "open_roads_get_within_m": 34,
+          "open_route_to_that_point_m": 154
+        },
+        {
+          "rank": 3,
+          "where": "south",
+          "nearest_road_m": 46,
+          "route_any_m": 167,
+          "route_open_m": 167,
+          "road_at_hot_spot_may_be_blocked": false,
+          "open_roads_get_within_m": 46,
+          "open_route_to_that_point_m": 167
+        }
+      ],
+      "facilities_within_1km": {
+        "hospital": 0,
+        "clinic": 0,
+        "doctors": 0,
+        "pharmacy": 0,
+        "fire_station": 0,
+        "police": 0,
+        "school": 2,
+        "community_centre": 0
+      },
+      "facts_file": "results/moore_tornado_00000120_facts.txt"
+    },
+    "palu_tsunami_00000122": {
+      "m_per_px": 0.498,
+      "road_length_m": 6240,
+      "network": {
+        "components": 2,
+        "largest_share_of_road_length": 0.915,
+        "share_of_road_length_reaching_the_edge": 1.0
+      },
+      "scores": {
+        "before-after-unet": {
+          "tp_m": 238,
+          "fp_m": 123,
+          "fn_m": 855,
+          "precision": 0.659,
+          "recall": 0.218,
+          "f1": 0.327,
+          "share_may_be_blocked": 0.058
+        },
+        "find-then-grade": {
+          "tp_m": 305,
+          "fp_m": 231,
+          "fn_m": 788,
+          "precision": 0.57,
+          "recall": 0.279,
+          "f1": 0.375,
+          "share_may_be_blocked": 0.086
+        },
+        "truth_share_may_be_blocked": 0.175
+      },
+      "routes": [
+        {
+          "rank": 1,
+          "where": "north-east",
+          "nearest_road_m": 51,
+          "route_any_m": 109,
+          "route_open_m": null,
+          "road_at_hot_spot_may_be_blocked": true,
+          "open_roads_get_within_m": 56,
+          "open_route_to_that_point_m": 87
+        },
+        {
+          "rank": 2,
+          "where": "north-west",
+          "nearest_road_m": 17,
+          "route_any_m": 23,
+          "route_open_m": null,
+          "road_at_hot_spot_may_be_blocked": true,
+          "open_roads_get_within_m": 37,
+          "open_route_to_that_point_m": 178
+        },
+        {
+          "rank": 3,
+          "where": "north-east",
+          "nearest_road_m": 16,
+          "route_any_m": 60,
+          "route_open_m": 60,
+          "road_at_hot_spot_may_be_blocked": false,
+          "open_roads_get_within_m": 16,
+          "open_route_to_that_point_m": 60
+        }
+      ],
+      "facilities_within_1km": {
+        "hospital": 1,
+        "clinic": 1,
+        "doctors": 0,
+        "pharmacy": 1,
+        "fire_station": 0,
+        "police": 2,
+        "school": 8,
+        "community_centre": 0
+      },
+      "facts_file": "results/palu_tsunami_00000122_facts.txt"
+    },
+    "santa_rosa_wildfire_00000058": {
+      "m_per_px": 0.448,
+      "road_length_m": 3841,
+      "network": {
+        "components": 2,
+        "largest_share_of_road_length": 0.821,
+        "share_of_road_length_reaching_the_edge": 1.0
+      },
+      "scores": {
+        "before-after-unet": {
+          "tp_m": 1043,
+          "fp_m": 29,
+          "fn_m": 41,
+          "precision": 0.973,
+          "recall": 0.962,
+          "f1": 0.968,
+          "share_may_be_blocked": 0.279
+        },
+        "find-then-grade": {
+          "tp_m": 1013,
+          "fp_m": 36,
+          "fn_m": 71,
+          "precision": 0.966,
+          "recall": 0.935,
+          "f1": 0.95,
+          "share_may_be_blocked": 0.273
+        },
+        "truth_share_may_be_blocked": 0.282
+      },
+      "routes": [
+        {
+          "rank": 1,
+          "where": "north-east",
+          "nearest_road_m": 34,
+          "route_any_m": 100,
+          "route_open_m": null,
+          "road_at_hot_spot_may_be_blocked": false,
+          "open_roads_get_within_m": 40,
+          "open_route_to_that_point_m": 158
+        },
+        {
+          "rank": 2,
+          "where": "south-east",
+          "nearest_road_m": 32,
+          "route_any_m": 90,
+          "route_open_m": null,
+          "road_at_hot_spot_may_be_blocked": true,
+          "open_roads_get_within_m": 118,
+          "open_route_to_that_point_m": 268
+        },
+        {
+          "rank": 3,
+          "where": "west",
+          "nearest_road_m": 21,
+          "route_any_m": 216,
+          "route_open_m": null,
+          "road_at_hot_spot_may_be_blocked": true,
+          "open_roads_get_within_m": 52,
+          "open_route_to_that_point_m": 297
+        }
+      ],
+      "facilities_within_1km": {
+        "hospital": 0,
+        "clinic": 0,
+        "doctors": 0,
+        "pharmacy": 0,
+        "fire_station": 1,
+        "police": 0,
+        "school": 3,
+        "community_centre": 0
+      },
+      "facts_file": "results/santa_rosa_wildfire_00000058_facts.txt"
+    }
+  },
+  "pooled_f1": {
+    "before-after-unet": 0.668,
+    "find-then-grade": 0.656
+  },
+  "rule_1_f1_at_least_0.60": {
+    "method": "before-after-unet",
+    "value": 0.668,
+    "passes": true
+  },
+  "settings": {
+    "step_m": 2.0,
+    "block_m": 20.0,
+    "main_method": "before-after-unet"
+  }
+}

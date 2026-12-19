@@ -1,0 +1,18 @@
+Mode: offline, fixed flow, with C4's damage facts
+
+# Expert Team Report: Post-Disaster Satellite Photos, Estimated Damage and Disaster Grades
+
+## Overview
+The Santa Rosa wildfire caused extensive destruction, with (number not available offline) of the area assessed as completely destroyed, indicating total or near-total collapse of structures [EMS98-masonry-grade-5]. Only 3% of the area sustained moderate to very heavy damage, while (number not available offline) remained intact with negligible to slight damage [EMS98-masonry-grade-1].
+
+## Description of the photos and the estimated damage
+The post-disaster image shows extensive destruction of the built environment, with large portions of the area covered in debris and charred remains. The hot spot is located in the south-eastern part of the image, covering 684,835 pixels, while safe areas are situated in the south-western region, at least 300 pixels away from the nearest estimated damage. The analysis indicates that 67% of the area was completely destroyed, with 3% sustaining moderate to very heavy damage, and 31% remaining intact with negligible to slight damage.
+
+## Disaster grade of each location
+The disaster grades of the estimated damage patches, written from the damage model's table by the code, not by the language model:
+- Damage patches estimated destroyed: 96: EMS-98 Grade 5, destruction [EMS98-masonry-grade-5]
+- Damage patches estimated damaged: 3: EMS-98 Grades 2 to 4, moderate to very heavy damage [EMS98-masonry-grade-2] [EMS98-masonry-grade-3] [EMS98-masonry-grade-4]
+- Damage patches estimated intact: 45: no visible damage, at most EMS-98 Grade 1, negligible to slight damage [EMS98-masonry-grade-1]
+
+## Conclusion
+The conclusion of the report highlights that the Santa Rosa wildfire resulted in extensive destruction, with 67% of the area completely destroyed and 3% sustaining moderate to very heavy damage. The hot spot in the south-eastern part of the image requires immediate attention due to the high concentration of estimated damage. Efforts should focus on clearing debris, stabilizing the affected ground, and assessing the safety of the area to prevent further hazards. Additionally, efforts must be made to support displaced residents and restore critical infrastructure in the intact regions to ensure recovery.
