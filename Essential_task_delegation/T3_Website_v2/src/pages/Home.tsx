@@ -185,17 +185,17 @@ function Stages() {
   );
 }
 
-/** Where it runs, with and without the internet. Pictures are screenshots of this site. */
+/** Where it runs, with and without the internet. Pictures are screenshots of this site (the live site, 20 Dec). */
 const DEVICES = [
-  { kind: 'laptop', name: 'Laptop', nameBn: 'ল্যাপটপ', shot: '/showcase/explore_desktop.jpg', alt: 'The building map on a laptop screen',
+  { kind: 'laptop', name: 'Laptop', nameBn: 'ল্যাপটপ', shot: '/showcase/explore_laptop_20dec.jpg', alt: 'The building map on a laptop screen',
     online: 'Installs from the browser as an app.', onlineBn: 'ব্রাউজার থেকে অ্যাপ হিসেবে ইনস্টল হয়।',
     offline: 'Every page and the in-browser damage model keep working; with the local helper also the full map and answers.',
     offlineBn: 'সব পৃষ্ঠা ও ব্রাউজারের ক্ষতি মডেল কাজ করে; স্থানীয় হেল্পার থাকলে পূর্ণ মানচিত্র ও প্রশ্নোত্তরও চলে।' },
-  { kind: 'phone', name: 'Phone', nameBn: 'ফোন', shot: '/showcase/explore_phone.jpg', alt: 'The building map on a phone screen',
+  { kind: 'phone', name: 'Phone', nameBn: 'ফোন', shot: '/showcase/explore_phone_20dec.jpg', alt: 'The building map on a phone screen',
     online: 'Opens like any website.', onlineBn: 'যেকোনো ওয়েবসাইটের মতোই খোলে।',
     offline: 'Pages already visited keep working. The in-browser model is not yet tested on a real phone.',
     offlineBn: 'আগে খোলা পৃষ্ঠাগুলো অফলাইনেও কাজ করে। ব্রাউজার মডেলটি এখনো বাস্তব ফোনে পরীক্ষিত নয়।' },
-  { kind: 'browser', name: 'Any browser', nameBn: 'যেকোনো ব্রাউজার', shot: '/showcase/tryit_desktop.jpg', alt: 'Try it with the damage map of a gallery pair',
+  { kind: 'browser', name: 'Any browser', nameBn: 'যেকোনো ব্রাউজার', shot: '/showcase/tryit_result_20dec.jpg', alt: 'Try it with the damage map of a gallery pair',
     online: 'Try it on your own photo pair: nothing is uploaded.', onlineBn: 'নিজের ছবির জোড়ায় পরীক্ষা করুন: কোনো ছবি আপলোড হয় না।',
     offline: 'After one visit, Try it runs from the stored copy of the model.', offlineBn: 'একবার ভিজিট করার পর মডেলের সংরক্ষিত কপি দিয়েই অফলাইনে চলে।' },
 ] as const;

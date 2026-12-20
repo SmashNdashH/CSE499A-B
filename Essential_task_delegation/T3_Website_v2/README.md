@@ -10,7 +10,7 @@
 - **The hero and six stages ([src/pages/Home.tsx](src/pages/Home.tsx)):**
   - **The hero:** a "New" pill with the damage map's destroyed-building score, and "Who it is for" tabs (rescue coordinator, search team, planner). Each tab has its own sentence and a link to the page that audience needs.
   - **Six stages:** two photos in, the hybrid map, one row per building, questions on a laptop, reports with the internet off, and runs in a browser. Their numbers come from the facts file, each linked to its source.
-  - **Last, "Where it runs":** three screenshots (`public/showcase/`). They are copies of the first prototype's screenshots in `../Wireframes/` (11, 37 and 31).
+  - **Last, "Where it runs":** three screenshots of the live site taken on 20 Dec (`public/showcase/`): Explore with a building selected (laptop), Explore at phone size (390 px), and Try it after the model ran on a gallery pair. The laptop and Try it pictures are the same as `../Wireframes/live/` 11 and 31. They replaced the first prototype's screenshots; the new file names keep browsers and the offline cache from showing the old ones.
 - **Next:** the local helper's switches on "Try it" (full map, questions, the six reports), large photos cut into tiles, our own 12 reports on the Reports page, and a written summary from code.
 - **Checked (3 Dec):** `npm run typecheck`, `lint`, `facts` (48), `palette` and `selfcheck` pass; screenshots at 1440 px and 390 px with no console errors.
 
