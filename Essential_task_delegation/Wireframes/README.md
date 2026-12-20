@@ -1,5 +1,7 @@
 # The showcase website, in pictures
 
+> **The live site (20 Dec 2026):** 19 screenshots of [aftermap.vercel.app](https://aftermap.vercel.app), built from [`T3_Website_v2/`](../T3_Website_v2/README.md), are in [`live/`](live/). The main README shows those. Everything below describes the first prototype, as it was on 17 Nov.
+
 Screenshots of **Aftermap** (a working name), our project's showcase website. Its code is in [`T3_Website/`](../T3_Website/README.md). They were taken on 17 Nov 2026 from the built site running on one PC. The site isn't online yet and is still being built, so these show it as of that day. The How it works pictures (02–08) were retaken on 2 Dec 2026, after that page's text was brought up to date: the chosen damage map (C4) and the reports written from it.
 
 **What the site shows.** Our system takes one satellite photo of a place from before a disaster and one from after. It marks every building as intact, damaged or destroyed, counts them, and marks where to search first, all with no internet. Every page ends with the same line: *a model's estimate, to be checked by people on the ground.*

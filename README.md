@@ -9,8 +9,8 @@
 > **CSE499B/EEE499B/ETE499B: Senior Design II, Section 13, Project Group 5, North South University**  
 > **Team:** Abrar Mohammed Tanzim Alam, Ridita Afrin Riya, Aryan Sami, Tamanna Akter Mou, Abdullah Al Noman
 
-![Home page of our offline disaster damage mapping website](Essential_task_delegation/Wireframes/01_home.jpg)
-*Our showcase web application running offline on a real satellite image pair from the Santa Rosa wildfire. Dragging the handle compares the area before and after the disaster, with every building outlined by damage level: green = intact, yellow = damaged, red (hatched for colour-blind accessibility) = destroyed.*
+![Home page of our offline disaster damage mapping website](Essential_task_delegation/Wireframes/live/01_home.jpg)
+*The Home page of our live website, [aftermap.vercel.app](https://aftermap.vercel.app), which also works offline. Behind the headline are the 144 mapped buildings of a real Santa Rosa wildfire pair, shown as a 3D point-cloud city in their damage colours (green = intact, yellow = damaged, red = destroyed). Scrolling flies through six stages that explain the system.*
 
 ---
 
@@ -169,31 +169,31 @@ After photo  ──► Siamese ResNet-18 grader  ──► Building-level damage
                          Six structured responder reports with real citations
 ```
 
-Below is the step-by-step flow as shown on the **How it works** page of our showcase website ([all 43 screenshots and notes are in `Essential_task_delegation/Wireframes/`](Essential_task_delegation/Wireframes/README.md)):
+Below is the step-by-step flow as shown on the **How it works** page of our live website. These screenshots were taken from it on 20 Dec ([`Wireframes/live/`](Essential_task_delegation/Wireframes/live/)). The first prototype's 43 screenshots, with notes, are in [`Essential_task_delegation/Wireframes/`](Essential_task_delegation/Wireframes/README.md).
 
 | Step 1: Two Satellite Photos | Step 2: Every Building Gets a Grade |
 |---|---|
-| ![Step 1: Before and after photos](Essential_task_delegation/Wireframes/02_how-it-works_step1_two-photos.jpg) | ![Step 2: Building damage map](Essential_task_delegation/Wireframes/03_how-it-works_step2_every-building-gets-a-class.jpg) |
+| ![Step 1: Before and after photos](Essential_task_delegation/Wireframes/live/02_how_step1.jpg) | ![Step 2: Building damage map](Essential_task_delegation/Wireframes/live/03_how_step2.jpg) |
 | **Input:** A $1024 \times 1024$ before-disaster photo and after-disaster photo of the same location from the [DisasterM3](others/lit%20review_research%20papers/) dataset. | **Segmentation & Grading:** Each building is classified as **Intact** (green), **Damaged** (yellow), or **Destroyed** (red, hatched). The system's map, **C4**, uses the before-and-after U-Net on xBD-style photos and find-then-grade on the others: destroyed IoU **0.448** on 2,007 unseen test pairs, against 0.398 and 0.390 for each alone. |
 
 | Step 3: Each Building Becomes a Table Row | Step 4: Counts Come From the Table |
 |---|---|
-| ![Step 3: Building table row](Essential_task_delegation/Wireframes/04_how-it-works_step3_each-building-becomes-a-row.jpg) | ![Step 4: Counts from the table](Essential_task_delegation/Wireframes/05_how-it-works_step4_counts-come-from-the-table.jpg) |
+| ![Step 3: Building table row](Essential_task_delegation/Wireframes/live/04_how_step3.jpg) | ![Step 4: Counts from the table](Essential_task_delegation/Wireframes/live/05_how_step4.jpg) |
 | **Structured Table:** Each building outline is stored as a row with its ID, class, pixel area, center coordinates, and distance to the nearest destroyed building. | **Deterministic Counting:** Counts are read directly from the table (`37.0%` accuracy on 1,701 benchmark questions from the table alone vs. `27.0%` when passed through the 7B VLM). |
 
 | Step 5: Where to Search First (Heatmap) | Step 6 & 7: Offline Guidelines & Six Reports |
 |---|---|
-| ![Step 5: Danger heatmap and safe areas](Essential_task_delegation/Wireframes/06_how-it-works_step5_where-to-look-first.jpg) | ![Step 7: Six offline reports](Essential_task_delegation/Wireframes/08_how-it-works_step7_six-reports-written-offline.jpg) |
-| **Hot Spots & Safe Staging:** Purple shows dense damage. Circles `1`–`3` mark priority search hot spots; squares `S1`–`S3` mark open ground farthest from damage. | **Offline Reports:** Hybrid search retrieves relevant EMS-98, INSARAG, and Sphere passages (`27/30` recall), and our fine-tuned 7B writes six responder reports offline, from C4's building table, counts and heatmap. Every number is checked while it writes: **0** wrong, unsourced or misused numbers in the 12 reports for two test pairs. |
+| ![Step 5: Danger heatmap and safe areas](Essential_task_delegation/Wireframes/live/06_how_step5.jpg) | ![Step 7: Six offline reports](Essential_task_delegation/Wireframes/live/08_how_step7.jpg) |
+| **Hot Spots & Safe Staging:** Purple shows dense damage. Circles `1`–`3` mark priority search hot spots; squares `S1`–`S3` mark open ground farthest from damage. | **Offline Reports:** Hybrid search retrieves relevant EMS-98, INSARAG, and Sphere passages (`27/30` recall), and our fine-tuned 7B writes six responder reports offline, from C4's building table, counts and heatmap. Every number is checked while it writes: **0** wrong, unsourced or misused numbers among 1,027 in 60 reports for ten unseen test pairs. The photo is faded on this step because the reports were written for other test pairs, and the page says so. |
 
 ---
 
 ## 3. Inside the Interactive Showcase Website (live at [aftermap.vercel.app](https://aftermap.vercel.app))
 
-We built a 7-page offline-capable web application where every number is automatically verified against its source file in this repository on every build, and **no network request ever leaves the local machine**. The live site is built from [`Essential_task_delegation/T3_Website_v2/`](Essential_task_delegation/T3_Website_v2/README.md); the first prototype, [`T3_Website/`](Essential_task_delegation/T3_Website/README.md), is kept as it was, and the screenshots below come from it.
+We built a 7-page offline-capable web application where every number is automatically verified against its source file in this repository on every build, and **no network request ever leaves the local machine**. The live site is built from [`Essential_task_delegation/T3_Website_v2/`](Essential_task_delegation/T3_Website_v2/README.md), and the screenshots below were taken from it on 20 Dec. The first prototype, [`T3_Website/`](Essential_task_delegation/T3_Website/README.md), is kept as it was.
 
-Added to the live site since the screenshots (to 17 Dec):
-- **Home:** a 3D city drawn from the building table, behind six scroll stages that walk through the system, with four colour themes.
+Added to the live site since the first prototype (to 17 Dec):
+- **Home:** a 3D point-cloud city of a real gallery map, which the camera flies through as six stages explaining the system scroll by. It comes with four colour themes.
 - **Bangla:** a language switch (বাংলা) on all seven pages.
 - **Explore:** an offline street map and "Open in Google Maps" links for the 4 gallery pairs with map coordinates, still with no outside requests.
 - **Offline:** after the first visit, the site works with the internet switched off.
@@ -203,29 +203,29 @@ Added to the live site since the screenshots (to 17 Dec):
 
 | Inspecting Individual Buildings | Answering Fixed Spatial Questions |
 |---|---|
-| ![Clicking a building on Explore](Essential_task_delegation/Wireframes/11_explore_click-a-building.jpg) | ![Fixed question and its query](Essential_task_delegation/Wireframes/13_explore_fixed-question-and-its-query.jpg) |
-| Click any building on the map (or zoom up to $6\times$) to see its exact row from the building table: damage class, area, coordinates, and distance to the nearest collapsed structure. | Select a pre-verified responder question (here, *"How many intact buildings are within 100 px of a destroyed one?"*) to highlight the exact 14 buildings and view the underlying query. |
+| ![Clicking a building on Explore](Essential_task_delegation/Wireframes/live/11_explore_click-a-building.jpg) | ![Fixed question and its query](Essential_task_delegation/Wireframes/live/13_explore_fixed-question.jpg) |
+| Click any building on the map (which also zooms and pans) to see its exact row from the building table: damage class, area, centre, bounding box, and distance to the nearest destroyed building. | Select a pre-verified responder question (here, *"How many intact buildings are within 100 px of a destroyed building?"*) to highlight the exact 14 buildings and view the underlying query. |
 
 | 3D Damage View | Ground-Truth Comparison Layer |
 |---|---|
-| ![3D damage city view](Essential_task_delegation/Wireframes/18_explore_3d-damage-city.jpg) | ![Ground truth overlay](Essential_task_delegation/Wireframes/21_explore_layer_ground-truth.jpg) |
-| Extrudes the 2D building footprints by damage state (intact tallest, damaged medium, destroyed flat) for quick visual triage, explicitly labelled as a 3D view of 2D results, not a height measurement. | Toggle the dataset's true labels underneath our model's outlines to inspect exactly where the model succeeds and where it misses. |
+| ![3D damage city view](Essential_task_delegation/Wireframes/live/18_explore_3d-damage-city.jpg) | ![Ground truth overlay](Essential_task_delegation/Wireframes/live/21_explore_layer_ground-truth.jpg) |
+| Extrudes the 2D building footprints by damage state (intact tallest, damaged lower, destroyed almost flat) for quick visual triage, labelled on the page as a 3D view of 2D results, not a reconstruction: a block's height only repeats its class. | Toggle the dataset's true labels underneath our model's outlines to inspect exactly where the model succeeds and where it misses. |
 
 ### Real Performance Across Six Disaster Types (Typical Cases, Not Cherry-Picked)
 
-The gallery includes six validation pairs, one per disaster type, selected by a rule fixed *before* inspecting the maps: the pair with the **median Destroyed IoU** for each event among clean validation pairs with at least 5,000 destroyed pixels. This shows both where the models work well and where they struggle ([source](Essential_task_delegation/Champion_Task/T3-gallery-export-results/README.md)):
+The gallery includes six validation pairs, one per disaster type, selected by a rule fixed *before* inspecting the maps: the pair with the **median Destroyed IoU** for each event among clean validation pairs with at least 5,000 destroyed pixels. This shows both where the models work well and where they struggle ([source](Essential_task_delegation/Champion_Task/T3-gallery-export-results/README.md)). Each picture is the before-and-after model's map as Explore first shows it, with the before-photo left of the slider and the after-photo right of it:
 
 | | | |
 |---|---|---|
-| <img src="Essential_task_delegation/Wireframes/23_explore_event_hurricane-harvey.jpg" alt="Hurricane Harvey" width="260"><br>**Hurricane Harvey** (Flood/Wind)<br>Destroyed IoU: `0.000` (U-Net) / `0.000` (Find-then-grade) | <img src="Essential_task_delegation/Wireframes/24_explore_event_midwest-flooding.jpg" alt="Midwest flooding" width="260"><br>**Midwest Flooding** (Flood)<br>Destroyed IoU: `0.000` (U-Net) / `0.000` (Find-then-grade) | <img src="Essential_task_delegation/Wireframes/25_explore_event_moore-tornado.jpg" alt="Moore tornado" width="260"><br>**Moore Tornado** (Tornado)<br>Destroyed IoU: `0.659` (U-Net) / `0.531` (Find-then-grade) |
-| <img src="Essential_task_delegation/Wireframes/26_explore_event_palu-tsunami.jpg" alt="Palu tsunami" width="260"><br>**Palu Tsunami** (Tsunami)<br>Destroyed IoU: `0.277` (U-Net) / `0.314` (Find-then-grade) | <img src="Essential_task_delegation/Wireframes/27_explore_event_santa-rosa-wildfire.jpg" alt="Santa Rosa wildfire" width="260"><br>**Santa Rosa Wildfire** (Wildfire)<br>Destroyed IoU: `0.752` (U-Net) / `0.762` (Find-then-grade) | <img src="Essential_task_delegation/Wireframes/28_explore_event_turkey-earthquake.jpg" alt="Turkey earthquake" width="260"><br>**Turkey Earthquake** (Off-nadir angle)<br>Destroyed IoU: `0.000` (U-Net) / **`0.460`** (Find-then-grade) |
+| <img src="Essential_task_delegation/Wireframes/live/23_event_hurricane-harvey.jpg" alt="Hurricane Harvey" width="260"><br>**Hurricane Harvey** (Flood/Wind)<br>Destroyed IoU: `0.000` (U-Net) / `0.000` (Find-then-grade) | <img src="Essential_task_delegation/Wireframes/live/24_event_midwest-flooding.jpg" alt="Midwest flooding" width="260"><br>**Midwest Flooding** (Flood)<br>Destroyed IoU: `0.000` (U-Net) / `0.000` (Find-then-grade) | <img src="Essential_task_delegation/Wireframes/live/25_event_moore-tornado.jpg" alt="Moore tornado" width="260"><br>**Moore Tornado** (Tornado)<br>Destroyed IoU: `0.659` (U-Net) / `0.531` (Find-then-grade) |
+| <img src="Essential_task_delegation/Wireframes/live/26_event_palu-tsunami.jpg" alt="Palu tsunami" width="260"><br>**Palu Tsunami** (Tsunami)<br>Destroyed IoU: `0.277` (U-Net) / `0.314` (Find-then-grade) | <img src="Essential_task_delegation/Wireframes/live/27_event_santa-rosa-wildfire.jpg" alt="Santa Rosa wildfire" width="260"><br>**Santa Rosa Wildfire** (Wildfire)<br>Destroyed IoU: `0.752` (U-Net) / `0.762` (Find-then-grade) | <img src="Essential_task_delegation/Wireframes/live/28_event_turkey-earthquake.jpg" alt="Turkey earthquake" width="260"><br>**Turkey Earthquake** (Off-nadir angle)<br>Destroyed IoU: `0.000` (U-Net) / **`0.460`** (Find-then-grade) |
 
 ### In-Browser Field Model (`Try it`) & Transparent Report Auditing (`Reports`)
 
 | In-Browser 33 MB Field Model (`Try it`) | Word-for-Word Offline Reports (`Reports`) |
 |---|---|
-| ![Try it in-browser model](Essential_task_delegation/Wireframes/31_try-it_result.jpg) | ![Offline reports with error annotations](Essential_task_delegation/Wireframes/33_reports.jpg) |
-| Runs our 8-bit U-Net (`33.1 MB`) via WebAssembly directly on the visitor's device in **3.1–5.2 seconds** with zero server uploads, matching native execution on **100% of pixels** (`0 / 1,048,576` differ). | Displays the six offline reports word-for-word alongside the exact guideline passages retrieved, while transparently underlining known model errors with explanatory footnotes. |
+| ![Try it in-browser model](Essential_task_delegation/Wireframes/live/31_try-it_result.jpg) | ![Offline reports with error annotations](Essential_task_delegation/Wireframes/live/33_reports.jpg) |
+| Runs our 8-bit U-Net (`33 MB`) via WebAssembly directly on the visitor's device, with zero server uploads, matching native execution on **100% of pixels** (`0 / 1,048,576` differ). It takes **2.1 to 5.5 s** per photo after the first run in Chrome and Edge on a 20-thread PC ([browser test](Essential_task_delegation/Champion_Task/T3-browser-test/README.md)). The screenshot, from a headless browser on that PC, took 10.4 s. | Shows the twelve reports our system wrote offline for two unseen test pairs, word for word, beside the pair's map. Every number in them was checked (0 wrong), and wording that doesn't match the photo, the map or the facts is underlined, with a note explaining it. |
 
 ---
 
@@ -1082,7 +1082,7 @@ All Senior Design I deliverables (proposal, updates 1 to 5, [final report (PDF)]
 | [`Essential_task_delegation/T3_Website_v2/`](Essential_task_delegation/T3_Website_v2/README.md) | Source code for the live 7-page offline website at [aftermap.vercel.app](https://aftermap.vercel.app) (React 19, TypeScript, Tailwind 4, three.js, ONNX Runtime Web) |
 | [`Essential_task_delegation/T3_Website/`](Essential_task_delegation/T3_Website/README.md) | The first prototype of the website, kept as it was |
 | [`Essential_task_delegation/Future_Work/`](Essential_task_delegation/Future_Work/) | One folder per future-work item (A1 to A12, B1 to B7, C5, C6, D1 to D10, S1), each with a README: what, why, the rule fixed before its run, the expectation, the result and its files |
-| [`Essential_task_delegation/Wireframes/`](Essential_task_delegation/Wireframes/README.md) | 43 desktop and mobile screenshots of the built showcase website with step-by-step explanations |
+| [`Essential_task_delegation/Wireframes/`](Essential_task_delegation/Wireframes/README.md) | 43 desktop and mobile screenshots of the first prototype with step-by-step explanations, and in [`live/`](Essential_task_delegation/Wireframes/live/) 19 screenshots of the live site (20 Dec) |
 | [`Essential_task_delegation/Champion_Task/`](Essential_task_delegation/Champion_Task/) | All experiment notebooks (`E0`–`E7`, `R1`–`R16c`, `H1`–`H2b`, `T1`, `L0`–`L2`) and their result folders |
 | [`Essential_task_delegation/Offline_RAG_KR2/`](Essential_task_delegation/Offline_RAG_KR2/README.md) | Offline humanitarian guideline search (405 chunks), report bridge (`disasteller_inputs.py`), and offline DisasTeller runs |
 | [`others/`](others/) | Weekly update PDFs, review reports, presentations, and reviewed literature |

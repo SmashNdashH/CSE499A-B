@@ -2,8 +2,15 @@
 
 **Prototype 2 (from 3 Dec 2026)** is built on a copy of prototype 1 (`../T3_Website/`, left as it is), by the [system plan](../System_Architecture_Plan.md), section 4. Run it with `npm install`, then `npm run dev -- --port 3005` (prototype 1 uses port 3000). What's new so far:
 
-- **Home:** an opening 3D night scene of the Santa Rosa gallery pair ([src/components/HeroScene3D.tsx](src/components/HeroScene3D.tsx), three.js 0.181.2, bundled, so it works offline). The after-photo is the ground, every mapped building is a block in its damage colour (its height shows the class only, as in Explore's 3D view, and the panel says so), a searchlight moves between the heatmap's hot spots and beacons stand on the safe areas. It stays still for visitors who ask for reduced motion, pauses off screen, and falls back to the before/after slider without WebGL.
-- **Under it:** four numbers from the facts file, each linked to its source; "Who it is for" tabs that mark each feature "Works today" or "In progress"; and "Where it runs", with screenshots of this site (`public/showcase/`, from `../Wireframes/`).
+- **Home (prototype 3, live since 9 Dec, from the 9 Dec mockup):** the headline over a point-cloud 3D city of a real gallery map ([src/site/scene.ts](src/site/scene.ts), three.js, bundled, so it works offline).
+  - **The scene:** each building stands at its "before" height and drops to its damage class's "after" height as a sweep shows the disaster passing. The camera flies through the city as the page scrolls.
+  - **Interaction:** the pointer can rebuild the city as it stood (Lift), trace rings (Trace) or light it (Lamp), and a click sends a scan pulse. On the other pages the same scene becomes a contour terrain.
+  - **Loading and themes:** the site's layout loads the scene after the first paint. Its four colour themes are Obsidian, Gavy, Blueprint and Paper.
+  - **Removed:** the 3 Dec night scene (`HeroScene3D.tsx`, with a searchlight over the hot spots and beacons on the safe areas) was removed on 9 Dec.
+- **The hero and six stages ([src/pages/Home.tsx](src/pages/Home.tsx)):**
+  - **The hero:** a "New" pill with the damage map's destroyed-building score, and "Who it is for" tabs (rescue coordinator, search team, planner). Each tab has its own sentence and a link to the page that audience needs.
+  - **Six stages:** two photos in, the hybrid map, one row per building, questions on a laptop, reports with the internet off, and runs in a browser. Their numbers come from the facts file, each linked to its source.
+  - **Last, "Where it runs":** three screenshots (`public/showcase/`). They are copies of the first prototype's screenshots in `../Wireframes/` (11, 37 and 31).
 - **Next:** the local helper's switches on "Try it" (full map, questions, the six reports), large photos cut into tiles, our own 12 reports on the Reports page, and a written summary from code.
 - **Checked (3 Dec):** `npm run typecheck`, `lint`, `facts` (48), `palette` and `selfcheck` pass; screenshots at 1440 px and 390 px with no console errors.
 

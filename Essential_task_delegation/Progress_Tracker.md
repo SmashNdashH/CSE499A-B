@@ -1,6 +1,14 @@
 # CSE499B progress tracker
 
 **Last updated:** 20 Dec 2026.
+- **20 Dec, about 07:05: the README's website pictures now come from the live site.**
+  - **New screenshots:** 19 of aftermap.vercel.app (headless Chrome, 1440 × 900), in `Wireframes/live/`. They replace the first prototype's shots in README sections 1 to 3 (Home, six How it works steps, four Explore views, the six event maps, Try it, Reports).
+  - **Captions checked against the live pages:**
+    - Home is now the 3D point-cloud city.
+    - Step 7's photo is faded by design, and it now reads 0 wrong among 1,027 numbers in 60 reports.
+    - Try it quotes the site's own 2.1 to 5.5 s, and notes that the screenshot's headless run took 10.4 s.
+  - **Website README:** `T3_Website_v2/README.md` lines 5 and 6 rewritten. The 3 Dec night scene was removed on 9 Dec; the line now describes the point-cloud city, the hero and the six stages.
+  - **Not changed yet:** the live site's own "Where it runs" pictures (`public/showcase/`) are still the first prototype's screenshots.
 - **20 Dec, about 06:00: README brought up to date.**
   - Added: the live site link and the final report and presentation, in the top bar and the updates table.
   - Section 3: now names `T3_Website_v2/` as the live site's source, with what it gained after the screenshots.
