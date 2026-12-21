@@ -86,27 +86,32 @@ Both are in the paper as approved text, not drafts: the first ends the Damage ma
 
 | Line | Section | What the paragraph says |
 |---|---|---|
+Line numbers as of 21 Dec; adding text moves them, so searching for `% DRAFT` is the sure way. 17 drafts:
+
+| Line | Section | What the paragraph says |
+|---|---|---|
 | 55 | Introduction | A wording check in code flags unsupported sentences; 19 of 20 sampled flags confirmed by a person |
-| 148 | Reports | The wording check: 14 fixed rules; the Turkey earthquake's after-photo described as a flood |
-| 150 | Reports | Flagged sections are now rewritten: 55 flagged sentences down to 0, no number wrong, 96.6% of words kept |
-| 157 | What Didn't Work | Opening sentence for the table of later tests |
-| 167 | What Didn't Work | A second count-range training design stopped after 11 updates (33.1%, below the blind rule's 40.9%) |
-| 169 | What Didn't Work | Retraining the 3B on 7,103 exact-count questions |
-| 172 | What Didn't Work | Free-form questions answered by the model writing database queries (59.8% answered) |
-| 176 | What Didn't Work | The table of later tests itself (Table 6) |
-| 185 | Limits and Scope | Drone photos: the epoch fixed at 40, three new seeds |
-| 188 | Limits and Scope | The dataset's own share of the error (merged damage classes) |
-| 199 | Conclusion | Four ways to bring the models closer, each against a rule fixed before its run |
-| 201 | Conclusion | Fine-tuning the 3B's image encoder: a gain smaller than the variation between seeds |
-| 203 | Conclusion | The 3B taught to explain its answers. **Waits for Task A** |
-| 206 | Conclusion | The next-steps wording on checking report wording |
-| 207 | Conclusion | **A question for you:** wording rewriting is now done, so should this next step become "checking rewritten wording for errors no rule names, by a person or a model that reads meaning"? |
-| 209 | Conclusion | Bangla reports: one sentence (B5 closed at this) |
+| 150 | Reports | The wording check: 14 fixed rules; the Turkey earthquake's after-photo described as a flood |
+| 152 | Reports | Flagged sections are now rewritten: 55 flagged sentences down to 0, no number wrong, 96.6% of words kept |
+| 159 | What Didn't Work | Opening sentence for the table of later tests |
+| 169 | What Didn't Work | A second count-range training design stopped after 11 updates (33.1%, below the blind rule's 40.9%) |
+| 171 | What Didn't Work | Retraining the 3B on 7,103 exact-count questions |
+| 174 | What Didn't Work | Free-form questions answered by the model writing database queries (59.8% answered) |
+| 178 | What Didn't Work | The table of later tests itself (Table 6), now with two rows for the model that answers and draws |
+| 187 | Limits and Scope | Drone photos: the epoch fixed at 40, three new seeds |
+| 190 | Limits and Scope | The dataset's own share of the error (merged damage classes) |
+| 204 | Conclusion | Five ways (was four) to bring the models closer, each against a rule fixed before its run |
+| 206 | Conclusion | Fine-tuning the 3B's image encoder: a gain smaller than the variation between seeds |
+| 208 | Conclusion | **New 21 Dec:** one 3B that answers and draws (LISA-style). Its answers hold (44.10% against 43.74%), but its masks are poor for damaged and destroyed buildings, and counting from them is 18.7% against the blind rule's 40.9% |
+| 210 | Conclusion | The 3B taught to explain its answers. **Waits for Task A** |
+| 213 | Conclusion | The next-steps wording on checking report wording |
+| 214 | Conclusion | **A question for you:** wording rewriting is now done, so should this next step become "checking rewritten wording for errors no rule names, by a person or a model that reads meaning"? |
+| 216 | Conclusion | Bangla reports: one sentence (B5 closed at this) |
 
 **Steps:**
 1. Read each paragraph in the PDF. The table gives the order.
 2. For each one: approve it, or note the change you want.
-3. Reply **"approve all"**, or list the line numbers with your changes, plus a yes or no for line 207.
+3. Reply **"approve all"**, or list the line numbers with your changes, plus a yes or no for line 214.
 4. I'll then remove the markers you approved, apply your edits, rebuild the PDF and check that every number still matches its source file.
 
 ## Messages to send

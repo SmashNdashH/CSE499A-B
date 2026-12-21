@@ -1,0 +1,20 @@
+{
+ "smoke_test": false,
+ "rule1": {
+  "six_task_mean_%": {
+   "d3-talk-draw": 44.1,
+   "c": 43.74
+  },
+  "stored_3b_c_%": 43.74,
+  "bar_%": 42.74,
+  "passes": true,
+  "pooled_correct": {
+   "d3-talk-draw": 4459,
+   "c": 4364
+  },
+  "questions": 10675,
+  "only_d3_right": 357,
+  "only_c_right": 262,
+  "mcnemar_p": 0.0001537161441522955
+ }
+}

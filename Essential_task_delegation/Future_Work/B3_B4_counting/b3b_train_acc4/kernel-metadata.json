@@ -1,0 +1,21 @@
+{
+  "id": "tamannamou123/b3b-train-3b-balanced-counts",
+  "title": "b3b-train-3b-balanced-counts",
+  "code_file": "b3b-train-3b-balanced-counts.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "keywords": [],
+  "dataset_sources": [
+    "abrarmohammedtanzim/disasterm3-mirror",
+    "tamannamou123/l2-hf-write-token",
+    "tamannamou123/l2-step1-teacher-files"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,13 @@
+set,id,prompt,class,pred_px,number,number_parts_50px,H,W,inter,union,gt_px,iou,question,values,truth_letter,truth_value
+res,res_1811,Identify and delineate buildings that are intact.,train_building_intact_mask,39821,46,44,756,756,35316.0,69150.0,64645.0,0.5107158351409978,,,,
+res,res_1921,Classify and segment the undamaged buildings.,train_building_intact_mask,3959,5,5,756,756,3606.0,4794.0,4441.0,0.7521902377972466,,,,
+res,res_1949,Classify and separate the structurally sound buildings.,train_building_intact_mask,8411,25,21,756,756,8114.0,16022.0,15725.0,0.5064286605916865,,,,
+res,res_1963,Segment the buildings that are unaffected by the disaster.,train_building_intact_mask,5389,9,9,756,756,4667.0,8115.0,7393.0,0.5751078250154036,,,,
+res,res_1988,Identify and delineate buildings that are intact.,train_building_intact_mask,1212,4,3,756,756,1148.0,2520.0,2456.0,0.45555555555555555,,,,
+res,res_2021,Classify and segment the undamaged buildings.,train_building_intact_mask,20847,44,39,756,756,20100.0,34181.0,33434.0,0.5880459904625377,,,,
+res,res_1907,Classify and segment the undamaged buildings.,train_building_intact_mask,3609,13,12,756,756,3428.0,6985.0,6804.0,0.4907659269863994,,,,
+res,res_1925,Classify and separate the structurally sound buildings.,train_building_intact_mask,3769,7,7,756,756,2809.0,6480.0,5520.0,0.4334876543209877,,,,
+res,res_1950,Identify and delineate buildings that are intact.,train_building_intact_mask,1203,4,3,756,756,1036.0,2979.0,2812.0,0.3477677072843236,,,,
+res,res_1965,Identify and delineate buildings that are intact.,train_building_intact_mask,2354,11,10,756,756,2297.0,6900.0,6843.0,0.3328985507246377,,,,
+res,res_1998,Identify and delineate buildings that are intact.,train_building_intact_mask,8481,16,14,756,756,7847.0,16965.0,16331.0,0.46254052460949013,,,,
+res,res_2051,Classify and segment the undamaged buildings.,train_building_intact_mask,25519,31,31,756,756,21687.0,31416.0,27584.0,0.6903170359052712,,,,

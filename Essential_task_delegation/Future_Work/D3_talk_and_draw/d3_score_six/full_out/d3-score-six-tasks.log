@@ -1,0 +1,57 @@
+[{"stream_name":"stderr","time":6.890148064,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.890193157,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.840473024,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.8405241530000005,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.84053008,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.840535045,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.42934281,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.429373355,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.429379023,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.429382895,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":21.159587162,"data":"✓ {'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'peft': '0.22.0'}, python 3.13.16; torchao: not installed\n"}
+,{"stream_name":"stdout","time":21.162946454,"data":"  GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stderr","time":50.276093538,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":50.276131286,"data":"\n"}
+,{"stream_name":"stderr","time":50.276135331,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":52.228514503,"data":"✓ D3 score, six tasks: the winner is (d3-talk-draw): D3's rule 1 (17 Dec): the 3B that answers and draws, beside today's 3B (c)\n"}
+,{"stream_name":"stdout","time":52.253927647,"data":"✓ The fix: visual.blocks.31.mlp.down_proj in fp32, the vision part under fp16 autocast; answering ['d3-talk-draw', 'c'], one per GPU\n"}
+,{"stream_name":"stdout","time":54.339264682,"data":"✓ 10,675 optical questions {'BDC': 3583, 'DSR': 2007, 'BBR': 2006, 'DRE': 1868, 'ORR': 858, 'DTR': 353}; 0 with an image missing (counted wrong)\n"}
+,{"stream_name":"stdout","time":55.568999382,"data":"{'d3-talk-draw': '0 already answered', 'c': '0 already answered'}\n"}
+,{"stream_name":"stdout","time":16073.005684394,"data":"All answered after 4.43 h; seconds per 3B: {'c': 15273.8, 'd3-talk-draw': 15953.0}\n"}
+,{"stream_name":"stdout","time":16073.20801027,"data":"task  questions  3B_d3-talk-draw_%  3B_c_%  new_7B_full_%  base_7B_paper_%\n"}
+,{"stream_name":"stdout","time":16073.208047615,"data":" DTR        353              60.91   62.04          76.77             66.6\n"}
+,{"stream_name":"stdout","time":16073.208052149,"data":" BBR       2006              14.16   16.65          19.99              4.7\n"}
+,{"stream_name":"stdout","time":16073.208055605,"data":" BDC       3583              51.74   49.79          30.31             34.2\n"}
+,{"stream_name":"stdout","time":16073.20805893,"data":" DRE       1868              48.82   46.63          33.03             29.3\n"}
+,{"stream_name":"stdout","time":16073.208072681,"data":" DSR       2007              37.47   35.38          40.46             28.3\n"}
+,{"stream_name":"stdout","time":16073.208075623,"data":" ORR        858              51.52   51.98          34.62             23.9\n"}
+,{"stream_name":"stdout","time":16073.208078253,"data":"\n"}
+,{"stream_name":"stdout","time":16073.208081486,"data":"Building counting: {'d3-talk-draw': {'accuracy_%': 51.74, 'median_count_error_%': 0.0, 'answered_with_one_option_%': 99.9, 'no_image_rule_%': 66.98}, 'c': {'accuracy_%': 49.79, 'median_count_error_%': 5.4, 'answered_with_one_option_%': 99.9, 'no_image_rule_%': 66.98}}\n"}
+,{"stream_name":"stdout","time":16073.208085597,"data":"Overflowed answers (only exclamation marks): {'d3-talk-draw': 0, 'c': 0}\n"}
+,{"stream_name":"stdout","time":16073.349469477,"data":"✓ Wrote /kaggle/working/D3-score-six: results.csv, per_question.csv, answers.jsonl, README.md, config.json\n"}
+,{"stream_name":"stdout","time":16073.376877528,"data":"{\n"}
+,{"stream_name":"stdout","time":16073.376899747,"data":" \"six_task_mean_%\": {\n"}
+,{"stream_name":"stdout","time":16073.376904349,"data":"  \"d3-talk-draw\": 44.1,\n"}
+,{"stream_name":"stdout","time":16073.376908476,"data":"  \"c\": 43.74\n"}
+,{"stream_name":"stdout","time":16073.376912591,"data":" },\n"}
+,{"stream_name":"stdout","time":16073.376916566,"data":" \"stored_3b_c_%\": 43.74,\n"}
+,{"stream_name":"stdout","time":16073.376920394,"data":" \"bar_%\": 42.74,\n"}
+,{"stream_name":"stdout","time":16073.376924244,"data":" \"passes\": true,\n"}
+,{"stream_name":"stdout","time":16073.376927559,"data":" \"pooled_correct\": {\n"}
+,{"stream_name":"stdout","time":16073.376930862,"data":"  \"d3-talk-draw\": 4459,\n"}
+,{"stream_name":"stdout","time":16073.376934092,"data":"  \"c\": 4364\n"}
+,{"stream_name":"stdout","time":16073.376937371,"data":" },\n"}
+,{"stream_name":"stdout","time":16073.37694055,"data":" \"questions\": 10675,\n"}
+,{"stream_name":"stdout","time":16073.376943807,"data":" \"only_d3_right\": 357,\n"}
+,{"stream_name":"stdout","time":16073.376947611,"data":" \"only_c_right\": 262,\n"}
+,{"stream_name":"stdout","time":16073.376951554,"data":" \"mcnemar_p\": 0.0001537161441522955\n"}
+,{"stream_name":"stdout","time":16073.376955227,"data":"}\n"}
+,{"stream_name":"stderr","time":16079.949957353,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":16079.949996345,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":16080.125561609,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":16080.125602088,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":16081.002824605,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":16081.116207117,"data":"[NbConvertApp] Writing 303103 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":16083.645758289,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":16084.32322545,"data":"[NbConvertApp] Writing 636495 bytes to __results__.html\n"}
+]

@@ -113,3 +113,127 @@ The CVPR version's main contribution (if it passes), or its future work.
 
 ## Status
 Planned 11 Dec 2026. Built 17 Dec (Abrar's "D3 first"). Smokes 1 and 2 ran with both steps skipped by fp16's loss scaler; smoke 3 (12 steps) showed the scale settles after 3 skipped steps, with finite gradients and the mask loss falling. The full run (about 20 GPU h, two sessions) goes on acc1 after the 19 Dec 06:00 reset, then the scoring notebook (to build: gIoU and cIoU, counting from the drawn mask against the blind rule, the six tasks).
+
+**Training finished, 20 Dec 06:51** (acc2; session 2 resumed from checkpoint 44 at 22:41 on 19 Dec; [log](d3_train_abrar2222864642/session2_out/d3-train-talk-draw.log), [summary](d3_train_abrar2222864642/session2_out/D3-talk-draw/train_summary.json)):
+- **Complete:** all 79 of 79 steps on 20,160 examples (10,160 of them drawing requests). Session 2 took 8.1 h, about 17.4 GPU h over both sessions (projected 18.9). Peak GPU memory was 6.3 GB.
+- **Saved:** the final adapter and head are on Hugging Face (`d3-talk-draw/final`), with checkpoints 70 and 79. The local copies were deleted after the log confirmed the uploads (about 2.1 GB).
+- **Losses, averaged over stretches of steps:**
+
+| Steps | Total | Answer | Mask BCE | Dice loss |
+|---|---|---|---|---|
+| 1 to 10 | 3.37 | 2.61 | 0.50 | 0.94 |
+| 35 to 44 | 0.65 | 0.25 | 0.14 | 0.84 |
+| 61 to 70 | 0.63 | 0.28 | 0.13 | 0.85 |
+| 71 to 79 | 0.63 | 0.29 | 0.13 | 0.84 |
+
+- **What it means before scoring:**
+  - The answer loss and the mask BCE fell early and then levelled off.
+  - The Dice loss stayed near 0.85 all through session 2, so the drawn masks overlap the true ones only about 15% on training batches. Rules 2 and 3 (counting from the mask, and gIoU and cIoU) look hard. Rule 1 (the six tasks) is not affected by this.
+- **Scoring smokes, 06:58 to 07:03 (acc2, side by side):** both ran end to end with no errors ([`d3_score_six/smoke_out/`](d3_score_six/smoke_out/), [`d3_score_masks/smoke_out/`](d3_score_masks/smoke_out/)). Their numbers are far too few to judge anything.
+  - **Six tasks:** 42 questions (7 per task). D3's answers are clean option letters, formatted like today's 3B's, with no drawing tokens or stray text.
+  - **Masks:** 12 counting questions and 12 drawing requests, all from the intact class. gIoU 0.51 and cIoU 0.54 there, better than the training Dice suggested.
+- **Full scoring runs started at 07:03 and 07:04 (acc2, side by side, no queue; 21.7 GPU h left this week):**
+  - the six tasks (10,675 questions per model, about 4 to 6 h);
+  - the masks (the 2,002 fair counting questions plus the held-out scenes' drawing requests, about 2 h).
+- **The mask run's first full try failed at 07:32**, after 27 minutes ([`d3_score_masks/full_out_try1_crashed/`](d3_score_masks/full_out_try1_crashed/)).
+  - **Cause:** one photo in the benchmark copy can't be opened (`tuscaloosa_tornado_00000278_pre_disaster.png` in `redwannewaz/disasterm3-bench-mirror-v2`).
+  - **Why everything was lost:** the scoring wrote its answers only at the end, so none were saved. The cost was about 0.5 GPU h.
+  - **Not a problem for the six-task run:** B6's and B3's scoring already met this photo. They give its questions a blank answer, counted wrong (2 of them are among the 2,002 fair counting questions). The six-task scorer does the same, so its full run is unaffected.
+  - **Fix** ([`build_d3_score_masks_notebook.py`](build_d3_score_masks_notebook.py)):
+    - An unreadable photo now gets the same treatment: a blank answer, counted wrong and reported as `missing_counted_wrong`. An unreadable true mask counts as a missing drawing request.
+    - Every scored item is now written and flushed at once, so a crash keeps the work done.
+    - The merge step was checked on made-up rows, including an unreadable photo and an unreadable mask.
+  - **The second full try started at 07:37** (acc2, 20.7 GPU h left this week).
+- **Mask scoring, second try: finished 08:30** ([`d3_score_masks/full_out/D3-score-masks/`](d3_score_masks/full_out/D3-score-masks/): `d3_score_summary.json`, `per_question.csv`, `segmentation.csv`; 0.9 GPU h). The checkpoint copy in the output was deleted (it is on Hugging Face).
+
+  **Rule 2 fails, far below the expectation.** Counting from the drawn mask (8-connected parts, snapped to the nearest option) on the 2,002 fair questions:
+
+  | | D3's mask | Blind rule | Expected before the run |
+  |---|---|---|---|
+  | Snapped right | **18.73%** | 40.91% | 38 to 44% |
+  | Exact count | 6.39% | | |
+  | Mean error | **26.42 buildings** | | 3.5 to 4.5 |
+  | Only this one right | 263 | 707 | |
+
+  - The exact McNemar p is 1.4e-47, in the blind rule's favour.
+  - 2 questions have the unreadable photo and count as wrong (`missing_counted_wrong`).
+  - Snapped right by class: intact 33.2%, damaged 11.5%, destroyed 12.4%. Counting only parts of 50 px or more: 19.1%.
+
+  **Why the counts are off** (from `per_question.csv`):
+
+  | Class | Questions | Median parts drawn | Median true count | Over-counted | Mean signed error | Empty masks |
+  |---|---|---|---|---|---|---|
+  | Intact | 640 | 6 | 6 | 38% | +4.6 | 8% |
+  | Damaged | 789 | 25 | 4 | 81% | +36.5 | 6% |
+  | Destroyed | 571 | 21 | 3 | 75% | +29.8 | 9% |
+
+  - **Intact buildings:** D3 draws roughly the right number of parts.
+  - **Damaged and destroyed buildings:** its masks are scattered speckle, many small parts where there are a few buildings. Requiring 50 px per part leaves a median of 12, still far too many.
+
+  **Rule 3 (reported, no bar), on the 507 held-out drawing requests (0 missing):**
+
+  | Class | Requests | gIoU | cIoU |
+  |---|---|---|---|
+  | All | 507 | **0.295** | **0.486** |
+  | Intact | 255 | 0.459 | 0.622 |
+  | Damaged | 136 | 0.180 | 0.205 |
+  | Destroyed | 116 | 0.071 | 0.052 |
+
+  - gIoU 0.295 is below the expected 0.35 to 0.45.
+  - The cIoU is higher because large intact areas dominate the pooled pixels.
+  - Destroyed buildings, the class that matters most, are where the masks are worst. That matches the training Dice loss, which stayed near 0.85.
+
+  **What it means so far:** D3 learned to draw intact buildings reasonably, but not damaged or destroyed ones. Counting from its masks is worse than guessing from the options alone, so the drawn masks can't replace the table's counts. The verdict waits for rule 1, the six-task score, which is still running.
+- **The reported item, built and started 20 Dec 08:48 (acc5): D3's own counting with no options.**
+  - **Notebook:** [`build_d3_own_count_notebook.py`](build_d3_own_count_notebook.py) → [`d3_own_count/`](d3_own_count/). It is the seed-7 evaluation (`B3_B4_counting/cs7_eval/`, unchanged) with only the model changed to `d3-talk-draw/final`; D3's drawing token is already in Qwen's vocabulary, so the adapter merges as usual.
+  - **Compared against:** seed 42 (21.90% exact, 35.60% snapped, mean error 4.12) and seed 7, on the same 2,002 fair questions.
+  - **Status:** the 16-question test first, then the full run (about 1 h).
+  - **Result (20 Dec, 08:52 to about 09:50, acc5, 56.7 min on one T4): no change, as expected** ("no change beyond the seed noise").
+    - **Files:** [`d3_own_count/full_out/D3-eval-no-options/summary.json`](d3_own_count/full_out/D3-eval-no-options/summary.json), and the paired comparison [`comparison_d3_vs_seeds.txt`](d3_own_count/full_out/comparison_d3_vs_seeds.txt) by [`compare_d3_own_count.py`](compare_d3_own_count.py), the same tests as seed 7's comparison.
+
+    | On the 2,002 fair questions, no options | D3 | Seed 42 (today's 3B) | Seed 7 |
+    |---|---|---|---|
+    | Exact | 21.98% | 21.88% (p = 0.92) | 22.63% (p = 0.23) |
+    | Snapped to the nearest option | 34.97% | 35.56% (p = 0.25) | 35.46% (p = 0.33) |
+    | Mean error | 4.20 | 4.13 (Wilcoxon p = 0.001) | 4.07 (p = 0.017) |
+
+    - **Exact and snapped:** no difference against either seed (exact McNemar).
+    - **Mean error:** a hair worse, by 0.07 to 0.13 buildings. The paired test detects it because most answers are tied (1,670 of 2,000 against seed 42).
+    - **Bias unchanged:** D3 still answers "1" to 1,332 of the 2,002 questions (seed 42: 1,323) and under-counts on average (mean signed error −2.67).
+    - **By true count:** 1 to 5 buildings, snapped 53.1% against 52.2%; 6 to 10, 6.7% against 11.3%; 11 to 20, 6.2% against 7.5%.
+    - **What it means:** training the 3B to draw masks didn't change how it counts in words. The research question gets a clear "no" on this data.
+- **Rule 1, the six tasks: passes (finished 11:32, acc2; [`d3_score_six/full_out/D3-score-six/`](d3_score_six/full_out/D3-score-six/): `d3_rule1.json`, `results.csv`, `per_question.csv`).**
+
+  | Task | Questions | D3 | Today's 3B (seed 42) |
+  |---|---|---|---|
+  | Disaster type | 353 | 60.91 | 62.04 |
+  | Damaged objects | 2,006 | 14.16 | 16.65 |
+  | Building counting (with options) | 3,583 | 51.74 | 49.79 |
+  | Road damage | 1,868 | 48.82 | 46.63 |
+  | Scene | 2,007 | 37.47 | 35.38 |
+  | Relations | 858 | 51.52 | 51.98 |
+  | **Mean of six** | 10,675 | **44.10** | **43.74** |
+
+  - **Against the bar:** 44.10% clears 42.74% (today's 3B minus 1 point). The expectation was 42.5 to 45.5%.
+  - **Reproduced:** today's 3B, answering the same questions on the other T4 in this run, scored exactly its stored 43.74%.
+  - **Pooled:** D3 got 4,459 right against 4,364. The paired McNemar is p = 0.00015 (357 only D3, 262 only today's 3B), but the gap sits within the two seeds of today's recipe (43.74 to 46.81%), so it counts as no change, as for B6.
+
+## Verdict (20 Dec 2026): D3 fails its rule
+
+- **Rule 1 passes:** D3 keeps the six tasks (44.10% against 43.74%).
+- **Rule 2 fails clearly:** counting from its drawn masks is far below the blind rule (18.7% against 40.9% snapped, mean error 26.4 buildings).
+- **Rule 3 (reported):** the masks are fair for intact buildings (gIoU 0.46) but poor for damaged (0.18) and destroyed ones (0.07).
+- **The reported research question:** its own counting in words is level with today's 3B.
+- **What it means:** one 3B can learn to draw masks without losing its answers, but on this data it draws intact buildings far better than damaged or destroyed ones. Its masks can't replace the hybrid map or the table's counts. The system keeps the hybrid map, and today's 3B for questions.
+- **Why, most likely:**
+  - Damaged and destroyed buildings are small and rare in the training masks.
+  - The mask Dice loss stayed near 0.85 from step 35 on.
+  - The head decodes from the language model's features at 1/14 of the image size.
+- **Next steps, if pursued:**
+  - a stronger mask decoder (D2's own decoder on its encoder, as LISA uses SAM's);
+  - a loss weighted toward damaged and destroyed pixels;
+  - more steps on the drawing requests alone.
+
+  None of these is planned.
+- **Cost:** about 17.4 GPU h of training, plus about 6.4 GPU h of scoring, the 0.5 GPU h of the failed mask try included.
+- **The gating rules:** rule 1 (six-task mean at least 42.74%) and rule 2 (counting from the drawn mask beats the blind rule's 40.9%, exact McNemar p < 0.05). Rule 3's gIoU and cIoU are reported, with no bar.

@@ -1,6 +1,84 @@
 # CSE499B progress tracker
 
-**Last updated:** 20 Dec 2026.
+**Last updated:** 21 Dec 2026.
+- **21 Dec, about 17:20: D3's result added to the paper as a draft (Abrar's yes).**
+  - **Conclusion:** a new paragraph (DRAFT 21 Dec) after the encoder tests: one 3B that answers and draws, its answers held, its masks poor for damaged and destroyed buildings, and counting from them below the blind rule. "Four ways to bring the models closer" became "five ways".
+  - **Table 6:** two new rows built by `generate_tables.py` from D3's result files, with the caption now "10 to 20 December".
+  - **Reference:** LISA (Lai et al., CVPR 2024, pages 9579 to 9589), checked on the CVF site.
+  - **Build:** the PDF builds with no errors (now 14 pages), and Table 6 still fits its page.
+  - **Task C:** now 17 drafts, with the line numbers updated in [Abrar_Hands_On_Tasks.md](Abrar_Hands_On_Tasks.md).
+- **21 Dec, about 11:40: both trainings moved to acc5 by the fixed chains; session 4s done.**
+  - **B6b session 4 (acc1, 00:34 to about 11:05):** step 132 to 175 of 217, checkpoints 140 to 175 on Hugging Face.
+  - **B3b session 4 (acc4, 00:30 to about 11:00):** step 129 to 171 of 228, checkpoints 130 to 171 on Hugging Face.
+  - **Clean-up:** local checkpoint copies deleted (2.8 GB).
+  - **The hand-over:** both chains polled the still-running sessions, downloaded their outputs themselves, and pushed session 5 on acc5 (B6b 11:18, B3b 11:19; no queue; about 29 GPU h there).
+  - **What's left:**
+    - B6b's session 5 should about finish it (42 steps left; about 43 fit in a session). It is checked by hand at the end.
+    - B3b's session 5 reaches about step 214. Session 6 (about 14 steps, 3.5 h) is chained on acc4, which has about 8.7 GPU h.
+- **21 Dec, 08:20: the session hand-overs fixed for good (no training affected).**
+  - **What happened:** B6b's session 4 waited about 4 h in Kaggle's queue (20:14 to 00:34). Its watcher reached its own 12-hour limit at 08:15 while the session was still training on acc1 (until about 11:05). The account-5 chain then saw RUNNING and correctly started nothing. B3b's acc4 watcher would have hit the same limit at 10:36.
+  - **The fix:** the chain script now keeps polling a still-running session itself, downloads its output if the watcher didn't, and only then starts the next session. Watchers now allow 16 h.
+  - **Now waiting:** both chains again. B6b's session 5 goes to acc5 after session 4 ends on acc1; B3b's session 5 goes to acc5 after session 4 ends on acc4. Both about 11:00. acc5 runs two sessions at once and has about 29 GPU h.
+- **20 Dec, about 22:40: B3b's session 3 done on acc4 (step 129 of 228); session 4 pushed on acc4. B6b's session 4 still queued.**
+  - **B3b session 3 (11:52 to 22:34, acc4):** resumed from step 84 with the private teacher-files copy (it worked: "capped at 300 per count: 7,103 -> 4,278"). It pushed checkpoints 90 to 129 to Hugging Face and stopped at its time limit; the local copies (1.4 GB) were deleted.
+  - **B3b session 4:** pushed at 22:36 on acc4 (about 19 GPU h left). 99 steps remain, about two sessions.
+  - **B6b session 4:** queued at Kaggle since 20:14, re-pushed every 10 minutes (latest 22:31). It looks like a T4 shortage; no hours are spent while it waits.
+- **20 Dec, about 20:15: B6b's session 3 done (step 132 of 217); session 4 pushed on acc1 and queued at Kaggle.**
+  - **Session 3 (09:24 to 20:09):** resumed from step 87, pushed checkpoints 90 to 132 to Hugging Face, and stopped at its time limit. The local copies (1.4 GB) were deleted after the log confirmed the uploads.
+  - **Session 4:** pushed at 20:14 by the chain and queued at 20:17. The watcher re-pushes after 10 minutes in the queue. acc1 keeps about 13 GPU h this week. 85 steps remain, about two more sessions.
+  - **Also chained:** B3b's session 4 starts on acc4 when its session 3 ends (about 22:30).
+- **20 Dec, about 12:00: B3b's session 2 done (step 84 of 228); session 3 running on acc4.**
+  - **Session 2 (acc3, 01:04 to about 11:35):** resumed from step 41, pushed checkpoints 50 to 84 to Hugging Face, and stopped at its time limit after step 84. About 15 minutes a step. The local checkpoint copies (1.4 GB) were deleted after the log confirmed the uploads.
+  - **Session 3:** started at 11:52 on acc4 (tamannamou123, its first training run), from the private teacher-files copy. It was still running after 6 minutes, past input loading. It resumes from checkpoint 84; 144 steps remain, about three more sessions.
+- **20 Dec, about 11:35: D3's verdict. It fails its rule: it keeps its answers, but its masks can't count.** Details in the [D3 README](Future_Work/D3_talk_and_draw/README.md), "Verdict".
+  - **Rule 1 passes:** six tasks 44.10% against today's 3B's 43.74% (reproduced in the same run; bar 42.74%; within seed noise).
+  - **Rule 2 fails:** counting from the drawn masks gets 18.7% snapped against the blind rule's 40.9%.
+  - **Rule 3 (reported):** gIoU 0.295 overall; intact 0.46, damaged 0.18, destroyed 0.07.
+  - **Its own counting in words:** level with today's 3B.
+  - **Decision:** the system keeps the hybrid map and today's 3B. About 24 GPU h used in all.
+  - **Recorded in:** Model_Comparison_Report §4.14 and Future_Work_Implementation_Plan.
+- **20 Dec, about 09:55: D3's own counting (no options, acc5): level with today's 3B, as expected.** On the 2,002 fair questions:
+  - **Exact:** 21.98% against seed 42's 21.88% (p = 0.92) and seed 7's 22.63%.
+  - **Snapped:** 34.97% against 35.56% (p = 0.25).
+  - **Mean error:** 4.20 against 4.13, a hair worse (Wilcoxon p = 0.001; most answers tied).
+  - **Bias:** it still answers "1" to two-thirds of the questions.
+  - **What it means:** learning to draw masks didn't change the 3B's counting. [D3 README](Future_Work/D3_talk_and_draw/README.md); [comparison](Future_Work/D3_talk_and_draw/d3_own_count/full_out/comparison_d3_vs_seeds.txt).
+  - **acc5:** now free (about 29 GPU h left) for B6b's or B3b's later sessions.
+- **20 Dec, 09:50: B3b's hand-over to acc4 re-armed after a watcher slip (no run affected).**
+  - **What went wrong:** the watcher on B3b's session 2 (acc3) stopped at its own 9-hour limit at 09:46, while the session was still running.
+  - **What the chain did:** it read that as the session's end, saw RUNNING, and correctly pushed nothing.
+  - **Fix:** a fresh watcher now waits for session 2 to end (about 11:35) and downloads its output. A fresh chain then starts session 3 on acc4.
+  - **Other watchers:** all checked; their time limits outlast their runs.
+- **20 Dec, about 09:25: B6b's session 2 done (step 87 of 217); session 3 started on acc1 by the chain.**
+  - **Session 2:** 22:41 to 09:18. It reached step 87, stopped at its 10.5 h limit, and pushed checkpoint 87 to Hugging Face (`b6b-two-skill/checkpoints`). About 15 minutes a step; loss near 0.64 at the end.
+  - **Clean-up:** the local checkpoint copies (1.4 GB) were deleted after the log confirmed the upload.
+  - **Session 3:** started at 09:24 on acc1 (23.8 GPU h left) and resumes from step 87. About 130 steps remain, so roughly three more sessions.
+- **20 Dec, about 08:50: accounts 4 and 5 put to work (Abrar: "utilize the remaining accounts").**
+  - **acc5, now:** D3's own counting with no answer options on the 2,002 fair questions. This is the item D3's rule reports beside rules 1 to 3: does training on masks move the 3B's own counting?
+    - Notebook: [`D3_talk_and_draw/d3_own_count/`](Future_Work/D3_talk_and_draw/d3_own_count/), built by `build_d3_own_count_notebook.py` as a copy of the seed-7 evaluation with only the model changed.
+    - Status: the 16-question test started at 08:48; the full run (about 1 h) follows.
+  - **acc4, after B3b's session 2 ends on acc3 (about 11:35):** B3b's session 3.
+    - Why: acc3 will have only about 7 h left this week.
+    - New `--acc4` build (`b3b_train_acc4/`): the same cells, reading the private teacher-files copy instead of the two kernel outputs, and resuming from the same Hugging Face checkpoints.
+  - **acc1, after B6b's session 2 ends (about 09:15):** B6b's session 3 (acc1 has about 24 h left).
+  - **How the chains work:** each next session is pushed only after the current one has ended COMPLETE and its output has downloaded. Otherwise nothing is pushed, and it is reported.
+- **20 Dec, about 08:35: D3's mask scoring done. Rule 2 fails; rule 3 is weak on damaged and destroyed buildings.** Details in the [D3 README](Future_Work/D3_talk_and_draw/README.md), "Mask scoring".
+  - **Rule 2, counting from the drawn mask on the 2,002 fair questions:** 18.7% snapped right against the blind rule's 40.9% (p 1.4e-47, the blind rule's way). Mean error 26.4 buildings. I expected 38 to 44% and 3.5 to 4.5.
+  - **Why:** intact masks give about the right count (median 6 parts against 6 true). Damaged and destroyed masks are scattered speckle, a median of 21 to 25 parts against 3 to 4 buildings.
+  - **Rule 3 (reported):** on 507 held-out drawing requests, gIoU 0.295 and cIoU 0.486 (expected gIoU 0.35 to 0.45). Intact 0.46, damaged 0.18, destroyed 0.07.
+  - **Still to come:** rule 1, the six-task score, is still running and decides the verdict.
+- **20 Dec, about 07:40: D3's mask scoring crashed once; fixed and restarted.**
+  - **The crash:** the first full run crashed at 07:32 on one unreadable benchmark photo (`tuscaloosa_tornado_00000278_pre_disaster.png`). Answers were saved only at the end, so 27 minutes (about 0.5 GPU h) were lost.
+  - **The fix:** an unreadable photo now gets a blank answer, counted wrong, as B3's and B6's scoring already did. Each answer is saved as it is made.
+  - **Now:** the second try started at 07:37. The six-task run is unaffected, because its scorer already handles this photo.
+  - **Clean-up:** a 771 MB copy of checkpoint 79 in the crashed output was deleted (it is on Hugging Face).
+- **20 Dec, about 07:00: D3's training finished; its scoring smokes are running.**
+  - **Training:** finished 06:51 on acc2, all 79 steps, about 17.4 GPU h over two sessions. The final adapter is on Hugging Face (`d3-talk-draw/final`), and the local copies were deleted after the log confirmed the uploads (2.1 GB).
+  - **Losses:** total 0.63 and answer loss 0.29 at the end. The Dice loss stayed near 0.85 all of session 2, so the drawn masks overlap the true ones poorly; the mask rules look hard. Details in the [D3 README](Future_Work/D3_talk_and_draw/README.md), "Status".
+  - **Scoring:** both scoring notebooks' smoke tests ran clean (06:58 to 07:03).
+    - D3's answers are clean option letters.
+    - Intact-class masks reached gIoU 0.51 on 12 requests (too few to judge).
+    - The full runs started at 07:03 (six tasks, about 4 to 6 h) and 07:04 (masks and counting, about 2 h), side by side on acc2, with 21.7 GPU h left this week.
 - **20 Dec, about 06:25: the README's website pictures now come from the live site.**
   - **New screenshots:** 19 of aftermap.vercel.app (headless Chrome, 1440 × 900), in `Wireframes/live/`. They replace the first prototype's shots in README sections 1 to 3 (Home, six How it works steps, four Explore views, the six event maps, Try it, Reports).
   - **Captions checked against the live pages:**

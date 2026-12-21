@@ -12,6 +12,13 @@ Run: python build_b3b_notebook.py [--full] [--acc3]   (default: the smoke test, 
 --acc3 (19 Dec): the same notebook for acc3 (redwannewaz), which can read both kernel inputs (acc1's 7B teacher answers,
 acc2's options re-run) while acc1 trains B6b; only the token dataset attached changes (the notebook finds the token
 file by searching its inputs). Written to b3b_train_acc3/.
+--acc4 (20 Dec): the same notebook for acc4 (tamannamou123), which can't read those two kernel outputs. Instead it
+attaches tamannamou123/l2-step1-teacher-files, a private copy of the two files the notebook reads
+(L2S1-new-teacher/disasterm3_distillation_cot_train.json and L2S1c/options_kept.jsonl, checked identical to the kernel
+outputs by MD5 on 20 Dec). The notebook finds them by the same paths. Written to b3b_train_acc4/. Every account resumes
+from the same Hugging Face checkpoints (b3b-balanced-count/checkpoints).
+--acc5 (21 Dec): the same as --acc4 for acc5 (torshaalam), with its own teacher-files copy and token dataset; written to
+b3b_train_acc5/. acc5 runs two GPU sessions at once, so it can take B3b's session 5 beside B6b's last session.
 """
 import json
 import sys
@@ -20,6 +27,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 FULL = "--full" in sys.argv
 ACC3 = "--acc3" in sys.argv
+ACC4 = "--acc4" in sys.argv
+ACC5 = "--acc5" in sys.argv
+assert ACC3 + ACC4 + ACC5 <= 1, "one account at a time"
 CAP = 300
 nb = json.loads((HERE / "b3_train" / "b3-train-3b-exact-counts.ipynb").read_text(encoding="utf-8"))
 cells = nb["cells"]
@@ -73,16 +83,21 @@ put(0, "# Future work B3b (17 Dec): B3 with the exact-count examples capped at 3
        "Rule and expectation: `Future_Work/B3_B4_counting/README.md`, \"B3b\".\n\n" + c)
 
 nb["cells"] = cells
-out = HERE / ("b3b_train_acc3" if ACC3 else "b3b_train")
+out = HERE / ("b3b_train_acc3" if ACC3 else "b3b_train_acc4" if ACC4 else "b3b_train_acc5" if ACC5 else "b3b_train")
 out.mkdir(exist_ok=True)
 (out / "b3b-train-3b-balanced-counts.ipynb").write_text(json.dumps(nb, indent=1, ensure_ascii=False), encoding="utf-8")
 meta = json.loads((HERE / "b3_train" / "kernel-metadata.json").read_text(encoding="utf-8"))
-owner = "redwannewaz" if ACC3 else "abrarmohammedtanzim"
+owner = ("redwannewaz" if ACC3 else "tamannamou123" if ACC4 else "torshaalam" if ACC5 else "abrarmohammedtanzim")
 meta.update(id=f"{owner}/b3b-train-3b-balanced-counts", title="b3b-train-3b-balanced-counts",
             code_file="b3b-train-3b-balanced-counts.ipynb")
-if ACC3:
+if ACC3 or ACC4 or ACC5:
     assert "abrarmohammedtanzim/l2-hf-write-token" in meta["dataset_sources"], meta["dataset_sources"]
-    meta["dataset_sources"] = [d.replace("abrarmohammedtanzim/l2-hf-write-token", "redwannewaz/l2-hf-write-token")
+    meta["dataset_sources"] = [d.replace("abrarmohammedtanzim/l2-hf-write-token", f"{owner}/l2-hf-write-token")
                                for d in meta["dataset_sources"]]
+if ACC4 or ACC5:
+    assert sorted(meta["kernel_sources"]) == ["abrar2222864642/l2-step1c-options-rerun",
+                                              "abrarmohammedtanzim/l2-step1-new-teacher"], meta["kernel_sources"]
+    meta["kernel_sources"] = []
+    meta["dataset_sources"].append(f"{owner}/l2-step1-teacher-files")
 (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 print(f"wrote {out} ({'full' if FULL else 'smoke'}; cap {CAP})")

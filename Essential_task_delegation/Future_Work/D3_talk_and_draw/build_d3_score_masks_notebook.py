@@ -142,13 +142,25 @@ if CFG.get("d3_eval"):
         items = [x for x in items if x["set"] == "res"][:12] + [x for x in items if x["set"] == "count"][:12]
     mine = items[RANK::WORLD]
     rows_out, t_eval = [], time.time()
+    # Each item is written and flushed as soon as it is scored, so a crash keeps the work done (20 Dec: the first full run
+    # lost 27 min to one unreadable photo, with nothing saved).
+    fh = open(WORK / f"d3_score_rank{RANK}.jsonl", "w", encoding="utf-8")
+    def keep(row):
+        rows_out.append(row)
+        fh.write(json.dumps(row) + "\n")
+        fh.flush()
     for n, x in enumerate(mine):
         row = {k: v for k, v in x.items() if k not in ("images", "mask")}
         if None in x["images"]:
             row["missing"] = True
-            rows_out.append(row)
+            keep(row)
             continue
-        b_img, a_img = [sized(Image.open(p).convert("RGB")) for p in x["images"]]
+        try:
+            b_img, a_img = [sized(Image.open(p).convert("RGB")) for p in x["images"]]
+        except OSError as err:   # an unreadable photo (tuscaloosa_tornado_00000278_pre, 20 Dec): no answer, counted wrong,
+            row.update(missing=True, unreadable=str(err)[:160])   # as B3's and B6's scoring counted it
+            keep(row)
+            continue
         size = (a_img.height, a_img.width)
         ex = {"marked": None, "prompt": x["prompt"]}
         messages = [{"role": "user", "content": content_of(ex, 2)},
@@ -172,16 +184,18 @@ if CFG.get("d3_eval"):
         parts = np.bincount(lab.ravel())[1:] if ncomp else np.zeros(0, int)
         row.update(pred_px=int(pred.sum()), number=int(ncomp), number_parts_50px=int((parts >= 50).sum()), H=H, W=W)
         if x["mask"] is not None:
-            gt = np.asarray(Image.open(x["mask"]).convert("L").resize((W, H), Image.NEAREST)) > 0
-            inter, union = int((pred & gt).sum()), int((pred | gt).sum())
-            row.update(inter=inter, union=union, gt_px=int(gt.sum()), iou=(inter / union if union else 1.0))
-        rows_out.append(row)
+            try:
+                gt = np.asarray(Image.open(x["mask"]).convert("L").resize((W, H), Image.NEAREST)) > 0
+                inter, union = int((pred & gt).sum()), int((pred | gt).sum())
+                row.update(inter=inter, union=union, gt_px=int(gt.sum()), iou=(inter / union if union else 1.0))
+            except OSError as err:   # an unreadable true mask: the request counts as missing for rule 3
+                row.update(missing=True, unreadable=str(err)[:160])
+        keep(row)
         if MAIN and n % 100 == 0:
             log(f"D3 score: {n:,}/{len(mine):,} on process 0, {(time.time() - t_eval) / 60:.1f} min")
-    with open(WORK / f"d3_score_rank{RANK}.jsonl", "w", encoding="utf-8") as fh:
-        for r in rows_out:
-            fh.write(json.dumps(r) + "\n")
-    print(f"[process {RANK}] D3 score: {len(rows_out):,} items in {(time.time() - t_eval) / 60:.1f} min", flush=True)
+    fh.close()
+    print(f"[process {RANK}] D3 score: {len(rows_out):,} items in {(time.time() - t_eval) / 60:.1f} min, "
+          f"{sum('unreadable' in r for r in rows_out)} unreadable", flush=True)
     raise SystemExit(0)
 
 '''
@@ -217,7 +231,8 @@ only_d3 = int((cnt["nearest_right"] & ~cnt["blind_right"]).sum())
 only_blind = int((~cnt["nearest_right"] & cnt["blind_right"]).sum())
 p = float(binomtest(only_d3, only_d3 + only_blind, 0.5).pvalue) if only_d3 + only_blind else 1.0
 pct = lambda s: round(100 * float(s.mean()), 2)
-count = {"questions": len(cnt), "snapped_right_pct": pct(cnt["nearest_right"]), "blind_right_pct": pct(cnt["blind_right"]),
+count = {"questions": len(cnt), "missing_counted_wrong": int(cnt.get("missing", pd.Series(dtype=bool)).fillna(False).astype(bool).sum()),
+         "snapped_right_pct": pct(cnt["nearest_right"]), "blind_right_pct": pct(cnt["blind_right"]),
          "only_d3_right": only_d3, "only_blind_right": only_blind, "mcnemar_p": p,
          "passes": bool(cnt["nearest_right"].sum() > cnt["blind_right"].sum() and p < 0.05),
          "exact_pct": pct(cnt["exact"]), "mean_abs_error": round(float(cnt["abs_error"].mean()), 2),

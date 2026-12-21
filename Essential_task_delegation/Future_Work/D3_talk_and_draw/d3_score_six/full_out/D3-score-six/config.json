@@ -1,0 +1,50 @@
+{
+ "task": "D3 score, rule 1: the 3B that answers and draws beside today's 3B (c), rerun in the same session",
+ "smoke_test": false,
+ "winner": "d3-talk-draw",
+ "models": [
+  "d3-talk-draw",
+  "c"
+ ],
+ "selection": {
+  "winner": "d3-talk-draw",
+  "reason": "D3's rule 1 (17 Dec): the 3B that answers and draws, beside today's 3B (c)"
+ },
+ "base_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+ "adapters": {
+  "d3-talk-draw": "AbrarAlam/disasterm3-qwen25vl3b-l2/d3-talk-draw/final",
+  "c": "AbrarAlam/disasterm3-qwen25vl3b-l2/c/final"
+ },
+ "max_pixels": 602112,
+ "decoding": "greedy",
+ "fix": "visual.blocks.31.mlp.down_proj in fp32; the vision part under fp16 autocast (23 Nov)",
+ "overflowed_answers": {
+  "d3-talk-draw": 0,
+  "c": 0
+ },
+ "complete": true,
+ "hours_this_session": 4.43,
+ "seconds_per_3b": {
+  "c": 15273.8,
+  "d3-talk-draw": 15953.0
+ },
+ "building_counting": {
+  "d3-talk-draw": {
+   "accuracy_%": 51.74,
+   "median_count_error_%": 0.0,
+   "answered_with_one_option_%": 99.9,
+   "no_image_rule_%": 66.98
+  },
+  "c": {
+   "accuracy_%": 49.79,
+   "median_count_error_%": 5.4,
+   "answered_with_one_option_%": 99.9,
+   "no_image_rule_%": 66.98
+  }
+ },
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.22.0"
+ }
+}

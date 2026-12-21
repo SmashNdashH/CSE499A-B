@@ -1,0 +1,22 @@
+Files: d3 = Future_Work\D3_talk_and_draw\d3_own_count\full_out\D3-eval-no-options\per_question.csv, seed42 = Champion_Task\L2-step4-results\full\L2S4D\per_question.csv, seed7 = Future_Work\B3_B4_counting\cs7_eval\full_out\CS7-eval-no-options\per_question.csv
+
+== d3 against seed42: 2002 paired questions, 2000 with a number from both
+exact: d3 21.98  seed42 21.88  only d3 45  only seed42 43  exact McNemar p = 0.9152
+snapped: d3 34.97  seed42 35.56  only d3 39  only seed42 51  exact McNemar p = 0.2461
+mean error: d3 4.197  seed42 4.125  Wilcoxon p = 0.00115  d3 closer 158  seed42 closer 172  tie 1670
+
+== d3 against seed7: 2002 paired questions, 2000 with a number from both
+exact: d3 21.98  seed7 22.63  only d3 43  only seed7 56  exact McNemar p = 0.2276
+snapped: d3 34.97  seed7 35.46  only d3 38  only seed7 48  exact McNemar p = 0.3318
+mean error: d3 4.197  seed7 4.069  Wilcoxon p = 0.01701  d3 closer 160  seed7 closer 161  tie 1679
+
+By true count:
+          n  d3_exact  seed42_exact  d3_snap  seed42_snap  d3_mae
+band                                                             
+1-5    1223     0.350         0.347    0.531        0.522   1.731
+6-10    406     0.015         0.022    0.067        0.113   6.313
+11-20   373     0.016         0.013    0.062        0.075   9.965
+
+D3 signed error: mean -2.67  under 1314  over 246  exact 440
+D3's most common answers: {1.0: 1332, 2.0: 303, 11.0: 135, 10.0: 80, 3.0: 38, 5.0: 35, 15.0: 20, 25.0: 13, 28.0: 11, 4.0: 8}
+seed 42's most common answers: {1.0: 1323, 2.0: 202, 11.0: 176, 10.0: 173, 5.0: 41, 25.0: 20, 3.0: 17, 4.0: 15, 15.0: 13, 100.0: 6}
