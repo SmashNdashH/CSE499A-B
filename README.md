@@ -1063,6 +1063,7 @@ Each item has its pass rule written before its run. Every item's folder is in [`
 | **18 Nov 2026** | **[Update 5 (PDF)](others/CSE499B_update_5.pdf)** · **[Website Screenshots](Essential_task_delegation/Wireframes/README.md)** | 2,007-pair test comparison & combined mix (`0.430` Destroyed IoU), counting benchmark flaw discovery, second offline report run (`24` real citations, `0` false-safety claims), and completed 7-page showcase website |
 | **1 Dec 2026** | [1-minute video demonstration (MP4)](others/CSE499B_1-min_video_demonstration.mp4) | The system and the website, end to end, in one minute |
 | **8–9 Dec 2026** | **[Final Report (PDF)](others/CSE499B_Final_report.pdf)** · **[Final Presentation (HTML)](others/CSE499B_Final_Presentation.html)** · [Final Presentation (PPTX)](others/CSE499B_Final_Presentation.pptx) | The whole system and its results: the hybrid damage map (`0.448` destroyed IoU on the unseen test pairs), the 3B model (`43.74%` on the six benchmark tasks), the field model in a browser, and offline reports with `0` wrong numbers |
+| **23 Dec 2026** | [Final Report, merged (PDF)](others/CSE499B_Final_report_23Dec.pdf) | The submitted report above, brought up to date with every result to 22 Dec (14 pages); the new paragraphs are still under the team's review. The submitted version is unchanged |
 
 ### CSE499A (Senior Design I)
 

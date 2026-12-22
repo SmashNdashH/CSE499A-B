@@ -1,6 +1,12 @@
 # CSE499B progress tracker
 
 **Last updated:** 23 Dec 2026.
+- **23 Dec, about 00:20: the merged final report saved as a new file (Abrar: "save it as a new file, keep the submitted one").**
+  - **New file:** `others/CSE499B_Final_report_23Dec.pdf` (14 pages), the current paper build with every result to 22 Dec, including the 18 paragraphs still marked as drafts for Task C.
+  - **Unchanged:** the submitted `others/CSE499B_Final_report.pdf` (11 pages, 11 Dec, commit 66fa27e66).
+  - **Checked:** no draft markers or tool traces in the PDF's text.
+  - **README:** section 5 lists both.
+  - **After Task C:** the merged file is rebuilt with the approved wording and re-saved under the same name.
 - **23 Dec: Bangla note replaced; B6b and B3b in the paper as drafts; docs brought up to date.**
   - **Site:** the Bangla pages' note now reads "বাংলা লেখা একজন বাংলাভাষী পাঠক যাচাই করেছেন। …" ("A Bangla reader has checked the Bangla text…"; Abrar's go).
     - The code-written summary keeps its own "machine-translated" note, because its generated sentences (`summary.ts`) were not in Tamanna's sheet.
