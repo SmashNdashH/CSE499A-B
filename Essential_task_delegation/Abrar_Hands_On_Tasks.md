@@ -90,7 +90,7 @@ Both are in the paper as approved text, not drafts: the first ends the Damage ma
 - the PDF: `others/CVPR_paper/author-kit-CVPR2027-v1/build/main.pdf` (to read; 21 pages since 23 Dec);
 - the source: `others/CVPR_paper/author-kit-CVPR2027-v1/main.tex` (search for `% DRAFT` to find each one; the line above the paragraph names its source file).
 
-Line numbers as of 23 Dec, evening; adding text moves them, so searching for `% DRAFT` is the sure way. 22 markers (21 drafts and one question). **New on 23 Dec (evening): lines 58, 81, 189, 192, 217, 243 and 264**, from your request to build the closer-models section with the pipeline diagram and to write up everything we tried:
+Line numbers as of 23 Dec, about 03:15; adding text moves them, so searching for `% DRAFT` is the sure way. 22 markers (21 drafts and one question). **New on 23 Dec (about 03:15): lines 58, 81, 189, 192, 217, 243 and 264**, from your request to build the closer-models section with the pipeline diagram and to write up everything we tried:
 
 | Line | Section | What the paragraph says |
 |---|---|---|

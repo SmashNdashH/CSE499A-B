@@ -1,7 +1,7 @@
 # CSE499B progress tracker
 
 **Last updated:** 23 Dec 2026.
-- **23 Dec, evening: the paper gains the closer-models section, a pipeline diagram and the full experiment record (Abrar: "build all of it with the pipeline diagram, and write everything that we tried from start to finish"). All drafts, for Task C.**
+- **23 Dec, about 03:15: the paper gains the closer-models section, a pipeline diagram and the full experiment record (Abrar: "build all of it with the pipeline diagram, and write everything that we tried from start to finish"). All drafts, for Task C.**
   - **What, and why:** the four tests that bring the language model closer to the maps (the encoder as grader or as map model, a graph over neighbours, one 3B that answers and draws) were scattered over three Conclusion paragraphs and five Table 6 rows; the paper had no system diagram; and nothing showed the whole project in order.
   - **Added to `others/CVPR_paper/author-kit-CVPR2027-v1/main.tex` (each marked `% DRAFT 23 Dec`):**
     - **Fig. 1, the pipeline** (Method, page 4): TikZ in `others/CVPR_paper/figures/fig_pipeline.tex`, orange badges 1 to 4 where each test plugs in, with its outcome;
@@ -14,7 +14,7 @@
   - **Checks:** the PDF builds with no errors, undefined references or overfull lines; 21 pages (was 14). Each figure and the diagram were viewed and fixed for overlaps. Shared baselines are asserted in code (0.3905 for every hybrid row; 40.91% for the blind rule).
   - **Found on the way:** the comparison report gave the 4-bit 7B's p-value as "below 10⁻⁴"; its `summary.json` says 3.5 × 10⁻¹², as the paper has it. The report now gives the exact value.
   - **Task C** now has 22 markers (21 drafts and the line-249 question): [Abrar_Hands_On_Tasks.md](Abrar_Hands_On_Tasks.md).
-  - **Not done, on purpose:** `others/CSE499B_Final_report_23Dec.pdf` keeps its 00:20 build; it is re-saved after Task C, as planned.
+  - **Merged report re-saved (Abrar: "yes copy it over now"):** `others/CSE499B_Final_report_23Dec.pdf` is now this 21-page build, drafts included (identical to `build/main.pdf`, same MD5; no tool traces or draft markers in its text or metadata). It replaces the 14-page copy of 00:20, which stays in git history (commit `d289d249b`). The README's row says 21 pages. After Task C it is rebuilt and re-saved once more.
 - **23 Dec: D4 v1 passes. Ridita's blind labels confirm the citation check (one of her two packets is back).**
   - **Her labels:** all 45 items labelled, with a note on each (`label_packet/Citations_to_label_Riditaa.csv`, pushed 01:26).
   - **Result:** 28 of the 30 citations the checker flagged don't support their sentence (93.3%, against the 80% rule; expected 60 to 85%). Only 1 of the 15 unflagged controls was wrong.
