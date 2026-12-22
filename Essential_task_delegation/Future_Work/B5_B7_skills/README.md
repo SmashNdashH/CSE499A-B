@@ -207,6 +207,49 @@ Future-work items B5, B6 (roadmap L2b), and B7 (roadmap H2c) of [Future_Work_Imp
 
   - **Hidden sources:** 136 of the 2,000 raw explanations (6.8%) still named masks, facts, verification, metadata or ground truth despite the prompt rule (expected 5 to 20%). The check rejected all of them, so **0 of the 1,593 kept** name a hidden source, against B6's 942 of 1,724.
   - **Next:** step 2, the 3B retrained on these (about 58 GPU h), after the 19 Dec reset. Step 2 carries the rule above.
+- **Step 2 result: training complete (21 Dec, about 21:05).** All 217 of 217 steps; final training loss 0.593. The final adapter is on Hugging Face (`b6b-two-skill/final`); every checkpoint went up as well, and the local copies were deleted.
+
+  | Session | Account | When | Steps |
+  |---|---|---|---|
+  | 1 | acc1 | 19 Dec | 1 to 45 |
+  | 2 | acc1 | 19 Dec 22:41 to 20 Dec 09:18 | 45 to 87 |
+  | 3 | acc1 | 20 Dec 09:24 to 20:09 | 87 to 132 |
+  | 4 | acc1 | 21 Dec 00:34 (after about 4 h in Kaggle's queue) to about 11:05 | 132 to 175 |
+  | 5 | acc5, from `b6b_train_acc5/` (same cells, a private copy of the two input files) | 21 Dec 11:18 to about 21:05 | 175 to 217 |
+
+- **Step 3, the score (built 21 Dec):** [`build_b6b_score_notebook.py`](build_b6b_score_notebook.py) → `b6b_score/`. It is B6's score notebook (`b6_score/`, unchanged) with three changes:
+  - B6b's adapter in place of B6's;
+  - rule part 2's extra count: explanations naming a hidden source, by step 1's pattern. On B6's 50 explanations the pattern finds exactly the 23 recorded;
+  - acc2.
+
+  The smoke test was pushed at 21:08; the full run (about 4 to 6 h) follows.
+- **Step 3 result (22 Dec, 23:00 to about 03:30, acc2; [`b6b_score/full_out/B6b-score/`](b6b_score/full_out/B6b-score/): `b6b_verdict.json`, `results.csv`, `explanations_review.csv`): everything code can check passes; the human check remains.**
+
+  | | B6b | B6 | Rule / expectation (17 Dec) |
+  |---|---|---|---|
+  | Six tasks, mean of six | **44.85%** (today's 3B, rerun in the same session: 43.74%) | 45.50% | not worse than today's 3B (paired McNemar): passes, 475 only B6b against 335 only today's 3B, p = 1e-6, within the two seeds' 43.74 to 46.81% |
+  | Explanations naming a hidden source | **0 of 50** | 23 of 50 | at most 2: **passes** (expected 0 to 3) |
+  | Explanations passing the code fact-check | 31 of 50 | 32 of 50 | reported; expected 30 to 40 |
+
+  - **By task:**
+
+    | Task | Six-task accuracy, B6b | Today's 3B | Explanations passing the fact-check |
+    |---|---|---|---|
+    | Disaster type | 62.61 | 62.04 | 6 of 10 |
+    | Damaged objects | 17.15 | 16.65 | 8 of 10 |
+    | Building counting | 52.53 | 49.79 | **0 of 10** |
+    | Road damage | 47.86 | 46.63 | not in the explanation sample |
+    | Scene | 34.78 | 35.38 | 10 of 10 |
+    | Relations | 54.20 | 51.98 | 7 of 10 |
+  - **Why the 19 explanations fail:**
+    - **Answer missing:** the explanation doesn't state the verified answer (12).
+    - **Wrong hazard word:** "submerged" (3).
+    - **Invented counts:** the counting explanations make up round counts ("there are 100 buildings… 100 still present") instead of reasoning to the true number.
+
+    Explaining a count is beyond this 3B, as counting itself is.
+  - **Answers stay short:** 1.79 words on average (today's 3B 1.71); 67 of 10,675 run past 5 words (today's 3B 39).
+  - **What the fix did:** training on explanations that name no hidden source removed the problem entirely (23 to 0) at no cost in accuracy or fact-check rate.
+  - **Still to do:** Abrar's 50-sample human check, the last part of the rule, in `explanations_review.csv` (the same format as B6's sheet, with a `hidden_source_words` column). Then decide whether B6b replaces today's 3B. That would need its 4-bit and laptop versions re-made.
 
 ## 3. B7: Free-form questions over the building table, second try (Roadmap H2c)
 

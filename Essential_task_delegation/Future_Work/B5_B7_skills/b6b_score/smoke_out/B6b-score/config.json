@@ -1,0 +1,50 @@
+{
+ "task": "B6b score: the retrained two-skill 3B beside today's 3B (c), rerun in the same session",
+ "smoke_test": true,
+ "winner": "b6b-two-skill",
+ "models": [
+  "b6b-two-skill",
+  "c"
+ ],
+ "selection": {
+  "winner": "b6b-two-skill",
+  "reason": "B6b's pre-registered score (17 Dec): the two-skill 3B beside today's 3B (c)"
+ },
+ "base_model": "Qwen/Qwen2.5-VL-3B-Instruct",
+ "adapters": {
+  "b6b-two-skill": "AbrarAlam/disasterm3-qwen25vl3b-l2/b6b-two-skill/final",
+  "c": "AbrarAlam/disasterm3-qwen25vl3b-l2/c/final"
+ },
+ "max_pixels": 602112,
+ "decoding": "greedy",
+ "fix": "visual.blocks.31.mlp.down_proj in fp32; the vision part under fp16 autocast (23 Nov)",
+ "overflowed_answers": {
+  "b6b-two-skill": 0,
+  "c": 0
+ },
+ "complete": true,
+ "hours_this_session": 0.02,
+ "seconds_per_3b": {
+  "b6b-two-skill": 65.6,
+  "c": 65.7
+ },
+ "building_counting": {
+  "b6b-two-skill": {
+   "accuracy_%": 28.57,
+   "median_count_error_%": 18.5,
+   "answered_with_one_option_%": 100.0,
+   "no_image_rule_%": 85.71
+  },
+  "c": {
+   "accuracy_%": 28.57,
+   "median_count_error_%": 17.2,
+   "answered_with_one_option_%": 100.0,
+   "no_image_rule_%": 85.71
+  }
+ },
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.22.0"
+ }
+}

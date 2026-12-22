@@ -1,7 +1,52 @@
 # CSE499B progress tracker
 
-**Last updated:** 21 Dec 2026.
-- **21 Dec, about 17:20: D3's result added to the paper as a draft (Abrar's yes).**
+**Last updated:** 23 Dec 2026.
+- **23 Dec: Bangla note replaced; B6b and B3b in the paper as drafts; docs brought up to date.**
+  - **Site:** the Bangla pages' note now reads "বাংলা লেখা একজন বাংলাভাষী পাঠক যাচাই করেছেন। …" ("A Bangla reader has checked the Bangla text…"; Abrar's go).
+    - The code-written summary keeps its own "machine-translated" note, because its generated sentences (`summary.ts`) were not in Tamanna's sheet.
+    - Type check, lint, 63 facts, self-checks and the build pass. Goes live with the next push.
+  - **Paper (drafts, for Task C):**
+    - B3b as one sentence after the exact-counts paragraph;
+    - B6b extends the explanation paragraph, which still waits for the human check;
+    - Table 6 gains a capped-counts row and an explanations row.
+    - The table fits its page after shortening two decision cells. The PDF builds clean, 14 pages, now 18 drafts.
+  - **Noman's accuracy check of the final report** (`others/Noman_CSE499B-Final-Report-Accuracy-Check.docx`, 9 Dec, 11 problems): every point is already in the current paper, checked one by one. No tracker entry had recorded this.
+  - **Docs:**
+    - README §4.7 now has D3, B6b and B3b as results ("results to 22 Dec");
+    - the task ledger §10 gained a 12-to-22-Dec results table;
+    - Team_Status has a 23 Dec note;
+    - the plan's Bangla row is updated.
+- **22 Dec, about 04:10: B3b scored. It fails, and does worse than B3.** On the 2,002 fair questions with no options:
+  - **Snapped:** 32.52% against the blind rule's 40.91%, which fails the rule (B3 38.21%).
+  - **Mean error:** 3.84, which passes the 4.12 bar (B3 3.52).
+  - **Exact:** 18.18% (B3 23.63%).
+  - **The cap's effect:** "1" answers halved (694), and 6 to 20 buildings improved a lot. But 1 to 5 buildings, 61% of the questions, got much worse, and it now answers "10" 876 times.
+  - **What it means:** reweighting the targets moves the default answer, not the counting.
+  - **Recorded in:** the [B3 README](Future_Work/B3_B4_counting/README.md), "B3b result", with a paired comparison in `compare_b3b.py`, and Model_Comparison §4.14.
+  - **All training is now done:** D3, B6b and B3b are scored.
+- **22 Dec, about 03:35: B6b scored. It passes everything code can check; the human check remains (Abrar's Task A).**
+  - **Six tasks:** 44.85% against today's 3B's 43.74%, rerun in the same session (paired p = 1e-6, within seed noise; B6 45.50%).
+  - **Explanations:** **0 of 50** name a hidden source (rule at most 2; B6 23), and 31 of 50 pass the code fact-check (B6 32). Counting explanations are still poor (0 of 10; they invent round counts).
+  - **Recorded in:** the [B5 to B7 README](Future_Work/B5_B7_skills/README.md), "Step 3 result", and Model_Comparison §4.14.
+  - **For Task A:** B6b's sheet is `Future_Work/B5_B7_skills/b6b_score/full_out/B6b-score/explanations_review.csv`.
+- **22 Dec, about 03:05: B3b's training complete (228 of 228); its score is next.**
+  - **Training:** session 6 on acc4 (22:49 to about 03:00) resumed from step 210 and finished, final loss 0.591. The final adapter is on Hugging Face (`b3b-balanced-count/final`), and the local copies were deleted (1.8 GB).
+  - **Sessions:** acc1 1 (to step 41), acc3 2 (84), acc4 3 (129), acc4 4 (171), acc5 5 (210), acc4 6 (228).
+  - **Score notebook:** `build_b3b_eval_notebook.py` → `b3b_eval/`. It is the seed-7 evaluation (unchanged) with B3b's adapter; its `pass_rule_for_reference` block is exactly B3b's rule. The test was pushed on acc5 at about 03:05; the full run (about 1 h) follows.
+  - **B6b's full score:** running on acc2 since 23:00.
+- **21 Dec, about 22:00: B3b's session 5 done (step 210 of 228); session 6 pushed on acc4.**
+  - **Session 5 (acc5, 11:19 to about 21:50):** step 171 to 210, checkpoints 180 to 210 on Hugging Face. The local copies (1.4 GB) were deleted.
+  - **Session 6:** pushed by the chain at 21:58 on acc4 (about 8.7 GPU h left). The last 18 steps take about 5 h, then the final adapter is pushed.
+  - **B6b's score test:** in Kaggle's queue on acc2 since 21:08, re-pushed every 10 minutes.
+- **21 Dec, about 21:10: B6b's training complete (217 of 217); its score is next.**
+  - **Training:** session 5 on acc5 resumed from step 175 and finished, final loss 0.593. The final adapter is on Hugging Face (`b6b-two-skill/final`), and the local copies were deleted (1.8 GB).
+  - **Score notebook:** B6's score notebook with B6b's adapter, built by `build_b6b_score_notebook.py`. It adds the rule's hidden-source count, whose pattern reproduces B6's 23 of 50 exactly. Its smoke test was pushed on acc2 at 21:08; the full run (about 4 to 6 h) follows.
+  - **For Abrar's Task A:** B6b's 50 explanations will land in `b6b_score/full_out/B6b-score/explanations_review.csv`, in the same format as B6's sheet.
+- **21 Dec, evening: Tamanna's Bangla review closed. She confirmed to Abrar that everything was okay (no corrections).**
+  - Her sheet of 18 Dec, with no changes, stands as the result. [Review README](Tamanna_task_2/Bangla_review_11Dec/README.md), "Result".
+  - **What follows:** the site's "machine-translated" note on the Bangla pages can come off. That is a website change and waits for Abrar's go.
+  - **Also corrected today:** B3's adapter has been on Hugging Face since 15 Dec (a plan line said otherwise). A CPU check re-confirmed its SHA-256 there, and nothing was re-uploaded.
+- **21 Dec, about 17:00: D3's result added to the paper as a draft (Abrar's yes).**
   - **Conclusion:** a new paragraph (DRAFT 21 Dec) after the encoder tests: one 3B that answers and draws, its answers held, its masks poor for damaged and destroyed buildings, and counting from them below the blind rule. "Four ways to bring the models closer" became "five ways".
   - **Table 6:** two new rows built by `generate_tables.py` from D3's result files, with the caption now "10 to 20 December".
   - **Reference:** LISA (Lai et al., CVPR 2024, pages 9579 to 9589), checked on the CVF site.

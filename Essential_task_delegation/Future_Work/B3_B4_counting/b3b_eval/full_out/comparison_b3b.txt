@@ -1,0 +1,21 @@
+== b3b against b3: 2002 paired questions
+exact: b3b 18.18  b3 23.63  only b3b 60  only b3 169  p = 3.38e-13
+snapped: b3b 32.52  b3 38.21  only b3b 114  only b3 228  p = 6.97e-10
+mean error: b3b 3.841  b3 3.520  Wilcoxon p = 0.000121  b3b closer 353  b3 closer 465  tie 1182
+
+== b3b against seed42: 2002 paired questions
+exact: b3b 18.18  seed42 21.88  only b3b 101  only seed42 175  p = 9.92e-06
+snapped: b3b 32.52  seed42 35.56  only b3b 187  only seed42 248  p = 0.00397
+mean error: b3b 3.841  seed42 4.125  Wilcoxon p = 0.745  b3b closer 573  seed42 closer 551  tie 876
+
+By true count:
+       exact               snapped                 mae             
+model     b3    b3b seed42      b3    b3b seed42    b3   b3b seed42
+band                                                               
+1-5    0.362  0.250  0.347   0.528  0.367  0.522  1.73  3.50   1.93
+11-20  0.038  0.048  0.013   0.174  0.217  0.075  7.32  5.09   9.62
+6-10   0.039  0.099  0.022   0.133  0.298  0.113  5.42  3.71   5.68
+
+b3b: answers '1' 694; signed error mean +0.73, under 767, over 869; most common {10.0: 876, 1.0: 694, 2.0: 147, 17.0: 56, 11.0: 52, 18.0: 38}
+b3: answers '1' 1365; signed error mean -1.97, under 1172, over 355; most common {1.0: 1365, 10.0: 290, 2.0: 89, 17.0: 46, 14.0: 35, 18.0: 33}
+seed42: answers '1' 1323; signed error mean -2.17, under 1269, over 293; most common {1.0: 1323, 2.0: 202, 11.0: 176, 10.0: 173, 5.0: 41, 25.0: 20}
