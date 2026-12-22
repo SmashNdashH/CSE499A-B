@@ -1,6 +1,6 @@
 // Minimal offline i18n store and dictionary (English / Bangla, phase 1 of A10).
-// Every number still comes from facts.json or the building table; Bangla text is marked
-// machine-translated until reviewed by a Bangla-reading teammate.
+// Every number still comes from facts.json or the building table. The Bangla text was machine-translated, then
+// read by a Bangla-reading teammate (review returned 18 Dec, no corrections, confirmed 21 Dec); the note now says so.
 import { useSyncExternalStore } from 'react';
 
 export type Lang = 'en' | 'bn';
@@ -184,7 +184,7 @@ export const UI = {
     reloadUpdate: 'নতুন সংস্করণ লোড করুন',
     installApp: 'অ্যাপ ইনস্টল করুন',
     decisionLine: 'এটি মডেলের অনুমান, মাঠে থাকা মানুষদের দ্বারা যাচাই করতে হবে।',
-    machineNote: 'বাংলা অনুবাদ যন্ত্র-অনূদিত, ব্যবহারের আগে যাচাই করুন। সংখ্যাগুলো সরাসরি ভবন সারণি ও ফলাফল ফাইল থেকে নেওয়া।',
+    machineNote: 'বাংলা লেখা একজন বাংলাভাষী পাঠক যাচাই করেছেন। সংখ্যাগুলো সরাসরি ভবন সারণি ও ফলাফল ফাইল থেকে নেওয়া।',
     homeHeroA: 'দুর্যোগে কোথায় কী ক্ষতি হয়েছে,',
     homeHeroB: 'ভবন ধরে ধরে দেখুন।',
     howTitle: 'কীভাবে কাজ করে',

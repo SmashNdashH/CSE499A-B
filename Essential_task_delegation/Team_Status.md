@@ -2,7 +2,21 @@
 
 From Abrar, for Noman, Aryan, Ridita and Tamanna. This puts you where I am: what the system is, every result so far, what's decided, what's still open and what comes next. It includes Aryan's and Ridita's pushes of 17 Nov and Abrar's runs of 17–18 Nov. Your own part is in section 6. Every number links to the file it comes from: quote numbers from those files, not from this page.
 
-> **11 Dec: where things stand now** (this replaces the 1 Dec note below as the current one).
+> **23 Dec: where things stand now** (this replaces the 11 Dec note below as the current one).
+> - **The system is unchanged.** Every result below was judged by a rule written before its run; each item's README in `Future_Work/` has the full record, and the [task ledger §10](Task_Ledger.md) has them in one table.
+> - **Finished 12 to 22 Dec:**
+>   - **Damage and shaking:** damage on the 119 Mexico City tiles follows the USGS shaking map (rank correlation 0.28, p 0.001). It is in the paper.
+>   - **Report checks and Bangla:** flagged report wording is now rewritten inside the report flow (55 flags to 0, no number wrong). Bangla reports via a dedicated translator pass (97% translated, every number right).
+>   - **Roads:** blocked roads near destroyed buildings agree with the true labels (F1 0.668).
+>   - **Three 3B retrainings, scored 20 to 22 Dec:**
+>     - one model that answers and draws masks keeps its answers (44.10%), but its masks can't count (18.7% against the blind rule's 40.9%);
+>     - the explanations retrained without false "verified mask facts" claims: 0 of 50 make one (was 23), accuracy 44.85%, a person's check pending;
+>     - counting trained on balanced examples does worse than before (32.5%).
+> - **Delivered earlier:** the paper (`others/CSE499B_Final_report.pdf`), the final deck and the live site, https://aftermap.vercel.app. The site's Bangla pages now say a Bangla reader checked them, after Tamanna's review found nothing to fix.
+> - **Next:** a conference version of the paper, cut from the current draft once its new paragraphs are approved.
+> - **Open for teammates:** Ridita's two reading packets, a citation check (`Future_Work/D4_wording_graph/label_packet/`) and a reading of rewritten reports (`Future_Work/A1_report_wording/rewrite_run/read_packet/`). Each folder's README explains it.
+>
+> **11 Dec: where things stood then.**
 > - **Delivered 8 to 9 Dec:**
 >   - the paper (rebuilt 10 Dec with every audit fix: `others/CSE499B_Final_report.pdf`);
 >   - the final deck;

@@ -26,3 +26,8 @@ Save the filled sheet in this folder as `site_bangla_strings_tamanna.csv`, push 
 
 ## What happens next
 Abrar applies your corrections to the site. If you found few problems, the "machine-translated" note comes off the Bangla pages, and the site can say it was checked by a Bangla reader.
+
+## Result (21 Dec 2026)
+- **Returned 18 Dec 20:45** as `site_bangla_strings_tamanna - site_bangla_strings.csv`, with no corrections and no notes (only 4 trailing spaces trimmed by Google Sheets).
+- **Confirmed 21 Dec:** Tamanna told Abrar that everything was okay, meaning the 336 lines and the pages read in Bangla needed no fixes.
+- **What follows:** the site's "machine-translated" note can come off the Bangla pages (it is a website change, so it waits for Abrar's go).

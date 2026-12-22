@@ -85,7 +85,7 @@ Run on Abrar's PC (CPU only, 0 downloads):
     - **Against the expectation:** exact 21 to 26% (hit, 22.63), snapped 35 to 40% (hit, 35.46), error 3.7 to 4.3 (hit, 4.07); the "stays near seed 42" branch.
     - **Why it differs from the six-task result:** with options, seed 7 gained 4.33 points in counting by reading the options better; without options there is nothing to read, and the two seeds count the same.
     - **Hugging Face (the run's last cell, [hf_storage.csv](cs7_eval/full_out/CS7-eval-no-options/hf_storage.csv)):** after the clean-up only `disasterm3-qwen25vl3b-l2` is private (9.69 GB of 100 GB); every other repo of the account is public.
-- **B3's adapter, 15 Dec:** on Hugging Face as `b3-exact-count/final` (uploaded from the Kaggle copy after the storage clean-up; SHA-256 matches the PC's, `b3_upload/out/b3_upload.json`). The PC's large copies (`checkpoint-239`'s weights and optimizer, `b3_final_dataset/adapter_model.safetensors`) are deleted; the Kaggle dataset `abrarmohammedtanzim/b3-exact-count-final` stays as a second copy.
+- **B3's adapter, 15 Dec:** on Hugging Face as `b3-exact-count/final` (uploaded from the Kaggle copy after the storage clean-up; SHA-256 matches the PC's, `b3_upload/out/b3_upload.json`). The PC's large copies (`checkpoint-239`'s weights and optimizer, `b3_final_dataset/adapter_model.safetensors`) are deleted; the Kaggle dataset `abrarmohammedtanzim/b3-exact-count-final` stays as a second copy. Re-checked 21 Dec (CPU notebook on acc1, prompted by a stale line in the plan): both files are there and the SHA-256 on Hugging Face matches; nothing was uploaded again.
 - **B3's adapter, 14 Dec (before the clean-up):** it lived on the PC (`b3_train_acc2/b3_final_dataset/`) and as the private Kaggle dataset `abrarmohammedtanzim/b3-exact-count-final`. It is not on Hugging Face (storage full).
 
 ## B3b: count-balanced exact-count training (Abrar's "start these", 17 Dec; runs after the 19 Dec reset)
@@ -95,6 +95,40 @@ Run on Abrar's PC (CPU only, 0 downloads):
 - **Alternatives, and why not:** weighting the loss per count (one more setting to tune and explain); oversampling large counts to keep 7,103 examples (repeats the same photos); dropping counts 1 to 5 (the test has 1,221 of its 2,002 questions there).
 - **Rule (fixed 17 Dec, before any run):** B3's: snapped accuracy above the blind rule's 40.9% with exact McNemar `p < 0.05`, and mean error below 4.12, on the same 2,002 fair questions with no options. B3b against B3 and today's 3B (both seeds) reported beside it.
 - **Expectation (17 Dec):** "1" answers fall from 1,365 to about 600 to 900; exact answers on 1 to 5 buildings fall a little, on 6 to 20 rise; snapped 37 to 41%, mean error 3.3 to 3.8. Test 1 (beating the blind rule) is still unlikely, about one chance in four: the rule is strongest on 1 to 5 buildings, where B3b gives up some of the prior B3 leaned on.
+- **Training (19 to 22 Dec):** all 228 of 228 steps over six sessions on four accounts. The sessions ran acc1 (to step 41), acc3 (84), acc4 (129), acc4 (171), acc5 (210) and acc4 (228); the acc4 and acc5 copies attach a private copy of the two input files, with the same cells. Final loss 0.591, and the final adapter is on Hugging Face (`b3b-balanced-count/final`).
+- **Score:** [`build_b3b_eval_notebook.py`](build_b3b_eval_notebook.py) → `b3b_eval/`, the seed-7 evaluation (`cs7_eval/`, unchanged) with B3b's adapter, whose `pass_rule_for_reference` block is exactly this rule. It ran on 22 Dec, 03:08 to about 04:05, on acc5 (55 min on one T4).
+
+### B3b result (22 Dec): fails, and does worse than B3
+
+| No options, 2,002 fair questions | B3b | B3 | Today's 3B (seed 42) | Rule / expectation |
+|---|---|---|---|---|
+| Snapped to the nearest option | **32.52%** | 38.21% | 35.56% | above the blind rule's 40.91%: **fails** (only B3b 511, only the rule 679; expected 37 to 41%) |
+| Mean error | **3.84** | 3.52 | 4.13 | below 4.12: passes (expected 3.3 to 3.8) |
+| Exact | 18.18% | 23.63% | 21.88% | |
+| Answers of "1" | **694** | 1,365 | 1,323 | expected 600 to 900: hit |
+
+Paired ([`compare_b3b.py`](compare_b3b.py) → [`b3b_eval/full_out/comparison_b3b.txt`](b3b_eval/full_out/comparison_b3b.txt)):
+- **Against B3:** worse on all three measures (exact p = 3e-13, snapped p = 7e-10, error Wilcoxon p = 0.0001).
+- **Against seed 42:** worse on exact (p = 1e-5) and snapped (p = 0.004); level on error (p = 0.75).
+
+**By true count (snapped):**
+
+| True count | Questions | B3b | B3 | Seed 42 |
+|---|---|---|---|---|
+| 1 to 5 | 1,223 | **36.7%** | 52.8% | 52.2% |
+| 6 to 10 | 406 | **29.8%** | 13.3% | 11.3% |
+| 11 to 20 | 373 | **21.7%** | 17.4% | 7.5% |
+
+- **What the cap did:**
+  - **Expected part:** answers of "1" halved, and 6 to 20 buildings got much better (6 to 10: exact 9.9% against B3's 3.9%, mean error 3.71 against 5.42).
+  - **Cost:** it gave up far more than expected on 1 to 5 buildings, the 61% of questions where the blind rule is strongest. Its mean error there doubled (3.50 against 1.73).
+  - **New default:** it traded one default for another. It now answers "10" to 876 questions (B3: 290), and its signed error flipped from under-counting (−1.97) to slight over-counting (+0.73).
+- **What it means:** reweighting the count targets moves the model's default answer but doesn't teach it to count. Neither B3 nor B3b beats the blind rule, and B3 stays the better of the two. Today's 3B stays for questions.
+- **Against the expectation:**
+  - **Hits:** the "1" count and the 6 to 20 gain.
+  - **Misses:** snapped accuracy (32.5% against 37 to 41%), because the 1 to 5 loss was much bigger than "a little".
+  - **Mean error:** just above the expected range (3.84 against 3.3 to 3.8).
+  - **Test 1:** failing it was the likelier outcome, as written (one chance in four of passing).
 
 ## Account assignment & GPU budget (live 9 Dec quotas)
 

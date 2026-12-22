@@ -46,6 +46,12 @@ Three tasks only you can do: A, B and C. Each says what to open, what to do, and
 
 **One choice:** the retrained version now running on Kaggle (the two-skill model with cleaner explanations) will produce its own sheet of 50 in the same format in a few days. If you'd rather check only that one, say "wait for B6b". The paper sentence stays marked as a draft until then.
 
+**Update 22 Dec: B6b's sheet is ready, and it's the better one to mark.**
+- **Why:** B6b fixed the false-claim problem (0 of its 50 say "verified mask facts", against B6's 23) and kept its accuracy (44.85% on the six tasks). If it passes your check, it's the version the paper should describe.
+- **Open instead:** `Essential_task_delegation/Future_Work/B5_B7_skills/b6b_score/full_out/B6b-score/explanations_review.csv`. It has the same columns as above, plus `hidden_source_words`, which is empty on every row this time.
+- **Same steps:** 31 of its 50 passed the code check. Expect the 10 counting rows to be weak: they invent round counts such as "100 buildings".
+- **When done:** tell me "B6b marked". If you'd rather mark B6's original sheet too, that still works.
+
 ## Task B: approve two paper sentences (done 20 Dec: both added)
 
 Both are in the paper as approved text, not drafts: the first ends the Damage maps section, the second is the "Earthquakes" paragraph in Limits and Scope, citing the USGS ShakeMap Manual. The PDF rebuilds with no errors (13 pages).
@@ -84,9 +90,7 @@ Both are in the paper as approved text, not drafts: the first ends the Damage ma
 - the PDF: `others/CVPR_paper/author-kit-CVPR2027-v1/build/main.pdf` (to read);
 - the source: `others/CVPR_paper/author-kit-CVPR2027-v1/main.tex` (search for `% DRAFT` to find each one; the line above the paragraph names its source file).
 
-| Line | Section | What the paragraph says |
-|---|---|---|
-Line numbers as of 21 Dec; adding text moves them, so searching for `% DRAFT` is the sure way. 17 drafts:
+Line numbers as of 23 Dec; adding text moves them, so searching for `% DRAFT` is the sure way. 18 drafts:
 
 | Line | Section | What the paragraph says |
 |---|---|---|
@@ -96,22 +100,23 @@ Line numbers as of 21 Dec; adding text moves them, so searching for `% DRAFT` is
 | 159 | What Didn't Work | Opening sentence for the table of later tests |
 | 169 | What Didn't Work | A second count-range training design stopped after 11 updates (33.1%, below the blind rule's 40.9%) |
 | 171 | What Didn't Work | Retraining the 3B on 7,103 exact-count questions |
-| 174 | What Didn't Work | Free-form questions answered by the model writing database queries (59.8% answered) |
-| 178 | What Didn't Work | The table of later tests itself (Table 6), now with two rows for the model that answers and draws |
-| 187 | Limits and Scope | Drone photos: the epoch fixed at 40, three new seeds |
-| 190 | Limits and Scope | The dataset's own share of the error (merged damage classes) |
-| 204 | Conclusion | Five ways (was four) to bring the models closer, each against a rule fixed before its run |
-| 206 | Conclusion | Fine-tuning the 3B's image encoder: a gain smaller than the variation between seeds |
-| 208 | Conclusion | **New 21 Dec:** one 3B that answers and draws (LISA-style). Its answers hold (44.10% against 43.74%), but its masks are poor for damaged and destroyed buildings, and counting from them is 18.7% against the blind rule's 40.9% |
-| 210 | Conclusion | The 3B taught to explain its answers. **Waits for Task A** |
-| 213 | Conclusion | The next-steps wording on checking report wording |
-| 214 | Conclusion | **A question for you:** wording rewriting is now done, so should this next step become "checking rewritten wording for errors no rule names, by a person or a model that reads meaning"? |
-| 216 | Conclusion | Bangla reports: one sentence (B5 closed at this) |
+| 173 | What Didn't Work | **New 23 Dec:** the same with at most 300 examples per count. "1" answers halve, but it answers "10" 876 times and does worse (snapped 32.5%) |
+| 176 | What Didn't Work | Free-form questions answered by the model writing database queries (59.8% answered) |
+| 180 | What Didn't Work | The table of later tests itself (Table 6), now with rows for the model that answers and draws, the capped counts and the retrained explanations |
+| 189 | Limits and Scope | Drone photos: the epoch fixed at 40, three new seeds |
+| 192 | Limits and Scope | The dataset's own share of the error (merged damage classes) |
+| 206 | Conclusion | Five ways (was four) to bring the models closer, each against a rule fixed before its run |
+| 208 | Conclusion | Fine-tuning the 3B's image encoder: a gain smaller than the variation between seeds |
+| 210 | Conclusion | One 3B that answers and draws (LISA-style). Its answers hold (44.10% against 43.74%), but its masks are poor for damaged and destroyed buildings, and counting from them is 18.7% against the blind rule's 40.9% |
+| 212 | Conclusion | The 3B taught to explain its answers, **extended 23 Dec** with the retrained version (0 of 50 false check claims, 44.85%). **Waits for Task A** |
+| 215 | Conclusion | The next-steps wording on checking report wording |
+| 216 | Conclusion | **A question for you:** wording rewriting is now done, so should this next step become "checking rewritten wording for errors no rule names, by a person or a model that reads meaning"? |
+| 218 | Conclusion | Bangla reports: one sentence (B5 closed at this) |
 
 **Steps:**
 1. Read each paragraph in the PDF. The table gives the order.
 2. For each one: approve it, or note the change you want.
-3. Reply **"approve all"**, or list the line numbers with your changes, plus a yes or no for line 214.
+3. Reply **"approve all"**, or list the line numbers with your changes, plus a yes or no for line 216.
 4. I'll then remove the markers you approved, apply your edits, rebuild the PDF and check that every number still matches its source file.
 
 ## Messages to send

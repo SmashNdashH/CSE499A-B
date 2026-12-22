@@ -1,4 +1,4 @@
-> **Latest:** [Live website: aftermap.vercel.app](https://aftermap.vercel.app) | [Final report (PDF)](others/CSE499B_Final_report.pdf) | [Final presentation](others/CSE499B_Final_Presentation.html) | [Future-work results to 20 Dec](#47-future-work-results-to-20-dec-and-what-is-running) | [What's new: our novelties and innovations](#whats-new-our-novelties-and-innovations) | [Every result, comparison and decision (1 Dec 2026)](#4-results-comparisons-and-decisions-as-of-1-dec-2026) | [Model comparison report](Essential_task_delegation/Model_Comparison_Report.md) | [1-minute video demonstration (1 Dec 2026)](others/CSE499B_1-min_video_demonstration.mp4) | [How to run each part](#how-to-run-each-part) | [Visual walkthrough & screenshots](Essential_task_delegation/Wireframes/README.md) | [All weekly updates and presentations](#5-weekly-updates-and-presentations) | [Progress tracker](Essential_task_delegation/Progress_Tracker.md) | [CSE499A archive](others/CSE499A/README.md)
+> **Latest:** [Live website: aftermap.vercel.app](https://aftermap.vercel.app) | [Final report (PDF)](others/CSE499B_Final_report.pdf) | [Final presentation](others/CSE499B_Final_Presentation.html) | [Future-work results to 22 Dec](#47-future-work-results-to-22-dec) | [What's new: our novelties and innovations](#whats-new-our-novelties-and-innovations) | [Every result, comparison and decision (1 Dec 2026)](#4-results-comparisons-and-decisions-as-of-1-dec-2026) | [Model comparison report](Essential_task_delegation/Model_Comparison_Report.md) | [1-minute video demonstration (1 Dec 2026)](others/CSE499B_1-min_video_demonstration.mp4) | [How to run each part](#how-to-run-each-part) | [Visual walkthrough & screenshots](Essential_task_delegation/Wireframes/README.md) | [All weekly updates and presentations](#5-weekly-updates-and-presentations) | [Progress tracker](Essential_task_delegation/Progress_Tracker.md) | [CSE499A archive](others/CSE499A/README.md)
 
 ---
 
@@ -1013,7 +1013,7 @@ The five events the segmenter never saw: 0.869 overall, 0.756 on photos with des
 - **The benchmark's counting options:** a blind rule scores 66.98%. We report fair counting and count error beside accuracy.
   - Because whenever the largest option is above 20, the right answer is always the middle of the five values, on all 1,580 such questions. So the option list gives the answer away ([E7 step 3c](Essential_task_delegation/Champion_Task/E7-results/step3c/README.md)).
 
-### 4.7 Future work: results to 20 Dec, and what is running
+### 4.7 Future work: results to 22 Dec
 
 Each item has its pass rule written before its run. Every item's folder is in [`Essential_task_delegation/Future_Work/`](Essential_task_delegation/Future_Work/), with a README giving what it is, why, how, the rule, the expectation and the result. The full table is in [`Model_Comparison_Report.md` §3.10 and §4.14](Essential_task_delegation/Model_Comparison_Report.md), and every item's plan in [`Future_Work_Implementation_Plan.md`](Essential_task_delegation/Future_Work_Implementation_Plan.md).
 
@@ -1039,14 +1039,13 @@ Each item has its pass rule written before its run. Every item's folder is in [`
 | C6, D9 | Roads that may be blocked (within 20 m of a building our map grades destroyed), open routes to the hot spots, and the nearest hospitals, from OpenStreetMap | Blocked roads agree with the true labels' at F1 0.668 by road length on the 4 pairs with coordinates (rule 0.60): Santa Rosa 0.97, Moore 0.83, Palu 0.33, Harvey 0 | Passes ([C6, D9](Essential_task_delegation/Future_Work/C6_D9_access_routes/README.md)) |
 | C5 | Does damage follow shaking? The US Geological Survey's ShakeMap of the 2017 Puebla earthquake against the 119 Mexico City test tiles | True damage rises with shaking: rank correlation 0.28, permutation p 0.001 (rule: above 0, p < 0.05); 0.16% of buildings damaged in the least-shaken quarter of tiles, 0.73% in the most. Our map's damaged share also rises (6.7% to 16.3%) but is 25 times the true rate | Passes; in the paper ([C5](Essential_task_delegation/Future_Work/C5_shaking_damage/README.md)) |
 
-**Training now (Kaggle, from 19 Dec):**
-- **D3, one model that answers and draws:** the 3B learns a new token that draws a damage mask, so it can outline the buildings it talks about, as LISA does ([D3](Essential_task_delegation/Future_Work/D3_talk_and_draw/README.md)).
-- **B6b, explanations without naming hidden sources:** B6 retrained on new teacher explanations. 23 of B6's 50 explanations claimed "verified mask facts" the model never sees, and the new explanations drop that wording ([B5 to B7](Essential_task_delegation/Future_Work/B5_B7_skills/README.md), "B6b").
-- **B3b, counting with balanced examples:** B3's exact-count training with at most 300 examples per count, so the model stops leaning on "1" ([B3, B4](Essential_task_delegation/Future_Work/B3_B4_counting/README.md), "B3b").
+| D3 | One model that answers and draws: the 3B learns a token that draws a damage mask, so it can outline the buildings it talks about, as LISA does (79 steps, 19 to 20 Dec) | Six tasks 44.10% against today's 3B's 43.74% (rule 1 passes). Counting from its drawn masks: 18.7% snapped against the blind rule's 40.9% (rule 2 fails; mean error 26.4). Mask overlap on 507 held-out requests: gIoU 0.30 (intact 0.46, damaged 0.18, destroyed 0.07). Its own counting in words: level with today's 3B | Fails: its answers hold, but its masks can't count; in the paper as a draft ([D3](Essential_task_delegation/Future_Work/D3_talk_and_draw/README.md)) |
+| B6b | B6 retrained on teacher explanations that don't name hidden sources (B6 claimed "verified mask facts" it never sees in 23 of 50; 217 steps, 19 to 21 Dec) | Six tasks 44.85% against 43.74%; **0 of 50** held-out explanations claim an unseen check (rule: at most 2); 31 of 50 pass the code fact-check; counting explanations still invent round numbers | Passes every code check; a person's check of the 50 decides the rest ([B5 to B7](Essential_task_delegation/Future_Work/B5_B7_skills/README.md), "B6b") |
+| B3b | B3's exact-count training with at most 300 examples per count, so the model stops leaning on "1" (228 steps, 19 to 22 Dec) | Snapped 32.5% against the blind rule's 40.9% (fails); mean error 3.84 (passes). "1" answers halved (694), but it answers "10" 876 times and does worse than B3 on all three measures | Fails; B3 stays the better counter ([B3, B4](Essential_task_delegation/Future_Work/B3_B4_counting/README.md), "B3b") |
 
-Each has its rule written before its run, and each is scored when its training ends.
+**All of these trainings are finished and scored** (22 Dec), each against a rule written before its run.
 
-**Nothing in the system changed:** today's graders, routing and building finder stay, and so does today's 3B for questions. B6 could replace it only after its explanations pass the human check. The final report and final presentation were submitted on 8 and 9 Dec ([section 5](#5-weekly-updates-and-presentations)). Still in progress: the A0 poster, and a longer version of the paper with the results above.
+**Nothing in the system changed:** today's graders, routing and building finder stay, and so does today's 3B for questions. B6b could replace it only after its explanations pass the human check. The final report and final presentation were submitted on 8 and 9 Dec ([section 5](#5-weekly-updates-and-presentations)). Still in progress: the A0 poster, and a longer version of the paper with the results above.
 
 ---
 
@@ -1064,6 +1063,7 @@ Each has its rule written before its run, and each is scored when its training e
 | **18 Nov 2026** | **[Update 5 (PDF)](others/CSE499B_update_5.pdf)** · **[Website Screenshots](Essential_task_delegation/Wireframes/README.md)** | 2,007-pair test comparison & combined mix (`0.430` Destroyed IoU), counting benchmark flaw discovery, second offline report run (`24` real citations, `0` false-safety claims), and completed 7-page showcase website |
 | **1 Dec 2026** | [1-minute video demonstration (MP4)](others/CSE499B_1-min_video_demonstration.mp4) | The system and the website, end to end, in one minute |
 | **8–9 Dec 2026** | **[Final Report (PDF)](others/CSE499B_Final_report.pdf)** · **[Final Presentation (HTML)](others/CSE499B_Final_Presentation.html)** · [Final Presentation (PPTX)](others/CSE499B_Final_Presentation.pptx) | The whole system and its results: the hybrid damage map (`0.448` destroyed IoU on the unseen test pairs), the 3B model (`43.74%` on the six benchmark tasks), the field model in a browser, and offline reports with `0` wrong numbers |
+| **23 Dec 2026** | [Final Report, merged (PDF)](others/CSE499B_Final_report_23Dec.pdf) | The submitted report above, brought up to date with every result to 22 Dec (14 pages); the new paragraphs are still under the team's review. The submitted version is unchanged |
 
 ### CSE499A (Senior Design I)
 
@@ -1170,7 +1170,7 @@ npm run dev -- --port 3005        # then open http://127.0.0.1:3005
 | [`Offline_RAG_KR2/`](Essential_task_delegation/Offline_RAG_KR2/README.md) | The offline guideline search and the report writer, with every report run and its checks |
 | [`Layer3_Task/`](Essential_task_delegation/Layer3_Task/Layer3_Task_Brief.md) | Generated before-photos: the brief, the step notebooks and their results |
 | [`BRIGHT_DisasterM3_Integration/`](Essential_task_delegation/BRIGHT_DisasterM3_Integration/) | The audit of the BRIGHT dataset against DisasterM3, and the plan for using it |
-| [`Future_Work/`](Essential_task_delegation/Future_Work/) | The future-work items since 9 Dec, one folder each: its README (rule, expectation, result), code, notebooks and result files ([section 4.7](#47-future-work-results-to-20-dec-and-what-is-running)) |
+| [`Future_Work/`](Essential_task_delegation/Future_Work/) | The future-work items since 9 Dec, one folder each: its README (rule, expectation, result), code, notebooks and result files ([section 4.7](#47-future-work-results-to-22-dec)) |
 
 **5. The product**
 
