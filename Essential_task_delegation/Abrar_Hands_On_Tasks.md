@@ -82,41 +82,45 @@ Both are in the paper as approved text, not drafts: the first ends the Damage ma
 1. Read both sentences and their tables.
 2. Reply **"add both"**, or name the one you want, or send your edited wording. The first goes in the paper's damage-map section and the second in Limits and Scope, marked as drafts like the others.
 
-## Task C: review the paper's 16 draft paragraphs (about 45 minutes)
+## Task C: review the paper's drafts (about 75 minutes)
 
 **What this is:** since 12 Dec, every new result went into the paper as a paragraph marked `% DRAFT` with the date and its source file. They stay marked until you approve them. Approving the content now doesn't fix the format: the ICCV and EarthVision versions are cut from it later.
 
 **Open:**
-- the PDF: `others/CVPR_paper/author-kit-CVPR2027-v1/build/main.pdf` (to read);
+- the PDF: `others/CVPR_paper/author-kit-CVPR2027-v1/build/main.pdf` (to read; 21 pages since 23 Dec);
 - the source: `others/CVPR_paper/author-kit-CVPR2027-v1/main.tex` (search for `% DRAFT` to find each one; the line above the paragraph names its source file).
 
-Line numbers as of 23 Dec; adding text moves them, so searching for `% DRAFT` is the sure way. 18 drafts:
+Line numbers as of 23 Dec, evening; adding text moves them, so searching for `% DRAFT` is the sure way. 22 markers (21 drafts and one question). **New on 23 Dec (evening): lines 58, 81, 189, 192, 217, 243 and 264**, from your request to build the closer-models section with the pipeline diagram and to write up everything we tried:
 
 | Line | Section | What the paragraph says |
 |---|---|---|
 | 55 | Introduction | A wording check in code flags unsupported sentences; 19 of 20 sampled flags confirmed by a person |
-| 150 | Reports | The wording check: 14 fixed rules; the Turkey earthquake's after-photo described as a flood |
-| 152 | Reports | Flagged sections are now rewritten: 55 flagged sentences down to 0, no number wrong, 96.6% of words kept |
-| 159 | What Didn't Work | Opening sentence for the table of later tests |
-| 169 | What Didn't Work | A second count-range training design stopped after 11 updates (33.1%, below the blind rule's 40.9%) |
-| 171 | What Didn't Work | Retraining the 3B on 7,103 exact-count questions |
-| 173 | What Didn't Work | **New 23 Dec:** the same with at most 300 examples per count. "1" answers halve, but it answers "10" 876 times and does worse (snapped 32.5%) |
-| 176 | What Didn't Work | Free-form questions answered by the model writing database queries (59.8% answered) |
-| 180 | What Didn't Work | The table of later tests itself (Table 6), now with rows for the model that answers and draws, the capped counts and the retrained explanations |
-| 189 | Limits and Scope | Drone photos: the epoch fixed at 40, three new seeds |
-| 192 | Limits and Scope | The dataset's own share of the error (merged damage classes) |
-| 206 | Conclusion | Five ways (was four) to bring the models closer, each against a rule fixed before its run |
-| 208 | Conclusion | Fine-tuning the 3B's image encoder: a gain smaller than the variation between seeds |
-| 210 | Conclusion | One 3B that answers and draws (LISA-style). Its answers hold (44.10% against 43.74%), but its masks are poor for damaged and destroyed buildings, and counting from them is 18.7% against the blind rule's 40.9% |
-| 212 | Conclusion | The 3B taught to explain its answers, **extended 23 Dec** with the retrained version (0 of 50 false check claims, 44.85%). **Waits for Task A** |
-| 215 | Conclusion | The next-steps wording on checking report wording |
-| 216 | Conclusion | **A question for you:** wording rewriting is now done, so should this next step become "checking rewritten wording for errors no rule names, by a person or a model that reads meaning"? |
-| 218 | Conclusion | Bangla reports: one sentence (B5 closed at this) |
+| 58 | Introduction | **New:** one sentence in the negative-results bullet: four later tests that bring the language model closer to the maps did not improve the hybrid map, though its encoder alone made a better map than our U-Net |
+| 81 | Method | **New:** the pipeline diagram (Fig. 1, page 4, drawn in TikZ from `figures/fig_pipeline.tex`), with orange badges 1 to 4 where those tests plug in, and one sentence pointing to the appendix |
+| 160 | Reports | The wording check: 14 fixed rules; the Turkey earthquake's after-photo described as a flood |
+| 162 | Reports | Flagged sections are now rewritten: 55 flagged sentences down to 0, no number wrong, 96.6% of words kept |
+| 169 | What Didn't Work | Opening sentence for the tables of later tests (now pointing to Table 7 as well) |
+| 179 | What Didn't Work | A second reinforcement-learning design for counting stopped after 11 updates (33.1%, below the blind rule's 40.9%) |
+| 181 | What Didn't Work | Retraining the 3B on 7,103 exact-count questions |
+| 183 | What Didn't Work | The same with at most 300 examples per count. "1" answers halve, but it answers "10" 876 times and does worse (snapped 32.5%) |
+| 186 | What Didn't Work | Free-form questions answered by the model writing database queries (59.8% answered) |
+| 189 | What Didn't Work | **New place, same words:** "Open building footprints", moved unchanged from the Conclusion |
+| 192 | What Didn't Work | **New:** subsection 5.1, "Bringing the language model closer to the maps": one paragraph per test (the encoder as the grader, a graph over neighbours, the encoder as the map model, one 3B that answers and draws) and what the four show; with Fig. 4 (four panels, page 10) |
+| 215 | What Didn't Work | Table 6, now without the rows that moved to Table 7; its caption says 10 to 22 December |
+| 217 | What Didn't Work | **New:** Table 7, the seven closer-model tests in four groups, each with its rule and verdict (page 14) |
+| 226 | Limits and Scope | Drone photos: the epoch fixed at 40, three new seeds |
+| 229 | Limits and Scope | The dataset's own share of the error (merged damage classes) |
+| 243 | Conclusion | **New:** one short paragraph in place of the three long ones of 12, 16 and 21 Dec (their content is now in subsection 5.1) |
+| 245 | Conclusion | The 3B taught to explain its answers, extended 23 Dec with the retrained version (0 of 50 false check claims, 44.85%). **Waits for Task A** |
+| 248 | Conclusion | The next-steps wording on checking report wording |
+| 249 | Conclusion | **A question for you:** wording rewriting is now done, so should this next step become "checking rewritten wording for errors no rule names, by a person or a model that reads meaning"? |
+| 251 | Conclusion | Bangla reports: one sentence (B5 closed at this) |
+| 264 | Appendix A | **New:** "The full experiment record, start to finish": a timeline of all 93 experiments by track and date (Fig. 5, page 17), five stages in plain words, and Table 8, one row per experiment with its date, result and decision (pages 18 to 21). Built from `others/CVPR_paper/figures/experiment_record.csv`; each row's source file is a comment in `tab8_experiment_record.tex` |
 
 **Steps:**
 1. Read each paragraph in the PDF. The table gives the order.
 2. For each one: approve it, or note the change you want.
-3. Reply **"approve all"**, or list the line numbers with your changes, plus a yes or no for line 216.
+3. Reply **"approve all"**, or list the line numbers with your changes, plus a yes or no for line 249.
 4. I'll then remove the markers you approved, apply your edits, rebuild the PDF and check that every number still matches its source file.
 
 ## Messages to send

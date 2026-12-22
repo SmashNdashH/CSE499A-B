@@ -695,7 +695,7 @@ Sources: [the comparison](Champion_Task/L2-step6-results/compare/README.md) ([no
 
 | What | Result | Reading | Source |
 |---|---|---|---|
-| Our 7B in 4 bits (NF4), all 10,675 questions | Mean of six 37.56, against 39.20 in fp16 (p < 10⁻⁴); BBR −7.13 | The 4-bit 7B isn't level; the 7B stays in fp16 | [L3 step 7](Champion_Task/L3-results/step7/full/README.md) |
+| Our 7B in 4 bits (NF4), all 10,675 questions | Mean of six 37.56, against 39.20 in fp16 (p = 3.5 × 10⁻¹², `summary.json`; written "p < 10⁻⁴" here until 23 Dec); BBR −7.13 | The 4-bit 7B isn't level; the 7B stays in fp16 | [L3 step 7](Champion_Task/L3-results/step7/full/README.md) |
 | Our 3B (c) at full photo size | fp16 44.20, NF4 45.16; fair counting 58.49 and 54.75 | The size caveat is dropped: the smaller photos cost nothing | [L2 step 4e](Champion_Task/L2-step4-results/full-size/full/compare/README.md) |
 | C4 on a laptop CPU | 163 s per photo (SAM 3), grader 0.54 s, peak 6.85 GB; 7 of 8 outline sets match the GPU's | C4 runs with no GPU, slowly | [L3 step 8](Champion_Task/L3-results/step8/README.md) |
 | Reinforcement learning (GRPO) on counting with no options | Exact counts 22.6% → 13.7%; mean error 4.20 → 3.54 buildings; snapped 34.2% against the blind rule's 40.9% | Fails: it learned to guess toward the middle; the 3B (c) stays as trained | [L2 step 5b](Champion_Task/L2-step5-results/b-full/L2S5B/README.md) |
