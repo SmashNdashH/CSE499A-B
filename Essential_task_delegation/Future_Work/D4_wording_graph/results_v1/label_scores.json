@@ -1,0 +1,21 @@
+{
+ "labels_file": "Citations_to_label_Riditaa.csv",
+ "file_encoding": "cp1252",
+ "flagged": {
+  "items": 30,
+  "does_not_support": 28,
+  "supports": 2,
+  "unsure": 0,
+  "does_not_support_pct": 93.3,
+  "does_not_support_pct_unsure_set_aside": 93.3
+ },
+ "controls": {
+  "items": 15,
+  "does_not_support": 1,
+  "supports": 14,
+  "unsure": 0,
+  "does_not_support_pct": 6.7,
+  "does_not_support_pct_unsure_set_aside": 6.7
+ },
+ "rule_c_passes": true
+}

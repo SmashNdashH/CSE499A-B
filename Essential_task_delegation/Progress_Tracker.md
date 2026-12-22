@@ -1,6 +1,12 @@
 # CSE499B progress tracker
 
 **Last updated:** 23 Dec 2026.
+- **23 Dec: D4 v1 passes. Ridita's blind labels confirm the citation check (one of her two packets is back).**
+  - **Her labels:** all 45 items labelled, with a note on each (`label_packet/Citations_to_label_Riditaa.csv`, pushed 01:26).
+  - **Result:** 28 of the 30 citations the checker flagged don't support their sentence (93.3%, against the 80% rule; expected 60 to 85%). Only 1 of the 15 unflagged controls was wrong.
+  - **Scored by:** `score_labels_v1.py` → `results_v1/label_scores.json`. [D4 README](Future_Work/D4_wording_graph/README.md), "(c) result".
+  - **Still with Ridita:** the reading of 20 rewritten report sections (`Future_Work/A1_report_wording/rewrite_run/read_packet/`).
+  - **Abrar's local copy is behind GitHub by her 4 commits:** pull before the next push.
 - **23 Dec, about 00:20: the merged final report saved as a new file (Abrar: "save it as a new file, keep the submitted one").**
   - **New file:** `others/CSE499B_Final_report_23Dec.pdf` (14 pages), the current paper build with every result to 22 Dec, including the 18 paragraphs still marked as drafts for Task C.
   - **Unchanged:** the submitted `others/CSE499B_Final_report.pdf` (11 pages, 11 Dec, commit 66fa27e66).

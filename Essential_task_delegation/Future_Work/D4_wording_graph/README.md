@@ -167,6 +167,19 @@ The rule for v1 is the same: (a) at A1's level, then (c) at least 80% real on at
   - **Contents:** 45 items in random order (seed 0): 30 of the 35 flagged citations and 15 unflagged ones as controls. Each item shows the report file, the sentence, the cited passage's ID and its full text.
   - **Labels:** supports, does_not_support or unsure, without knowing which items are flagged. The key stays in `results_v1/label_packet_key.csv`, outside the labeller's folder, for scoring only.
   - **Scoring:** (c) passes if at least 80% of the labelled flagged items are marked does_not_support. The controls show how often an unflagged citation is also wrong (what the check misses).
+- **(c) result (23 Dec): passes.** Ridita labelled all 45 items blind, with a note on each.
+  - **Her file:** `label_packet/Citations_to_label_Riditaa.csv`, pushed 23 Dec 01:26 and saved by Excel in Windows-1252, which the scorer reads.
+  - **Scored by:** [`score_labels_v1.py`](score_labels_v1.py) → [`results_v1/label_scores.json`](results_v1/label_scores.json).
+
+  | | Items | Marked does_not_support | Marked supports | Unsure |
+  |---|---|---|---|---|
+  | Flagged by v1 | 30 | **28 (93.3%)** | 2 | 0 |
+  | Not flagged (controls) | 15 | 1 (6.7%) | 14 | 0 |
+
+  - **Against the rule and expectation:** 93.3% of the flags are real problems, against the 80% bar on at least 20 flags. That is above the expected 60 to 85%, where I had put the odds at about even.
+  - **The two she judged supported:** both cite the search-and-rescue levels (INSARAG2B-5.7.1) on a sentence about sector assessments. Her note says the passage does cover how teams assess sectors, so the topic lexicon was too narrow there, as the README warned.
+  - **Controls:** 1 of the 15 unflagged citations was also wrong, so the check misses little on this sample.
+  - **What it means:** the citation-fit check finds real misplaced citations with few false alarms. With (a) unchanged, **D4 v1 passes its rule.** It can sit beside A1's wording check in the report flow; whether to wire it in is Abrar's call.
 - **Phase 2, graph-guided retrieval: no gain** ([`graph_retrieval.py`](graph_retrieval.py), [`results_v1/graph_retrieval.json`](results_v1/graph_retrieval.json)).
   - **How:** all 405 passages are joined to topics (their document's main topic plus the topics their words show). A question goes to its topics, and keyword ranking (BM25) orders the passages joined to them. Scored like the retrieval test: an expected passage in the top 3.
   - **Found in the top 3, of 30:**
